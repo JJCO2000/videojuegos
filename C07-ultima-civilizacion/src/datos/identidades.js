@@ -1,5 +1,5 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
-const ORIENTATION_IDENTITIES=Object.freeze({industrial:{name:'Industrial'},commercial:{name:'Comercial'},agricultural:{name:'Agrícola'},war:{name:'Guerra'},nomadic:{name:'Nómada'},mutation:{name:'Mutación',rarity:'exceptional'}});
+
 const PRESENTATION_IDENTITIES=Object.freeze({
  'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
  'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
@@ -34,7 +34,7 @@ function identityCards(r){
  for(const [id,d] of Object.entries(r.expansions))add('expansion',id,d,{systemId:'expansion'});
  for(const [id,d] of Object.entries(r.endingModel.definitions))add('ending',id,d,{systemId:'endings',scope:'civilization'});
  for(const [id,d] of Object.entries(r.endingModel.trials))add('legacy',id,d,{systemId:'endings',scope:'civilization'});
- for(const [id,d] of Object.entries(ORIENTATION_IDENTITIES))add('orientation',id,d,{systemId:'science',status:'pending',scope:'civilization',rarity:d.rarity??'principal',suborientationIds:[],implementation:'deferred'});
+ for(const [id,d] of Object.entries(r.orientations)){const subs=Object.values(d.suborientations);add('orientation',id,d,{systemId:'civilizations',status:'experimental',scope:'civilization',rarity:d.rarity,suborientationIds:subs.map(b=>b.id),conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:subs.map(b=>b.effectId)});for(const b of subs)add('suborientation',b.id,b,{status:'experimental',scope:'civilization',parentOrientationId:id,conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:[b.effectId],factor:b.factor,description:b.description,fallbackVisualId:'orientation.'+id});}
  for(const [id,d] of Object.entries(PRESENTATION_IDENTITIES))add('presentation',id,{...d,visualId:id},{status:'experimental',layer:id.startsWith('state.')?'persistentState':'entityEffect'});
  return cards;
 }
