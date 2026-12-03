@@ -3,3 +3,11 @@ function stepTrade(s,cap,tr,income,incomeByOwner){
 
 return income;
 }
+
+// LXVIII: peaceful foreign exchange uses existing border roads and the same residual capacity.
+// No new market inventories. Buyer pays seller; domestic income rule remains unchanged.
+const FOREIGN_TRADE=Object.freeze({price:.35});
+function foreignTradeAllowed(s,a,b){return !!s.completeMode&&a!==b&&governmentStatus(s,a).status==='active'&&governmentStatus(s,b).status==='active'&&!atWar(s,a,b)&&!s.closedBorders.includes(a)&&!s.closedBorders.includes(b);}
+function tradeRouteCapacity(s,e){const a=s.cells[e.a].ownerId,b=s.cells[e.b].ownerId;if(!s.civilizations||a===b)return techValue(s,'logistics',8,a);return foreignTradeAllowed(s,a,b)?Math.min(techValue(s,'logistics',8,a),techValue(s,'logistics',8,b)):0;}
+function setBorder(s,open){if(!s.completeMode||typeof open!=='boolean')throw Error('Frontera no disponible');s.closedBorders=s.closedBorders.filter(id=>id!==s.actorId);if(!open)s.closedBorders.push(s.actorId);s.orders.push({turn:s.turn+1,type:'setBorder',id:open,cost:0});}
+function stepForeignTrade(s,cap,tr,incomeByOwner){if(!s.completeMode)return;for(const res of [...TRADE_RESOURCES,'ore'])for(const e of s.edges){if(!e.active||cap[e.id]<=0)continue;for(const [i,j] of [[e.a,e.b],[e.b,e.a]]){const a=s.cells[i],b=s.cells[j];if(!foreignTradeAllowed(s,a.ownerId,b.ownerId))continue;const buyer=s.civilizations[b.ownerId],cash=Math.max(0,buyer.funds+(incomeByOwner[b.ownerId]??0));const amount=Math.floor((Math.min(tradeSurplus(a[res],demand(a,res)),Math.max(0,demand(b,res)-b[res]),cap[e.id],cash/FOREIGN_TRADE.price)+1e-9)*10)/10;if(amount<=0)continue;const payment=round(amount*FOREIGN_TRADE.price);if(payment<=0||payment>cash+1e-9)continue;a[res]-=amount;b[res]+=amount;cap[e.id]-=amount;incomeByOwner[a.ownerId]=(incomeByOwner[a.ownerId]??0)+payment;incomeByOwner[b.ownerId]=(incomeByOwner[b.ownerId]??0)-payment;tr.push({from:i,to:j,resource:res,amount,cost:e.cost,path:[e.id],score:0,foreign:true,exporter:a.ownerId,importer:b.ownerId,payment});}}}
