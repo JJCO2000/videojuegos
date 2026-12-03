@@ -1,0 +1,37 @@
+{
+  "candidate": "1da81dc78b52db24a4df99e0ecc35a4201ca0d9f",
+  "base": "3a32220b3636150e3733abb2076aeed0e2de1e45",
+  "seeds": [
+    40001,
+    40020
+  ],
+  "checks": 1497,
+  "ordinaryCycles": 400,
+  "countsIncludingFixtures": {
+    "flood.lakeOverflow": 22,
+    "flood.roadOverflow": 52,
+    "flood.marketOverflow": 29,
+    "flood.farmOverflow": 20,
+    "flood.industrialOverflow": 20,
+    "drought.farmWaterShort": 20,
+    "drought.industryWaterShort": 20,
+    "landslide.marketIsolation": 21
+  },
+  "contexts": {
+    "total": 13,
+    "previousExperimental": 3,
+    "newExperimental": 8,
+    "pending": [
+      "wildfire.woodInputShort",
+      "PROPOSED.faunaLoss.animalInputShort"
+    ]
+  },
+  "ci": [
+    {
+      "id": 47216474630,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "limitations": "Direct V8 reconstruction from code and exact diffs. Counts combine prepared and ordinary scenarios; not incidence estimates. Contexts record existing constraints, not additional penalties or exact counterfactual lost production. No visuals, no balance."
+}

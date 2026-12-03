@@ -11,7 +11,7 @@ function eventStart(s,c,id,t,context,force=false){if(!ACTIVE_EVENTS.includes(id)
 // Closed set of operations; data describes targets, code executes mutations.
 function applyEventEffect(s,c,id,effect,t){const {field,operation,parameter}=effect,amount=EVENT_RULES[parameter];
  if(operation==='damageStructure'){const candidates=breakdownCandidates(c);if(!candidates.length)return null;const e=candidates[Math.floor(uniform(s.seed,t,'breakdownTarget',c.id)*candidates.length)],before=e.condition??1;e.condition=Math.max(0,before-amount);const context=EVENT_CONTEXTS.find(x=>x.eventId===id&&x.entityType===e.typeId&&x.status==='experimental');return {field,target:e.id,entityType:e.typeId,before,after:e.condition,unit:effect.unit,effectId:'entityBreakdownDamage',...(context?{contextId:context.id,visualId:context.visualId}:{visualId:catalog[id].visualId})};}
- if(operation==='closeRoad'){const edge=s.edges.filter(x=>x.active&&(x.a===c.id||x.b===c.id)).sort((a,b)=>a.id.localeCompare(b.id))[0];if(!edge)return null;edge.active=false;edge.damage=id;return {field,target:edge.id,before:true,after:false};}
+ if(operation==='closeRoad'){const edge=s.edges.filter(x=>x.active&&(x.a===c.id||x.b===c.id)).sort((a,b)=>a.id.localeCompare(b.id))[0];if(!edge)return null;const reachable=s.completeMode?paths(s,c.id).d:null;edge.active=false;edge.damage=id;const lost=reachable?paths(s,c.id).d.flatMap((d,i)=>Number.isFinite(reachable[i])&&!Number.isFinite(d)?[i]:[]):[];return {field,target:edge.id,before:true,after:false,...(s.completeMode?{lostReachability:lost}:{})};}
  if(operation==='subtract'||operation==='boundedAdd'){const before=c[field];c[field]=operation==='subtract'?Math.max(0,before-amount):Math.min(1,before+amount);return {field,before,after:c[field]};}
  if(operation==='add')return {field,amount};
  if(operation==='factor')return {field,factor:amount};
@@ -24,5 +24,33 @@ function afterWaterEvents(s){const t=s.turn;for(const c of s.cells){const severe
  if(!eventsInPhase('harvest').some(id=>eventActive(s,id,c.id,t)))for(const id of eventsInPhase('harvest')){if(eventStart(s,c,id,t,eventContext(s,c,id,t)))break;}}}
 function eventCropFactor(s,c){return (eventActive(s,'wildfire',c.id,s.turn)?eventParameter('wildfire','foodProduction'):1)*(eventActive(s,'goodHarvest',c.id,s.turn)?eventParameter('goodHarvest','foodProduction'):1)*(eventActive(s,'cropFailure',c.id,s.turn)?eventParameter('cropFailure','foodProduction'):1);}
 function eventRouteFactor(s,e){return Math.min(...[e.a,e.b].map(i=>eventActive(s,'flood',i,s.turn)?eventParameter('flood','adjacentRouteCapacity'):eventActive(s,'storm',i,s.turn)?eventParameter('storm','adjacentRouteCapacity'):1));}
-function publishEvents(s){const t=s.turn;for(const e of s.eventState.current){const c=s.cells[e.target];s.events.unshift({kind:'event',id:e.target,eventId:e.id,visualId:e.visualId,text:`${label(c)}: ${EVENT_RUNTIME[e.id].name}${e.id==='landslide'?' · carretera '+e.changes[0].target+' cerrada':e.changes[0]?.effectId==='entityBreakdownDamage'?' · '+B[e.changes[0].entityType].name+' '+e.changes[0].target+' ('+Math.round(e.changes[0].before*100)+'% → '+Math.round(e.changes[0].after*100)+'%)':''}.`,duration:e.end-e.start+1,changes:e.changes});}s.alerts=s.eventState.active.filter(e=>e.id!=='rain').map(e=>({kind:'warning',id:e.target,text:label(s.cells[e.target])+': '+EVENT_RUNTIME[e.id].name,remaining:e.end-t+1}));}
+function publishEvents(s){const t=s.turn;if(s.completeMode)for(const e of s.eventState.currentContexts??[])s.events.unshift({kind:'event',id:e.regionId,...e,text:label(s.cells[e.regionId])+': '+e.subeventId+' · '+e.measure+' '+round(e.before)+' → '+round(e.after)});for(const e of s.eventState.current){const c=s.cells[e.target];s.events.unshift({kind:'event',id:e.target,eventId:e.id,visualId:e.visualId,text:`${label(c)}: ${EVENT_RUNTIME[e.id].name}${e.id==='landslide'?' · carretera '+e.changes[0].target+' cerrada':e.changes[0]?.effectId==='entityBreakdownDamage'?' · '+B[e.changes[0].entityType].name+' '+e.changes[0].target+' ('+Math.round(e.changes[0].before*100)+'% → '+Math.round(e.changes[0].after*100)+'%)':''}.`,duration:e.end-e.start+1,changes:e.changes});}s.alerts=s.eventState.active.filter(e=>e.id!=='rain').map(e=>({kind:'warning',id:e.target,text:label(s.cells[e.target])+': '+EVENT_RUNTIME[e.id].name,remaining:e.end-t+1}));}
 function eventProjection(s,c){return s.eventState?s.eventState.active.filter(e=>e.target===c.id&&e.start<=s.turn&&e.end>=s.turn).map(e=>({id:e.id,visualId:e.visualId,name:EVENT_RUNTIME[e.id].name,remaining:e.end-s.turn+1,definitionId:e.id,effectIds:e.changes.some(x=>x.effectId==='entityBreakdownDamage')?['entityBreakdownDamage']:EVENT_RUNTIME[e.id].effects,...(e.changes[0]?.effectId==='entityBreakdownDamage'?{entityId:e.changes[0].target,visualId:e.changes[0].visualId}:{})})):[];}
+
+// Read actual parent effects, not another disaster simulator. Record capacity limits, not invented lost output.
+function collectEventConsequences(s,cap){
+ if(!s.completeMode)return [];
+ const records=[],t=s.turn;
+ const add=(id,c,target,measure,before,after,unit,extra={})=>{const d=EVENT_CONTEXTS.find(x=>x.id===id);if(!d||d.status!=='experimental')throw Error('Contexto no registrado '+id);records.push({contextId:d.id,eventId:d.eventId,subeventId:d.subeventId,conditionIds:d.conditionIds,entityType:d.entityType,consequenceId:d.consequenceId,effectIds:d.effectIds,visualId:d.visualId,ownerId:c.ownerId,regionId:c.id,target,turn:t,measure,before,after,unit,...extra});};
+ for(const c of s.cells){
+  const flood=eventActive(s,'flood',c.id,t),drought=eventActive(s,'drought',c.id,t);
+  if(flood){
+   if(c.lake&&c.discharge>0)add('flood.lakeOverflow',c,c.id,'lakeDischarge',0,c.discharge,'water/cycle',{regionalCondition:c.condition,damageAtStart:flood.changes.find(x=>x.field==='condition')??null});
+   const roads=s.edges.filter(e=>e.active&&(e.a===c.id||e.b===c.id)&&tradeRouteCapacity(s,e)>0&&cap[e.id]<tradeRouteCapacity(s,e));
+   let nominal=0,effective=0;for(const e of roads){const base=tradeRouteCapacity(s,e);nominal+=base;effective+=cap[e.id];add('flood.roadOverflow',c,e.id,'routeCapacity',base,cap[e.id],'units/cycle');}
+   if(c.pop>0&&roads.length)add('flood.marketOverflow',c,c.id,'incidentRouteCapacity',nominal,effective,'units/cycle',{aggregateMarket:true});
+   const noFlood=productiveEnvironment({...c,flood:0}),withFlood=productiveEnvironment(c);
+   if(withFlood<noFlood)for(const e of (c.structures??[]).filter(e=>e.status==='operational'&&e.laborAssigned>0&&e.condition>0&&['farm','industry'].includes(e.typeId)))add(e.typeId==='farm'?'flood.farmOverflow':'flood.industrialOverflow',c,e.id,'productiveEnvironment',noFlood,withFlood,'ratio',{actualOutput:e.typeId==='farm'?c.production:c.goodsProduced??0,outputScope:'region'});
+  }
+  if(drought&&c.pop>0){
+   const ratio=Math.min(1,c.water/Math.max(1,need(c)));
+   for(const e of (c.structures??[]).filter(e=>e.status==='operational'&&e.laborAssigned>0&&e.condition>0)){
+    if(e.typeId==='farm'&&ratio<1)add('drought.farmWaterShort',c,e.id,'waterCoverage',1,ratio,'ratio',{water:c.water,required:need(c)});
+    if(e.typeId==='industry'&&c.materials?.waterRatio<1)add('drought.industryWaterShort',c,e.id,'priorWaterCoverage',1,c.materials.waterRatio,'ratio',{actualOutput:c.goodsProduced??0,outputScope:'region'});
+   }
+  }
+  const slide=eventActive(s,'landslide',c.id,t);
+  if(slide&&slide.start===t&&c.pop>0)for(const change of slide.changes)if(change.lostReachability?.length)add('landslide.marketIsolation',c,change.target,'reachableRegionsLost',change.lostReachability.length,0,'regions',{destinations:change.lostReachability});
+ }
+ s.eventState.currentContexts=records;(s.eventState.contextLog??=[]).push(...records);return records;
+}
