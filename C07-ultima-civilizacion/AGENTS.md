@@ -19,3 +19,5 @@
 - XXXV: materials mode is opt-in; extraction uses only unassigned workers, mineral deposits and inventory are conserved, industry consumption and active emissions share throughput, and mineral imports use the existing road capacity after food/goods. Never infer that a new resource improves the product from accounting checks alone.
 
 - XXXVI: opt-in expansion shares the manual construction validator, validates demand and future capacity before the seeded draw, reserves funds/space, and yields to manual orders. Policies are priorities, not doctrines. Preserve off mode and blocked event IDs; do not promote by technical tests alone.
+
+- XXXVI reconciliation: automatic expansion starts with zero delegated budget. Priorities remain distinct from doctrines. An explicit player command authorizes remaining budget (0/20/40/80); actual projects debit treasury and authorization together via the common validator. Preserve manual priority, existing queued works, decision history and all competing experiments.
