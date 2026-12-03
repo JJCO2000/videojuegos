@@ -1,0 +1,11 @@
+{
+  "revision": "LIII",
+  "status": "laboratoryOnly",
+  "base": "fcea2fff4a060c44970eb6ca8ea6b7231b0902cd",
+  "relations": [
+    {"id": "science.resilience.lab", "systemId": "science", "actionId": "research", "technologyId": "resilience", "entityType": "civilization", "condition": "eligible and researched using existing research rules", "formulaId": "infrastructureDamage", "parameterId": "wearFactor", "consequenceId": "regionalConditionReduced", "visualId": "state.infrastructure.damaged", "status": "lab", "note": "Existing identity and effect; reduced wear only after completion. No new visual for offer availability."}
+  ],
+  "source": "experimentos/expansion-costos-progresivos/ciencia_comun_simular.cjs",
+  "activeRegistryChanged": false,
+  "difficultyChanged": false
+}
