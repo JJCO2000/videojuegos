@@ -1,0 +1,8 @@
+{
+  "status": "lab",
+  "base": "677bfb671f9a7603318a07789eb983e0c380c319",
+  "relations": [
+    {"relationId":"maintenance.persistentAuthorization","systemId":"infrastructure","condition":"delegatedFundsSufficient","effect":"regionalConditionRestored","visualId":"action.repair.region","existingLinkId":"regionalRepair","source":"persistencia_formulas.cjs","note":"Hypothetical policy; actual repair uses canonical action and existing effect. No new active visual or authorization event."},
+    {"relationId":"maintenance.strategicReview","condition":"regionalDamageOrScarcity","source":"persistencia_formulas.cjs","effect":"none until an actual existing order succeeds","visualId":null,"status":"lab"}
+  ]
+}

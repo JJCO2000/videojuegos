@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),F=require('./persistencia_formulas.cjs');let checks=0;function ck(v){assert(v);checks++}
+const cells=[{id:0,pop:100,condition:.3,support:.6,stress:.3,fertility:50,farm:1,filter:1,industry:1,scarcity:.5},{id:1,pop:20,condition:.4,support:.5,stress:.4,fertility:30,farm:0,filter:0,industry:0,scarcity:.8}];
+for(const b of [20,40,60,100,200,300,400,500,600]){const a=F.policies['active'+b],o=F.policies['once'+b],l=F.policies['late'+b];ck(a.budget===o.budget&&a.reserve===o.reserve&&a.threshold===o.threshold);for(let t=0;t<115;t++){ck(!F.decisionDue(t,o,-Infinity,0,cells));ck(!F.decisionDue(t,a,t-11,0,cells));ck(!F.decisionDue(t,a,-Infinity,6,cells));if(t<36)ck(!F.decisionDue(t,l,-Infinity,0,cells));if(t>=12)ck(F.decisionDue(t,a,-Infinity,0,cells));}const plan={remaining:b,ids:[0,1],reserve:20,threshold:.72,rank:'gain',mode:'active'};ck(F.candidates(cells,plan,29,10,.48).length===0);ck(F.candidates(cells,{...plan,remaining:9},100,10,.48).length===0);ck(F.candidates(cells,plan,100,10,.48)[0].id===0);ck(F.candidates(cells,{...plan,mode:'poor'},100,10,.48)[0].id===1);}
+console.log(JSON.stringify({checks}));
