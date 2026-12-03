@@ -117,7 +117,9 @@ const FORMULA_DOMAINS=Object.freeze({
       "probabilityByPressure",
       "EVENT_PRESSURE_FORMULAS",
       "eventPressure",
-      "centeredEventExposure"
+      "centeredEventExposure",
+      "SCIENCE_OFFER_RULES",
+      "scienceOfferWeight"
     ]
   },
   "travelProbability": {
@@ -160,7 +162,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/ciencia.js",
     "symbols": [
       "SCIENCE_RULES",
-      "researchProgress"
+      "researchProgress",
+      "scienceOpportunityContext"
     ]
   },
   "geography": {

@@ -113,3 +113,9 @@ if(typeof module!=='undefined')module.exports={catalog,probability,propose,toCyc
 const EXPANSION_SATURATION_STEP=1;
 function expansionSaturation(priorCount){return 1/(1+EXPANSION_SATURATION_STEP*priorCount);}
 function expansionProbability(eventId,ctx,demand,viability,missingCount,policy,priorCount=0){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability*expansionSaturation(priorCount):0;}
+
+// LXI: draw weight, not a probability of completing a technology. All eligible weights positive.
+const SCIENCE_OFFER_RULES=Object.freeze({sensitivity:.5,neutral:.5});
+function scienceOfferWeight(rarityWeight,pressure){
+ return rarityWeight*Math.exp(SCIENCE_OFFER_RULES.sensitivity*(clamp(pressure,0,1)-SCIENCE_OFFER_RULES.neutral));
+}
