@@ -1,0 +1,6 @@
+'use strict';
+const a=require('node:assert/strict'), F=require('./carga_formulas.cjs');let n=0;const ck=(x,msg)=>{a(x,msg);n++};
+const cells=[{id:0,pop:100,fertility:60,support:.6,farm:1,industry:1,condition:.3},{id:1,pop:0,fertility:80,support:1,farm:3,industry:0,condition:.1},{id:2,pop:200,fertility:60,support:.5,farm:0,industry:0,condition:.4},{id:3,pop:20,fertility:50,support:1,farm:0,industry:0,condition:.9}];
+ck(!F.regions(cells,16).includes(1),'uninhabited excluded');ck(F.regions(cells,1).length===1,'region limit');
+for(const [id,p] of Object.entries(F.policies)){if(!p)continue;for(let t=0;t<=115;t++){const plan={reviewedAt:0,ids:[0,1,2,3],reserve:p.reserve,threshold:p.threshold,remaining:0};for(const funds of [0,20,29,30,100])for(const remaining of [0,9,10,50]){plan.remaining=remaining;const r=F.candidates(cells,plan,funds,10);ck(r.every(c=>c.pop>0&&c.condition<p.threshold&&plan.ids.includes(c.id)),'conditions');ck(!(remaining<10||funds<30)||r.length===0,'funding gate');ck(r.length<2||r[0].pop*(1-r[0].condition)>=r[1].pop*(1-r[1].condition),'priority');const due=F.reviewDue(t,p,plan,cells,funds,10);if(p.once&&t>0)ck(!due,'no reauthorization');if(p.alert&&t>0&&due)ck(t>=p.interval&&remaining<10&&funds>=30,'alert gate');}}}
+console.log(JSON.stringify({checks:n,status:'pass'}));

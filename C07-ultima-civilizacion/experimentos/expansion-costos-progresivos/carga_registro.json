@@ -1,0 +1,8 @@
+{
+  "status": "laboratoryOnly",
+  "base": "ddbc35e46980abfe82ecabee08c273d4f753b77a",
+  "records": [
+    {"id":"labMaintenanceAuthorization","actionId":null,"systemId":"infrastructure","conditionIds":["labPolicyAuthorized","labDelegatedBalanceSufficient","labTreasuryReserve","inhabited","regionalConditionRepairable"],"entityType":"region","executedActionId":"repair","executedLinkId":"regionalRepair","consequenceId":"regionalConditionRestored","visualId":"action.repair.region","formulaFile":"carga_formulas.cjs","formulaIds":["regions","candidates"],"unit":"funds/ratio","status":"laboratoryOnly","note":"Existing canonical repair action and effect; authorization is a simulated agent decision, not Worker command or new visual."},
+    {"id":"labMaintenanceReview","actionId":null,"systemId":"infrastructure","conditionIds":["labPolicyExpiredOrDepleted","labRegionRequiresMaintenance","labReviewInterval"],"entityType":"region","consequenceId":null,"visualId":null,"formulaFile":"carga_formulas.cjs","formulaIds":["canReview","reviewDue"],"status":"laboratoryOnly","note":"No simulated review is recorded as a completed repair. A future actual policy must receive a separate identity and visual only after integration."}
+  ]
+}
