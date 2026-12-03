@@ -2,14 +2,17 @@
 from pathlib import Path
 import json, subprocess, shutil, re, base64, mimetypes
 p=Path(__file__).resolve().parent;src=p/'src';dist=p/'dist';dist.mkdir(exist_ok=True)
-names=['sistemas/tinyqueue.js','datos/base.js','datos/entidades.js','probabilidades/catalogo.js','datos/reglas.js','datos/recursos.js','ambientes/catalogo.js','datos/eventos.js','sistemas/eventos.js','ambientes/clima.js','sistemas/geografia.js','sistemas/economia.js','sistemas/construccion.js','sistemas/infraestructura.js','sistemas/trabajadores.js','sistemas/hidrologia.js','sistemas/contaminacion.js','sistemas/produccion.js','sistemas/intercambio.js','sistemas/demografia.js','sistemas/finalizacion.js','sistemas/ciclo.js','sistemas/sociedad.js','sistemas/ciencia.js','sistemas/diagnostico.js','historia/cronologia.js','dialogos/reacciones.js','background/proyeccion.js','datos/acciones.js','datos/registro.js','background/motor.js']
+names=['sistemas/tinyqueue.js','datos/base.js','datos/entidades.js','probabilidades/catalogo.js','datos/reglas.js','datos/recursos.js','ambientes/catalogo.js','datos/eventos.js','sistemas/eventos.js','ambientes/clima.js','sistemas/geografia.js','sistemas/economia.js','sistemas/entidades.js','sistemas/construccion.js','sistemas/infraestructura.js','sistemas/trabajadores.js','sistemas/hidrologia.js','sistemas/contaminacion.js','sistemas/produccion.js','sistemas/intercambio.js','sistemas/demografia.js','sistemas/finalizacion.js','sistemas/ciclo.js','sistemas/sociedad.js','sistemas/ciencia.js','sistemas/diagnostico.js','historia/cronologia.js','dialogos/reacciones.js','background/proyeccion.js','datos/acciones.js','datos/registro.js','background/motor.js']
 core='\n'.join((src/n).read_text() for n in names)
 assert set(names)=={str(f.relative_to(src)) for f in src.rglob('*.js') if f.parent.name!='diseño' and f.name!='worker.js'},'Unregistered core file'
-(p/'pruebas/motor.cjs').write_text(core+'\nmodule.exports={newWorld,cycle,action,view,RULES,qualityLoss,need,project,forecast,baseTick,BIOMES,SETTLEMENTS,regionProjection,regionName,climate,catalog,probability,propose,EVENT_RULES,ACTIVE_EVENTS,eventContext,eventStart,eventActive,eventWaterInput,eventRouteFactor,eventCropFactor,afterWaterEvents,order,allocateLabor,LABOR,registrySnapshot,EVENT_RUNTIME,EVENT_EFFECTS,EVENT_CONTEXTS,RESOURCES,TRADE_RESOURCES,techValue};\n')
+(p/'pruebas/motor.cjs').write_text(core+'\nmodule.exports={newWorld,cycle,action,view,RULES,qualityLoss,need,project,forecast,baseTick,BIOMES,SETTLEMENTS,regionProjection,regionName,climate,catalog,probability,propose,EVENT_RULES,ACTIVE_EVENTS,eventContext,eventStart,eventActive,eventWaterInput,eventRouteFactor,eventCropFactor,afterWaterEvents,order,allocateLabor,LABOR,registrySnapshot,EVENT_RUNTIME,EVENT_EFFECTS,EVENT_CONTEXTS,RESOURCES,TRADE_RESOURCES,techValue,STRUCTURE_TYPES,STRUCTURE_SCALE,STRUCTURE_LIMITS,structurePrototype,footprintUsed,structureProjection};\n')
 # Generate reserved context visual aliases and index from the exact compiled motor.
 reg=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./pruebas/motor.cjs').registrySnapshot()))"],cwd=p))
 (dist/'registro.json').write_text(json.dumps(reg,ensure_ascii=False,indent=2))
 aliases={e['visualId']:{'alias':e['fallbackVisualId']} for e in reg['eventContexts'] if e['fallbackVisualId']}
+for e in reg['entities'].values():
+ if e.get('prototype'):
+  for tier in reg['structureScale']: aliases[e['visualId']+'.'+tier]={'alias':e['visualId']}
 ui=src/'diseño'; worker=core+'\n'+(src/'background/worker.js').read_text(); visual=(ui/'visuales.js').read_text(); visual=visual.replace('const VISUALS=Object.freeze({','const VISUALS=Object.freeze({\n ...'+json.dumps(aliases)+',',1); script=visual+'\n'+(ui/'ui.js').read_text(); style=(ui/'style.css').read_text(); template=(ui/'index.html').read_text()
 assets=ui/'assets'
 if assets.is_dir(): shutil.copytree(assets,dist/'assets',dirs_exist_ok=True)
