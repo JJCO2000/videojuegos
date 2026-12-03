@@ -1,4 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),m=require('./motor.cjs');const dir=path.join(__dirname,'../dist'),r=JSON.parse(fs.readFileSync(path.join(dir,'registro.json'))),ui=fs.readFileSync(path.join(dir,'ui.js'),'utf8'),v=vm.runInNewContext(ui.split('const $=id=>')[0]+'\n({VISUALS,visualAsset,IDENTITY_CARDS})');let checks=0;const ck=(x,msg)=>{assert(x,msg);checks++};for(const [id,c] of Object.entries(r.identityCards)){ck(id===c.id);ck(!!c.visualId);ck(!!v.visualAsset(c.visualId));ck(!!v.IDENTITY_CARDS[id]);ck(!c.systemId||!!r.systems[c.systemId]);}for(const id of Object.keys(v.VISUALS))ck(Object.values(r.identityCards).some(c=>c.visualId===id),'unregistered '+id);for(const cat of ['biome','settlement','entity','resource','technology','event','context','migration','maintenance','expansion','ending','legacy','orientation'])ck(Object.values(r.identityCards).some(c=>c.category===cat));ck(Object.values(r.identityCards).filter(c=>c.category==='orientation').length===6);ck(Object.values(r.identityCards).filter(c=>c.category==='orientation').every(c=>c.status==='experimental'&&c.suborientationIds.length>0));
+// LXXIV: terminal outcomes must preserve their canonical condition and resolve both causal links. Pending endings stay pending.
+for(const [id,d] of Object.entries(r.endingModel.definitions)){
+ const card=r.identityCards['ending.'+id];
+ if(d.terminal&&d.conditionId){
+  ck(card.scope==='world','terminal world scope '+id);
+  ck(card.conditionIds.length===1&&card.conditionIds[0]===d.conditionId,'terminal condition '+id);
+  ck(r.conditions[d.conditionId]?.systemId==='endings'&&r.conditions[d.conditionId]?.status===d.status,'registered terminal condition '+id);
+  ck(card.consequenceId==='ending.'+id&&r.consequences[card.consequenceId]?.systemId==='endings'&&r.consequences[card.consequenceId]?.status===d.status,'registered terminal consequence '+id);
+ }else ck(card.status===d.status,'preserved nonterminal status '+id);
+}
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');for(const id of ['completeMode','recruit','demobilize','declareWar','campaign','offerPeace','acceptPeace','setBorder','continueGovernment','finishGame','identitySelect','identityCard'])ck(html.includes('id="'+id+'"'));
 let s=m.newWorld(42,'settlement','off','standard','normal',false,true,true,true);for(let i=0;i<20;i++)m.cycle(s);const view=m.view(s);ck(view.completeMode&&view.civilizations.length>=2);const before=JSON.stringify(s);const q=m.forecast(s,s.civilizations[s.controlledOwnerId].capital,'farm');ck(q.error||Number.isFinite(q.base.funds));ck(JSON.stringify(s)===before);console.log(JSON.stringify({identityChecks:checks,cards:Object.keys(r.identityCards).length,visuals:Object.keys(v.VISUALS).length,orientations:6}));
