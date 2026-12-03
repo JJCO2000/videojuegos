@@ -35,3 +35,31 @@ eq(m.repairEntityCost(1,1,.48),0,'fully repaired cost');
 eq(m.conditionedLaborCoverage([{laborAssigned:3,condition:0}],3),0,'zero condition labor coverage');
 eq(m.conditionedLaborCoverage([{laborAssigned:3,condition:1}],3),1,'full condition labor coverage');
 console.log(JSON.stringify({ce01SourceReviewed:contracts.length,directDependencySymbols:direct.length,scope:'signatures, direct symbol existence and source-declared domains; not full transitive or boundary proof'}));
+
+// CE01 advance 2: all declared dependency nodes resolve to their exact source and the declared closure is complete.
+const graph=vm.runInNewContext(compiled+'\nformulaDependencyGraph()',{module:{exports:{}}});
+const graphIds=Object.keys(graph);let dependencyEdges=0;
+for(const [id,node] of Object.entries(graph)){
+ const file=path.join(root,node.source);ck(fs.existsSync(file),id+' owner exists');
+ const content=fs.readFileSync(file,'utf8');
+ const declaration=new RegExp('^(?:function|class|const)\\s+'+id+'\\b|^const [^\\n]*,\\s*'+id+'\\s*=','m');
+ ck(declaration.test(content),id+' declaration in owner '+node.source);
+ for(const target of node.dependencies){ck(!!graph[target],id+' graph edge '+target);dependencyEdges++;}
+}
+for(const c of contracts){
+ const seen=new Set(),queue=[...c.dependencies];while(queue.length){const id=queue.shift();if(seen.has(id))continue;seen.add(id);ck(!!graph[id],c.id+' closure '+id);queue.push(...graph[id].dependencies);}
+ eq(c.transitiveDependencyIds,[...seen].sort(),c.id+' dependency closure');
+ eq(c.dependencyRefs,c.dependencies.map(id=>({id,source:graph[id].source})),c.id+' direct owner references');
+ ck(!seen.has(c.id),c.id+' no declared self cycle');
+}
+// Evaluate actual compiled helpers without a new engine; pure calls must leave their input fixture unchanged.
+const helpers=vm.runInNewContext(compiled+'\n({uniform,toCycle,probClamp,propose,clamp,round,waterQualityLoss,tradeSurplus,demographicHazard,demographicBirthRate,expansionSaturation,migrationTravelRisk,battleChance,scienceOfferWeight,conditionedLaborCoverage})',{module:{exports:{}}});
+for(const seed of [0,1,42,4294967295])for(const cycle of [0,1,1000]){const a=helpers.uniform(seed,cycle,'test',0);ck(a>=0&&a<1,'seeded draw bounds');eq(a,helpers.uniform(seed,cycle,'test',0),'seeded repeatability');}
+for(const q of [0,.2,.5,1])for(const n of [1,5,20]){const p=helpers.toCycle(q,n);ck(Math.abs(1-(1-p)**n-q)<1e-10,'horizon probability round trip');}
+for(const x of [-100,0,.5,1,100]){const p=helpers.probClamp(x);ck(p>=0&&p<=1,'probability clamp');}
+for(const pop of [0,1,100]){eq(helpers.demographicBirthRate(0,1,0,0,pop,100),0,'births without food');eq(helpers.demographicBirthRate(1,0,0,0,pop,100),0,'births without water');eq(helpers.demographicBirthRate(1,1,0,1,pop,100),0,'births at full stress');}
+for(const s of [0,1,100])for(const n of [0,1,100])ck(helpers.tradeSurplus(s,n)<=s,'trade surplus cannot create goods');
+for(const c of [0,.5,1]){const live=[{laborAssigned:3,condition:c}],before=JSON.stringify(live);eq(helpers.conditionedLaborCoverage(live,3),c,'conditioned coverage');eq(JSON.stringify(live),before,'read-only labor coverage');}
+for(const lakeExposure of [0,.5,1])for(const flood of [0,.5,1]){const context={mountain:true,road:false,lakeExposure,flood};const before=JSON.stringify(context);const bare=helpers.migrationTravelRisk(context).risk,safe=helpers.migrationTravelRisk({...context,road:true}).risk;ck(safe<=bare&&bare<=m.MIGRATION_RULES.maxRisk,'travel risk bounds');eq(JSON.stringify(context),before,'risk calculation read-only');}
+for(const stock of [0,1,100])for(const discharge of [0,1,100]){const loss=helpers.waterQualityLoss(stock,discharge,0);ck(loss>=0&&loss<=.95,'water quality loss bounds');}
+console.log(JSON.stringify({ce01GraphNodes:graphIds.length,declaredDependencyEdges:dependencyEdges,calculationClosures:contracts.length,scope:'declared graph and source locators; caller constraints and exhaustive runtime limits remain pending'}));

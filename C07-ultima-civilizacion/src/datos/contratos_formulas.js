@@ -1085,4 +1085,283 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   }
 });
 const FORMULA_OPTIONAL_INPUTS=Object.freeze({"assignedStructureLabor":["remaining"],"pollutionFraction":["lake"],"productiveEnvironment":["initial"],"extractionPotential":["other"],"tradeScore":["res"],"probability":["s"],"expansionProbability":["priorCount"],"orientationFactor":["ownerId"]});
-function formulaContractIndex(){return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id],detail=FORMULA_CONTRACT_DETAILS[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:detail?'directSourceReviewed':'domainIndexed',...(detail?{...detail,optionalInputs:FORMULA_OPTIONAL_INPUTS[id]??[],limitsStatus:'sourceReviewedRuntimeCoveragePending'}:{}),testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
+// CE01 advance 2: explicit source locators for shared helpers and non-indexed dependencies.
+// These are supporting contracts, not additional game coefficients or a new execution engine.
+const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
+  "N": {
+    "id": "N",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "grid dimension"
+  },
+  "clamp": {
+    "id": "clamp",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "bounded numeric value"
+  },
+  "round": {
+    "id": "round",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "round to accounting precision"
+  },
+  "neighbors": {
+    "id": "neighbors",
+    "source": "datos/base.js",
+    "dependencies": [
+      "N"
+    ],
+    "role": "grid adjacency"
+  },
+  "EVENT_RULES": {
+    "id": "EVENT_RULES",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "canonical event parameters"
+  },
+  "relation20": {
+    "id": "relation20",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "reserved relationship probabilities"
+  },
+  "war20": {
+    "id": "war20",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "reserved doctrine probabilities"
+  },
+  "toCycle": {
+    "id": "toCycle",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "convert horizon probability to per-cycle under constant independent risk"
+  },
+  "probClamp": {
+    "id": "probClamp",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "clamp probability"
+  },
+  "rows": {
+    "id": "rows",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "canonical event rows"
+  },
+  "uniform": {
+    "id": "uniform",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [],
+    "role": "seeded draw in [0,1)"
+  },
+  "propose": {
+    "id": "propose",
+    "source": "probabilidades/catalogo.js",
+    "dependencies": [
+      "probability",
+      "uniform",
+      "catalog"
+    ],
+    "role": "event proposal without applying effects"
+  },
+  "EXPANSION_POLICIES": {
+    "id": "EXPANSION_POLICIES",
+    "source": "datos/expansion.js",
+    "dependencies": [],
+    "role": "policy catalogue"
+  },
+  "EXPANSION_RULES": {
+    "id": "EXPANSION_RULES",
+    "source": "datos/expansion.js",
+    "dependencies": [],
+    "role": "expansion parameters"
+  },
+  "EXPANSION_TYPES": {
+    "id": "EXPANSION_TYPES",
+    "source": "datos/expansion.js",
+    "dependencies": [],
+    "role": "expansion definitions"
+  },
+  "SETTLEMENTS": {
+    "id": "SETTLEMENTS",
+    "source": "ambientes/catalogo.js",
+    "dependencies": [],
+    "role": "settlement parameters"
+  },
+  "STRUCTURE_SCALE": {
+    "id": "STRUCTURE_SCALE",
+    "source": "datos/entidades.js",
+    "dependencies": [],
+    "role": "scale catalogue"
+  },
+  "STRUCTURE_TYPES": {
+    "id": "STRUCTURE_TYPES",
+    "source": "datos/entidades.js",
+    "dependencies": [],
+    "role": "capacity catalogue"
+  },
+  "TinyQueue": {
+    "id": "TinyQueue",
+    "source": "sistemas/tinyqueue.js",
+    "dependencies": [],
+    "role": "priority queue helper; ISC"
+  },
+  "RULES": {
+    "id": "RULES",
+    "source": "datos/reglas.js",
+    "dependencies": [
+      "INFRASTRUCTURE_RULES",
+      "SERVICE_COSTS",
+      "CLIMATE_LEGACY",
+      "POLLUTION_RULES",
+      "EVENT_RULES",
+      "SOCIETY_RULES",
+      "SCIENCE_RULES"
+    ],
+    "role": "compatibility facade, not second editable source"
+  },
+  "TECH_EFFECTS": {
+    "id": "TECH_EFFECTS",
+    "source": "datos/reglas.js",
+    "dependencies": [],
+    "role": "technology effect catalogue"
+  },
+  "techValue": {
+    "id": "techValue",
+    "source": "datos/reglas.js",
+    "dependencies": [
+      "civilizationAccount",
+      "TECH_EFFECTS"
+    ],
+    "role": "read technology modifier"
+  },
+  "civilizationAccount": {
+    "id": "civilizationAccount",
+    "source": "sistemas/civilizaciones.js",
+    "dependencies": [],
+    "role": "read canonical account"
+  },
+  "ownedCells": {
+    "id": "ownedCells",
+    "source": "sistemas/civilizaciones.js",
+    "dependencies": [],
+    "role": "read owned regions"
+  },
+  "condition": {
+    "id": "condition",
+    "source": "sistemas/infraestructura.js",
+    "dependencies": [],
+    "role": "read regional condition or default 1"
+  },
+  "staffed": {
+    "id": "staffed",
+    "source": "sistemas/infraestructura.js",
+    "dependencies": [],
+    "role": "historical workforce factor"
+  },
+  "laborCoverage": {
+    "id": "laborCoverage",
+    "source": "sistemas/trabajadores.js",
+    "dependencies": [
+      "staffed"
+    ],
+    "role": "read labor coverage"
+  },
+  "liveStructures": {
+    "id": "liveStructures",
+    "source": "sistemas/entidades.js",
+    "dependencies": [],
+    "role": "filter operational entities"
+  },
+  "damagedLaborCoverage": {
+    "id": "damagedLaborCoverage",
+    "source": "sistemas/entidades.js",
+    "dependencies": [
+      "laborCoverage",
+      "liveStructures",
+      "conditionedLaborCoverage"
+    ],
+    "role": "effective labor coverage"
+  },
+  "qualityLoss": {
+    "id": "qualityLoss",
+    "source": "sistemas/economia.js",
+    "dependencies": [
+      "waterQualityLoss"
+    ],
+    "role": "regional water quality loss"
+  },
+  "materialDemand": {
+    "id": "materialDemand",
+    "source": "sistemas/materiales.js",
+    "dependencies": [
+      "MATERIAL_RULES"
+    ],
+    "role": "ore demand"
+  },
+  "needForExpansion": {
+    "id": "needForExpansion",
+    "source": "sistemas/expansion.js",
+    "dependencies": [
+      "demand"
+    ],
+    "role": "resource demand for expansion"
+  },
+  "ORIENTATIONS": {
+    "id": "ORIENTATIONS",
+    "source": "datos/orientaciones.js",
+    "dependencies": [],
+    "role": "orientation catalogue"
+  },
+  "orientationBranch": {
+    "id": "orientationBranch",
+    "source": "datos/orientaciones.js",
+    "dependencies": [
+      "ORIENTATIONS"
+    ],
+    "role": "read branch"
+  },
+  "eventActive": {
+    "id": "eventActive",
+    "source": "sistemas/eventos.js",
+    "dependencies": [],
+    "role": "read active event"
+  },
+  "eventCropFactor": {
+    "id": "eventCropFactor",
+    "source": "sistemas/eventos.js",
+    "dependencies": [
+      "eventActive",
+      "eventParameter"
+    ],
+    "role": "conditional crop multiplier"
+  },
+  "eventParameter": {
+    "id": "eventParameter",
+    "source": "datos/eventos.js",
+    "dependencies": [
+      "EVENT_RUNTIME",
+      "EVENT_EFFECTS",
+      "EVENT_RULES"
+    ],
+    "role": "resolve runtime event parameter"
+  },
+  "EVENT_RUNTIME": {
+    "id": "EVENT_RUNTIME",
+    "source": "datos/eventos.js",
+    "dependencies": [],
+    "role": "runtime event links"
+  },
+  "EVENT_EFFECTS": {
+    "id": "EVENT_EFFECTS",
+    "source": "datos/eventos.js",
+    "dependencies": [],
+    "role": "event effect declarations"
+  }
+});
+const FORMULA_CATALOG_DEPENDENCIES=Object.freeze({"catalog":["rows"],"EVENT_PRESSURE_FORMULAS":["DYNAMIC_PROBABILITY_RULES","EVENT_RULES","centeredEventExposure","probClamp"]});
+function formulaDependencyGraph(){const indexed=Object.fromEntries(Object.values(FORMULA_DOMAINS).flatMap(d=>d.symbols.map(id=>[id,{id,source:d.source,dependencies:FORMULA_CONTRACT_DETAILS[id]?.dependencies??FORMULA_CATALOG_DEPENDENCIES[id]??[],kind:FORMULA_SIGNATURES[id]?'calculation':'parameterCatalog'}])));return {...FORMULA_AUXILIARY_CONTRACTS,...indexed};}
+function formulaDependencyClosure(id,graph){const seen=new Set(),pending=[...(graph[id]?.dependencies??[])];while(pending.length){const x=pending.pop();if(seen.has(x))continue;seen.add(x);for(const y of graph[x]?.dependencies??[])pending.push(y);}return [...seen].sort();}
+function formulaContractIndex(){const graph=formulaDependencyGraph();return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id],detail=FORMULA_CONTRACT_DETAILS[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:detail?'directSourceReviewed':'domainIndexed',...(detail?{...detail,dependencyRefs:detail.dependencies.map(key=>({id:key,source:graph[key]?.source??null})),transitiveDependencyIds:formulaDependencyClosure(id,graph),optionalInputs:FORMULA_OPTIONAL_INPUTS[id]??[],limitsStatus:'sourceReviewedRuntimeCoveragePending'}:{}),testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
