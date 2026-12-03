@@ -17,3 +17,5 @@
 - XXXIII: in optional entities mode, instance identity/lifecycle/size are authoritative and compatibility counts are derived; reserve footprint atomically with funds, never create production during construction. Reuse existing algorithms first; document source, license, adaptations and negative tests. Regional condition and material inventory are still not per-instance.
 
 - XXXV: materials mode is opt-in; extraction uses only unassigned workers, mineral deposits and inventory are conserved, industry consumption and active emissions share throughput, and mineral imports use the existing road capacity after food/goods. Never infer that a new resource improves the product from accounting checks alone.
+
+- XXXVI: opt-in expansion shares the manual construction validator, validates demand and future capacity before the seeded draw, reserves funds/space, and yields to manual orders. Policies are priorities, not doctrines. Preserve off mode and blocked event IDs; do not promote by technical tests alone.

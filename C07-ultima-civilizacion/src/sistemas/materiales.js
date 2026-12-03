@@ -1,11 +1,12 @@
 // Experimental XXXV. One raw resource; no duplicate workers or routing network.
 function initializeMaterials(s){s.materialMode=true;for(const c of s.cells){c.ore=0;c.oreDeposit=c.minerals*MATERIAL_RULES.depositMultiplier;c.materials={workers:0,extracted:0,required:0,consumed:0,short:0,throughput:0,imports:0,exports:0};}s.history=[snapshot(s)];return s;}
+function extractionPotential(c,workers,other=(1-.35*c.stress)*(1-.45*(c.conflict?1:0))*condition(c)*(1-.65*c.flood)){return Math.max(0,Math.min(c.oreDeposit,MATERIAL_RULES.stockLimit-c.ore,workers*c.minerals/100*MATERIAL_RULES.extractionPerWorker*other));}
 function materialPlan(c){
  const l=c.labor,workers=l.unemployed,other=(1-.35*c.stress)*(1-.45*(c.conflict?1:0))*condition(c)*(1-.65*c.flood);
  // Prior-cycle potable water: avoids circular same-cycle pollution -> water -> emissions.
  const waterRatio=Math.min(1,c.water/Math.max(1,need(c)));
  const desired=c.industry*damagedLaborCoverage(c,'industry')*other*waterRatio;
- const extracted=Math.max(0,Math.min(c.oreDeposit,MATERIAL_RULES.stockLimit-c.ore,workers*c.minerals/100*MATERIAL_RULES.extractionPerWorker*other));
+ const extracted=extractionPotential(c,workers,other);
  c.oreDeposit-=extracted;c.ore+=extracted;
  const required=desired*MATERIAL_RULES.orePerCapacity,consumed=Math.min(required,c.ore),throughput=consumed/MATERIAL_RULES.orePerCapacity;
  c.ore-=consumed;

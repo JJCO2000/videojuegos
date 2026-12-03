@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),candidate=require('./motor.cjs'),base=require(process.argv[2]);
+let cycles=0,pairs=0,orders=0,views=0;const rows=[];
+function policy(m,s,t){if(t%4===0)for(const c of s.cells){try{m.action(s,['farm','filter','industry','road','housing'][Math.floor(t/4)%5],c.id);return}catch{}}if(t%9===0&&!s.research&&s.offers.length)try{m.action(s,'research',s.offers[0]);}catch{}}
+function physicalView(m,s){const v=m.view(s);for(const c of v.cells)for(const e of c.eventMarkers||[]){delete e.definitionId;delete e.effectIds;}return v;}
+for(let seed=9401;seed<=9405;seed++)for(const mode of ['probabilistic','labor','entities','materials'])for(const strategy of ['idle','mixed']){const a=base.newWorld(seed,mode),b=candidate.newWorld(seed,mode);assert.deepEqual(a,b);let n=0;for(let t=0;t<40&&a.cells.some(c=>c.pop);t++){if(strategy==='mixed'){policy(base,a,t);policy(candidate,b,t);orders++;}base.cycle(a);candidate.cycle(b);assert.deepEqual(a,b,`${seed} ${mode} ${strategy} ${t}`);cycles++;n++;if(t%10===9){assert.deepEqual(physicalView(base,a),physicalView(candidate,b));views++;}}pairs++;rows.push({seed,mode,strategy,cycles:n,pop:a.cells.reduce((sum,c)=>sum+c.pop,0)});}
+console.log(JSON.stringify({pairs,cycles,orderOpportunities:orders,views,divergences:0,rows}));
