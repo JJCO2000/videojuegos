@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),m=require('./motor.cjs');let checks=[];function ck(n,f){f();checks.push(n)}
+const assert=require('node:assert/strict'),m=require('./motor.cjs');const originalNewWorld=m.newWorld;m.newWorld=seed=>originalNewWorld(seed,'legacy');let checks=[];function ck(n,f){f();checks.push(n)}
 ck('same seed -> same unique offers',()=>{for(let i=1;i<=100;i++){let a=m.newWorld(i),b=m.newWorld(i);assert.deepEqual(a.offers,b.offers);assert.equal(new Set(a.offers).size,a.offers.length);assert(a.offers.includes('irrigation')||a.offers.includes('storage'))}})
 ck('science offers enforce choices',()=>{let s=m.newWorld(42),k=Object.keys(m.RULES.tech).find(k=>!s.offers.includes(k));assert.throws(()=>m.action(s,'research',k));m.action(s,'research',s.offers[0]);assert(s.research)})
 ck('forecast leaves state unchanged',()=>{let s=m.newWorld(42),a=JSON.stringify(s),r=m.forecast(s,0,'farm');assert(!r.error);assert.equal(JSON.stringify(s),a);assert.notDeepEqual(r.base,r.alternative)})

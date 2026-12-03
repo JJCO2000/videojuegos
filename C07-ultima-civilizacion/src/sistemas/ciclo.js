@@ -2,6 +2,7 @@ function baseTick(s){if(s.turn>=MAX||s.cells.every(c=>c.pop===0))throw Error('Pa
  // Mass balance: old stock loses 10% by decay, 50% advects one edge, 40% retained. Ocean absorbs exports; treatment removes mass. Newly emitted stock moves next cycle.
  const transport=pollutionTransport(prev);
  stepWater(s,prev,ev);
+ if(s.eventState){afterWaterEvents(s);for(const e of s.edges)cap[e.id]*=eventRouteFactor(s,e);}
  const production=stepProduction(s,prev,ev,transport);
  const income=stepTrade(s,cap,tr,production.income);
  stepDemography(s,prev,ev,tr);

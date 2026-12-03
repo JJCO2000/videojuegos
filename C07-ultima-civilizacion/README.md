@@ -1,16 +1,18 @@
 # Última civilización (C07+08)
 
-Laboratorio estructural V0.12-C2, fase XXVII. La hipótesis de producto es especialización con consecuencias visibles. No es un MVP comercial aprobado.
+Laboratorio V0.13, fase XXX. La hipótesis de producto es especialización con consecuencias visibles. No es un MVP comercial aprobado.
 
 ## Ejecutar
 Requisitos: Node.js 22 y Python 3. `npm run build` genera `dist/autonomo.html` (laboratorio offline) y `dist/index.html`, `style.css`, `ui.js`, `worker.js` (distribución web). Para multiparte, usar un servidor HTTP local; `npm run serve` es una opción de desarrollo. `npm test` reconstruye la fuente y ejecuta controles de motor, catálogo, regresión y protocolo. `pruebas/browser_refactor.py` requiere Playwright para Python y Chromium (`/usr/bin/chromium`). El motor se compila desde la misma fuente en ambos formatos, no existe segundo motor móvil.
 
 ## Estado y límites
-Catálogo inicial de ambientes y recursos visuales integrado; se separan `biomeId`, `settlementRole`, `ownerId`. Las capacidades físicas antiguas de capital/puerto siguen como perfiles de balance transitorios, no clima real. Desierto está reservado (no generado); todos los territorios tienen dueño provisional `civilization.0`, sin IA rival/conquista. Las instalaciones siguen siendo contadores regionales, no entidades individuales con tamaño/capacidad/empleo. El catálogo gráfico es provisional. Las fórmulas previas se conservan. Todavía faltan latitud, economía laboral, expansión autónoma, guerra, sucesión, persistencia y pruebas de jugabilidad. Ver controles en Drive; la regla XXIV prevalece sobre nuevos diseños, no se afirma implementada.
+Catálogo inicial de ambientes y recursos visuales integrado; se separan `biomeId`, `settlementRole`, `ownerId`. Las capacidades físicas antiguas de capital/puerto siguen como perfiles de balance transitorios, no clima real. En V0.13 el desierto puede generarse a partir de llanura/bosque según el catálogo; todos los territorios tienen dueño provisional `civilization.0`, sin IA rival/conquista. Las instalaciones siguen siendo contadores regionales, no entidades individuales con tamaño/capacidad/empleo. El catálogo gráfico es provisional. Las fórmulas previas se conservan. Latitud/viento físico no son requisitos del MVP. Todavía faltan economía laboral, expansión autónoma, guerra, sucesión, persistencia y pruebas de jugabilidad. Ver controles en Drive; la regla XXIV prevalece sobre nuevos diseños, no se afirma implementada.
 
 ## Publicación
 Fuente JavaScript + Worker, renderer SVG provisional; candidato Phaser para mapa 2D y Capacitor v8 para Android después de prueba nativa. Configuración inicial `capacitor.config.json` con webDir=dist y dependencias 8.6.0 declaradas, pero no instaladas ni verificadas en Android; `npm run android:sync` requiere dependencias y proyecto Android previamente creados. El appId es provisional. Phaser no instalado. No requiere Expo. `dist/` y motor generado se ignoran en Git; fixture histórico se conserva solo para pruebas. No se publican builds comerciales ni se incluyen credenciales.
 
-XXVIII: se separó el calendario climático activo sin alterar fórmulas. `experimentos/clima` contiene un candidato de latitud y humedad direccional, no conectado al balance. `npm test` incluye sus controles.
+XXVIII: se separó el calendario climático activo sin alterar fórmulas. `experimentos/clima` contiene un candidato de latitud y humedad direccional, no conectado al balance. El candidato se conserva como experimento histórico, no es requisito de ejecución.
 
-XXIX: `experimentos/eventos` contiene catálogo estadístico candidato y pruebas aisladas; no cambia partida ni equilibrio. Priorizar clima probabilístico por bioma, agua y producción, sin simular atmósfera. Integración y arbitraje de efectos pendientes. `npm test` verifica también el candidato.
+XXIX: se documentó un catálogo experimental de 29 eventos; desde XXX sus tasas se consultan en `src/probabilidades/catalogo.js` y el experimento usa esa fuente.
+
+XXX: modo probabilístico activo, 9 eventos ejecutables de 29. Tasas en `src/probabilidades/catalogo.js`; clima atmosférico archivado, modo legacy solo regresión. Guerra/expansión autónoma y demás requieren sistemas todavía ausentes. No se desvía el río en deslizamientos; se corta carretera hasta reconstruir.

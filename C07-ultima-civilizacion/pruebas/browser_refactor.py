@@ -12,6 +12,6 @@ with sync_playwright() as w:
  page.locator('#speed').select_option('1800');page.locator('#play').click();page.wait_for_function('s.turn>=7');page.locator('#play').click();checks.append('clock')
  page.locator('summary').last.click();page.locator('[data-m="Entretenimiento"]').select_option('3');page.locator('#rate').click();page.wait_for_function('!busy');
  with page.expect_download() as d:page.locator('#export').click()
- data=json.loads(Path(d.value.path()).read_text());assert data['version']=='0.12' and data['ratings'][0]['values']['Entretenimiento']==3 and len(data['eventLog'])>=7;checks.append('export')
+ data=json.loads(Path(d.value.path()).read_text());assert data['version']=='0.13' and 'eventLogProbability' in data and data['ratings'][0]['values']['Entretenimiento']==3 and len(data['eventLog'])>=7;checks.append('export')
  page.locator('#random').click();page.wait_for_function('!busy&&s.seed!==42&&s.turn===0');checks.append('random seed');page.locator('#seed').fill('42');page.locator('#reset').click();page.wait_for_function('!busy&&s.seed===42');checks.append('reset');page.screenshot(path=str(Path(__file__).resolve().parent/'preview_refactor.png'),full_page=True);page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');checks.append('mobile width');assert not errs,errs;b.close()
 print(json.dumps(checks));(Path(__file__).resolve().parent/'browser_refactor.json').write_text(json.dumps(checks))
