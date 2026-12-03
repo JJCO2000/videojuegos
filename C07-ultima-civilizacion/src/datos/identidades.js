@@ -1,6 +1,8 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 const ORIENTATION_IDENTITIES=Object.freeze({industrial:{name:'Industrial'},commercial:{name:'Comercial'},agricultural:{name:'Agrícola'},war:{name:'Guerra'},nomadic:{name:'Nómada'},mutation:{name:'Mutación',rarity:'exceptional'}});
 const PRESENTATION_IDENTITIES=Object.freeze({
+ 'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
+ 'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',scope:'pair'},
  'event.warEnded':{name:'Fin de hostilidades',systemId:'military',eventId:'warEnded',scope:'pair',consequenceId:'hostilitiesEnded'},
  'event.territoryTransfer':{name:'Cambio de propietario',systemId:'civilizations',eventId:'territoryTransfer',scope:'region',consequenceId:'ownershipChanged'},
