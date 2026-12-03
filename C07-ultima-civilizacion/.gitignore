@@ -1,0 +1,12 @@
+node_modules/
+dist/
+Ultima_civilizacion_V012_refactor.html
+pruebas/motor.cjs
+pruebas/regresion.json
+pruebas/browser_refactor.json
+pruebas/preview_refactor.png
+*.apk
+*.aab
+*.jks
+*.keystore
+.env*

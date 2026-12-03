@@ -1,0 +1,13 @@
+{
+  "name": "ultima-civilizacion",
+  "private": true,
+  "version": "0.12.1",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "npm run build && node pruebas/system12.cjs && node pruebas/catalogos.cjs && node pruebas/regresion.cjs",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "dependencies": { "@capacitor/core": "8.6.0", "@capacitor/android": "8.6.0" },
+  "devDependencies": { "@capacitor/cli": "8.6.0" }
+}

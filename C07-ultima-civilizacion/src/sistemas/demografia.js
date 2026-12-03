@@ -1,0 +1,16 @@
+function label(c){return c.type+' '+(c.id+1)}function snapshot(s){return {turn:s.turn,pop:s.cells.reduce((a,c)=>a+c.pop,0),funds:s.funds,deaths:s.deaths,births:s.births,food:s.cells.reduce((a,c)=>a+c.food,0),water:round(s.cells.reduce((a,c)=>a+c.water,0)),goods:s.cells.reduce((a,c)=>a+c.goods,0),cells:s.cells.map(c=>({id:c.id,pop:c.pop,health:c.health,poll:c.poll,food:c.food,goods:c.goods,water:c.water,value:c.value,industry:c.industry,farm:c.farm,filter:c.filter,housing:c.housing,stress:c.stress,risk:c.risk,capacity:c.capacity,discharge:c.discharge,lakeVolume:c.lakeVolume,births:c.births,deaths:c.deaths})),roads:s.edges.filter(e=>e.active).map(e=>e.id),events:clone(s.events),trades:clone(s.trades),queue:clone(s.queue)}}
+const MORT=0.10,CHRONIC=0.07,TOX=0.34,BR=0.075;
+function stepDemography(s,prev,ev,tr){
+ for(const c of s.cells){const f=demand(c,'food'),g=demand(c,'goods'),old=c.pop,fs=old?clamp(c.food/Math.max(1,f),0,1):1,ws=old?clamp(c.water/Math.max(1,c.need),0,1):1;
+ const housing=c.reserveHousing+c.housing*85;const deficit=Math.max(1-fs,1-ws);const crowd=old?clamp(1-housing/old,0,1):0;const poison=qualityLoss(c);
+ c.support=Math.min(fs,ws);c.diagnostic={foodAvailable:round(c.food),foodNeed:f,waterAvailable:c.water,waterNeed:c.need,foodShort:round(Math.max(0,f-c.food)),waterShort:round(Math.max(0,c.need-c.water)),poison:round(poison*100),flood:round(c.flood*100),work:round(c.work*100),condition:round(condition(c)*100),emission:round(c.emission),inflows:prev.filter(x=>x.down===c.id&&x.poll>0).map(x=>({id:x.id,poll:round(x.poll)})),imports:round(tr.filter(t=>t.to===c.id&&t.resource==='food').reduce((a,t)=>a+t.amount,0)),production:round(c.production)};c.scarcity=deficit;c.stress=clamp(.70*c.stress+.30*deficit+.10*poison,0,1);c.capacity=Math.max(0,Math.min(housing,12*c.water,12*Math.max(0,c.production+tr.filter(t=>t.resource==='food').reduce((a,t)=>a+(t.to===c.id?t.amount:t.from===c.id?-t.amount:0),0))));
+ const hazard=clamp(.003+MORT*deficit+CHRONIC*c.stress+TOX*poison**2+.06*crowd+Math.max(0,c.stress-.70)*1.5,0,1);
+ c.diagnostic.riskParts={base:.003,scarcity:MORT*deficit,chronic:CHRONIC*c.stress,pollution:TOX*poison**2,crowd:.06*crowd,critical:Math.max(0,c.stress-.70)*1.5};const birthRate=BR*fs*ws*Math.max(0,1-.9*poison)*(1-c.stress)*Math.max(0,1-old/(Math.max(1,housing)*2));
+ let expectedD=old*hazard+c.dCarry,dead=Math.min(old,Math.floor(expectedD+1e-9));c.dCarry=dead===old?0:expectedD-dead;
+ let expectedB=old*birthRate+c.bCarry,born=old-dead>0?Math.floor(expectedB):0;c.bCarry=old-dead>0?expectedB-born:0;
+ c.diagnostic.dead=dead;c.diagnostic.born=born;c.pop=old-dead+born;c.births+=born;c.deaths+=dead;s.births+=born;s.deaths+=dead;c.risk=hazard;c.health=round(100*(1-c.stress));
+ c.food=Math.min(s.tech?.storage?120:80,Math.max(0,c.food-f));c.goods=Math.min(40,Math.max(0,c.goods-g));
+ if(dead||born||deficit>.2)ev.push({kind:dead?'danger':'warning',id:c.id,dead,born,deficit,text:`${label(c)}: ${dead?'−'+dead+' habitantes · ':''}${born?'+'+born+' nacimientos · ':''}carencia ${Math.round(deficit*100)}%`});
+ c.lastDelta=c.pop-prev[c.id].pop;c.foodDelta=round(c.food-prev[c.id].food);c.goodsDelta=round(c.goods-prev[c.id].goods);c.waterDelta=round(c.water-prev[c.id].water);c.pollDelta=round(c.poll-prev[c.id].poll);c.healthDelta=round(c.health-prev[c.id].health);}
+
+}
