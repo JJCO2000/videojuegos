@@ -1,0 +1,3020 @@
+{
+  "revision": "XLV",
+  "base": "c72919f59e35ce974bfcabcec099e6acaf843277",
+  "totals": {
+    "games": 960,
+    "cycles": 110400,
+    "checks": 4970775,
+    "extinctions": 0
+  },
+  "stages": {
+    "screen": {
+      "games": 608,
+      "cycles": 69920,
+      "checks": 3148161,
+      "extinctions": 0,
+      "profiles": {
+        "A": {
+          "auto": {
+            "n": 8,
+            "p20": 72.09854889140135,
+            "p60": 85.56250640854334,
+            "p115": 66.59987985833934,
+            "p20Range": [
+              48.50115295926211,
+              80.2784222737819
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.671875
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.125,
+            "travelDeaths": 12,
+            "meanEvents": 307.875,
+            "meanDeaths": 3808,
+            "meanFunds": 953.6374999999999,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 155.49991380177073,
+            "p115": 167.24973247140565,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              144.11990776325902,
+              182.8125
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 319.75,
+            "meanDeaths": 4389.625,
+            "meanFunds": 797.7874999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.98585312507763,
+            "p60": 166.0923837543047,
+            "p115": 222.23250553880453,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              208.54503464203233,
+              236.7409684857802
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.125,
+            "travelDeaths": 4,
+            "meanEvents": 324,
+            "meanDeaths": 4929.75,
+            "meanFunds": 687.3249999999999,
+            "extinctions": 0
+          }
+        },
+        "H": {
+          "auto": {
+            "n": 8,
+            "p20": 66.3975596565538,
+            "p60": 59.767677166318165,
+            "p115": 41.44997009807588,
+            "p20Range": [
+              48.50115295926211,
+              78.34493426140759
+            ],
+            "p115Range": [
+              32,
+              50.11600928074246
+            ],
+            "pairedP20Difference": -5.700989234847549,
+            "pairedP115Difference": -25.149909760263448,
+            "completedSeeds": 8,
+            "meanCompleted": 1.625,
+            "meanAuto20": 1.5,
+            "travelDeaths": 6,
+            "meanEvents": 302.875,
+            "meanDeaths": 3447.875,
+            "meanFunds": 597.75,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 81.50722540705358,
+            "p60": 117.57713955530684,
+            "p115": 131.88784637284715,
+            "p20Range": [
+              67.34375,
+              111.70130869899924
+            ],
+            "p115Range": [
+              64.6425826287471,
+              161.04695919938413
+            ],
+            "pairedP20Difference": -9.397476373714177,
+            "pairedP115Difference": -35.3618860985585,
+            "completedSeeds": 4,
+            "meanCompleted": 0.625,
+            "meanAuto20": 0.5,
+            "travelDeaths": 6,
+            "meanEvents": 314.125,
+            "meanDeaths": 3956.125,
+            "meanFunds": 26.4,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 80.57571859113379,
+            "p60": 125.4910768418294,
+            "p115": 170.19227190196352,
+            "p20Range": [
+              46.640625,
+              110.62355658198615
+            ],
+            "p115Range": [
+              101.76787086856265,
+              213.04006284367634
+            ],
+            "pairedP20Difference": -22.41013453394383,
+            "pairedP115Difference": -52.040233636841045,
+            "completedSeeds": 6,
+            "meanCompleted": 0.75,
+            "meanAuto20": 0.75,
+            "travelDeaths": 4,
+            "meanEvents": 318.625,
+            "meanDeaths": 4061.625,
+            "meanFunds": 58.550000000000004,
+            "extinctions": 0
+          }
+        },
+        "P10": {
+          "auto": {
+            "n": 8,
+            "p20": 73.55446231821368,
+            "p60": 86.6639480205083,
+            "p115": 63.39977603706129,
+            "p20Range": [
+              48.50115295926211,
+              87.45188606620478
+            ],
+            "p115Range": [
+              55.47785547785548,
+              76.17942768754834
+            ],
+            "pairedP20Difference": 1.4559134268123302,
+            "pairedP115Difference": -3.2001038212780424,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.5,
+            "travelDeaths": 8,
+            "meanEvents": 308,
+            "meanDeaths": 3825.375,
+            "meanFunds": 869.95,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 150.9711639703539,
+            "p115": 168.1445100040577,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              144.73481936971558,
+              178.67590454195533
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0.89477753265205,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 319.375,
+            "meanDeaths": 4376.5,
+            "meanFunds": 923.9124999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.79013603144637,
+            "p60": 161.8342023172966,
+            "p115": 215.61113935016803,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              197.84449576597382,
+              234.21875
+            ],
+            "pairedP20Difference": -0.19571709363125045,
+            "pairedP115Difference": -6.621366188636507,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.625,
+            "travelDeaths": 8,
+            "meanEvents": 326.5,
+            "meanDeaths": 4860.375,
+            "meanFunds": 641.0125,
+            "extinctions": 0
+          }
+        },
+        "P25": {
+          "auto": {
+            "n": 8,
+            "p20": 59.11649088376194,
+            "p60": 58.15191922311519,
+            "p115": 51.79480360812123,
+            "p20Range": [
+              47.446975648075416,
+              72.97921478060047
+            ],
+            "p115Range": [
+              32.666666666666664,
+              80.35576179427689
+            ],
+            "pairedP20Difference": -12.982058007639417,
+            "pairedP115Difference": -14.805076250218107,
+            "completedSeeds": 8,
+            "meanCompleted": 3.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 10,
+            "meanEvents": 303.625,
+            "meanDeaths": 3330.375,
+            "meanFunds": 587.3125,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 85.91670197851111,
+            "p60": 146.21388712534122,
+            "p115": 164.4312279504635,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              143.25366229760988,
+              181.77533385703063
+            ],
+            "pairedP20Difference": -4.987999802256651,
+            "pairedP115Difference": -2.818504520942138,
+            "completedSeeds": 8,
+            "meanCompleted": 3.5,
+            "meanAuto20": 0.375,
+            "travelDeaths": 5,
+            "meanEvents": 321.5,
+            "meanDeaths": 4237.875,
+            "meanFunds": 579.9625000000001,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 98.6473821777083,
+            "p60": 160.03360985109512,
+            "p115": 217.1528169845305,
+            "p20Range": [
+              85.54957724827055,
+              113.0100076982294
+            ],
+            "p115Range": [
+              193.55555555555554,
+              227.5
+            ],
+            "pairedP20Difference": -4.338470947369327,
+            "pairedP115Difference": -5.079688554274085,
+            "completedSeeds": 8,
+            "meanCompleted": 3.5,
+            "meanAuto20": 0.625,
+            "travelDeaths": 6,
+            "meanEvents": 322,
+            "meanDeaths": 4769.125,
+            "meanFunds": 732.25,
+            "extinctions": 0
+          }
+        },
+        "S1": {
+          "auto": {
+            "n": 8,
+            "p20": 74.20938229336146,
+            "p60": 85.94541214108959,
+            "p115": 61.51742285858315,
+            "p20Range": [
+              48.50115295926211,
+              86.6615265998458
+            ],
+            "p115Range": [
+              45.8109146810146,
+              75.48337200309359
+            ],
+            "pairedP20Difference": 2.1108334019601003,
+            "pairedP115Difference": -5.082456999756169,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.5,
+            "travelDeaths": 14,
+            "meanEvents": 308.75,
+            "meanDeaths": 3866.375,
+            "meanFunds": 884.0875,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 151.83354785512586,
+            "p115": 172.05287209869033,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              153.8816295157571,
+              179.35034802784222
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 4.803139627284672,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 318.625,
+            "meanDeaths": 4390.875,
+            "meanFunds": 952.825,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.42093874284326,
+            "p60": 157.49352488547572,
+            "p115": 215.31742367114617,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              203.15627405696688,
+              225.52204176334106
+            ],
+            "pairedP20Difference": -0.564914382234365,
+            "pairedP115Difference": -6.91508186765839,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.75,
+            "travelDeaths": 6,
+            "meanEvents": 323.5,
+            "meanDeaths": 4838.125,
+            "meanFunds": 827.9875000000001,
+            "extinctions": 0
+          }
+        },
+        "S3": {
+          "auto": {
+            "n": 8,
+            "p20": 72.66303087701482,
+            "p60": 82.62281329721063,
+            "p115": 61.87896868596178,
+            "p20Range": [
+              48.50115295926211,
+              86.6615265998458
+            ],
+            "p115Range": [
+              45.8109146810146,
+              78.19025522041764
+            ],
+            "pairedP20Difference": 0.5644819856134706,
+            "pairedP115Difference": -4.72091117237755,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 2.875,
+            "travelDeaths": 10,
+            "meanEvents": 308.75,
+            "meanDeaths": 3809.625,
+            "meanFunds": 897.0749999999999,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 151.83354785512586,
+            "p115": 172.02676035051397,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              162.64411990776327,
+              178.67590454195533
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 4.777027879108335,
+            "completedSeeds": 8,
+            "meanCompleted": 4,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 318.125,
+            "meanDeaths": 4390.625,
+            "meanFunds": 1005.25,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.21697603888056,
+            "p60": 158.114541238914,
+            "p115": 216.76897243757855,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              203.15627405696688,
+              231.00233100233098
+            ],
+            "pairedP20Difference": -0.7688770861970688,
+            "pairedP115Difference": -5.463533101226002,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.25,
+            "travelDeaths": 6,
+            "meanEvents": 322.75,
+            "meanDeaths": 4855.125,
+            "meanFunds": 856.5875000000001,
+            "extinctions": 0
+          }
+        },
+        "C12": {
+          "auto": {
+            "n": 8,
+            "p20": 53.870875411689916,
+            "p60": 52.86894970858761,
+            "p115": 46.021235310121966,
+            "p20Range": [
+              47.446975648075416,
+              61.85185185185185
+            ],
+            "p115Range": [
+              30.38073038073038,
+              69.91492652745553
+            ],
+            "pairedP20Difference": -18.227673479711434,
+            "pairedP115Difference": -20.578644548217362,
+            "completedSeeds": 8,
+            "meanCompleted": 2.75,
+            "meanAuto20": 0.25,
+            "travelDeaths": 12,
+            "meanEvents": 302.125,
+            "meanDeaths": 3200.375,
+            "meanFunds": 501.525,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 78.62322866540731,
+            "p60": 143.72873560725753,
+            "p115": 170.14376437139094,
+            "p20Range": [
+              66.64104534973097,
+              110.08468052347959
+            ],
+            "p115Range": [
+              160.5242868157286,
+              189.99230177059277
+            ],
+            "pairedP20Difference": -12.281473115360447,
+            "pairedP115Difference": 2.894031899985272,
+            "completedSeeds": 8,
+            "meanCompleted": 4,
+            "meanAuto20": 0,
+            "travelDeaths": 4,
+            "meanEvents": 318.75,
+            "meanDeaths": 4185.5,
+            "meanFunds": 552.1624999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 94.79034590461399,
+            "p60": 156.00159251474273,
+            "p115": 208.46065262039315,
+            "p20Range": [
+              85.54957724827055,
+              107.08237105465743
+            ],
+            "p115Range": [
+              198.68522815158548,
+              225.9375
+            ],
+            "pairedP20Difference": -8.195507220463643,
+            "pairedP115Difference": -13.77185291841139,
+            "completedSeeds": 8,
+            "meanCompleted": 3.5,
+            "meanAuto20": 0.125,
+            "travelDeaths": 12,
+            "meanEvents": 320.875,
+            "meanDeaths": 4685.625,
+            "meanFunds": 720.3125,
+            "extinctions": 0
+          }
+        },
+        "E1": {
+          "auto": {
+            "n": 8,
+            "p20": 71.64484518769764,
+            "p60": 87.07358330530153,
+            "p115": 66.55974214556882,
+            "p20Range": [
+              48.50115295926211,
+              80.2784222737819
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.671875
+            ],
+            "pairedP20Difference": -0.4537037037037024,
+            "pairedP115Difference": -0.040137712770505374,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.125,
+            "travelDeaths": 10,
+            "meanEvents": 307.75,
+            "meanDeaths": 3844.625,
+            "meanFunds": 979.0375,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 155.49991380177073,
+            "p115": 167.24973247140565,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              144.11990776325902,
+              182.8125
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 319.75,
+            "meanDeaths": 4389.625,
+            "meanFunds": 797.7874999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.87474201396651,
+            "p60": 164.87486600560914,
+            "p115": 220.07392201301545,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              192.60969976905312,
+              236.7409684857802
+            ],
+            "pairedP20Difference": -0.11111111111111072,
+            "pairedP115Difference": -2.1585835257890658,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 4,
+            "meanEvents": 323.375,
+            "meanDeaths": 4914.375,
+            "meanFunds": 655.6124999999998,
+            "extinctions": 0
+          }
+        },
+        "E3": {
+          "auto": {
+            "n": 8,
+            "p20": 70.52667552075286,
+            "p60": 80.0918091575475,
+            "p115": 56.711625787305024,
+            "p20Range": [
+              48.19369715603382,
+              79.7370456303171
+            ],
+            "p115Range": [
+              43.56206630686199,
+              73.90625
+            ],
+            "pairedP20Difference": -1.5718733706484844,
+            "pairedP115Difference": -9.888254071034304,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3,
+            "travelDeaths": 13,
+            "meanEvents": 337.75,
+            "meanDeaths": 3745.125,
+            "meanFunds": 858.65,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 50.343518909809916,
+            "p60": 38.891678190066244,
+            "p115": 22.796599618462636,
+            "p20Range": [
+              45.718774548311075,
+              56.380510440835266
+            ],
+            "p115Range": [
+              17.831893165750195,
+              27.44795682343871
+            ],
+            "pairedP20Difference": -0.9433756678991667,
+            "pairedP115Difference": -2.899560742948573,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 324.25,
+            "meanDeaths": 2955.375,
+            "meanFunds": 264.225,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 91.61832999752957,
+            "p60": 153.26795117555804,
+            "p115": 167.39423113459853,
+            "p20Range": [
+              66.79477325134512,
+              115.01154734411085
+            ],
+            "p115Range": [
+              144.8116833205227,
+              182.578125
+            ],
+            "pairedP20Difference": 0.7136282167617978,
+            "pairedP115Difference": 0.1444986631928522,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 3,
+            "meanEvents": 351.125,
+            "meanDeaths": 4385.375,
+            "meanFunds": 784.6124999999998,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.54523486458368,
+            "p60": 163.00849834717394,
+            "p115": 208.84500467694681,
+            "p20Range": [
+              85.01152959262106,
+              114.78060046189375
+            ],
+            "p115Range": [
+              191.20188531029066,
+              231.796875
+            ],
+            "pairedP20Difference": -0.4406182604939417,
+            "pairedP115Difference": -13.387500861857724,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.25,
+            "travelDeaths": 8,
+            "meanEvents": 360.375,
+            "meanDeaths": 4851.25,
+            "meanFunds": 653.475,
+            "extinctions": 0
+          }
+        },
+        "R5": {
+          "auto": {
+            "n": 8,
+            "p20": 72.07962219208022,
+            "p60": 85.60120561689456,
+            "p115": 66.59955534414502,
+            "p20Range": [
+              48.50115295926211,
+              80.20108275328694
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.75
+            ],
+            "pairedP20Difference": -0.018926699321129448,
+            "pairedP115Difference": -0.0003245141943040153,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.125,
+            "travelDeaths": 36,
+            "meanEvents": 307.875,
+            "meanDeaths": 3809.75,
+            "meanFunds": 953.3750000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.6864478516987,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": -0.00971250971250992,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 26,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.75,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.86598441899997,
+            "p60": 155.4981739696678,
+            "p115": 167.25949809640565,
+            "p20Range": [
+              66.64104534973097,
+              114.31870669745959
+            ],
+            "p115Range": [
+              144.11990776325902,
+              182.890625
+            ],
+            "pairedP20Difference": -0.038717361767782066,
+            "pairedP115Difference": 0.009765625,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 16,
+            "meanEvents": 319.75,
+            "meanDeaths": 4390.125,
+            "meanFunds": 784.9999999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.9563591282632,
+            "p60": 165.97695841994485,
+            "p115": 221.34608437369343,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              207.85219399538107,
+              236.7409684857802
+            ],
+            "pairedP20Difference": -0.029493996814419887,
+            "pairedP115Difference": -0.8864211651111304,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.125,
+            "travelDeaths": 25,
+            "meanEvents": 324.375,
+            "meanDeaths": 4931,
+            "meanFunds": 671.1999999999999,
+            "extinctions": 0
+          }
+        },
+        "R20": {
+          "auto": {
+            "n": 8,
+            "p20": 72.04994636690736,
+            "p60": 85.52009437986047,
+            "p115": 66.70507205596425,
+            "p20Range": [
+              48.50115295926211,
+              80.20108275328694
+            ],
+            "p115Range": [
+              47.10871241326137,
+              78.75
+            ],
+            "pairedP20Difference": -0.0486025244939885,
+            "pairedP115Difference": 0.10519219762492327,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.125,
+            "travelDeaths": 74,
+            "meanEvents": 307.75,
+            "meanDeaths": 3810.625,
+            "meanFunds": 953.6499999999999,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.6864478516987,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": -0.00971250971250992,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 47,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.05,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.9048058717861,
+            "p60": 155.54549568395365,
+            "p115": 168.36700754716344,
+            "p20Range": [
+              66.5641813989239,
+              114.24172440338722
+            ],
+            "p115Range": [
+              145.04227517294387,
+              182.96875
+            ],
+            "pairedP20Difference": 0.00010409101832564716,
+            "pairedP115Difference": 1.1172750757577816,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 35,
+            "meanEvents": 319.75,
+            "meanDeaths": 4386,
+            "meanFunds": 735.2624999999998,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.90787867336508,
+            "p60": 165.66397553805336,
+            "p115": 222.53755556624313,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              207.85219399538107,
+              248.4375
+            ],
+            "pairedP20Difference": -0.07797445171254225,
+            "pairedP115Difference": 0.30505002743858967,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 42,
+            "meanEvents": 324.375,
+            "meanDeaths": 4921.875,
+            "meanFunds": 680,
+            "extinctions": 0
+          }
+        },
+        "W1": {
+          "auto": {
+            "n": 8,
+            "p20": 71.74961800534409,
+            "p60": 85.92949405907713,
+            "p115": 66.1334566011558,
+            "p20Range": [
+              48.50115295926211,
+              79.65970610982211
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.359375
+            ],
+            "pairedP20Difference": -0.34893088605726774,
+            "pairedP115Difference": -0.4664232571835374,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.25,
+            "travelDeaths": 7,
+            "meanEvents": 307.875,
+            "meanDeaths": 3831.625,
+            "meanFunds": 948.3000000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.81799507496473,
+            "p60": 155.32702387689,
+            "p115": 167.27782543394744,
+            "p20Range": [
+              66.64104534973097,
+              114.31870669745959
+            ],
+            "p115Range": [
+              144.35049961568026,
+              182.734375
+            ],
+            "pairedP20Difference": -0.0867067058030564,
+            "pairedP115Difference": 0.028092962541773403,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 320.125,
+            "meanDeaths": 4392,
+            "meanFunds": 778.2375000000001,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.52866270303943,
+            "p60": 168.70807666066258,
+            "p115": 222.2917141072665,
+            "p20Range": [
+              85.39584934665642,
+              114.62663587374904
+            ],
+            "p115Range": [
+              199.25925925925927,
+              248.35937499999997
+            ],
+            "pairedP20Difference": -0.4571904220381846,
+            "pairedP115Difference": 0.059208568461922795,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 5,
+            "meanEvents": 325.25,
+            "meanDeaths": 4934.25,
+            "meanFunds": 739.6625,
+            "extinctions": 0
+          }
+        },
+        "W3": {
+          "auto": {
+            "n": 8,
+            "p20": 69.24532285966961,
+            "p60": 85.21709480068822,
+            "p115": 66.11898856066342,
+            "p20Range": [
+              48.50115295926211,
+              78.65429234338747
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.49961330239753
+            ],
+            "pairedP20Difference": -2.85322603173174,
+            "pairedP115Difference": -0.480891297675905,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3,
+            "travelDeaths": 6,
+            "meanEvents": 307.5,
+            "meanDeaths": 3795.75,
+            "meanFunds": 942.4374999999999,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.67761148234727,
+            "p60": 156.0481194519603,
+            "p115": 167.2581505532578,
+            "p20Range": [
+              66.64104534973097,
+              114.16474210931486
+            ],
+            "p115Range": [
+              144.8116833205227,
+              182.65625
+            ],
+            "pairedP20Difference": -0.22709029842049588,
+            "pairedP115Difference": 0.008418081852124004,
+            "completedSeeds": 8,
+            "meanCompleted": 4.375,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 320.125,
+            "meanDeaths": 4404.375,
+            "meanFunds": 703.7125,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 101.75816054921873,
+            "p60": 169.18709235694092,
+            "p115": 224.87715746477429,
+            "p20Range": [
+              85.08839354342813,
+              114.39568899153194
+            ],
+            "p115Range": [
+              209.9307159353349,
+              243.3566433566434
+            ],
+            "pairedP20Difference": -1.2276925758589083,
+            "pairedP115Difference": 2.6446519259697325,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3,
+            "travelDeaths": 3,
+            "meanEvents": 323.875,
+            "meanDeaths": 4956.625,
+            "meanFunds": 750.2874999999999,
+            "extinctions": 0
+          }
+        },
+        "D2": {
+          "auto": {
+            "n": 8,
+            "p20": 61.59645181083007,
+            "p60": 77.9948661732871,
+            "p115": 59.672863453217076,
+            "p20Range": [
+              38.2782475019216,
+              71.61639597834494
+            ],
+            "p115Range": [
+              40.50730207532667,
+              78.515625
+            ],
+            "pairedP20Difference": -10.502097080571275,
+            "pairedP115Difference": -6.927016405122257,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 2.625,
+            "travelDeaths": 5,
+            "meanEvents": 306.75,
+            "meanDeaths": 3999.125,
+            "meanFunds": 883.1999999999999,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 41.505715572589175,
+            "p60": 36.56687336989745,
+            "p115": 24.28336582662393,
+            "p20Range": [
+              37.62765121759623,
+              46.49730561970747
+            ],
+            "p115Range": [
+              19.813519813519815,
+              30.317092034029393
+            ],
+            "pairedP20Difference": -9.781179005119906,
+            "pairedP115Difference": -1.4127945347872841,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 4,
+            "meanEvents": 299.625,
+            "meanDeaths": 3232,
+            "meanFunds": 257.925,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 83.60889077842482,
+            "p60": 137.85684598745345,
+            "p115": 148.79498846341906,
+            "p20Range": [
+              39.3543428132206,
+              106.04870384917517
+            ],
+            "p115Range": [
+              26.133743274404303,
+              186.5925925925926
+            ],
+            "pairedP20Difference": -7.295811002342939,
+            "pairedP115Difference": -18.454744007986598,
+            "completedSeeds": 7,
+            "meanCompleted": 3.75,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 318.625,
+            "meanDeaths": 4313.75,
+            "meanFunds": 614.9875000000001,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 74.16366312829992,
+            "p60": 163.34799567336626,
+            "p115": 209.26991684468814,
+            "p20Range": [
+              48.50115295926211,
+              94.99615088529639
+            ],
+            "p115Range": [
+              188.3935434281322,
+              230.4548959136469
+            ],
+            "pairedP20Difference": -28.82218999677771,
+            "pairedP115Difference": -12.962588694116441,
+            "completedSeeds": 8,
+            "meanCompleted": 4,
+            "meanAuto20": 1.625,
+            "travelDeaths": 3,
+            "meanEvents": 323.75,
+            "meanDeaths": 5070.75,
+            "meanFunds": 495.93750000000006,
+            "extinctions": 0
+          }
+        },
+        "D4": {
+          "auto": {
+            "n": 8,
+            "p20": 49.338497694765486,
+            "p60": 69.25255446110778,
+            "p115": 58.988372268263184,
+            "p20Range": [
+              33.54281225451689,
+              65.85185185185185
+            ],
+            "p115Range": [
+              28.209069946195235,
+              77.26218097447796
+            ],
+            "pairedP20Difference": -22.76005119663586,
+            "pairedP115Difference": -7.611507590076143,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 2,
+            "travelDeaths": 5,
+            "meanEvents": 308.125,
+            "meanDeaths": 3821.875,
+            "meanFunds": 742.8000000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 37.90817885551377,
+            "p60": 34.48217852551303,
+            "p115": 21.92372861377603,
+            "p20Range": [
+              33.54281225451689,
+              43.57197844495766
+            ],
+            "p115Range": [
+              16.161616161616163,
+              27.9969064191802
+            ],
+            "pairedP20Difference": -13.37871572219532,
+            "pairedP115Difference": -3.772431747635182,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 3,
+            "meanEvents": 299.625,
+            "meanDeaths": 3380.875,
+            "meanFunds": 249.21249999999998,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 67.85167828085568,
+            "p60": 118.61632847276707,
+            "p115": 134.89329783491615,
+            "p20Range": [
+              37.43274404304381,
+              94.22632794457274
+            ],
+            "p115Range": [
+              27.97847809377402,
+              171.25925925925927
+            ],
+            "pairedP20Difference": -23.053023499912083,
+            "pairedP115Difference": -32.35643463648953,
+            "completedSeeds": 6,
+            "meanCompleted": 3.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 2,
+            "meanEvents": 319.5,
+            "meanDeaths": 4126.875,
+            "meanFunds": 203.41249999999997,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 60.692839219543295,
+            "p60": 126.18365789660784,
+            "p115": 167.7706967155529,
+            "p20Range": [
+              42.41948153967007,
+              84.98845265588915
+            ],
+            "p115Range": [
+              112.60568793235973,
+              226.52745552977572
+            ],
+            "pairedP20Difference": -42.29301390553434,
+            "pairedP115Difference": -54.46180882325163,
+            "completedSeeds": 6,
+            "meanCompleted": 2.25,
+            "meanAuto20": 1.125,
+            "travelDeaths": 6,
+            "meanEvents": 322.75,
+            "meanDeaths": 4528.375,
+            "meanFunds": 220.77500000000003,
+            "extinctions": 0
+          }
+        },
+        "L1": {
+          "auto": {
+            "n": 8,
+            "p20": 72.2606607723354,
+            "p60": 84.9149737592686,
+            "p115": 66.02851459411845,
+            "p20Range": [
+              48.50115295926211,
+              82.22222222222221
+            ],
+            "p115Range": [
+              46.64610639938319,
+              78.671875
+            ],
+            "pairedP20Difference": 0.16211188093405227,
+            "pairedP115Difference": -0.5713652642208764,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3,
+            "travelDeaths": 8,
+            "meanEvents": 306.625,
+            "meanDeaths": 3845.75,
+            "meanFunds": 1000.3125,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.696160361411213,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 5,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.625,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.90470178076777,
+            "p60": 155.49991380177073,
+            "p115": 167.24973247140565,
+            "p20Range": [
+              66.64104534973097,
+              114.39568899153194
+            ],
+            "p115Range": [
+              144.11990776325902,
+              182.8125
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 5,
+            "meanEvents": 319.75,
+            "meanDeaths": 4389.625,
+            "meanFunds": 797.7874999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.72458377258425,
+            "p60": 165.37329134984503,
+            "p115": 220.06080934910923,
+            "p20Range": [
+              85.54957724827055,
+              113.0100076982294
+            ],
+            "p115Range": [
+              207.7632590315142,
+              234.21875
+            ],
+            "pairedP20Difference": -0.26126935249337,
+            "pairedP115Difference": -2.171696189695318,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 4,
+            "meanEvents": 324.25,
+            "meanDeaths": 4911,
+            "meanFunds": 696.7375,
+            "extinctions": 0
+          }
+        },
+        "B1": {
+          "auto": {
+            "n": 8,
+            "p20": 74.17118034346207,
+            "p60": 87.60358058260259,
+            "p115": 62.2997269470756,
+            "p20Range": [
+              48.50115295926211,
+              86.50732459521974
+            ],
+            "p115Range": [
+              45.8109146810146,
+              75.56071152358855
+            ],
+            "pairedP20Difference": 2.07263145206071,
+            "pairedP115Difference": -4.300152911263733,
+            "completedSeeds": 8,
+            "meanCompleted": 4.875,
+            "meanAuto20": 3.5,
+            "travelDeaths": 43,
+            "meanEvents": 309,
+            "meanDeaths": 3876.5,
+            "meanFunds": 933.0500000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 51.28689457770908,
+            "p60": 40.599118805500474,
+            "p115": 25.6864478516987,
+            "p20Range": [
+              47.446975648075416,
+              56.99922660479505
+            ],
+            "p115Range": [
+              21.777777777777775,
+              32.48259860788863
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": -0.00971250971250992,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 26,
+            "meanEvents": 299.625,
+            "meanDeaths": 3001.75,
+            "meanFunds": 272.0625,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 90.86598441899997,
+            "p60": 153.73977549560152,
+            "p115": 172.21083957126896,
+            "p20Range": [
+              66.64104534973097,
+              114.31870669745959
+            ],
+            "p115Range": [
+              153.8816295157571,
+              179.35034802784222
+            ],
+            "pairedP20Difference": -0.038717361767782066,
+            "pairedP115Difference": 4.961107099863302,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 15,
+            "meanEvents": 318.5,
+            "meanDeaths": 4407.625,
+            "meanFunds": 967.4750000000001,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 102.34333150400657,
+            "p60": 157.2357699368411,
+            "p115": 215.52639287347796,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              197.61354888375672,
+              230.1464919043948
+            ],
+            "pairedP20Difference": -0.6425216210710545,
+            "pairedP115Difference": -6.7061126653266285,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.625,
+            "travelDeaths": 27,
+            "meanEvents": 323.875,
+            "meanDeaths": 4849.75,
+            "meanFunds": 836.9125,
+            "extinctions": 0
+          }
+        },
+        "B2": {
+          "auto": {
+            "n": 8,
+            "p20": 48.419402390433035,
+            "p60": 51.41230896304292,
+            "p115": 46.55213804949645,
+            "p20Range": [
+              37.62765121759623,
+              64.66512702078522
+            ],
+            "p115Range": [
+              34.21875,
+              61.6938616938617
+            ],
+            "pairedP20Difference": -23.67914650096831,
+            "pairedP115Difference": -20.047741808842883,
+            "completedSeeds": 8,
+            "meanCompleted": 2.75,
+            "meanAuto20": 0.625,
+            "travelDeaths": 7,
+            "meanEvents": 302.875,
+            "meanDeaths": 3517.375,
+            "meanFunds": 559.9125000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 41.505715572589175,
+            "p60": 36.56687336989745,
+            "p115": 24.28336582662393,
+            "p20Range": [
+              37.62765121759623,
+              46.49730561970747
+            ],
+            "p115Range": [
+              19.813519813519815,
+              30.317092034029393
+            ],
+            "pairedP20Difference": -9.781179005119906,
+            "pairedP115Difference": -1.4127945347872841,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 4,
+            "meanEvents": 299.625,
+            "meanDeaths": 3232,
+            "meanFunds": 257.925,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 76.12154807271774,
+            "p60": 118.04561261830727,
+            "p115": 134.1886125348906,
+            "p20Range": [
+              39.3543428132206,
+              114.16474210931486
+            ],
+            "p115Range": [
+              26.133743274404303,
+              181.98614318706697
+            ],
+            "pairedP20Difference": -14.783153708050014,
+            "pairedP115Difference": -33.06111993651507,
+            "completedSeeds": 6,
+            "meanCompleted": 2.5,
+            "meanAuto20": 0.5,
+            "travelDeaths": 10,
+            "meanEvents": 317.625,
+            "meanDeaths": 4163,
+            "meanFunds": 628.775,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 61.66810534471334,
+            "p60": 137.59464141338327,
+            "p115": 191.67222283219664,
+            "p20Range": [
+              46.73998428908091,
+              93.0715935334873
+            ],
+            "p115Range": [
+              164.0625,
+              213.7664346481052
+            ],
+            "pairedP20Difference": -41.317747780364286,
+            "pairedP115Difference": -30.5602827066079,
+            "completedSeeds": 8,
+            "meanCompleted": 2.125,
+            "meanAuto20": 0.375,
+            "travelDeaths": 8,
+            "meanEvents": 322.25,
+            "meanDeaths": 4463.125,
+            "meanFunds": 428.45000000000005,
+            "extinctions": 0
+          }
+        },
+        "B3": {
+          "auto": {
+            "n": 8,
+            "p20": 38.94639059894341,
+            "p60": 43.07700619797546,
+            "p115": 33.48877163412099,
+            "p20Range": [
+              32.050274941084055,
+              56.27405696689761
+            ],
+            "p115Range": [
+              12.509712509712509,
+              62.722351121423046
+            ],
+            "pairedP20Difference": -33.15215829245794,
+            "pairedP115Difference": -33.11110822421834,
+            "completedSeeds": 6,
+            "meanCompleted": 1.75,
+            "meanAuto20": 0.25,
+            "travelDeaths": 6,
+            "meanEvents": 327.125,
+            "meanDeaths": 3397.5,
+            "meanFunds": 423.67499999999995,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 36.81975472519437,
+            "p60": 32.66140780855918,
+            "p115": 18.7266597454719,
+            "p20Range": [
+              32.050274941084055,
+              42.38205723124517
+            ],
+            "p115Range": [
+              12.509712509712509,
+              24.363916730917502
+            ],
+            "pairedP20Difference": -14.467139852514716,
+            "pairedP115Difference": -6.969500615939311,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 2,
+            "meanEvents": 324.25,
+            "meanDeaths": 3319,
+            "meanFunds": 241.6875,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 55.27966551291519,
+            "p60": 83.5992239890233,
+            "p115": 90.85719883512935,
+            "p20Range": [
+              37.2021521906226,
+              89.53040800615858
+            ],
+            "p115Range": [
+              24.519600307455804,
+              158.43045843045843
+            ],
+            "pairedP20Difference": -35.62503626785258,
+            "pairedP115Difference": -76.3925336362763,
+            "completedSeeds": 3,
+            "meanCompleted": 1.375,
+            "meanAuto20": 0.25,
+            "travelDeaths": 1,
+            "meanEvents": 341.125,
+            "meanDeaths": 3732.125,
+            "meanFunds": 187.75000000000003,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 55.63127581839581,
+            "p60": 114.6145530292681,
+            "p115": 157.2386865152714,
+            "p20Range": [
+              42.41948153967007,
+              78.67590454195536
+            ],
+            "p115Range": [
+              125.37313432835822,
+              186.91301000769823
+            ],
+            "pairedP20Difference": -47.35457730668182,
+            "pairedP115Difference": -64.99381902353312,
+            "completedSeeds": 2,
+            "meanCompleted": 0.375,
+            "meanAuto20": 0.125,
+            "travelDeaths": 11,
+            "meanEvents": 348.75,
+            "meanDeaths": 4256.75,
+            "meanFunds": 181.45,
+            "extinctions": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "games": 160,
+      "cycles": 18400,
+      "checks": 828332,
+      "extinctions": 0,
+      "profiles": {
+        "A": {
+          "auto": {
+            "n": 8,
+            "p20": 72.97700244085387,
+            "p60": 84.46313592148569,
+            "p115": 63.84969218894055,
+            "p20Range": [
+              54.418604651162795,
+              98.71175523349437
+            ],
+            "p115Range": [
+              42.74750575594781,
+              83.49436392914654
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 2.75,
+            "travelDeaths": 12,
+            "meanEvents": 299.625,
+            "meanDeaths": 3782.75,
+            "meanFunds": 937.8625,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 52.90101272531139,
+            "p60": 42.13922656946257,
+            "p115": 26.51245275528855,
+            "p20Range": [
+              42.82425172678435,
+              59.09822866344605
+            ],
+            "p115Range": [
+              19.723714504988486,
+              32.2061191626409
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 6,
+            "meanEvents": 291.125,
+            "meanDeaths": 3010.625,
+            "meanFunds": 274.6875,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 96.15807566939829,
+            "p60": 150.1881988724614,
+            "p115": 166.01627141119437,
+            "p20Range": [
+              69.75837879968823,
+              126.32850241545894
+            ],
+            "p115Range": [
+              133.98285268901014,
+              177.1781033153431
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 1.375,
+            "travelDeaths": 2,
+            "meanEvents": 312.75,
+            "meanDeaths": 4264.875,
+            "meanFunds": 674.475,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 105.87630967743704,
+            "p60": 166.59648478605678,
+            "p115": 222.30766063176918,
+            "p20Range": [
+              90.02338269680436,
+              129.87117552334945
+            ],
+            "p115Range": [
+              196.12403100775194,
+              238.81527669524553
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 2.5,
+            "travelDeaths": 8,
+            "meanEvents": 313.375,
+            "meanDeaths": 4842.125,
+            "meanFunds": 610.275,
+            "extinctions": 0
+          }
+        },
+        "H": {
+          "auto": {
+            "n": 8,
+            "p20": 71.41001143877753,
+            "p60": 67.47240962490191,
+            "p115": 47.22655470090133,
+            "p20Range": [
+              54.34108527131784,
+              87.52012882447666
+            ],
+            "p115Range": [
+              35.84036838066002,
+              56.84380032206119
+            ],
+            "pairedP20Difference": -1.5669910020763371,
+            "pairedP115Difference": -16.623137488039227,
+            "completedSeeds": 8,
+            "meanCompleted": 2,
+            "meanAuto20": 1.75,
+            "travelDeaths": 10,
+            "meanEvents": 296.125,
+            "meanDeaths": 3549.5,
+            "meanFunds": 717.2375000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 52.90101272531139,
+            "p60": 42.13922656946257,
+            "p115": 26.51245275528855,
+            "p20Range": [
+              42.82425172678435,
+              59.09822866344605
+            ],
+            "p115Range": [
+              19.723714504988486,
+              32.2061191626409
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 6,
+            "meanEvents": 291.125,
+            "meanDeaths": 3010.625,
+            "meanFunds": 274.6875,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 84.95201505575581,
+            "p60": 116.69745726857136,
+            "p115": 132.22701344463366,
+            "p20Range": [
+              59.392049883086514,
+              108.85668276972625
+            ],
+            "p115Range": [
+              57.989088074824636,
+              164.7342995169082
+            ],
+            "pairedP20Difference": -11.20606061364249,
+            "pairedP115Difference": -33.78925796656068,
+            "completedSeeds": 5,
+            "meanCompleted": 1,
+            "meanAuto20": 0.5,
+            "travelDeaths": 7,
+            "meanEvents": 304.5,
+            "meanDeaths": 3897.25,
+            "meanFunds": 68.525,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 90.3558853366096,
+            "p60": 139.33043128455657,
+            "p115": 186.98223134458846,
+            "p20Range": [
+              66.32891660171472,
+              122.06119162640903
+            ],
+            "p115Range": [
+              156.74201091192518,
+              257.2463768115942
+            ],
+            "pairedP20Difference": -15.52042434082744,
+            "pairedP115Difference": -35.325429287180754,
+            "completedSeeds": 7,
+            "meanCompleted": 1.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 14,
+            "meanEvents": 309.875,
+            "meanDeaths": 4301.75,
+            "meanFunds": 91.625,
+            "extinctions": 0
+          }
+        },
+        "B3": {
+          "auto": {
+            "n": 8,
+            "p20": 42.5193486984089,
+            "p60": 44.122062935834236,
+            "p115": 29.945283052814013,
+            "p20Range": [
+              28.85648503453569,
+              53.47222222222222
+            ],
+            "p115Range": [
+              11.48804934464148,
+              48.470209339774556
+            ],
+            "pairedP20Difference": -30.457653742444975,
+            "pairedP115Difference": -33.90440913612653,
+            "completedSeeds": 6,
+            "meanCompleted": 2.25,
+            "meanAuto20": 0.375,
+            "travelDeaths": 12,
+            "meanEvents": 325.625,
+            "meanDeaths": 3412.875,
+            "meanFunds": 430.5875,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 38.74122687707221,
+            "p60": 31.519122013509573,
+            "p115": 17.13541243908786,
+            "p20Range": [
+              28.85648503453569,
+              45.571658615136876
+            ],
+            "p115Range": [
+              11.419753086419753,
+              26.890101325019483
+            ],
+            "pairedP20Difference": -14.159785848239178,
+            "pairedP115Difference": -9.377040316200684,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 12,
+            "meanEvents": 319.75,
+            "meanDeaths": 3257.625,
+            "meanFunds": 238.9,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 60.94828675412394,
+            "p60": 85.06074250146534,
+            "p115": 89.04052003480135,
+            "p20Range": [
+              28.54950115118956,
+              120.85346215780999
+            ],
+            "p115Range": [
+              17.651573292402148,
+              181.95836545875096
+            ],
+            "pairedP20Difference": -35.20978891527435,
+            "pairedP115Difference": -76.97575137639302,
+            "completedSeeds": 3,
+            "meanCompleted": 1.375,
+            "meanAuto20": 0.25,
+            "travelDeaths": 9,
+            "meanEvents": 334.25,
+            "meanDeaths": 3714.5,
+            "meanFunds": 100.74999999999999,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 67.72551384243128,
+            "p60": 129.49072713079255,
+            "p115": 168.0921056746713,
+            "p20Range": [
+              53.41085271317829,
+              113.84863123993559
+            ],
+            "p115Range": [
+              121.20031176929072,
+              212.80193236714976
+            ],
+            "pairedP20Difference": -38.150795835005745,
+            "pairedP115Difference": -54.215554957097886,
+            "completedSeeds": 6,
+            "meanCompleted": 1.75,
+            "meanAuto20": 0.375,
+            "travelDeaths": 13,
+            "meanEvents": 347.625,
+            "meanDeaths": 4611.25,
+            "meanFunds": 283.72499999999997,
+            "extinctions": 0
+          }
+        },
+        "B2": {
+          "auto": {
+            "n": 8,
+            "p20": 50.48197572404361,
+            "p60": 53.640418389875336,
+            "p115": 42.29253847757957,
+            "p20Range": [
+              32.233307751343055,
+              68.84057971014492
+            ],
+            "p115Range": [
+              24.82652274479568,
+              63.89337641357028
+            ],
+            "pairedP20Difference": -22.495026716810255,
+            "pairedP115Difference": -21.557153711360975,
+            "completedSeeds": 7,
+            "meanCompleted": 2.125,
+            "meanAuto20": 0.625,
+            "travelDeaths": 14,
+            "meanEvents": 295,
+            "meanDeaths": 3463.25,
+            "meanFunds": 526.2625,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 42.54335403780139,
+            "p60": 37.13043662202993,
+            "p115": 24.76714392527328,
+            "p20Range": [
+              32.233307751343055,
+              48.309178743961354
+            ],
+            "p115Range": [
+              17.88181120491174,
+              30.917874396135264
+            ],
+            "pairedP20Difference": -10.357658687509998,
+            "pairedP115Difference": -1.7453088300152642,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 11,
+            "meanEvents": 291.125,
+            "meanDeaths": 3213,
+            "meanFunds": 259.22499999999997,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 79.87834341003466,
+            "p60": 118.68744618921302,
+            "p115": 129.28404546150432,
+            "p20Range": [
+              40.91971940763835,
+              110.38647342995169
+            ],
+            "p115Range": [
+              20.810600155884647,
+              176.25289128758675
+            ],
+            "pairedP20Difference": -16.279732259363627,
+            "pairedP115Difference": -36.73222594969006,
+            "completedSeeds": 6,
+            "meanCompleted": 2.5,
+            "meanAuto20": 0.25,
+            "travelDeaths": 10,
+            "meanEvents": 307.375,
+            "meanDeaths": 4074,
+            "meanFunds": 455.26249999999993,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 78.2489219935964,
+            "p60": 149.00347362096954,
+            "p115": 208.4458042376662,
+            "p20Range": [
+              60.7950116913484,
+              115.86151368760065
+            ],
+            "p115Range": [
+              186.12626656274358,
+              239.6135265700483
+            ],
+            "pairedP20Difference": -27.62738768384064,
+            "pairedP115Difference": -13.861856394102993,
+            "completedSeeds": 8,
+            "meanCompleted": 3.375,
+            "meanAuto20": 0.625,
+            "travelDeaths": 11,
+            "meanEvents": 310.625,
+            "meanDeaths": 4768.25,
+            "meanFunds": 561.1875,
+            "extinctions": 0
+          }
+        },
+        "D4": {
+          "auto": {
+            "n": 8,
+            "p20": 53.33670738228335,
+            "p60": 70.84342122571859,
+            "p115": 58.15422838248702,
+            "p20Range": [
+              41.16279069767442,
+              68.19645732689212
+            ],
+            "p115Range": [
+              36.99155794320798,
+              69.72624798711755
+            ],
+            "pairedP20Difference": -19.640295058570516,
+            "pairedP115Difference": -5.695463806453531,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 2.375,
+            "travelDeaths": 12,
+            "meanEvents": 299.5,
+            "meanDeaths": 3957.75,
+            "meanFunds": 864.2875000000001,
+            "extinctions": 0
+          },
+          "idle": {
+            "n": 8,
+            "p20": 39.52420961512153,
+            "p60": 34.61830608176888,
+            "p115": 22.786943698951838,
+            "p20Range": [
+              29.3937068303914,
+              45.410628019323674
+            ],
+            "p115Range": [
+              15.886415963161934,
+              29.629629629629626
+            ],
+            "pairedP20Difference": -13.376803110189865,
+            "pairedP115Difference": -3.725509056336707,
+            "completedSeeds": 0,
+            "meanCompleted": 0,
+            "meanAuto20": 0,
+            "travelDeaths": 10,
+            "meanEvents": 291.125,
+            "meanDeaths": 3384.5,
+            "meanFunds": 251.86249999999998,
+            "extinctions": 0
+          },
+          "help": {
+            "n": 8,
+            "p20": 69.08692258233671,
+            "p60": 104.13262101847614,
+            "p115": 116.24575309749312,
+            "p20Range": [
+              42.440521872601686,
+              122.54428341384862
+            ],
+            "p115Range": [
+              34.80620155038759,
+              175.55898226676948
+            ],
+            "pairedP20Difference": -27.071153087061575,
+            "pairedP115Difference": -49.770518313701245,
+            "completedSeeds": 6,
+            "meanCompleted": 2.25,
+            "meanAuto20": 0.75,
+            "travelDeaths": 13,
+            "meanEvents": 309.5,
+            "meanDeaths": 3939.25,
+            "meanFunds": 58.9125,
+            "extinctions": 0
+          },
+          "survival": {
+            "n": 8,
+            "p20": 72.98017992671768,
+            "p60": 145.00853886009344,
+            "p115": 188.14194611637487,
+            "p20Range": [
+              53.41085271317829,
+              114.17069243156199
+            ],
+            "p115Range": [
+              164.26356589147287,
+              234.05797101449278
+            ],
+            "pairedP20Difference": -32.89612975071937,
+            "pairedP115Difference": -34.165714515394356,
+            "completedSeeds": 8,
+            "meanCompleted": 3.625,
+            "meanAuto20": 1.875,
+            "travelDeaths": 12,
+            "meanEvents": 312.375,
+            "meanDeaths": 4909.5,
+            "meanFunds": 325.15,
+            "extinctions": 0
+          }
+        }
+      }
+    },
+    "canonicalScreen": {
+      "games": 152,
+      "cycles": 17480,
+      "checks": 787170,
+      "extinctions": 0,
+      "profiles": {
+        "A": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.98585312507763,
+            "p60": 167.1602854443126,
+            "p115": 221.85149110349667,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              205.77367205542726,
+              254.6875
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.125,
+            "travelDeaths": 7,
+            "meanEvents": 325.375,
+            "meanDeaths": 4916.75,
+            "meanFunds": 653.9125,
+            "extinctions": 0
+          }
+        },
+        "H": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 80.57571859113379,
+            "p60": 125.4910768418294,
+            "p115": 173.70749002093385,
+            "p20Range": [
+              46.640625,
+              110.62355658198615
+            ],
+            "p115Range": [
+              101.76787086856265,
+              219.95286724273367
+            ],
+            "pairedP20Difference": -22.41013453394383,
+            "pairedP115Difference": -48.14400108256281,
+            "completedSeeds": 6,
+            "meanCompleted": 0.75,
+            "meanAuto20": 0.75,
+            "travelDeaths": 4,
+            "meanEvents": 319.25,
+            "meanDeaths": 4047.75,
+            "meanFunds": 56.6875,
+            "extinctions": 0
+          }
+        },
+        "P10": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.79013603144637,
+            "p60": 164.09945552209624,
+            "p115": 221.13138878984256,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              197.61354888375672,
+              254.6875
+            ],
+            "pairedP20Difference": -0.19571709363125045,
+            "pairedP115Difference": -0.7201023136540918,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.625,
+            "travelDeaths": 8,
+            "meanEvents": 325.125,
+            "meanDeaths": 4876.875,
+            "meanFunds": 684.325,
+            "extinctions": 0
+          }
+        },
+        "P25": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 98.6473821777083,
+            "p60": 159.68987470930074,
+            "p115": 216.62941761499403,
+            "p20Range": [
+              85.54957724827055,
+              113.0100076982294
+            ],
+            "p115Range": [
+              194.74074074074076,
+              232.86713286713288
+            ],
+            "pairedP20Difference": -4.338470947369327,
+            "pairedP115Difference": -5.22207348850262,
+            "completedSeeds": 8,
+            "meanCompleted": 3.5,
+            "meanAuto20": 0.625,
+            "travelDeaths": 5,
+            "meanEvents": 322.375,
+            "meanDeaths": 4762.375,
+            "meanFunds": 759.2875,
+            "extinctions": 0
+          }
+        },
+        "S1": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.42093874284326,
+            "p60": 158.15046586065364,
+            "p115": 212.2420700855184,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              199.2289899768697,
+              229.20830130668713
+            ],
+            "pairedP20Difference": -0.564914382234365,
+            "pairedP115Difference": -9.609421017978232,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.75,
+            "travelDeaths": 6,
+            "meanEvents": 323.5,
+            "meanDeaths": 4818.375,
+            "meanFunds": 855.1499999999999,
+            "extinctions": 0
+          }
+        },
+        "S3": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.21697603888056,
+            "p60": 158.6840696266793,
+            "p115": 213.88966713160283,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              199.2289899768697,
+              229.20830130668713
+            ],
+            "pairedP20Difference": -0.7688770861970688,
+            "pairedP115Difference": -7.961823971893839,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.25,
+            "travelDeaths": 6,
+            "meanEvents": 322.375,
+            "meanDeaths": 4843,
+            "meanFunds": 877.3625,
+            "extinctions": 0
+          }
+        },
+        "C12": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 94.79034590461399,
+            "p60": 156.3379579500267,
+            "p115": 211.0951387107185,
+            "p20Range": [
+              85.54957724827055,
+              107.08237105465743
+            ],
+            "p115Range": [
+              198.68522815158548,
+              228.75
+            ],
+            "pairedP20Difference": -8.195507220463643,
+            "pairedP115Difference": -10.756352392778183,
+            "completedSeeds": 8,
+            "meanCompleted": 3.5,
+            "meanAuto20": 0.125,
+            "travelDeaths": 12,
+            "meanEvents": 321.375,
+            "meanDeaths": 4659.25,
+            "meanFunds": 720.8,
+            "extinctions": 0
+          }
+        },
+        "E1": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.87474201396651,
+            "p60": 166.00758251043183,
+            "p115": 219.2223319212197,
+            "p20Range": [
+              85.54957724827055,
+              115.39645881447267
+            ],
+            "p115Range": [
+              192.14780600461893,
+              254.6875
+            ],
+            "pairedP20Difference": -0.11111111111111072,
+            "pairedP115Difference": -2.6291591822769647,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 6,
+            "meanEvents": 324.875,
+            "meanDeaths": 4903.375,
+            "meanFunds": 629.1999999999999,
+            "extinctions": 0
+          }
+        },
+        "E3": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.54523486458368,
+            "p60": 163.09995330379667,
+            "p115": 211.61773633186067,
+            "p20Range": [
+              85.01152959262106,
+              114.78060046189375
+            ],
+            "p115Range": [
+              191.987431264729,
+              244.06249999999997
+            ],
+            "pairedP20Difference": -0.4406182604939417,
+            "pairedP115Difference": -10.233754771635947,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.25,
+            "travelDeaths": 9,
+            "meanEvents": 360.125,
+            "meanDeaths": 4836.125,
+            "meanFunds": 600.4125,
+            "extinctions": 0
+          }
+        },
+        "R5": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.9563591282632,
+            "p60": 167.15087398813316,
+            "p115": 220.84321081084732,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              205.92763664357196,
+              254.6875
+            ],
+            "pairedP20Difference": -0.029493996814419887,
+            "pairedP115Difference": -1.0082802926493386,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.125,
+            "travelDeaths": 23,
+            "meanEvents": 325.625,
+            "meanDeaths": 4915.25,
+            "meanFunds": 650.7500000000001,
+            "extinctions": 0
+          }
+        },
+        "R20": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.90787867336508,
+            "p60": 166.38867235624167,
+            "p115": 219.01572011566543,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              205.92763664357196,
+              246.71875
+            ],
+            "pairedP20Difference": -0.07797445171254225,
+            "pairedP115Difference": -2.835770987831232,
+            "completedSeeds": 8,
+            "meanCompleted": 4.75,
+            "meanAuto20": 3.125,
+            "travelDeaths": 42,
+            "meanEvents": 325.375,
+            "meanDeaths": 4899.875,
+            "meanFunds": 656.425,
+            "extinctions": 0
+          }
+        },
+        "W1": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.52866270303943,
+            "p60": 169.80531443786214,
+            "p115": 219.57204101565816,
+            "p20Range": [
+              85.39584934665642,
+              114.62663587374904
+            ],
+            "p115Range": [
+              207.73395204949728,
+              246.640625
+            ],
+            "pairedP20Difference": -0.4571904220381846,
+            "pairedP115Difference": -2.2794500878385087,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 5,
+            "meanEvents": 326,
+            "meanDeaths": 4921.25,
+            "meanFunds": 726.3499999999999,
+            "extinctions": 0
+          }
+        },
+        "W3": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 101.75816054921873,
+            "p60": 169.7383230921418,
+            "p115": 223.1428515175858,
+            "p20Range": [
+              85.08839354342813,
+              114.39568899153194
+            ],
+            "p115Range": [
+              206.67714061272585,
+              249.453125
+            ],
+            "pairedP20Difference": -1.2276925758589083,
+            "pairedP115Difference": 1.2913604140891337,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3,
+            "travelDeaths": 5,
+            "meanEvents": 324.875,
+            "meanDeaths": 4942,
+            "meanFunds": 753.5999999999999,
+            "extinctions": 0
+          }
+        },
+        "D2": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 74.16366312829992,
+            "p60": 164.63527741520898,
+            "p115": 210.16430876304594,
+            "p20Range": [
+              48.50115295926211,
+              94.99615088529639
+            ],
+            "p115Range": [
+              184.16602613374326,
+              228.52737085582112
+            ],
+            "pairedP20Difference": -28.82218999677771,
+            "pairedP115Difference": -11.68718234045075,
+            "completedSeeds": 8,
+            "meanCompleted": 3.875,
+            "meanAuto20": 1.625,
+            "travelDeaths": 3,
+            "meanEvents": 323.875,
+            "meanDeaths": 5039.875,
+            "meanFunds": 510.45000000000005,
+            "extinctions": 0
+          }
+        },
+        "D4": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 60.692839219543295,
+            "p60": 125.31503965109712,
+            "p115": 166.41899597452317,
+            "p20Range": [
+              42.41948153967007,
+              84.98845265588915
+            ],
+            "p115Range": [
+              110.37663335895465,
+              233.48801237432326
+            ],
+            "pairedP20Difference": -42.29301390553434,
+            "pairedP115Difference": -55.432495128973486,
+            "completedSeeds": 6,
+            "meanCompleted": 2.375,
+            "meanAuto20": 1.125,
+            "travelDeaths": 6,
+            "meanEvents": 323.25,
+            "meanDeaths": 4426.125,
+            "meanFunds": 207.11249999999995,
+            "extinctions": 0
+          }
+        },
+        "L1": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.72458377258425,
+            "p60": 166.3985762493499,
+            "p115": 219.31437099606202,
+            "p20Range": [
+              85.54957724827055,
+              113.0100076982294
+            ],
+            "p115Range": [
+              198.37037037037038,
+              254.6875
+            ],
+            "pairedP20Difference": -0.26126935249337,
+            "pairedP115Difference": -2.537120107434653,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 3.125,
+            "travelDeaths": 6,
+            "meanEvents": 325.75,
+            "meanDeaths": 4901.25,
+            "meanFunds": 669.225,
+            "extinctions": 0
+          }
+        },
+        "B1": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 102.34333150400657,
+            "p60": 157.8541604108625,
+            "p115": 216.46697679274124,
+            "p20Range": [
+              85.54957724827055,
+              115.47344110854503
+            ],
+            "p115Range": [
+              199.30069930069928,
+              230.68619892058595
+            ],
+            "pairedP20Difference": -0.6425216210710545,
+            "pairedP115Difference": -5.384514310755392,
+            "completedSeeds": 8,
+            "meanCompleted": 4.125,
+            "meanAuto20": 2.625,
+            "travelDeaths": 27,
+            "meanEvents": 323.875,
+            "meanDeaths": 4830,
+            "meanFunds": 848.875,
+            "extinctions": 0
+          }
+        },
+        "B2": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 61.66810534471334,
+            "p60": 139.5977431641496,
+            "p115": 191.62151095545315,
+            "p20Range": [
+              46.73998428908091,
+              93.0715935334873
+            ],
+            "p115Range": [
+              168.0523479599692,
+              211.05955143078114
+            ],
+            "pairedP20Difference": -41.317747780364286,
+            "pairedP115Difference": -30.22998014804351,
+            "completedSeeds": 8,
+            "meanCompleted": 2.125,
+            "meanAuto20": 0.375,
+            "travelDeaths": 7,
+            "meanEvents": 321.125,
+            "meanDeaths": 4491,
+            "meanFunds": 448.7125,
+            "extinctions": 0
+          }
+        },
+        "B3": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 55.63127581839581,
+            "p60": 113.38317408144215,
+            "p115": 160.58196876420433,
+            "p20Range": [
+              42.41948153967007,
+              78.67590454195536
+            ],
+            "p115Range": [
+              130.55773762765122,
+              190.9930715935335
+            ],
+            "pairedP20Difference": -47.35457730668182,
+            "pairedP115Difference": -61.26952233929234,
+            "completedSeeds": 2,
+            "meanCompleted": 0.625,
+            "meanAuto20": 0.125,
+            "travelDeaths": 12,
+            "meanEvents": 349.375,
+            "meanDeaths": 4226.375,
+            "meanFunds": 143.65,
+            "extinctions": 0
+          }
+        }
+      }
+    },
+    "canonicalHoldout": {
+      "games": 40,
+      "cycles": 4600,
+      "checks": 207112,
+      "extinctions": 0,
+      "profiles": {
+        "A": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 105.87630967743704,
+            "p60": 167.5800016016395,
+            "p115": 226.37676431059177,
+            "p20Range": [
+              90.02338269680436,
+              129.87117552334945
+            ],
+            "p115Range": [
+              206.89922480620154,
+              235.54356206630683
+            ],
+            "pairedP20Difference": 0,
+            "pairedP115Difference": 0,
+            "completedSeeds": 8,
+            "meanCompleted": 4.625,
+            "meanAuto20": 2.5,
+            "travelDeaths": 6,
+            "meanEvents": 313.125,
+            "meanDeaths": 4863.5,
+            "meanFunds": 628.9875,
+            "extinctions": 0
+          }
+        },
+        "H": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 90.3558853366096,
+            "p60": 138.19586775236917,
+            "p115": 187.9594175245,
+            "p20Range": [
+              66.32891660171472,
+              122.06119162640903
+            ],
+            "p115Range": [
+              157.44349181605614,
+              252.09339774557168
+            ],
+            "pairedP20Difference": -15.52042434082744,
+            "pairedP115Difference": -38.41734678609178,
+            "completedSeeds": 6,
+            "meanCompleted": 1.125,
+            "meanAuto20": 0.75,
+            "travelDeaths": 14,
+            "meanEvents": 310,
+            "meanDeaths": 4263.875,
+            "meanFunds": 83.225,
+            "extinctions": 0
+          }
+        },
+        "B3": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 67.72551384243128,
+            "p60": 128.90569716754413,
+            "p115": 170.68872355656842,
+            "p20Range": [
+              53.41085271317829,
+              113.84863123993559
+            ],
+            "p115Range": [
+              123.77240841777083,
+              214.89533011272144
+            ],
+            "pairedP20Difference": -38.150795835005745,
+            "pairedP115Difference": -55.688040754023376,
+            "completedSeeds": 5,
+            "meanCompleted": 1.75,
+            "meanAuto20": 0.375,
+            "travelDeaths": 13,
+            "meanEvents": 347,
+            "meanDeaths": 4528.625,
+            "meanFunds": 273.6,
+            "extinctions": 0
+          }
+        },
+        "B2": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 78.2489219935964,
+            "p60": 148.72668320750304,
+            "p115": 210.87469869011107,
+            "p20Range": [
+              60.7950116913484,
+              115.86151368760065
+            ],
+            "p115Range": [
+              191.58222915042867,
+              242.19001610305958
+            ],
+            "pairedP20Difference": -27.62738768384064,
+            "pairedP115Difference": -15.502065620480714,
+            "completedSeeds": 8,
+            "meanCompleted": 3.125,
+            "meanAuto20": 0.625,
+            "travelDeaths": 8,
+            "meanEvents": 311,
+            "meanDeaths": 4775.875,
+            "meanFunds": 553.8000000000001,
+            "extinctions": 0
+          }
+        },
+        "D4": {
+          "survivalCanonical": {
+            "n": 8,
+            "p20": 72.98017992671768,
+            "p60": 144.76686852783695,
+            "p115": 191.50465609632312,
+            "p20Range": [
+              53.41085271317829,
+              114.17069243156199
+            ],
+            "p115Range": [
+              160.17147310989867,
+              235.10466988727856
+            ],
+            "pairedP20Difference": -32.89612975071937,
+            "pairedP115Difference": -34.87210821426865,
+            "completedSeeds": 8,
+            "meanCompleted": 3.375,
+            "meanAuto20": 1.875,
+            "travelDeaths": 14,
+            "meanEvents": 313.125,
+            "meanDeaths": 4879.375,
+            "meanFunds": 288.8,
+            "extinctions": 0
+          }
+        }
+      }
+    }
+  }
+}

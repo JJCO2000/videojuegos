@@ -1,0 +1,4 @@
+'use strict';
+const assert=require('node:assert/strict'),F=require('./balance_probabilidades.cjs');let checks=0;function ck(v){assert(v);checks++}
+for(const [id,P] of Object.entries(F.PROFILES))for(let i=0;i<=100;i++)for(let n=0;n<=10;n++){const p=i/100,a=F.proposal(p,.08,n,P,false,true);ck(a>=0&&a<=1);ck(F.proposal(0,.08,n,P,false,true)===0);ck(F.travelRisk(p,P)>=0&&F.travelRisk(p,P)<=1);if(P.saturation)ck(F.proposal(p,.08,n+1,P,false,true)<=a);if(P.eventBlock)ck(F.proposal(p,.08,n,P,true,true)===0);if(P.logistics)ck(F.proposal(p,.08,n,P,false,false)===0);ck(F.workHazard(100,0,true,P)===0);ck(F.scarcityHazard({scarcity:0,chronic:0,critical:0},P)===0);ck(F.eventRisk(p,'rain',P)===p);}
+ck(F.proposal(.08,.08,0,F.PROFILES.S1,false,true)===.1);ck(F.proposal(.08,.08,1,F.PROFILES.S1,false,true)===.05);ck(F.proposal(.08,.08,4,F.PROFILES.S1,false,true)===.02);ck(F.workHazard(100,1,true,F.PROFILES.W1)===.0192);console.log(JSON.stringify({checks}));
