@@ -1,0 +1,30 @@
+{
+  "candidate": "193a4f855c537acc2f1c0fee78ace2e130bf16c4",
+  "firstCandidate": "8432254faa91b1ef7a39570acfd1443cb9559000",
+  "first": {
+    "checks": 885,
+    "cycles": 378,
+    "seeds": 20,
+    "nomadicFinishes": 20,
+    "industrialFinishes": 0
+  },
+  "second": {
+    "checks": 906,
+    "cycles": 378,
+    "seeds": 20,
+    "nomadicFinishes": 20,
+    "industrialFinishes": 20
+  },
+  "seedRange": [
+    39001,
+    39020
+  ],
+  "scope": "V8 direct reconstruction; paid factory and actual output, voluntary journey using existing migration; provisional terminal conditions, not balance. Same seeds across both tests.",
+  "ci": [
+    {
+      "id": 47215695340,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}
