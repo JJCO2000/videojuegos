@@ -1,0 +1,1669 @@
+{
+  "revision": "XLVI",
+  "status": "lab",
+  "base": "6884e1d9a18f862b8cfe3e90081f3ac090bb9aea",
+  "games": 588,
+  "cycles": 63530,
+  "checks": 2860459,
+  "uniqueSeeds": 20,
+  "mathChecks": 25861,
+  "batches": {
+    "screen": {
+      "games": 240,
+      "cycles": 24479,
+      "checks": 1102060,
+      "profiles": {
+        "A": {
+          "auto": {
+            "n": 4,
+            "p20": 74.15058219164486,
+            "p60": 86.38301408249907,
+            "p115": 66.47814716706114,
+            "p115Min": 59.9687255668491,
+            "p115Max": 73.61867704280156,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 105.71239047751749,
+            "p60": 173.59641604810787,
+            "p115": 231.52976755750527,
+            "p115Min": 216.41907740422207,
+            "p115Max": 244.90272373540859,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 102.05846373277089,
+            "p60": 145.03309976005826,
+            "p115": 122.29253881039506,
+            "p115Min": 82.32865400495459,
+            "p115Max": 141.59499609069584,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 3,
+            "rising60to115": 0
+          }
+        },
+        "B3": {
+          "auto": {
+            "n": 4,
+            "p20": 41.27117306218243,
+            "p60": 42.95325375766239,
+            "p115": 36.26545203389432,
+            "p115Min": 26.035965598123532,
+            "p115Max": 49.20760697305864,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 54.71303867956132,
+            "p60": 107.10082507260631,
+            "p115": 145.5014993830102,
+            "p115Min": 107.47081712062257,
+            "p115Max": 194.63253509496283,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 3,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 84.74848493642301,
+            "p60": 121.74559677424428,
+            "p115": 117.6699244439326,
+            "p115Min": 109.8256735340729,
+            "p115Max": 128.4046692607004,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 2
+          }
+        },
+        "W3D1": {
+          "auto": {
+            "n": 4,
+            "p20": 72.35478738516453,
+            "p60": 58.41848996523313,
+            "p115": 0.09816794570398,
+            "p115Min": 0,
+            "p115Max": 0.15847860538827258,
+            "extinctions": 1,
+            "extinctionCycles": [
+              115
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.99573530754544,
+            "p60": 157.24688120376345,
+            "p115": 164.14027252512633,
+            "p115Min": 149.41360437842064,
+            "p115Max": 177.04376548307184,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 100.66272893429075,
+            "p60": 98.66152585300003,
+            "p115": 92.42200163292874,
+            "p115Min": 66.2262592898431,
+            "p115Max": 106.73534072900159,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 2,
+            "rising60to115": 1
+          }
+        },
+        "W3D2": {
+          "auto": {
+            "n": 4,
+            "p20": 63.493971501967756,
+            "p60": 59.52773055814422,
+            "p115": 0.4948910690831057,
+            "p115Min": 0,
+            "p115Max": 1.9017432646592711,
+            "extinctions": 2,
+            "extinctionCycles": [
+              113,
+              114
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 78.16577622056275,
+            "p60": 145.53480046477284,
+            "p115": 168.30599740628247,
+            "p115Min": 150.79239302694137,
+            "p115Max": 179.6036333608588,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 95.81930908675241,
+            "p60": 103.89016354375322,
+            "p115": 100.9879991435328,
+            "p115Min": 81.5028901734104,
+            "p115Max": 113.15372424722663,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 2,
+            "rising60to115": 2
+          }
+        },
+        "W3D4": {
+          "auto": {
+            "n": 4,
+            "p20": 55.67196174092224,
+            "p60": 51.71855529308388,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              109,
+              112,
+              112,
+              110
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.5334818475977,
+            "p60": 128.25827359039366,
+            "p115": 153.18028329135845,
+            "p115Min": 132.7258320126783,
+            "p115Max": 177.53922378199834,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 85.88679113966205,
+            "p60": 94.14130535656442,
+            "p115": 92.08752346012913,
+            "p115Min": 74.48389760528488,
+            "p115Max": 101.01167315175097,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 1
+          }
+        },
+        "W5D1": {
+          "auto": {
+            "n": 4,
+            "p20": 70.75586557844944,
+            "p60": 25.679585948664,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              82,
+              82,
+              91,
+              87
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.07901873614634,
+            "p60": 133.74709469253324,
+            "p115": 122.41701336950865,
+            "p115Min": 118.21735731039875,
+            "p115Max": 133.69116432700247,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 99.4996391746987,
+            "p60": 109.10099417845778,
+            "p115": 92.48736863403693,
+            "p115Min": 69.69446738232865,
+            "p115Max": 108.71632329635499,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          }
+        },
+        "W5D2": {
+          "auto": {
+            "n": 4,
+            "p20": 62.24398769130444,
+            "p60": 26.863753568051923,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              78,
+              81,
+              99,
+              86
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 77.30304285295476,
+            "p60": 122.44435654838983,
+            "p115": 120.99268685741364,
+            "p115Min": 109.42947702060222,
+            "p115Max": 134.02146985962017,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 94.44241980047293,
+            "p60": 105.03174648108646,
+            "p115": 93.2296844709914,
+            "p115Min": 71.59372419488025,
+            "p115Max": 109.66719492868462,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 0
+          }
+        },
+        "W5D4": {
+          "auto": {
+            "n": 4,
+            "p20": 54.856263539356966,
+            "p60": 26.90116076167645,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              76,
+              76,
+              76,
+              87
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.62895296672355,
+            "p60": 107.11311848529341,
+            "p115": 116.98136675832103,
+            "p115Min": 108.09338521400778,
+            "p115Max": 129.31978107896796,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 85.00226938448675,
+            "p60": 92.91948850288821,
+            "p115": 87.73766963343803,
+            "p115Min": 63.088356729975224,
+            "p115Max": 98.12353401094606,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 2,
+            "rising60to115": 1
+          }
+        },
+        "W8D1": {
+          "auto": {
+            "n": 4,
+            "p20": 68.32026435904471,
+            "p60": 1.4166740158091218,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              64,
+              61,
+              79,
+              72
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 103.16968291388207,
+            "p60": 89.93046229378166,
+            "p115": 86.26181771156294,
+            "p115Min": 80.29710711493354,
+            "p115Max": 90.96671949286846,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 97.20872122026361,
+            "p60": 77.89250696143591,
+            "p115": 59.90726580261459,
+            "p115Min": 4.591439688715954,
+            "p115Max": 93.74511336982017,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 1
+          }
+        },
+        "W8D2": {
+          "auto": {
+            "n": 4,
+            "p20": 60.19655313244351,
+            "p60": 1.23573409560361,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              62,
+              60,
+              87,
+              71
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 77.59377984719464,
+            "p60": 78.35095344529421,
+            "p115": 75.38017779746266,
+            "p115Min": 64.58003169572108,
+            "p115Max": 85.96201486374898,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 93.09985131966354,
+            "p60": 92.56281955378516,
+            "p115": 85.03010223442388,
+            "p115Min": 59.04211395540875,
+            "p115Max": 109.19175911251982,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 1
+          }
+        },
+        "W8D4": {
+          "auto": {
+            "n": 4,
+            "p20": 53.002254210216485,
+            "p60": 0.661833171977036,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              58,
+              58,
+              61,
+              72
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 64.37108620553603,
+            "p60": 79.62126488209934,
+            "p115": 67.80888060974786,
+            "p115Min": 25.214007782101167,
+            "p115Max": 88.27415359207266,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 84.36907460147847,
+            "p60": 80.84240117152292,
+            "p115": 83.08473169118488,
+            "p115Min": 58.38150289017341,
+            "p115Max": 98.67083659108678,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 1
+          }
+        },
+        "W12D1": {
+          "auto": {
+            "n": 4,
+            "p20": 65.309727166534,
+            "p60": 0.3958419407154353,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              55,
+              52,
+              70,
+              63
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 100.76142338296597,
+            "p60": 50.53818687112478,
+            "p115": 46.733309976127096,
+            "p115Min": 14.580031695721077,
+            "p115Max": 62.675474814203135,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 96.60124227320668,
+            "p60": 79.87371698726496,
+            "p115": 89.38119020117892,
+            "p115Min": 59.45499587118084,
+            "p115Max": 102.25680933852139,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 3
+          }
+        },
+        "W12D2": {
+          "auto": {
+            "n": 4,
+            "p20": 58.10935299657244,
+            "p60": 0.5147008947566397,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              51,
+              54,
+              78,
+              62
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 74.30898489952473,
+            "p60": 25.079123110640875,
+            "p115": 18.232077728975142,
+            "p115Min": 0,
+            "p115Max": 65.81337737407101,
+            "extinctions": 2,
+            "extinctionCycles": [
+              93,
+              78
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 90.53475172451763,
+            "p60": 80.63892014898165,
+            "p115": 72.17060501431239,
+            "p115Min": 55.95330739299611,
+            "p115Max": 84.44096950742768,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 1
+          }
+        },
+        "W12D4": {
+          "auto": {
+            "n": 4,
+            "p20": 49.95180912793559,
+            "p60": 0.019455252918287938,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              47,
+              46,
+              49,
+              63
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 63.02418443835396,
+            "p60": 41.33074469416501,
+            "p115": 19.192197661648596,
+            "p115Min": 0,
+            "p115Max": 43.93063583815029,
+            "extinctions": 2,
+            "extinctionCycles": [
+              94,
+              115
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 81.19612661326084,
+            "p60": 81.1693964456599,
+            "p115": 80.30037483782621,
+            "p115Min": 57.55573905862923,
+            "p115Max": 105.78446909667194,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 3
+          }
+        },
+        "C5D2": {
+          "auto": {
+            "n": 4,
+            "p20": 44.69439755588559,
+            "p60": 8.036964804136177,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              78,
+              72,
+              99,
+              78
+            ],
+            "withAutoCompleted": 3,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 64.93327848014911,
+            "p60": 99.37510210132194,
+            "p115": 106.36874025167582,
+            "p115Min": 90.96671949286846,
+            "p115Max": 125.59867877786952,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 90.75190842522034,
+            "p60": 96.30710386593265,
+            "p115": 95.44527065426064,
+            "p115Min": 76.71345995045417,
+            "p115Max": 105.15055467511887,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 2
+          }
+        },
+        "C5D4": {
+          "auto": {
+            "n": 4,
+            "p20": 39.35676718941304,
+            "p60": 5.8016350859504175,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              76,
+              67,
+              76,
+              76
+            ],
+            "withAutoCompleted": 3,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 55.09478976663932,
+            "p60": 88.5154833403918,
+            "p115": 99.25765119044465,
+            "p115Min": 85.49920760697306,
+            "p115Max": 111.49335418295543,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 82.3906851110687,
+            "p60": 90.19101371396033,
+            "p115": 86.8386996851286,
+            "p115Min": 68.70355078447564,
+            "p115Max": 96.43423137876387,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 0,
+            "rising60to115": 1
+          }
+        },
+        "C8D2": {
+          "auto": {
+            "n": 4,
+            "p20": 42.951435295379234,
+            "p60": 0.4754358161648178,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              56,
+              56,
+              87,
+              60
+            ],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 63.97833896643718,
+            "p60": 71.05664110358153,
+            "p115": 60.37524409080995,
+            "p115Min": 50,
+            "p115Max": 75.14450867052022,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 3,
+            "rising60to115": 0
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 89.34698025609033,
+            "p60": 71.16753395422111,
+            "p115": 58.05087685632448,
+            "p115Min": 0,
+            "p115Max": 92.94770206022187,
+            "extinctions": 1,
+            "extinctionCycles": [
+              96
+            ],
+            "withAutoCompleted": 1,
+            "rising60to115": 2
+          }
+        },
+        "C8D4": {
+          "auto": {
+            "n": 4,
+            "p20": 37.81820020179545,
+            "p60": 0,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              52,
+              52,
+              58,
+              58
+            ],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 53.99681531221845,
+            "p60": 63.05827686799159,
+            "p115": 45.09658690793856,
+            "p115Min": 0,
+            "p115Max": 77.16966379984362,
+            "extinctions": 1,
+            "extinctionCycles": [
+              115
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 82.43456384131392,
+            "p60": 84.87526335581657,
+            "p115": 83.66710073544033,
+            "p115Min": 54.708171206225686,
+            "p115Max": 100.90834021469858,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 0,
+            "rising60to115": 2
+          }
+        },
+        "C12D2": {
+          "auto": {
+            "n": 4,
+            "p20": 40.42149832529269,
+            "p60": 0.4754358161648178,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              47,
+              48,
+              75,
+              51
+            ],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 60.47749966542815,
+            "p60": 32.506559987536015,
+            "p115": 24.25642517217402,
+            "p115Min": 0,
+            "p115Max": 55.82163501238646,
+            "extinctions": 2,
+            "extinctionCycles": [
+              87,
+              81
+            ],
+            "withAutoCompleted": 2,
+            "rising60to115": 1
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 86.91936834310228,
+            "p60": 71.555668577148,
+            "p115": 63.21835359029329,
+            "p115Min": 0,
+            "p115Max": 92.70998415213946,
+            "extinctions": 1,
+            "extinctionCycles": [
+              84
+            ],
+            "withAutoCompleted": 1,
+            "rising60to115": 2
+          }
+        },
+        "C12D4": {
+          "auto": {
+            "n": 4,
+            "p20": 34.521429831466776,
+            "p60": 0,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              46,
+              44,
+              46,
+              46
+            ],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 51.8786963383845,
+            "p60": 43.57487544982569,
+            "p115": 26.254712020531876,
+            "p115Min": 0,
+            "p115Max": 60.2814698983581,
+            "extinctions": 1,
+            "extinctionCycles": [
+              106
+            ],
+            "withAutoCompleted": 3,
+            "rising60to115": 2
+          },
+          "refuge": {
+            "n": 4,
+            "p20": 80.65129555180111,
+            "p60": 83.57881493392077,
+            "p115": 65.77493345100586,
+            "p115Min": 22.879377431906615,
+            "p115Max": 91.0459587955626,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 0,
+            "rising60to115": 1
+          }
+        }
+      }
+    },
+    "refine": {
+      "games": 96,
+      "cycles": 10445,
+      "checks": 470445,
+      "profiles": {
+        "W3.25D1": {
+          "auto": {
+            "n": 4,
+            "p20": 72.25252630094116,
+            "p60": 53.84718443160279,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              109,
+              112,
+              112,
+              112
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.73513635557966,
+            "p60": 150.6709093306889,
+            "p115": 157.70456653369217,
+            "p115Min": 150.6339144215531,
+            "p115Max": 163.74896779521058,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          }
+        },
+        "W3.25D2": {
+          "auto": {
+            "n": 4,
+            "p20": 63.27332321991037,
+            "p60": 55.52283399234227,
+            "p115": 0.4754358161648178,
+            "p115Min": 0,
+            "p115Max": 1.9017432646592711,
+            "extinctions": 3,
+            "extinctionCycles": [
+              107,
+              108,
+              107
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 78.02481052445955,
+            "p60": 139.858435826243,
+            "p115": 159.79544745111468,
+            "p115Min": 145.32488114104595,
+            "p115Max": 172.00660611065234,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          }
+        },
+        "W3.25D4": {
+          "auto": {
+            "n": 4,
+            "p20": 55.359102783257526,
+            "p60": 50.670669523095796,
+            "p115": 0.4754358161648178,
+            "p115Min": 0,
+            "p115Max": 1.9017432646592711,
+            "extinctions": 3,
+            "extinctionCycles": [
+              103,
+              106,
+              108
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.65793044323523,
+            "p60": 125.79266615906064,
+            "p115": 146.4031823267557,
+            "p115Min": 134.78599221789884,
+            "p115Max": 154.57388584831898,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          }
+        },
+        "W3.5D1": {
+          "auto": {
+            "n": 4,
+            "p20": 72.05215468201126,
+            "p60": 52.4651579605651,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              103,
+              106,
+              109,
+              103
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.61667888684231,
+            "p60": 147.51505098564056,
+            "p115": 145.96633533854853,
+            "p115Min": 139.22378199834847,
+            "p115Max": 152.61489698890648,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          }
+        },
+        "W3.5D2": {
+          "auto": {
+            "n": 4,
+            "p20": 63.1169146400561,
+            "p60": 51.90534527588959,
+            "p115": 0.09904912836767037,
+            "p115Min": 0,
+            "p115Max": 0.39619651347068147,
+            "extinctions": 3,
+            "extinctionCycles": [
+              99,
+              102,
+              102
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 77.90371206502736,
+            "p60": 141.47945092426224,
+            "p115": 155.22575128117813,
+            "p115Min": 137.00475435816165,
+            "p115Max": 169.8596201486375,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          }
+        },
+        "W3.5D4": {
+          "auto": {
+            "n": 4,
+            "p20": 55.476129101068025,
+            "p60": 48.35610816869001,
+            "p115": 0.2179080824088748,
+            "p115Min": 0,
+            "p115Max": 0.8716323296354992,
+            "extinctions": 3,
+            "extinctionCycles": [
+              100,
+              100,
+              105
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.56113387600362,
+            "p60": 119.15144316192226,
+            "p115": 136.24389402977016,
+            "p115Min": 116.95721077654517,
+            "p115Max": 152.30648944487882,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 4
+          }
+        },
+        "W3.75D1": {
+          "auto": {
+            "n": 4,
+            "p20": 71.66835338827573,
+            "p60": 48.159596553801066,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              99,
+              103,
+              103,
+              100
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.5590561304015,
+            "p60": 146.1572320621988,
+            "p115": 142.39859188198722,
+            "p115Min": 134.5525291828794,
+            "p115Max": 148.72006606110654,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          }
+        },
+        "W3.75D2": {
+          "auto": {
+            "n": 4,
+            "p20": 63.31145430933313,
+            "p60": 46.282026903523445,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              98,
+              99,
+              111,
+              98
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 77.9826072934151,
+            "p60": 135.58499632311003,
+            "p115": 143.61298831901556,
+            "p115Min": 135.80922595777952,
+            "p115Max": 164.90503715937243,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          }
+        },
+        "W3.75D4": {
+          "auto": {
+            "n": 4,
+            "p20": 55.45056015394117,
+            "p60": 46.089419278255946,
+            "p115": 0.019809825673534072,
+            "p115Min": 0,
+            "p115Max": 0.07923930269413629,
+            "extinctions": 3,
+            "extinctionCycles": [
+              94,
+              94,
+              99
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.70516284916403,
+            "p60": 124.21914957370113,
+            "p115": 129.851063549503,
+            "p115Min": 102.06022187004756,
+            "p115Max": 146.67709147771697,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          }
+        },
+        "W4D1": {
+          "auto": {
+            "n": 4,
+            "p20": 71.37060373850453,
+            "p60": 44.040088825635806,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              96,
+              97,
+              100,
+              97
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 104.37940937661239,
+            "p60": 145.78269971260497,
+            "p115": 146.37641029292956,
+            "p115Min": 139.01485535574668,
+            "p115Max": 155.40875309661436,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          }
+        },
+        "W4D2": {
+          "auto": {
+            "n": 4,
+            "p20": 62.9287975032155,
+            "p60": 44.423627323095445,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              90,
+              93,
+              108,
+              95
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 78.8795156822651,
+            "p60": 138.44302236572983,
+            "p115": 141.4711530136175,
+            "p115Min": 123.69255150554675,
+            "p115Max": 158.95953757225433,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          }
+        },
+        "W4D4": {
+          "auto": {
+            "n": 4,
+            "p20": 55.24781084927065,
+            "p60": 39.60816607373659,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              88,
+              91,
+              88,
+              96
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 66.68298839349492,
+            "p60": 122.86158215632909,
+            "p115": 125.97801144864209,
+            "p115Min": 109.26070038910505,
+            "p115Max": 146.98596201486376,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 3
+          }
+        }
+      }
+    },
+    "holdout": {
+      "games": 240,
+      "cycles": 27312,
+      "checks": 1229675,
+      "profiles": {
+        "A": {
+          "auto": {
+            "n": 12,
+            "p20": 64.46444375413617,
+            "p60": 80.91641516408707,
+            "p115": 59.6342188787338,
+            "p115Min": 45.18297236743838,
+            "p115Max": 72.43243243243244,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 12,
+            "p20": 94.1022141056768,
+            "p60": 157.76041410606317,
+            "p115": 211.59520543379327,
+            "p115Min": 188.57356235997014,
+            "p115Max": 226.42857142857142,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 12
+          },
+          "refuge": {
+            "n": 12,
+            "p20": 92.41152651401188,
+            "p60": 134.68886547636006,
+            "p115": 115.26470561856432,
+            "p115Min": 87.94435857805254,
+            "p115Max": 132.17391304347825,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 2,
+            "rising60to115": 0
+          },
+          "delayed": {
+            "n": 12,
+            "p20": 64.46444375413617,
+            "p60": 134.85778669668306,
+            "p115": 131.23216249057313,
+            "p115Min": 107.41885625965996,
+            "p115Max": 145.1834862385321,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 5
+          }
+        },
+        "B3": {
+          "auto": {
+            "n": 12,
+            "p20": 41.33505897876936,
+            "p60": 49.657544654317306,
+            "p115": 37.243494126570056,
+            "p115Min": 16.79049034175334,
+            "p115Max": 54.2292490118577,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 11,
+            "rising60to115": 1
+          },
+          "survivalCanonical": {
+            "n": 12,
+            "p20": 60.89810585326693,
+            "p60": 118.70241282478267,
+            "p115": 163.84694440944017,
+            "p115Min": 109.86342943854324,
+            "p115Max": 192.63565891472868,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 9,
+            "rising60to115": 12
+          },
+          "refuge": {
+            "n": 12,
+            "p20": 80.28585337459941,
+            "p60": 121.16624421918065,
+            "p115": 114.94240502928135,
+            "p115Min": 79.0519877675841,
+            "p115Max": 139.8923904688701,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 5
+          },
+          "delayed": {
+            "n": 12,
+            "p20": 41.33505897876936,
+            "p60": 89.1655936018903,
+            "p115": 104.98173433510547,
+            "p115Min": 66.79049034175334,
+            "p115Max": 128.0806572068708,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 9,
+            "rising60to115": 12
+          }
+        },
+        "W3D4": {
+          "auto": {
+            "n": 12,
+            "p20": 45.60266441835929,
+            "p60": 48.53188471829055,
+            "p115": 1.027546942735412,
+            "p115Min": 0,
+            "p115Max": 4.5059288537549405,
+            "extinctions": 9,
+            "extinctionCycles": [
+              115,
+              115,
+              109,
+              109,
+              112,
+              112,
+              109,
+              112,
+              112
+            ],
+            "withAutoCompleted": 12,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 12,
+            "p20": 61.95911849692492,
+            "p60": 102.43725481405762,
+            "p115": 122.9630889983574,
+            "p115Min": 63.57142857142857,
+            "p115Max": 155.41059094397545,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 11,
+            "rising60to115": 11
+          },
+          "refuge": {
+            "n": 12,
+            "p20": 80.27561858280124,
+            "p60": 95.06208934653904,
+            "p115": 95.61542490883026,
+            "p115Min": 51.979088872292756,
+            "p115Max": 114.21983089930822,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 5
+          },
+          "delayed": {
+            "n": 12,
+            "p20": 45.60266441835929,
+            "p60": 83.04834455816791,
+            "p115": 89.704056995828,
+            "p115Min": 50.87301587301587,
+            "p115Max": 116.21621621621621,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 10
+          }
+        },
+        "W3.25D1": {
+          "auto": {
+            "n": 12,
+            "p20": 63.037365580398735,
+            "p60": 53.020145554655,
+            "p115": 0.026350461133069828,
+            "p115Min": 0,
+            "p115Max": 0.31620553359683795,
+            "extinctions": 11,
+            "extinctionCycles": [
+              112,
+              106,
+              112,
+              112,
+              109,
+              112,
+              115,
+              109,
+              112,
+              112,
+              109
+            ],
+            "withAutoCompleted": 12,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 12,
+            "p20": 93.53690905977858,
+            "p60": 142.26060014098906,
+            "p115": 151.82675280516943,
+            "p115Min": 126.68195718654434,
+            "p115Max": 166.1904761904762,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 8
+          },
+          "refuge": {
+            "n": 12,
+            "p20": 91.48135799280715,
+            "p60": 101.0184462661327,
+            "p115": 89.27750025393014,
+            "p115Min": 53.59327217125382,
+            "p115Max": 109.64426877470356,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 1,
+            "rising60to115": 3
+          },
+          "delayed": {
+            "n": 12,
+            "p20": 63.037365580398735,
+            "p60": 109.95331556650355,
+            "p115": 101.22726173043827,
+            "p115Min": 82.76661514683154,
+            "p115Max": 118.22393822393822,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 2
+          }
+        },
+        "W4D1": {
+          "auto": {
+            "n": 12,
+            "p20": 62.368990698148075,
+            "p60": 42.062683473030745,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 12,
+            "extinctionCycles": [
+              100,
+              92,
+              97,
+              109,
+              94,
+              94,
+              97,
+              100,
+              94,
+              97,
+              99,
+              94
+            ],
+            "withAutoCompleted": 12,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 12,
+            "p20": 92.42631340611715,
+            "p60": 135.01928766990366,
+            "p115": 137.15640871632604,
+            "p115Min": 119.26605504587155,
+            "p115Max": 152.24806201550388,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 9
+          },
+          "refuge": {
+            "n": 12,
+            "p20": 90.90992955492078,
+            "p60": 99.25935285896283,
+            "p115": 85.19967471232243,
+            "p115Min": 56.11620795107034,
+            "p115Max": 109.49806949806951,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 0,
+            "rising60to115": 1
+          },
+          "delayed": {
+            "n": 12,
+            "p20": 62.368990698148075,
+            "p60": 102.93324112848426,
+            "p115": 93.49293176167501,
+            "p115Min": 75.34775888717155,
+            "p115Max": 108.64864864864865,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 12,
+            "rising60to115": 3
+          }
+        }
+      }
+    },
+    "robust_small": {
+      "games": 12,
+      "cycles": 1294,
+      "checks": 58279,
+      "profiles": {
+        "W4D1": {
+          "auto": {
+            "n": 4,
+            "p20": 69.23180638648712,
+            "p60": 44.18259507321742,
+            "p115": 0,
+            "p115Min": 0,
+            "p115Max": 0,
+            "extinctions": 4,
+            "extinctionCycles": [
+              97,
+              91,
+              93,
+              93
+            ],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          },
+          "survivalCanonical": {
+            "n": 4,
+            "p20": 97.56985239786593,
+            "p60": 140.68269709608518,
+            "p115": 143.12195259831446,
+            "p115Min": 130.67484662576686,
+            "p115Max": 158.50120870265914,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 2
+          },
+          "delayed": {
+            "n": 4,
+            "p20": 69.23180638648712,
+            "p60": 115.79321197192557,
+            "p115": 102.15424266078557,
+            "p115Min": 93.94171779141104,
+            "p115Max": 112.81224818694602,
+            "extinctions": 0,
+            "extinctionCycles": [],
+            "withAutoCompleted": 4,
+            "rising60to115": 0
+          }
+        }
+      }
+    }
+  },
+  "candidate": {
+    "survivalCanonical": {
+      "n": 20,
+      "p20": 95.84564039856596,
+      "p60": 138.30465196368021,
+      "p115": 140.19351780804442,
+      "p115Min": 119.26605504587155,
+      "p115Max": 158.50120870265914,
+      "extinctions": 0,
+      "extinctionCycles": [],
+      "withAutoCompleted": 20,
+      "rising60to115": 13
+    },
+    "auto": {
+      "n": 20,
+      "p20": 65.54187644388718,
+      "p60": 42.88214686358909,
+      "p115": 0,
+      "p115Min": 0,
+      "p115Max": 0,
+      "extinctions": 20,
+      "extinctionCycles": [
+        96,
+        97,
+        100,
+        97,
+        100,
+        92,
+        97,
+        109,
+        94,
+        94,
+        97,
+        100,
+        94,
+        97,
+        99,
+        94,
+        97,
+        91,
+        93,
+        93
+      ],
+      "withAutoCompleted": 20,
+      "rising60to115": 0
+    },
+    "delayed": {
+      "n": 16,
+      "p20": 64.08469462023284,
+      "p60": 106.14823383934458,
+      "p115": 95.65825948645265,
+      "p115Min": 75.34775888717155,
+      "p115Max": 112.81224818694602,
+      "extinctions": 0,
+      "extinctionCycles": [],
+      "withAutoCompleted": 16,
+      "rising60to115": 3
+    },
+    "refuge": {
+      "n": 12,
+      "p20": 90.90992955492078,
+      "p60": 99.25935285896283,
+      "p115": 85.19967471232243,
+      "p115Min": 56.11620795107034,
+      "p115Max": 109.49806949806951,
+      "extinctions": 0,
+      "extinctionCycles": [],
+      "withAutoCompleted": 0,
+      "rising60to115": 1
+    }
+  },
+  "excluded": "12 smoke and incomplete robust.json (0 bytes); robust_small only 4 seeds; no claims of 24-seed robust batch"
+}
