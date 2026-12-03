@@ -1,0 +1,51 @@
+{
+  "base": "3b609fc0a9e4a3dbc68fe82f8c17f4ab1c481e23",
+  "candidate": "81bfadace6d6565c20519fa81fa69c2d742b840e",
+  "tests": {
+    "scenarios": 200,
+    "seedRange": [
+      34001,
+      34050
+    ],
+    "levels": [
+      "normal",
+      "hard",
+      "extreme",
+      "hell"
+    ],
+    "cycles": 800,
+    "replayFirstCycles": 200,
+    "battles": 200,
+    "conquests": 100,
+    "blocked": 0,
+    "deaths": 200,
+    "checks": 5601
+  },
+  "stress": {
+    "seedRange": [
+      34201,
+      34250
+    ],
+    "starved": 50,
+    "sharedSupply": 50,
+    "checks": 3150
+  },
+  "totalChecks": 8751,
+  "ci": [
+    [
+      {
+        "id": 47206624481,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    [
+      {
+        "id": 47206926578,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  ],
+  "limitations": "Controlled scenarios, half stocked fixtures. Additional ration for all garrisons, resident soldiers; no autonomous military decisions, military goods, diplomacy or owner-level victory. No formal balance. V8 source reconstruction, tests persisted."
+}

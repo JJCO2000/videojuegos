@@ -6,6 +6,7 @@ function baseTick(s){if(s.turn>=MAX||populationTotal(s)===0)throw Error('Partida
  const production=stepProduction(s,prev,ev,transport);
  const income=stepTrade(s,cap,tr,production.income,production.incomeByOwner);
  if(s.materialMode)finishMaterials(s,prev,tr);
+ if(s.military)militarySupply(s,cap);
  stepDemography(s,prev,ev,tr);
  return finishTick(s,prev,ev,tr,income,oldFunds,transport,production);
 }

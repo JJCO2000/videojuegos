@@ -189,6 +189,7 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/dificultad.js",
     "symbols": ["DIFFICULTIES", "difficultyWear", "difficultyExtraHazard"]
   },
+  "military": {"systemId":"military","source":"formulas/guerra.js","symbols":["MILITARY_RULES","recruitable","campaignFood","militaryStrength","battleChance","battleLosses"]},
   "network": {
     "systemId": "economy",
     "source": "formulas/redes.js",
