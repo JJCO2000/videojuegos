@@ -4,6 +4,7 @@ function baseTick(s){if(s.turn>=MAX||populationTotal(s)===0)throw Error('Partida
  stepWater(s,prev,ev);
  if(s.eventState){afterWaterEvents(s);for(const e of s.edges)cap[e.id]*=eventRouteFactor(s,e);}
  const production=stepProduction(s,prev,ev,transport);
+ if(s.completeMode)collectEventConsequences(s,cap);
  const income=stepTrade(s,cap,tr,production.income,production.incomeByOwner);
  if(s.completeMode)stepForeignTrade(s,cap,tr,production.incomeByOwner);
  if(s.materialMode)finishMaterials(s,prev,tr);
