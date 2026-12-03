@@ -12,3 +12,5 @@ Catálogo inicial de ambientes y recursos visuales integrado; se separan `biomeI
 Fuente JavaScript + Worker, renderer SVG provisional; candidato Phaser para mapa 2D y Capacitor v8 para Android después de prueba nativa. Configuración inicial `capacitor.config.json` con webDir=dist y dependencias 8.6.0 declaradas, pero no instaladas ni verificadas en Android; `npm run android:sync` requiere dependencias y proyecto Android previamente creados. El appId es provisional. Phaser no instalado. No requiere Expo. `dist/` y motor generado se ignoran en Git; fixture histórico se conserva solo para pruebas. No se publican builds comerciales ni se incluyen credenciales.
 
 XXVIII: se separó el calendario climático activo sin alterar fórmulas. `experimentos/clima` contiene un candidato de latitud y humedad direccional, no conectado al balance. `npm test` incluye sus controles.
+
+XXIX: `experimentos/eventos` contiene catálogo estadístico candidato y pruebas aisladas; no cambia partida ni equilibrio. Priorizar clima probabilístico por bioma, agua y producción, sin simular atmósfera. Integración y arbitraje de efectos pendientes. `npm test` verifica también el candidato.
