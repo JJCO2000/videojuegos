@@ -1,0 +1,21 @@
+{
+  "candidate": "68f902fb14ec2ef49f18b087b24d1375569fabe0",
+  "seedRange": [
+    36001,
+    36020
+  ],
+  "checks": 5460,
+  "ordinaryScenarios": 20,
+  "ordinaryCycles": 500,
+  "controlledRetainedLegacies": 20,
+  "controlledContinuations": 20,
+  "initialFailure": "Fixture assumed an initial farm; corrected with paid construction, real completion and subsequent controlled observations",
+  "ci": [
+    {
+      "id": 47210596260,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Tests of historical recording and continuity; no validated victories, no natural full conquest demonstrated; economic fixtures prepared. Actual 500 cycles not a formal balance sample."
+}
