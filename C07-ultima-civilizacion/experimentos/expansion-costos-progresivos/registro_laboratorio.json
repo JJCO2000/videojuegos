@@ -1,0 +1,134 @@
+{
+  "status": "lab",
+  "profiles": {
+    "A": {
+      "money": 1,
+      "labor": 0,
+      "ore": 0,
+      "remote": 0,
+      "extraTime": 0,
+      "marginal": 0,
+      "progressive": false,
+      "upkeep": 0
+    },
+    "H": {
+      "money": 2,
+      "labor": 12,
+      "ore": 2,
+      "remote": 0.5,
+      "extraTime": 1,
+      "marginal": 0,
+      "progressive": false,
+      "upkeep": 0
+    },
+    "I": {
+      "money": 2,
+      "labor": 12,
+      "ore": 2,
+      "remote": 0.5,
+      "extraTime": 1,
+      "marginal": 0.25,
+      "progressive": false,
+      "upkeep": 0
+    },
+    "J": {
+      "money": 2,
+      "labor": 12,
+      "ore": 2,
+      "remote": 0.5,
+      "extraTime": 1,
+      "marginal": 0,
+      "progressive": true,
+      "upkeep": 0
+    },
+    "K": {
+      "money": 2,
+      "labor": 12,
+      "ore": 2,
+      "remote": 0.5,
+      "extraTime": 1,
+      "marginal": 0,
+      "progressive": false,
+      "upkeep": 0.5
+    },
+    "L": {
+      "money": 2,
+      "labor": 12,
+      "ore": 2,
+      "remote": 0.5,
+      "extraTime": 1,
+      "marginal": 0.25,
+      "progressive": true,
+      "upkeep": 0.5
+    }
+  },
+  "parameters": {
+    "marginalCap": 3,
+    "epsilon": 1e-9
+  },
+  "relations": [
+    {
+      "id": "construction.marginalCost",
+      "systemId": "construction",
+      "events": [
+        "farmExpand",
+        "industryExpand",
+        "housingExpand"
+      ],
+      "conditionId": "constructionPriorUnits",
+      "effectId": "constructionCostIncreased",
+      "visualId": "state.construction.cost",
+      "status": "lab"
+    },
+    {
+      "id": "construction.progress",
+      "systemId": "construction",
+      "events": [
+        "farmExpand",
+        "industryExpand",
+        "housingExpand"
+      ],
+      "conditionId": "constructionInputsInsufficient",
+      "effectId": "constructionDelayed",
+      "visualId": "state.construction.delayed",
+      "status": "lab"
+    },
+    {
+      "id": "construction.upkeep",
+      "systemId": "construction",
+      "events": [],
+      "conditionId": "constructionUpkeepDue",
+      "effectId": "treasuryReduced",
+      "visualId": "state.construction.upkeep",
+      "status": "lab"
+    }
+  ],
+  "sample": [
+    {
+      "relationId": "construction.marginalCost",
+      "systemId": "construction",
+      "conditionId": "constructionPriorUnits",
+      "effectId": "constructionCostIncreased",
+      "visualId": "state.construction.cost",
+      "originId": "order.1",
+      "targetId": "structure.1",
+      "cycle": 5,
+      "amount": 1.5,
+      "unit": "multiplier",
+      "status": "lab"
+    },
+    {
+      "relationId": "construction.progress",
+      "systemId": "construction",
+      "conditionId": "constructionInputsInsufficient",
+      "effectId": "constructionDelayed",
+      "visualId": "state.construction.delayed",
+      "originId": "order.1",
+      "targetId": "structure.1",
+      "cycle": 5,
+      "amount": 0.5,
+      "unit": "work-cycle",
+      "status": "lab"
+    }
+  ]
+}
