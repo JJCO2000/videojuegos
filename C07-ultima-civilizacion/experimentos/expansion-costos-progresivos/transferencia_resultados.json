@@ -1,0 +1,20 @@
+{
+  "candidate": "c0d25b17609ef6cc9f8f0c99b2425aad5aae26cd",
+  "seeds": 50,
+  "levels": 4,
+  "territoryChecks": 6100,
+  "conquestResolverCalls": 200,
+  "politicalTransferCalls": 200,
+  "buildingCompletions": 200,
+  "borderRoadCancellations": 200,
+  "supplyScenarios": 50,
+  "supplyChecks": 300,
+  "ci": [
+    {
+      "id": 47204960249,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "limitations": "Controlled resolver tests; no battle, actual military supply or balance. Supply checks included in 6100 total."
+}
