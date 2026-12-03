@@ -10,7 +10,7 @@
 
 - XXIX (R08/R09/R18): preferir eventos probabilísticos condicionados, con alcance, horizonte, requisitos, semilla independiente, duración, cooldown, consecuencia verificable y visualId. No simular procesos científicos o individuos si una regla simple aporta la misma decisión. No usar azar para violar balances, requisitos o transferencias. Calibrar con datos de partidas; probabilidades propuestas no son frecuencias empíricas. El candidato atmosférico XXVIII es histórico, no requisito de producción. Integrar efectos uno por uno mediante el motor, sin segunda fuente de reglas. Monetización desacoplada del estado de juego; no instalar SDK ni alterar dificultad para vender ventajas.
 
-- XXX: `src/probabilidades/catalogo.js` es la única fuente editable de tasas, horizontes, modificadores y parámetros de eventos. No duplicar en experimentos ni renderer. Aplicar por viabilidad, duración, cooldown y efectos reales. No ampliar alcance MVP; conservar referencias upstream y distinguir valores exactos de adaptaciones.
+- XXX: `src/probabilidades/` es la fuente editable de tasas, horizontes, modificadores y parámetros probabilísticos: `catalogo.js` para eventos y `migracion.js` para viajes y perfiles de mortalidad. No duplicar en experimentos ni renderer. Aplicar por viabilidad, duración, cooldown y efectos reales. No ampliar alcance MVP; conservar referencias upstream y distinguir valores exactos de adaptaciones.
 
 - XXXII: use stable domain IDs and declarative effect relations; `datos/registro.js` generates an index from canonical catalogs, not a second source. `datos/eventos.js` maps active event IDs to phase, condition references, operation and parameter keys; pending contexts never execute. Visual assets by ID; engine never imports renderer. Keep algorithms as functions. Validate all links and paired behavior before merging.
 
@@ -23,3 +23,5 @@
 - XXXVI reconciliation: automatic expansion starts with zero delegated budget. Priorities remain distinct from doctrines. An explicit player command authorizes remaining budget (0/20/40/80); actual projects debit treasury and authorization together via the common validator. Preserve manual priority, existing queued works, decision history and all competing experiments.
 
 - XXXVII: opt-in slow migration counts residents and groups in transit exactly once; deaths attributed to region of arrival/exposure, road/terrain/flood risks from actual state. Historical deaths never imply disease alone; the temporary remains marker and sanitary risk are explicit fictional abstractions. Preserve old modes and do not promote extreme difficulty until recovery and human tests.
+
+- XXXVIII: centralizar las probabilidades de viaje y parámetros de riesgo asociados en `src/probabilidades/migracion.js`; `datos/migracion.js` solo define relaciones y referencia claves. Auditar todos los modos y aislar el efecto del riesgo en pruebas contrafactuales, sin alterar parámetros de producción para ajustar resultados.

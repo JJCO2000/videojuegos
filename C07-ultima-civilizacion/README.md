@@ -33,3 +33,6 @@ XXXVI control reconciliation: automatic development has zero initial delegated f
 
 ### XXXVII: migración lenta y crisis inicial
 Activa Migración lenta (experimental), elige Normal o Catástrofe inicial y reinicia. Las caravanas avanzan entre regiones vecinas durante 2–4 ciclos, la carretera reduce exposición, y el contador global incluye viajeros. Los fallecidos por viaje se contabilizan en destino. Los restos recientes son un indicador abstracto que decae, no un inventario de cadáveres ni un diagnóstico médico. Crisis inicial multiplica riesgo demográfico por 40 durante 20 ciclos; no es dificultad aprobada. El presupuesto delegado permanece en cero hasta autorizarlo. Los proyectos automáticos solo se evalúan cada cuatro ciclos.
+
+### XXXVIII — control integral y probabilidades de viaje
+Los valores de XXXVII se conservan en `src/probabilidades/migracion.js`. El registro generado enlaza sus identificadores con condiciones, consecuencias y visuales. `node pruebas/auditoria_integral.cjs` compara modos y riesgo de tránsito, sin agregar nuevas mecánicas.
