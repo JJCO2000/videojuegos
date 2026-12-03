@@ -1,5 +1,5 @@
 // Aggregate resident garrisons: soldiers are a subset of population, never separate people.
-function initializeMilitary(s){s.military={wars:[],pending:[],log:[],supply:[],deaths:0};for(const c of s.cells)c.soldiers=0;}
+function initializeMilitary(s){s.military={wars:[],peaceOffers:[],pending:[],log:[],supply:[],deaths:0};for(const c of s.cells)c.soldiers=0;}
 function warKey(a,b){return [a,b].sort().join('|');}
 function atWar(s,a,b){return !!s.military?.wars.includes(warKey(a,b));}
 function requireMilitary(s){if(!s.military||!s.civilizations||s.turn>=MAX||!ownedCells(s).some(c=>c.pop))throw Error('Mando militar no disponible');}
@@ -15,3 +15,29 @@ function resolveCampaigns(s){if(!s.military)return;const pending=s.military.pend
  else{const x=battleChance(a,b,sa,sb);Object.assign(r,x);if(x.p<=0)r.outcome=sa<MILITARY_RULES.minSupply?'noSupply':'noEffectiveStrength';else{engaged.add(a.id);engaged.add(b.id);const won=uniform(s.seed,s.turn,'battle',a.id*N*N+b.id)<x.p;const defenderTroops=b.soldiers,al=battleLosses(a.soldiers,x.attack,x.defense),dl=battleLosses(b.soldiers,x.defense,x.attack);r.attackLoss=militaryCasualties(s,a,defenderTroops?al:0);r.defenseLoss=militaryCasualties(s,b,dl);r.outcome=won?'victory':'defeat';if(won&&a.soldiers>0&&a.pop>0){r.transfer=transferTerritory(s,b.id,a.ownerId,'conquest');r.conquered=true;}}}
  s.military.log.push(r);s.events.unshift({kind:'battle',...r,text:'Campaña: '+r.outcome});
  }reconcileGarrisons(s);}
+
+// LXVI: explicit bilateral consent; no territorial or economic side effects.
+function governmentStatus(s,id){const regions=s.cells.filter(c=>c.ownerId===id),residents=regions.reduce((n,c)=>n+c.pop,0);return {id,regions:regions.length,residents,status:!regions.length?'lostTerritory':residents?'active':'uninhabited'};}
+function endWar(s,a,b,reason){const key=warKey(a,b);if(!atWar(s,a,b))return null;const cancelled=s.military.pending.filter(q=>warKey(q.ownerId,q.targetOwner)===key);s.military.wars=s.military.wars.filter(k=>k!==key);s.military.peaceOffers=s.military.peaceOffers.filter(q=>warKey(q.from,q.to)!==key);s.military.pending=s.military.pending.filter(q=>warKey(q.ownerId,q.targetOwner)!==key);const r={eventId:'warEnded',consequenceId:'hostilitiesEnded',turn:s.turn,from:a,to:b,reason,cancelled:cancelled.map(q=>({from:q.from,to:q.to,ownerId:q.ownerId}))};s.military.log.push(r);s.events.unshift({kind:'diplomacy',...r,text:'Fin de hostilidades.'});return r;}
+function offerPeace(s,to){requireMilitary(s);const from=s.actorId;if(!atWar(s,from,to)||s.military.peaceOffers.some(q=>q.from===from&&q.to===to))throw Error('Oferta de paz no disponible');s.military.peaceOffers.push({from,to,turn:s.turn});s.orders.push({turn:s.turn+1,type:'offerPeace',id:to,cost:0});s.military.log.push({eventId:'peaceOffer',turn:s.turn,from,to});}
+function acceptPeace(s,from){requireMilitary(s);const to=s.actorId;if(!atWar(s,from,to)||!s.military.peaceOffers.some(q=>q.from===from&&q.to===to))throw Error('No existe oferta de paz');endWar(s,from,to,'agreement');s.orders.push({turn:s.turn+1,type:'acceptPeace',id:from,cost:0});}
+function reconcileWars(s){if(!s.military)return;for(const key of [...s.military.wars]){const [a,b]=key.split('|');if([a,b].some(id=>governmentStatus(s,id).status==='lostTerritory'))endWar(s,a,b,'governmentLostTerritory');}}
+function rivalMilitaryIntent(s,id){
+ const a=civilizationScope(s,id),own=ownedCells(a).filter(c=>c.pop>0);if(!s.military||!own.length||!s.turn||s.turn%MILITARY_AI_RULES.interval!==0)return null;
+ const forecast=new Map(),supply=c=>{if(!forecast.has(c.id))forecast.set(c.id,supplyPotential(s,c.id).available);return forecast.get(c.id);},coverage=c=>c.soldiers?clamp(supply(c)/campaignFood(c.soldiers),0,1):0;
+ const fronts=own.flatMap(c=>neighbors(c.id).map(j=>s.cells[j]).filter(d=>d.ownerId!==id&&governmentStatus(s,d.ownerId).status==='active').map(d=>({c,d,war:atWar(s,id,d.ownerId),coverage:coverage(c),p:battleChance(c,d,coverage(c),coverage(d)).p})));
+ const wars=s.military.wars.filter(k=>k.split('|').includes(id)).map(k=>k.split('|').find(x=>x!==id));
+ const proposals=fronts.filter(x=>x.war&&x.p>=MILITARY_AI_RULES.campaignThreshold&&!s.military.pending.some(q=>q.from===x.c.id)).sort((x,y)=>y.p-x.p||x.c.id-y.c.id||x.d.id-y.d.id);
+ const inbound=s.military.peaceOffers.find(q=>q.to===id&&wars.includes(q.from)&&!proposals.some(x=>x.d.ownerId===q.from));
+ if(inbound)return {type:'acceptPeace',arg:inbound.from};
+ if(proposals.length){const {c,d}=proposals[0];return {type:'campaign',arg:{from:c.id,to:d.id}};}
+ // Recruit only from current residents, fiscal reserve and real forecast surplus.
+ const recruits=fronts.map(x=>{const c=x.c,n=Math.max(0,Math.floor(Math.min(recruitable(c),Math.floor((a.funds-EXPANSION_RULES.reserveFunds)/MILITARY_RULES.recruitCost),Math.floor(supply(c)/MILITARY_RULES.extraFoodPerSoldier-c.soldiers),Math.floor(c.pop*LABOR.participation/3)-c.soldiers)));return {...x,n};}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n||x.c.id-y.c.id||x.d.id-y.d.id);
+ const threatened=recruits.find(x=>x.war);if(threatened)return {type:'recruit',arg:{regionId:threatened.c.id,count:threatened.n}};
+ if(wars.length){const to=wars.find(k=>!s.military.peaceOffers.some(q=>q.from===id&&q.to===k));if(to)return {type:'offerPeace',arg:to};return null;}
+ const peaceful=fronts.filter(x=>!x.war&&x.c.soldiers>0&&x.p>0).sort((x,y)=>y.p-x.p||x.c.id-y.c.id||x.d.id-y.d.id);
+ const candidate=peaceful[0]??recruits[0];if(!candidate)return null;
+ const {c,d}=candidate,readiness=c.soldiers?candidate.coverage:clamp(supply(c)/Math.max(1,campaignFood(candidate.n)),0,1),pressure=d.soldiers/Math.max(1,d.soldiers+c.soldiers+recruitable(c)),p=warInitiativeChance(readiness,c.scarcity,pressure);
+ if(uniform(s.seed,s.turn,'rivalWarInitiative',id)>=p)return null;
+ return c.soldiers?{type:'declareWar',arg:d.ownerId}:{type:'recruit',arg:{regionId:c.id,count:candidate.n}};
+}

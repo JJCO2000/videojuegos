@@ -16,9 +16,9 @@ function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations
  return s;
 }
 function civilizationIncome(s,byOwner,owner,amount){if(s.civilizations)byOwner[owner]=(byOwner[owner]??0)+amount;return amount;}
-function civilizationProjection(s){return Object.values(s.civilizations).map(a=>({id:a.id,human:a.human,capital:a.capital,funds:a.funds,income:a.income,tech:clone(a.tech),science:a.science,research:a.research,offers:[...a.offers],expansion:clone(a.expansion),regions:s.cells.filter(c=>c.ownerId===a.id).map(c=>c.id),residents:s.cells.filter(c=>c.ownerId===a.id).reduce((n,c)=>n+c.pop,0)}));}
-function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy','recruit','demobilize','declareWar','campaign'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
-function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).some(c=>c.pop)||s.turn%12!==0)return;
+function civilizationProjection(s){return Object.values(s.civilizations).map(a=>({id:a.id,human:a.human,capital:a.capital,funds:a.funds,income:a.income,tech:clone(a.tech),science:a.science,research:a.research,offers:[...a.offers],expansion:clone(a.expansion),regions:s.cells.filter(c=>c.ownerId===a.id).map(c=>c.id),residents:s.cells.filter(c=>c.ownerId===a.id).reduce((n,c)=>n+c.pop,0),...(s.military?{governmentStatus:governmentStatus(s,a.id).status}:{})}));}
+function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy','recruit','demobilize','declareWar','campaign','offerPeace','acceptPeace'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
+function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).some(c=>c.pop))return;const intent=rivalMilitaryIntent(s,id);if(intent){action(s,intent.type,intent.arg,'small',id);return;}if(s.turn%12!==0)return;
  if(a.expansion.policy!=='off'&&a.expansion.budget===0&&a.funds>=EXPANSION_RULES.reserveFunds+20){action(s,'expansionBudget',20,'small',id);return;}
  if(!a.research&&a.offers.length&&a.funds>=RULES.scienceCost)action(s,'research',a.offers[0],'small',id);
 }
@@ -49,7 +49,7 @@ function transferTerritory(s,regionId,to,reason){
  }
  const demobilized=c.soldiers??0;if(s.military)c.soldiers=0;c.ownerId=to;s.queue=retained;source.capital=seats[from];target.capital=seats[to];
  const record={kind:'territory',eventId:'territoryTransfer',consequenceId:'ownershipChanged',id:regionId,from,to,reason,turn:s.turn,transferred,cancelled,capitalAfter:seats,...(s.military?{demobilized}:{}),financialDelta:0,populationDelta:0};
- (s.territoryLog??=[]).push(record);s.events.unshift({...record,text:label(c)+': cambio de propietario.'});return record;
+ (s.territoryLog??=[]).push(record);s.events.unshift({...record,text:label(c)+': cambio de propietario.'});reconcileWars(s);return record;
 }
 // Reuse the economic graph. Forecast of surplus food deliverable to a region, after existing
 // civilian demand and residual road capacity. No invented stores or military consumption yet.

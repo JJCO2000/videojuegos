@@ -1,0 +1,1608 @@
+{
+  "candidate": "64145cba883e9bc596e026e6ba78262aa5fc3c3f",
+  "directed": {
+    "checks": 1553,
+    "peace": 50,
+    "loss": 50,
+    "aiRecruit": 50,
+    "aiCampaigns": 50
+  },
+  "summary": {
+    "games": 48,
+    "cycles": 4045,
+    "checks": 50423,
+    "battles": 37,
+    "conquests": 30,
+    "blocked": 68,
+    "agreements": 0,
+    "warDeclarations": 24,
+    "militaryDeaths": 32,
+    "rivalOrders": {
+      "offerPeace": 24,
+      "recruit": 25,
+      "campaign": 18
+    },
+    "extinct": 36,
+    "lostTerritory": 0
+  },
+  "start": 35101,
+  "count": 3,
+  "cycles": 4045,
+  "checks": 50423,
+  "rows": [
+    {
+      "seed": 35101,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 97,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 97,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "normal",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 115,
+      "pop": 113,
+      "initial": 1328,
+      "manual": 17,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 113,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 2
+    },
+    {
+      "seed": 35101,
+      "level": "normal",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 113,
+      "initial": 1328,
+      "manual": 17,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 113,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 2
+    },
+    {
+      "seed": 35102,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 94,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 96,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "normal",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 91,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 16,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 6,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 2
+    },
+    {
+      "seed": 35102,
+      "level": "normal",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 229,
+      "initial": 1237,
+      "manual": 18,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 2,
+        "campaign": 1
+      },
+      "battles": 6,
+      "conquests": 4,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 12,
+          "residents": 229,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 4,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 6
+    },
+    {
+      "seed": 35103,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 102,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "normal",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 109,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "normal",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 91,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 14,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 7,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "normal",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 74,
+      "initial": 1269,
+      "manual": 16,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 4,
+      "conquests": 2,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 74,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 82,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 82,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hard",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 115,
+      "pop": 116,
+      "initial": 1328,
+      "manual": 15,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 116,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 2
+    },
+    {
+      "seed": 35101,
+      "level": "hard",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 116,
+      "initial": 1328,
+      "manual": 15,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 116,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 2
+    },
+    {
+      "seed": 35102,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 79,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 84,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hard",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 115,
+      "pop": 105,
+      "initial": 1237,
+      "manual": 17,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 2,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 4,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 105,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 3
+    },
+    {
+      "seed": 35102,
+      "level": "hard",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 246,
+      "initial": 1237,
+      "manual": 18,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 3
+      },
+      "battles": 4,
+      "conquests": 4,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 12,
+          "residents": 246,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 4,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 4
+    },
+    {
+      "seed": 35103,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 87,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hard",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 99,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hard",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 79,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 12,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 5,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hard",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 136,
+      "initial": 1269,
+      "manual": 15,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 4,
+      "conquests": 2,
+      "blocked": 1,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 136,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 66,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 66,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 64,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 11,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 1
+    },
+    {
+      "seed": 35101,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 64,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 11,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 1
+    },
+    {
+      "seed": 35102,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 61,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 64,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 64,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 11,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 3
+    },
+    {
+      "seed": 35102,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 64,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 11,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 2
+      },
+      "battles": 2,
+      "conquests": 2,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 10,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 6,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 4
+    },
+    {
+      "seed": 35103,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 61,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "extreme",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 78,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 63,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 11,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "extreme",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 74,
+      "initial": 1269,
+      "manual": 14,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 3,
+      "conquests": 2,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 74,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 46,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 46,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hell",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 97,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 10,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35101,
+      "level": "hell",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 97,
+      "pop": 0,
+      "initial": 1328,
+      "manual": 10,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1,
+        "recruit": 1,
+        "campaign": 1
+      },
+      "battles": 1,
+      "conquests": 1,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 7,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 9,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 44,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 52,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hell",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 43,
+      "pop": 0,
+      "initial": 1237,
+      "manual": 7,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1
+      },
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35102,
+      "level": "hell",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 89,
+      "initial": 1237,
+      "manual": 19,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1
+      },
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 3,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 89,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "off",
+      "cycles": 44,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hell",
+      "agent": "idle",
+      "mode": "on",
+      "cycles": 69,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 0,
+      "rivalMilitaryOrders": {},
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 0,
+      "agreements": 0,
+      "warDeclarations": 0,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hell",
+      "agent": "military",
+      "mode": "off",
+      "cycles": 43,
+      "pop": 0,
+      "initial": 1269,
+      "manual": 8,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1
+      },
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    },
+    {
+      "seed": 35103,
+      "level": "hell",
+      "agent": "military",
+      "mode": "on",
+      "cycles": 115,
+      "pop": 34,
+      "initial": 1269,
+      "manual": 12,
+      "rivalMilitaryOrders": {
+        "offerPeace": 1
+      },
+      "battles": 0,
+      "conquests": 0,
+      "blocked": 2,
+      "agreements": 0,
+      "warDeclarations": 1,
+      "governments": [
+        {
+          "id": "civilization.0",
+          "regions": 8,
+          "residents": 34,
+          "status": "active"
+        },
+        {
+          "id": "civilization.1",
+          "regions": 8,
+          "residents": 0,
+          "status": "uninhabited"
+        }
+      ],
+      "militaryDeaths": 0
+    }
+  ]
+}
