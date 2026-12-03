@@ -63,23 +63,25 @@ const rows=[
 const catalog=Object.freeze(Object.fromEntries(rows.map(([id,scope,base,requires,cooldown,effect,visualId])=>[id,Object.freeze({id,scope,base,requires:Object.freeze(requires),cooldown,effect,visualId,clock:id==='scienceOffer'||id==='successionCrisis'?'decision':'cycle'})])));
 // LIX: continuous game-pressure factors, not real-world forecasts.
 // Keep eligibility and base rates; missing observations preserve historical reference calculations.
-const DYNAMIC_PROBABILITY_RULES=Object.freeze({sensitivity:1,maxPressure:1,rainReference:3,slopeReference:180});
+const DYNAMIC_PROBABILITY_RULES=Object.freeze({sensitivity:.5,neutralExposure:.5,maxPressure:1,rainReference:3,slopeReference:180});
 function probabilityByPressure(p,pressure){
  if(!Number.isFinite(p)||p<0||p>1)throw Error('Invalid probability');
  const x=Number.isFinite(pressure)?Math.max(-DYNAMIC_PROBABILITY_RULES.maxPressure,Math.min(DYNAMIC_PROBABILITY_RULES.maxPressure,pressure)):0;
  const oddsFactor=Math.exp(DYNAMIC_PROBABILITY_RULES.sensitivity*x);
  return p===0||p===1?p:p*oddsFactor/(1-p+p*oddsFactor);
 }
+// LX candidate: moderate exposure is the neutral point; missing observations retain baseline.
+function centeredEventExposure(value){return value-DYNAMIC_PROBABILITY_RULES.neutralExposure;}
 const EVENT_PRESSURE_FORMULAS=Object.freeze({
  rain:s=>Number.isFinite(s.localRain)?(s.localRain-DYNAMIC_PROBABILITY_RULES.rainReference)/DYNAMIC_PROBABILITY_RULES.rainReference:0,
- drought:s=>Number.isFinite(s.dryCycles)?Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles:0,
- flood:s=>Number.isFinite(s.dischargeRatio)?Math.max(0,s.dischargeRatio/EVENT_RULES.floodThreshold-1):0,
- landslide:s=>Number.isFinite(s.slope)&&Number.isFinite(s.wetCycles)?s.slope/DYNAMIC_PROBABILITY_RULES.slopeReference*probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles):0,
- storm:s=>Number.isFinite(s.wetCycles)?probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles):0,
- wildfire:s=>Number.isFinite(s.dryCycles)?Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles:0,
- breakdown:s=>Number.isFinite(s.wearSeverity)?probClamp(s.wearSeverity):0,
- goodHarvest:s=>Number.isFinite(s.waterRatio)&&Number.isFinite(s.fertility)?probClamp(Math.max(0,s.waterRatio-1))*probClamp(s.fertility/100):0,
- cropFailure:s=>Number.isFinite(s.waterRatio)?probClamp(1-s.waterRatio):0
+ drought:s=>Number.isFinite(s.dryCycles)?centeredEventExposure(Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles):0,
+ flood:s=>Number.isFinite(s.dischargeRatio)?centeredEventExposure(Math.max(0,s.dischargeRatio/EVENT_RULES.floodThreshold-1)):0,
+ landslide:s=>Number.isFinite(s.slope)&&Number.isFinite(s.wetCycles)?centeredEventExposure(s.slope/DYNAMIC_PROBABILITY_RULES.slopeReference*probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles)):0,
+ storm:s=>Number.isFinite(s.wetCycles)?centeredEventExposure(probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles)):0,
+ wildfire:s=>Number.isFinite(s.dryCycles)?centeredEventExposure(Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles):0,
+ breakdown:s=>Number.isFinite(s.wearSeverity)?centeredEventExposure(probClamp(s.wearSeverity)):0,
+ goodHarvest:s=>Number.isFinite(s.waterRatio)&&Number.isFinite(s.fertility)?centeredEventExposure(probClamp(Math.max(0,s.waterRatio-1))*probClamp(s.fertility/100)):0,
+ cropFailure:s=>Number.isFinite(s.waterRatio)?centeredEventExposure(probClamp(1-s.waterRatio)):0
 });
 function eventPressure(id,s){const f=EVENT_PRESSURE_FORMULAS[id];return f?f(s):0;}
 
