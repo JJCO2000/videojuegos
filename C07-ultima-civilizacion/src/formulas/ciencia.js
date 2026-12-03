@@ -11,3 +11,7 @@ function scienceOpportunityContext(s){
  const industryPressure=mean(c=>c.industry>0?qualityLoss(c):0);
  return {irrigation:(farmNeed+waterNeed)/2,purification:(waterNeed+pollution)/2,logistics:(disconnected+farmNeed)/2,circular:industryPressure,storage:farmNeed,resilience:wear};
 }
+
+// XXII focus multiplier; opportunity, not guaranteed discovery.
+const RESEARCH_FOCUS_FACTOR=2.5;
+function focusedResearchWeight(s,k,weight){return weight*(s.migration&&s.researchFocus===TECH_BRANCH[k]?RESEARCH_FOCUS_FACTOR:1);}
