@@ -26,6 +26,6 @@ function expansionStep(s){
  // Same atomic validator/reservation; no direct increment, no free construction.
  order(s,type,regionId,'small',{eventId,visualId,policy:x.policy,probability:p,demand,viability,conditions,priorCount,baseCost,saturation,decisionCycle:s.turn});
  x.cooldowns[eventId+':'+regionId]=s.turn+catalog[eventId].cooldown+1;
- x.budget-=selected.quote.cost;const q=s.queue.at(-1);record('ordered',{eligible:eligible.length,eventId,regionId,type,entityId:q.entityId,cost:selected.quote.cost,budgetAfter:x.budget,probability:p,visualId});
+ const q=s.queue.at(-1);record('ordered',{eligible:eligible.length,eventId,regionId,type,entityId:q.entityId,cost:selected.quote.cost,budgetAfter:x.budget,probability:p,visualId});
  s.events.unshift({kind:'build',id:regionId,eventId,entityId:q.entityId,visualId,text:label(s.cells[regionId])+': iniciativa '+B[type].name+' ('+selected.quote.cost+' fondos; '+selected.quote.time+' ciclos).'});
 }

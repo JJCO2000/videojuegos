@@ -16,4 +16,4 @@ function expansionEligibility(s,c,type,quote,space,validation){
 }
 
 // Count live/reserved installations, not all regional infrastructure or capacity units.
-function regionalSameTypeCount(c,type){return (c.structures??[]).filter(e=>e.typeId===type&&['operational','building'].includes(e.status)).length;}
+function regionalSameTypeCount(c,type){return (c?.structures??[]).filter(e=>e.typeId===type&&['operational','building'].includes(e.status)).length;}

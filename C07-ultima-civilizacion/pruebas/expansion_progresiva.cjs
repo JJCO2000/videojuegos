@@ -11,7 +11,7 @@ for(const type of ['farm','industry','housing']){
  if(type==='industry')c.food=100;if(type==='housing'){c.food=100;c.reserveHousing=1;}
  const q=m.expansionCandidate(s,c,type);eq(q.priorCount,1);eq(q.saturation,.5);eq(q.quote.cost,Math.ceil(base*1.25));
  s.expansion.budget=base;const prior=JSON.stringify(s);assert.throws(()=>m.order(s,type,c.id,'small',{eventId:'test'}));checks++;eq(JSON.stringify(s),prior);
- s.expansion.budget=80;const before=s.funds;m.order(s,type,c.id,'small',{eventId:'test'});eq(s.funds,before-q.quote.cost);eq(s.orders.at(-1).cost,q.quote.cost);eq(c.structures.at(-1).buildCost,q.quote.cost);eq(m.regionalSameTypeCount(c,type),2);eq(m.expansionCandidate(s,c,type).p,0);
+ s.expansion.budget=80;const before=s.funds;m.order(s,type,c.id,'small',{eventId:'test'});eq(s.funds,before-q.quote.cost);eq(s.expansion.budget,80-q.quote.cost);eq(s.orders.at(-1).cost,q.quote.cost);eq(c.structures.at(-1).buildCost,q.quote.cost);eq(m.regionalSameTypeCount(c,type),2);eq(m.expansionCandidate(s,c,type).p,0);
 }
 for(const id of ['farmExpand','industryExpand','housingExpand']){const ctx=Object.fromEntries(m.catalog[id].requires.map(k=>[k,true]));const p=m.expansionProbability(id,ctx,1,1,0,'balanced',0);ck(p>0);eq(m.expansionProbability(id,ctx,1,1,0,'balanced',1),p/2);eq(m.expansionProbability(id,ctx,1,1,1,'balanced',1),0);eq(m.expansionProbability(id,ctx,1,1,0,'off',1),0);}
 console.log(JSON.stringify({progressiveChecks:checks}));
