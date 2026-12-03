@@ -10,7 +10,7 @@ for(let seed=39001;seed<39021;seed++){
  const rec=s.migration.voluntaryArrivals?.[0];ck(!!rec);if(rec.arrived){arrivals++;ck(!!s.legacies[id].achieved.nomadicTrial);m.action(s,'finishGame');eq(m.endingStatus(s).outcome,'won');finished++;}
  const q=m.newWorld(seed,'settlement','off','standard','normal',false,true,true,true),c=q.cells[q.civilizations[id].capital];m.action(q,'industry',c.id);const left=q.queue[0].left;
  for(let t=0;t<left+12&&!m.endingStatus(q).ended;t++){m.cycle(q);cycles++;eq(m.populationTotal(q),q.initialPop+q.births-q.deaths-q.displaced);const e=q.legacies[id].current.economy;ck(!e||e.goodsProduced>=0);}
- if(q.legacies[id].achieved.industrialTrial)industrial++;
+ if(q.legacies[id].achieved.industrialTrial){industrial++;m.action(q,'finishGame');eq(m.endingStatus(q).outcome,'won');}
 }
 const r=m.registrySnapshot();for(const id of ['action.relocatePopulation','legacy.industrialTrial','legacy.nomadicTrial','presentation.event.nomadicDeparture','presentation.event.nomadicArrival'])ck(!!r.identityCards[id],id);
-ck(arrivals>0);ck(finished>0);console.log(JSON.stringify({checks,cycles,arrivals,finished,industrial,seeds:20}));
+ck(arrivals>0);ck(finished>0);ck(industrial>0,'at least one natural industrial output and finish');console.log(JSON.stringify({checks,cycles,arrivals,finished,industrial,seeds:20}));
