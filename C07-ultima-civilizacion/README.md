@@ -36,3 +36,6 @@ Activa Migración lenta (experimental), elige Normal o Catástrofe inicial y rei
 
 ### XXXVIII — control integral y probabilidades de viaje
 Los valores de XXXVII se conservan en `src/probabilidades/migracion.js`. El registro generado enlaza sus identificadores con condiciones, consecuencias y visuales. `node pruebas/auditoria_integral.cjs` compara modos y riesgo de tránsito, sin agregar nuevas mecánicas.
+
+### XLI — localización de fórmulas
+`src/formulas/README.md` identifica archivos por dominio (costos, trabajadores, población, ambiente, clima, contaminación, producción, materiales, comercio, infraestructura, sociedad, ciencia). `src/probabilidades/` conserva tasas y riesgos. `datos/formulas.js` enlaza símbolos y propietario al índice generado. No es migración a módulos ES ni cambio de balance. `node pruebas/formulas.cjs` verifica ubicación y aritmética. Laboratorios XXXIX/XL conservados; usar sus revisiones originales para reproducir hashes históricos.

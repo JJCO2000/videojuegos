@@ -1,0 +1,23 @@
+# XLI — Fórmulas por dominio
+Una fuente editable por parámetro o fórmula; el registro `datos/formulas.js` declara el archivo propietario y símbolos, no duplica números. `datos/registro.js` exporta `formulaDomains` y los vínculos existentes. JavaScript sin gráficos; `sistemas/` aplica efectos al estado; Worker ejecuta el motor; renderer solo proyecta. `build.py` concatena módulos en el orden explícito para las pruebas y distribución: los archivos todavía no son módulos ES independientes con import/export. No editar dist ni motor generado.
+
+| Cambio buscado | Fuente |
+|---|---|
+| Precios, costo de terreno, tiempo de obra, reparación y auxilio | `formulas/costos.js` |
+| Participación laboral, demanda y prioridad de sectores | `formulas/trabajadores.js` |
+| Nacimientos, mortalidad base y estrés demográfico | `formulas/poblacion.js` |
+| Lagos, inundación, agua potable | `formulas/ambiente.js` |
+| Calendario climático legacy | `formulas/clima.js` |
+| Transporte de contaminación y residuos | `formulas/contaminacion.js` |
+| Efecto de estrés, conflicto e inundación en producción | `formulas/produccion.js` |
+| Extracción y parámetros de mineral | `formulas/materiales.js` |
+| Demanda y puntuación comercial | `formulas/comercio.js` |
+| Desgaste de infraestructura | `formulas/infraestructura.js` |
+| Descontento y auxilio | `formulas/sociedad.js` |
+| Progreso científico | `formulas/ciencia.js` |
+| Tasas de eventos, rareza, expansión | `probabilidades/catalogo.js` |
+| Riesgo de viaje, perfiles de mortalidad | `probabilidades/migracion.js` |
+
+Pendientes de extracción integral: fórmula de producción de cada sector, asignación individual, balances de intercambio, generación geográfica, condiciones de expansión, demografía y migración completas, avance de obras. Se localizan por `datos/registro.js` → `systems`; catálogos de biomas, capacidades y tecnologías conservan sus propietarios (`ambientes/catalogo.js`, `datos/entidades.js`, `datos/reglas.js`). Los cálculos de producción material/económica todavía usan algunas funciones lectoras de sistemas; no afirmar aislamiento completo ni migración ESM. Costos de ciencia en puntos por tecnología son datos de tecnología, no fondos; la fachada `RULES` conserva su API y referencia los valores canónicos.
+
+Pruebas: `npm run build && node pruebas/formulas.cjs`; regresión `node pruebas/regresion_auditoria.cjs <motor generado del commit 02e2bf83>`. Laboratorios XXXIX/XL validan hashes del core histórico: reproducirlos en su commit, no cambiar sus manifiestos ni presentar sus parámetros como reglas activas. No se alteró balance ni se activó Phaser/Capacitor.

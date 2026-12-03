@@ -10,5 +10,4 @@ const RESOURCES=Object.freeze({
 });
 const TRADE_RESOURCES=Object.freeze(Object.keys(RESOURCES).filter(id=>RESOURCES[id].tradable&&!RESOURCES[id].mode));
 
-const MATERIAL_RULES=Object.freeze({depositMultiplier:10,stockLimit:30,extractionPerWorker:.25,orePerCapacity:2});
 const MATERIAL_RECIPE=Object.freeze({id:"industry.ore",entityType:"industry",inputId:"ore",outputId:"goods",parameter:"orePerCapacity",systemId:"materials",status:"experimental"});

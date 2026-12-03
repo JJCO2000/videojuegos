@@ -1,0 +1,9 @@
+// Catálogo único de acciones de construcción. Capacidad/huella individual: pendiente XXIV.
+const B=Object.freeze({industry:{visualId:'structure.industry',name:'Industria',description:'Genera fondos y bienes si hay trabajadores y agua; emite contaminación.',cost:20,time:3},farm:{visualId:'structure.farm',name:'Granja',description:'Produce alimento; necesita agua, trabajadores e infraestructura.',cost:14,time:2},filter:{visualId:'structure.filter',name:'Tratamiento',description:'Reduce contaminación y aumenta agua potable; requiere trabajadores.',cost:16,time:2},road:{visualId:'route.road',name:'Carretera',description:'Conecta con un vecino y permite intercambiar excedentes; no crea recursos.',cost:12,time:2},housing:{visualId:'structure.housing',name:'Viviendas',description:'Amplía capacidad residencial; no genera agua ni alimento.',cost:18,time:2}});
+
+function constructionCost(baseCost,multiplier,units){return Math.ceil(baseCost*multiplier*units);}
+function constructionTerrainMultiplier(height){return 1+Math.max(0,height-180)/1200;}
+function constructionDuration(baseTime,type,multiplier,units){return baseTime+(type==='road'&&multiplier>2.2?1:0)+units-1;}
+const SERVICE_COSTS=Object.freeze({repairCost:10,reliefCost:12,scienceCost:2});
+function roadTerrainCost(a,b){return round(1+Math.abs(a-b)/180);}
+function repairEntityCost(units,condition,repairGain){return Math.ceil(SERVICE_COSTS.repairCost*units*Math.min(1,(1-condition)/repairGain));}
