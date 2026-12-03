@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const targets={industrial:'industrialTrial',commercial:'foreignTradeTrial',agricultural:'agrarianTrial',war:'imperialTrial',nomadic:'nomadicTrial',mutation:'industrialTrial'};
+const targets={industrial:'industrialTrial',commercial:'foreignTradeTrial',agricultural:'agrarianTrial',war:'conquestTrial',nomadic:'nomadicTrial',mutation:'industrialTrial'};
 function run(m,start=43001,count=2,levels=['normal','hard','extreme','hell'],branches=Object.values(m.ORIENTATIONS).flatMap(o=>Object.values(o.suborientations).map(b=>b.id)),modes=['off','on']){
  let checks=0,cycles=0;const rows=[],ck=(x,msg)=>{assert(x,msg);checks++},eq=(x,y,msg)=>ck(JSON.stringify(x)===JSON.stringify(y),msg);
  for(const branch of branches)for(const level of levels)for(let seed=start;seed<start+count;seed++)for(const mode of modes){
@@ -52,7 +52,7 @@ function run(m,start=43001,count=2,levels=['normal','hard','extreme','hell'],bra
   if(kind!=='mutation'&&s.civilizations[id].mutationUnlocked)mutationNatural=1;
   ck(s.civilizations[id].orientation.suborientationId===branch,'orientation persistence');
  }
- const end=m.endingStatus(s),actual=Object.keys(s.legacies[id].achieved);if(!failure){ck(end.ended,'terminal');const before=JSON.stringify(s);let err=false;try{m.cycle(s)}catch(e){err=true;}ck(err,'closed cycle');eq(JSON.stringify(s),before,'terminal atomic');}
+ const end=m.endingStatus(s),actual=Object.keys(s.legacies[id].achieved);if(!failure){ck(end.ended,'terminal');const before=JSON.stringify(s);let err=false;try{m.cycle(s)}catch(e){err=true;}ck(err,'closed cycle');eq(JSON.stringify(s),before,'terminal atomic');let actionErr=false;try{m.action(s,'expansionPolicy','off')}catch(e){actionErr=true;}ck(actionErr,'terminal action');eq(JSON.stringify(s),before,'terminal action atomic');}
  rows.push({branch,level,seed,mode,target,outcome:failure?'error':end.outcome,turn:s.turn,pop:m.populationTotal(s),achieved:actual,manual,auto,rejected,conquests:s.military.log.filter(x=>x.ownerId===id&&x.conquered).length,battleOutcomes:s.military.log.filter(x=>x.ownerId===id&&x.eventId==='battle').reduce((a,x)=>(a[x.outcome]=(a[x.outcome]??0)+1,a),{}),foreign:s.legacies[id].current?.economy?.foreignTransferred??0,mutationNatural,mutationFixture:kind==='mutation',failure,trace});
  }
  return {start,count,cycles,checks,rows};
