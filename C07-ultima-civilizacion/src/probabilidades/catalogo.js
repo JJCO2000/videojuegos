@@ -61,6 +61,28 @@ const rows=[
 ['militaryExpand','region',.04,['militaryTech','space','funds','labor','supply'],3,'reserve barracks/recruitment; remove labor on recruitment','event.militaryExpand']
 ];
 const catalog=Object.freeze(Object.fromEntries(rows.map(([id,scope,base,requires,cooldown,effect,visualId])=>[id,Object.freeze({id,scope,base,requires:Object.freeze(requires),cooldown,effect,visualId,clock:id==='scienceOffer'||id==='successionCrisis'?'decision':'cycle'})])));
+// LIX: continuous game-pressure factors, not real-world forecasts.
+// Keep eligibility and base rates; missing observations preserve historical reference calculations.
+const DYNAMIC_PROBABILITY_RULES=Object.freeze({sensitivity:1,maxPressure:1,rainReference:3,slopeReference:180});
+function probabilityByPressure(p,pressure){
+ if(!Number.isFinite(p)||p<0||p>1)throw Error('Invalid probability');
+ const x=Number.isFinite(pressure)?Math.max(-DYNAMIC_PROBABILITY_RULES.maxPressure,Math.min(DYNAMIC_PROBABILITY_RULES.maxPressure,pressure)):0;
+ const oddsFactor=Math.exp(DYNAMIC_PROBABILITY_RULES.sensitivity*x);
+ return p===0||p===1?p:p*oddsFactor/(1-p+p*oddsFactor);
+}
+const EVENT_PRESSURE_FORMULAS=Object.freeze({
+ rain:s=>Number.isFinite(s.localRain)?(s.localRain-DYNAMIC_PROBABILITY_RULES.rainReference)/DYNAMIC_PROBABILITY_RULES.rainReference:0,
+ drought:s=>Number.isFinite(s.dryCycles)?Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles:0,
+ flood:s=>Number.isFinite(s.dischargeRatio)?Math.max(0,s.dischargeRatio/EVENT_RULES.floodThreshold-1):0,
+ landslide:s=>Number.isFinite(s.slope)&&Number.isFinite(s.wetCycles)?s.slope/DYNAMIC_PROBABILITY_RULES.slopeReference*probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles):0,
+ storm:s=>Number.isFinite(s.wetCycles)?probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles):0,
+ wildfire:s=>Number.isFinite(s.dryCycles)?Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles:0,
+ breakdown:s=>Number.isFinite(s.wearSeverity)?probClamp(s.wearSeverity):0,
+ goodHarvest:s=>Number.isFinite(s.waterRatio)&&Number.isFinite(s.fertility)?probClamp(Math.max(0,s.waterRatio-1))*probClamp(s.fertility/100):0,
+ cropFailure:s=>Number.isFinite(s.waterRatio)?probClamp(1-s.waterRatio):0
+});
+function eventPressure(id,s){const f=EVENT_PRESSURE_FORMULAS[id];return f?f(s):0;}
+
 function probability(id,s={}){
  const e=catalog[id];if(!e)throw Error('Unknown event');if(e.requires.some(k=>s[k]!==true)||s.cooldownActive)return 0;
  let p=e.base;
@@ -78,7 +100,7 @@ function probability(id,s={}){
  if(id==='tradeAgreement'&&s.doctrine==='commerce')p*=EVENT_RULES.commerceAgreementFactor;
  if(id==='successionCrisis'&&s.supplyShort)p*=EVENT_RULES.successionShortFactor;
  if(id==='secession'&&s.supplyShort)p*=EVENT_RULES.secessionShortFactor;
- if(['drought','flood','landslide','snowmelt','volcano','storm','wildfire'].includes(id))p*=EVENT_RULES.disasterIntensity;return probClamp(p);
+ if(['drought','flood','landslide','snowmelt','volcano','storm','wildfire'].includes(id))p*=EVENT_RULES.disasterIntensity;return probabilityByPressure(probClamp(p),eventPressure(id,s));
 }
 // Deterministic keyed stream: order of evaluation does not change a draw.
 function uniform(seed,cycle,id,target){let h=2166136261;for(const ch of JSON.stringify([seed,cycle,id,target])){h=Math.imul(h^ch.charCodeAt(0),16777619)}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);return ((h^(h>>>16))>>>0)/4294967296;}

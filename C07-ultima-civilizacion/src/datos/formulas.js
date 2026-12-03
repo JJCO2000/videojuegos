@@ -112,7 +112,11 @@ const FORMULA_DOMAINS=Object.freeze({
       "probability",
       "expansionProbability",
       "EXPANSION_SATURATION_STEP",
-      "expansionSaturation"
+      "expansionSaturation",
+      "DYNAMIC_PROBABILITY_RULES",
+      "probabilityByPressure",
+      "EVENT_PRESSURE_FORMULAS",
+      "eventPressure"
     ]
   },
   "travelProbability": {
