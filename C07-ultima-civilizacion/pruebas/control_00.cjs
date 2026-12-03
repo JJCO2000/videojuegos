@@ -9,3 +9,29 @@ for(const unlocked of [true,false])for(const n of [0,1,6])eq(m.mutationChance(un
 for(const funds of [0,.1,1,20,100])for(const pop of [1,2,10,100])for(const n of [1,2,10,100].filter(n=>n>=pop)){const a=m.secessionFunds(funds,pop,n);ck(a>=0&&a<=funds+1e-9);ck(Math.abs(a+Math.round((funds-a)*10)/10-funds)<1e-8);}
 for(const stock of [0,1,2,10,100])for(const need of [0,1,10])for(const dest of [0,1,10])for(const cap of [0,.1,1,8])for(const cash of [0,.1,1,20]){const q=m.foreignTradeQuote(stock,need,dest,need,cap,cash);ck(Number.isFinite(q.amount)&&Number.isFinite(q.payment));ck(q.amount>=0&&q.amount<=m.tradeSurplus(stock,need)+1e-8&&q.amount<=Math.max(0,need-dest)+1e-8&&q.amount<=cap+1e-8);ck(q.payment>=0&&q.payment<=cash+1e-8);if(q.amount>0)ck(q.payment>0);}
 console.log(JSON.stringify({control00Checks:checks,domains:sources.length,symbols:ids.length,calculationContracts:Object.values(r.formulaContracts).filter(c=>c.kind==='calculation').length,parameterContracts:Object.values(r.formulaContracts).filter(c=>c.kind==='parameterCatalog').length}));
+
+ // CE01: prove all indexed function signatures match actual compiled declarations and all declared direct symbols exist.
+ // The VM reads the generated core, not a second implementation. Native JS builtins are excluded from dependency metadata.
+const vm=require('node:vm'),compiled=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
+const contracts=Object.values(r.formulaContracts).filter(c=>c.kind==='calculation');
+const direct=[...new Set(contracts.flatMap(c=>c.dependencies??[]))];
+const names=[...new Set([...contracts.map(c=>c.id),...direct])];
+const declarations=vm.runInNewContext(compiled+'\nObject.fromEntries(['+names.map(id=>'['+JSON.stringify(id)+',typeof '+id+"==='undefined'?null:(typeof "+id+"==='function'?"+id+".toString():typeof "+id+')]').join(',')+'])',{module:{exports:{}}});
+function argumentNames(source){const begin=source.indexOf('('),args=[];let depth=0,start=begin+1;for(let i=start;i<source.length;i++){const ch=source[i];if(ch===')'&&depth===0){if(source.slice(start,i).trim())args.push(source.slice(start,i).trim());break;}if(ch===','&&depth===0){args.push(source.slice(start,i).trim());start=i+1;continue;}if('({['.includes(ch))depth++;else if(')}]'.includes(ch))depth--;}return args;}
+for(const c of contracts){
+ ck(typeof declarations[c.id]==='string'&&declarations[c.id].startsWith('function'),c.id+' compiled calculation');
+ const args=argumentNames(declarations[c.id]),actual=args.map(a=>a.startsWith('{')?'context':a.split('=')[0].trim());
+ eq(actual,c.inputs.map(a=>a.split(':')[0]),c.id+' exact input names/order');
+ if(c.id==='migrationTravelRisk')eq(args[0],'{mountain,lakeExposure,flood,road}','destructured context');
+ for(let i=0;i<args.length;i++)if(args[i].includes('='))ck(c.optionalInputs.includes(actual[i]),c.id+' default recorded');
+ ck(c.dependencyStatus==='directSourceReviewed'&&Array.isArray(c.dependencies),c.id+' direct dependency contract');
+ ck(typeof c.inputDomain==='string'&&c.inputDomain.length>0&&typeof c.outputDomain==='string'&&c.outputDomain.length>0,c.id+' domain contract');
+ for(const d of c.dependencies)ck(declarations[d]!==null,c.id+' dependency resolves '+d);
+}
+eq(contracts.length,84,'CE01 baseline indexed functions');
+const disconnected=m.shortestNetworkPaths(2,[],0);eq(disconnected.d,[0,Infinity],'unreachable distance is intentional Infinity');eq(m.route(disconnected.p,1),[],'unreachable route is empty');
+eq(m.lakeWaterBalance(0,0,0),{evaporation:0,discharge:0,volume:0},'empty lake');
+eq(m.repairEntityCost(1,1,.48),0,'fully repaired cost');
+eq(m.conditionedLaborCoverage([{laborAssigned:3,condition:0}],3),0,'zero condition labor coverage');
+eq(m.conditionedLaborCoverage([{laborAssigned:3,condition:1}],3),1,'full condition labor coverage');
+console.log(JSON.stringify({ce01SourceReviewed:contracts.length,directDependencySymbols:direct.length,scope:'signatures, direct symbol existence and source-declared domains; not full transitive or boundary proof'}));

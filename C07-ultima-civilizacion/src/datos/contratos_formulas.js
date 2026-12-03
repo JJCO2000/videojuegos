@@ -477,4 +477,612 @@ const FORMULA_SIGNATURES=Object.freeze({
     "route:edgeId[]"
   ]
 });
-function formulaContractIndex(){return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:'domainIndexed',testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
+// CE01 source-reviewed direct non-native dependencies and admissible input/output domains.
+// Preconditions document existing callers; do not enforce new game rules or duplicate numeric parameters.
+// Transitive dependency and full runtime boundary coverage remain pending.
+const FORMULA_CONTRACT_DETAILS=Object.freeze({
+  "constructionCost": {
+    "dependencies": [],
+    "inputDomain": "finite baseCost>=0,multiplier>=0,integer units>=1",
+    "outputDomain": "nonnegative integer funds"
+  },
+  "orientedConstructionCost": {
+    "dependencies": [],
+    "inputDomain": "finite baseCost>=0,factor>=0",
+    "outputDomain": "nonnegative integer funds"
+  },
+  "automaticConstructionCost": {
+    "dependencies": [
+      "AUTOMATIC_COST_STEP"
+    ],
+    "inputDomain": "finite baseCost>=0,integer priorCount>=0",
+    "outputDomain": "nonnegative integer funds"
+  },
+  "constructionTerrainMultiplier": {
+    "dependencies": [],
+    "inputDomain": "finite height",
+    "outputDomain": "multiplier>=1"
+  },
+  "constructionDuration": {
+    "dependencies": [],
+    "inputDomain": "integer baseTime>=1,known type,finite multiplier>=0,integer units>=1",
+    "outputDomain": "positive integer cycles"
+  },
+  "roadTerrainCost": {
+    "dependencies": [
+      "round"
+    ],
+    "inputDomain": "finite heights a,b",
+    "outputDomain": "cost>=1,one decimal"
+  },
+  "repairEntityCost": {
+    "dependencies": [
+      "SERVICE_COSTS"
+    ],
+    "inputDomain": "integer units>=1,condition in [0,1],repairGain>0",
+    "outputDomain": "nonnegative integer funds,zero at condition=1"
+  },
+  "constructionWorkRemaining": {
+    "dependencies": [
+      "CONSTRUCTION_WORK_PER_TICK"
+    ],
+    "inputDomain": "integer left>=1 for active work",
+    "outputDomain": "integer remaining>=0"
+  },
+  "allocateLabor": {
+    "dependencies": [
+      "LABOR"
+    ],
+    "inputDomain": "nonnegative integer population,initialPop,counts,soldiers if present",
+    "outputDomain": "assigned<=demand,employed+unemployed=available,coverage in [0,1]"
+  },
+  "assignedStructureLabor": {
+    "dependencies": [],
+    "inputDomain": "integer required>=0,remaining>=0 or nullish",
+    "outputDomain": "assigned in [0,required]"
+  },
+  "conditionedLaborCoverage": {
+    "dependencies": [],
+    "inputDomain": "positive demand,nonnegative laborAssigned,condition in [0,1] or absent,assigned sum<=demand",
+    "outputDomain": "coverage in [0,1]"
+  },
+  "demographicStress": {
+    "dependencies": [
+      "DEMOGRAPHY",
+      "clamp"
+    ],
+    "inputDomain": "finite normalized stress,deficit,poison",
+    "outputDomain": "stress in [0,1]"
+  },
+  "mortalityComponents": {
+    "dependencies": [
+      "DEMOGRAPHY"
+    ],
+    "inputDomain": "finite nonnegative deficit,stress,poison,crowd",
+    "outputDomain": "nonnegative component rates; sum not itself capped"
+  },
+  "demographicHazard": {
+    "dependencies": [
+      "clamp"
+    ],
+    "inputDomain": "finite nonnegative component rates",
+    "outputDomain": "hazard in [0,1]"
+  },
+  "demographicBirthRate": {
+    "dependencies": [
+      "DEMOGRAPHY"
+    ],
+    "inputDomain": "fs,ws,poison,stress in [0,1],nonnegative pop,housing",
+    "outputDomain": "nonnegative rate,zero at housing limit or full stress"
+  },
+  "demographicFlows": {
+    "dependencies": [],
+    "inputDomain": "integer old>=0,hazard in [0,1],finite birthRate>=0,carry fractions from previous valid flow",
+    "outputDomain": "integer dead in [0,old],born>=0,zero births if all die; carry rounding tolerance"
+  },
+  "populationTotal": {
+    "dependencies": [],
+    "inputDomain": "world with nonnegative resident and in-transit integer counts; disjoint groups",
+    "outputDomain": "nonnegative total people"
+  },
+  "need": {
+    "dependencies": [],
+    "inputDomain": "region pop integer>=0",
+    "outputDomain": "nonnegative integer food/water units"
+  },
+  "lakeWaterBalance": {
+    "dependencies": [
+      "WATER_FORMULAS"
+    ],
+    "inputDomain": "finite volume,inflow,capacity>=0",
+    "outputDomain": "nonnegative evaporation,discharge,volume<=capacity; conserved water"
+  },
+  "floodIntensity": {
+    "dependencies": [
+      "clamp",
+      "WATER_FORMULAS"
+    ],
+    "inputDomain": "finite q,flow,threshold>=0",
+    "outputDomain": "intensity in [0,1]"
+  },
+  "waterQualityLoss": {
+    "dependencies": [
+      "clamp"
+    ],
+    "inputDomain": "finite poll,discharge,lakeVolume>=0",
+    "outputDomain": "loss in [0,.95]"
+  },
+  "waterSupply": {
+    "dependencies": [
+      "round",
+      "qualityLoss",
+      "condition",
+      "STRUCTURE_TYPES",
+      "damagedLaborCoverage"
+    ],
+    "inputDomain": "valid region including discharge or flow,water and filter state",
+    "outputDomain": "nonnegative rounded supply under valid region invariants"
+  },
+  "waterBalance": {
+    "dependencies": [],
+    "inputDomain": "finite nonnegative stock and flows; cells with finite lakeVolume>=0",
+    "outputDomain": "finite stock/flow accounting record; no implicit residual"
+  },
+  "pollutionFraction": {
+    "dependencies": [],
+    "inputDomain": "valid region discharge/lakeVolume>=0; lake defaults to c.lake",
+    "outputDomain": "fraction in [0,.5]"
+  },
+  "pollutionBalance": {
+    "dependencies": [],
+    "inputDomain": "regions with nonnegative poll; finite nonnegative emission/removal/decay/export",
+    "outputDomain": "finite stock/flow accounting record"
+  },
+  "productiveEnvironment": {
+    "dependencies": [
+      "PRODUCTION_FACTORS",
+      "condition"
+    ],
+    "inputDomain": "valid region normalized stress,flood,condition; conflict flag; initial>=0 default 1",
+    "outputDomain": "factor in [0,initial] for normalized region"
+  },
+  "legacyProductionWork": {
+    "dependencies": [
+      "productiveEnvironment"
+    ],
+    "inputDomain": "valid region pop,initialPop>=0",
+    "outputDomain": "factor in [0,1]"
+  },
+  "activeIndustryEmission": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "techValue",
+      "orientationFactor",
+      "damagedLaborCoverage",
+      "condition"
+    ],
+    "inputDomain": "valid world,region and nonnegative materialThroughput in material mode",
+    "outputDomain": "nonnegative pollution/cycle; mode-specific"
+  },
+  "filterRemoval": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "damagedLaborCoverage",
+      "condition",
+      "techValue"
+    ],
+    "inputDomain": "valid world,region; raw pollution>=0",
+    "outputDomain": "removal in [0,raw]"
+  },
+  "staffedFoodOutput": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "techValue",
+      "damagedLaborCoverage",
+      "orientationFactor",
+      "eventCropFactor"
+    ],
+    "inputDomain": "valid world/region,subsistence coverage and nonnegative ratio,other",
+    "outputDomain": "nonnegative food/cycle; subsistence independent of farm multiplier"
+  },
+  "materialGoodsOutput": {
+    "dependencies": [
+      "STRUCTURE_TYPES"
+    ],
+    "inputDomain": "valid minerals>=0 and nonnegative throughput",
+    "outputDomain": "nonnegative integer goods/cycle"
+  },
+  "materialIndustryIncome": {
+    "dependencies": [
+      "STRUCTURE_TYPES"
+    ],
+    "inputDomain": "valid region,nonnegative throughput,coverage and factors",
+    "outputDomain": "nonnegative funds/cycle"
+  },
+  "staffedGoodsOutput": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "damagedLaborCoverage"
+    ],
+    "inputDomain": "valid region,nonnegative ratio,other",
+    "outputDomain": "nonnegative integer goods/cycle"
+  },
+  "staffedIndustryIncome": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "damagedLaborCoverage"
+    ],
+    "inputDomain": "valid region,subsistence coverage and nonnegative ratio,other",
+    "outputDomain": "nonnegative funds/cycle"
+  },
+  "legacyFoodOutput": {
+    "dependencies": [
+      "STRUCTURE_TYPES",
+      "techValue",
+      "eventCropFactor"
+    ],
+    "inputDomain": "valid world,region,nonnegative ratio,work",
+    "outputDomain": "nonnegative food/cycle"
+  },
+  "legacyGoodsOutput": {
+    "dependencies": [
+      "STRUCTURE_TYPES"
+    ],
+    "inputDomain": "valid region,nonnegative ratio,work",
+    "outputDomain": "nonnegative integer goods/cycle"
+  },
+  "legacyIndustryIncome": {
+    "dependencies": [
+      "STRUCTURE_TYPES"
+    ],
+    "inputDomain": "valid region,nonnegative ratio,work",
+    "outputDomain": "nonnegative funds/cycle"
+  },
+  "extractionPotential": {
+    "dependencies": [
+      "productiveEnvironment",
+      "MATERIAL_RULES"
+    ],
+    "inputDomain": "valid region oreDeposit,ore,minerals>=0; workers>=0; other>=0 defaults to productiveEnvironment",
+    "outputDomain": "nonnegative ore <= deposit and available stock capacity"
+  },
+  "mineralConsumption": {
+    "dependencies": [
+      "MATERIAL_RULES"
+    ],
+    "inputDomain": "finite desired,stock>=0",
+    "outputDomain": "0<=consumed<=min(required,stock),throughput<=desired"
+  },
+  "mineralBalance": {
+    "dependencies": [],
+    "inputDomain": "prev/cells valid ore,oreDeposit and current materials counters",
+    "outputDomain": "finite stock and flow totals"
+  },
+  "demand": {
+    "dependencies": [
+      "materialDemand",
+      "need"
+    ],
+    "inputDomain": "valid region; recognized resource food/ore/goods",
+    "outputDomain": "nonnegative demand"
+  },
+  "tradeScore": {
+    "dependencies": [
+      "market",
+      "demand"
+    ],
+    "inputDomain": "valid region,finite deficit; distance>=0 or unreachable Infinity; resource defaults food",
+    "outputDomain": "nonnegative score,zero if unreachable or deficit<=0"
+  },
+  "tradeSurplus": {
+    "dependencies": [],
+    "inputDomain": "finite stock,required>=0",
+    "outputDomain": "surplus in [0,stock]"
+  },
+  "tradeTransfer": {
+    "dependencies": [],
+    "inputDomain": "finite nonnegative surplus,deficit and capacity entries",
+    "outputDomain": "transfer>=0 and <=every bound"
+  },
+  "tradeIncome": {
+    "dependencies": [],
+    "inputDomain": "finite amount>=0",
+    "outputDomain": "nonnegative funds"
+  },
+  "foreignTradeQuote": {
+    "dependencies": [
+      "tradeSurplus",
+      "FOREIGN_TRADE",
+      "round"
+    ],
+    "inputDomain": "finite stock,required,received,deficit,capacity,cash>=0",
+    "outputDomain": "nonnegative amount and payment; stock/deficit/capacity/cash bounded within rounding tolerance"
+  },
+  "market": {
+    "dependencies": [
+      "SETTLEMENTS"
+    ],
+    "inputDomain": "valid region pop,value>=0 and optional settlement role",
+    "outputDomain": "nonnegative market index"
+  },
+  "value": {
+    "dependencies": [
+      "round",
+      "clamp"
+    ],
+    "inputDomain": "valid region and world edges",
+    "outputDomain": "index in [0,100]"
+  },
+  "probability": {
+    "dependencies": [
+      "catalog",
+      "EVENT_RULES",
+      "probClamp",
+      "war20",
+      "relation20",
+      "toCycle",
+      "probabilityByPressure",
+      "eventPressure"
+    ],
+    "inputDomain": "known event; valid context default {}; recognized diplomatic relation for war",
+    "outputDomain": "probability in [0,1]; zero if ineligible or cooldown"
+  },
+  "expansionProbability": {
+    "dependencies": [
+      "probability",
+      "expansionSaturation"
+    ],
+    "inputDomain": "known event,eligible context,demand and viability in [0,1],missingCount>=0,known policy,priorCount>=0 default 0",
+    "outputDomain": "probability in [0,1]; zero if missing or off"
+  },
+  "expansionSaturation": {
+    "dependencies": [
+      "EXPANSION_SATURATION_STEP"
+    ],
+    "inputDomain": "integer priorCount>=0",
+    "outputDomain": "factor in (0,1]"
+  },
+  "probabilityByPressure": {
+    "dependencies": [
+      "DYNAMIC_PROBABILITY_RULES"
+    ],
+    "inputDomain": "finite p in [0,1]; nonfinite pressure treated as neutral",
+    "outputDomain": "probability in [0,1]; invalid p throws"
+  },
+  "eventPressure": {
+    "dependencies": [
+      "EVENT_PRESSURE_FORMULAS"
+    ],
+    "inputDomain": "event id and valid observed context; missing observations handled by per-event formula",
+    "outputDomain": "finite pressure for valid context; not necessarily bounded before probability clamp"
+  },
+  "centeredEventExposure": {
+    "dependencies": [
+      "DYNAMIC_PROBABILITY_RULES"
+    ],
+    "inputDomain": "finite exposure value",
+    "outputDomain": "signed exposure; not a probability"
+  },
+  "scienceOfferWeight": {
+    "dependencies": [
+      "SCIENCE_OFFER_RULES",
+      "clamp"
+    ],
+    "inputDomain": "finite rarityWeight>0 and finite pressure",
+    "outputDomain": "positive weight; not a normalized probability"
+  },
+  "migrationTravelRisk": {
+    "dependencies": [
+      "MIGRATION_RULES",
+      "clamp"
+    ],
+    "inputDomain": "object with mountain,road flags and finite lakeExposure,flood",
+    "outputDomain": "nonnegative factors and risk capped by maxRisk"
+  },
+  "journeyFatalities": {
+    "dependencies": [],
+    "inputDomain": "integer people>=0,risk in [0,1],draw in [0,1)",
+    "outputDomain": "integer deaths in [0,people]"
+  },
+  "droughtCalendar": {
+    "dependencies": [
+      "RULES"
+    ],
+    "inputDomain": "nonnegative integer seed and cycle; valid cadence/duration parameters",
+    "outputDomain": "phase -1 or valid cycle index; nonnegative wait and factor"
+  },
+  "floodCalendar": {
+    "dependencies": [
+      "RULES"
+    ],
+    "inputDomain": "nonnegative integer next cycle; integer seed; positive cadence",
+    "outputDomain": "phase in [0,floodEvery)"
+  },
+  "infrastructureDamage": {
+    "dependencies": [
+      "RULES"
+    ],
+    "inputDomain": "finite turn>=0,scarcity/flood normalized or absent,conflict flag,techFactor>=0",
+    "outputDomain": "nonnegative damage before final condition clamp"
+  },
+  "socialUnrest": {
+    "dependencies": [
+      "RULES",
+      "clamp"
+    ],
+    "inputDomain": "integer pop>=0 and finite normalized unrest,scarcity,loss,contagion,crowd",
+    "outputDomain": "unrest in [0,1],zero without population"
+  },
+  "researchProgress": {
+    "dependencies": [
+      "RULES"
+    ],
+    "inputDomain": "finite healthy>=0",
+    "outputDomain": "positive rate (baseline minimum)"
+  },
+  "scienceOpportunityContext": {
+    "dependencies": [
+      "ownedCells",
+      "clamp",
+      "qualityLoss",
+      "neighbors"
+    ],
+    "inputDomain": "valid world,region diagnostics if present,neighbor graph",
+    "outputDomain": "six pressures in [0,1] under valid world invariants"
+  },
+  "terrainHill": {
+    "dependencies": [],
+    "inputDomain": "finite grid coordinates",
+    "outputDomain": "height in (0,180] except numerical underflow to 0"
+  },
+  "terrainHeight": {
+    "dependencies": [
+      "N"
+    ],
+    "inputDomain": "valid grid row integer,finite hill,draw in [0,1)",
+    "outputDomain": "integer height; not universally nonnegative"
+  },
+  "terrainRain": {
+    "dependencies": [],
+    "inputDomain": "draw in [0,1)",
+    "outputDomain": "integer rain in [2,4]"
+  },
+  "expansionDemand": {
+    "dependencies": [
+      "clamp",
+      "needForExpansion"
+    ],
+    "inputDomain": "valid region,known expansion type,housing>=0,valid rules with housingThreshold<1 and stockHorizon>0",
+    "outputDomain": "demand in [0,1]"
+  },
+  "expansionEligibility": {
+    "dependencies": [
+      "EXPANSION_TYPES",
+      "EXPANSION_POLICIES",
+      "EXPANSION_RULES",
+      "STRUCTURE_SCALE",
+      "allocateLabor",
+      "LABOR",
+      "need",
+      "STRUCTURE_TYPES",
+      "expansionDemand",
+      "MATERIAL_RULES",
+      "extractionPotential",
+      "catalog"
+    ],
+    "inputDomain": "valid expansion world/account/region,known type,validated quote or absent,space and validation result",
+    "outputDomain": "context, demand in [0,1],missing reasons; read-only"
+  },
+  "regionalSameTypeCount": {
+    "dependencies": [],
+    "inputDomain": "region or nullish; structure list if present,known type",
+    "outputDomain": "nonnegative integer count"
+  },
+  "difficultyWear": {
+    "dependencies": [],
+    "inputDomain": "finite base>=0,valid profile with nonnegative wear",
+    "outputDomain": "nonnegative wear"
+  },
+  "difficultyExtraHazard": {
+    "dependencies": [],
+    "inputDomain": "finite nonnegative mortality components,canonical profile scarcity>=1",
+    "outputDomain": "nonnegative extra hazard; not total probability"
+  },
+  "recruitable": {
+    "dependencies": [
+      "LABOR"
+    ],
+    "inputDomain": "integer pop>=0 and soldiers>=0 or absent",
+    "outputDomain": "integer eligible workers>=0"
+  },
+  "campaignFood": {
+    "dependencies": [
+      "MILITARY_RULES"
+    ],
+    "inputDomain": "integer soldiers>=0",
+    "outputDomain": "nonnegative food/cycle"
+  },
+  "militaryStrength": {
+    "dependencies": [
+      "clamp",
+      "condition",
+      "need"
+    ],
+    "inputDomain": "valid region and finite supply,nonnegative soldiers and water,normalized stress,flood,condition",
+    "outputDomain": "nonnegative strength <=soldiers under valid region invariants"
+  },
+  "battleLosses": {
+    "dependencies": [
+      "MILITARY_RULES"
+    ],
+    "inputDomain": "integer n>=0,finite nonnegative own,other strength",
+    "outputDomain": "integer losses in [0,n]"
+  },
+  "orientationFactor": {
+    "dependencies": [
+      "orientationBranch",
+      "civilizationAccount"
+    ],
+    "inputDomain": "valid world,known effect id,valid owner or default actor",
+    "outputDomain": "neutral 1 or canonical branch factor"
+  },
+  "secessionFunds": {
+    "dependencies": [
+      "round"
+    ],
+    "inputDomain": "finite funds>=0 at accounting precision,integer 0<=residents<=totalResidents,totalResidents>0",
+    "outputDomain": "rounded transfer in [0,funds] at accounting precision"
+  },
+  "warInitiativeChance": {
+    "dependencies": [
+      "MILITARY_AI_RULES",
+      "clamp"
+    ],
+    "inputDomain": "finite readiness,scarcity,pressure",
+    "outputDomain": "probability in [0,maxInitiative]"
+  },
+  "battleChance": {
+    "dependencies": [
+      "militaryStrength",
+      "MILITARY_RULES"
+    ],
+    "inputDomain": "valid attacker/defender regions and finite supplies",
+    "outputDomain": "nonnegative strengths,p in [0,1],zero if attack or supply insufficient"
+  },
+  "successionPressure": {
+    "dependencies": [
+      "clamp"
+    ],
+    "inputDomain": "valid region with finite unrest,scarcity,condition",
+    "outputDomain": "pressure in [0,1]"
+  },
+  "secessionChance": {
+    "dependencies": [
+      "SUCCESSION_RULES",
+      "successionPressure"
+    ],
+    "inputDomain": "valid region with finite unrest,scarcity,condition",
+    "outputDomain": "probability in [0,maxSplitProbability]"
+  },
+  "mutationChance": {
+    "dependencies": [
+      "MUTATION_RULES"
+    ],
+    "inputDomain": "boolean unlocked,integer knowledge>=0",
+    "outputDomain": "zero if unlocked or no knowledge,otherwise canonical rate"
+  },
+  "shortestNetworkPaths": {
+    "dependencies": [
+      "TinyQueue"
+    ],
+    "inputDomain": "positive integer size,valid endpoints and from index,finite nonnegative edge costs",
+    "outputDomain": "distances>=0 or intentional Infinity for unreachable; predecessor nullable"
+  },
+  "route": {
+    "dependencies": [],
+    "inputDomain": "acyclic valid predecessor array and valid destination",
+    "outputDomain": "ordered edge IDs; empty route for origin or unreachable"
+  }
+});
+const FORMULA_OPTIONAL_INPUTS=Object.freeze({"assignedStructureLabor":["remaining"],"pollutionFraction":["lake"],"productiveEnvironment":["initial"],"extractionPotential":["other"],"tradeScore":["res"],"probability":["s"],"expansionProbability":["priorCount"],"orientationFactor":["ownerId"]});
+function formulaContractIndex(){return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id],detail=FORMULA_CONTRACT_DETAILS[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:detail?'directSourceReviewed':'domainIndexed',...(detail?{...detail,optionalInputs:FORMULA_OPTIONAL_INPUTS[id]??[],limitsStatus:'sourceReviewedRuntimeCoveragePending'}:{}),testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
