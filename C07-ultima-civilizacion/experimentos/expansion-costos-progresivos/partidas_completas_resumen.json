@@ -1,0 +1,283 @@
+{
+  "candidate": "05288ffc7c7f6578c691cbd55df6066d8010a299",
+  "matrix": {
+    "games": 176,
+    "unique": 176,
+    "won": 176,
+    "cycles": 1504,
+    "checks": 17082,
+    "byBranch": {
+      "industrial.manufacturing": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "industrial.clean": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "commercial.network": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "commercial.logistics": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "agricultural.intensive": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 3
+      },
+      "agricultural.water": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "war.recruitment": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "war.supply": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "nomadic.settlement": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "nomadic.expedition": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "mutation.adaptation": {
+        "games": 16,
+        "won": 16,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      }
+    },
+    "byLevel": {
+      "hard": {
+        "games": 44,
+        "won": 44,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 1
+      },
+      "normal": {
+        "games": 44,
+        "won": 44,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 1
+      },
+      "extreme": {
+        "games": 44,
+        "won": 44,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 1
+      },
+      "hell": {
+        "games": 44,
+        "won": 44,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      }
+    },
+    "byMode": {
+      "off": {
+        "games": 88,
+        "won": 88,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 0
+      },
+      "on": {
+        "games": 88,
+        "won": 88,
+        "lost": 0,
+        "timeout": 0,
+        "error": 0,
+        "auto": 3
+      }
+    },
+    "autoGames": 3,
+    "autoOrders": 3,
+    "mutationFixtureGames": 16,
+    "minTurn": 2,
+    "maxTurn": 30,
+    "conquests": 32,
+    "otherRuns": [
+      {
+        "file": "partidas_completas_correccion_resultados.json",
+        "games": 12,
+        "cycles": 132,
+        "checks": 1510,
+        "outcomes": {
+          "won": {
+            "games": 12,
+            "won": 12,
+            "lost": 0,
+            "timeout": 0,
+            "error": 0,
+            "auto": 0
+          }
+        }
+      },
+      {
+        "file": "partidas_completas_replay_43002.json",
+        "games": 2,
+        "cycles": 2000,
+        "checks": 30428,
+        "outcomes": {
+          "timeout": {
+            "games": 2,
+            "won": 0,
+            "lost": 0,
+            "timeout": 2,
+            "error": 0,
+            "auto": 4
+          }
+        }
+      },
+      {
+        "file": "partidas_completas_normal_43001.json",
+        "games": 22,
+        "cycles": 832,
+        "checks": 9992,
+        "outcomes": {
+          "won": {
+            "games": 16,
+            "won": 16,
+            "lost": 0,
+            "timeout": 0,
+            "error": 0,
+            "auto": 1
+          },
+          "lost": {
+            "games": 6,
+            "won": 0,
+            "lost": 6,
+            "timeout": 0,
+            "error": 0,
+            "auto": 0
+          }
+        }
+      },
+      {
+        "file": "partidas_completas_agente2_resultados.json",
+        "games": 12,
+        "cycles": 6314,
+        "checks": 85301,
+        "outcomes": {
+          "won": {
+            "games": 4,
+            "won": 4,
+            "lost": 0,
+            "timeout": 0,
+            "error": 0,
+            "auto": 0
+          },
+          "timeout": {
+            "games": 6,
+            "won": 0,
+            "lost": 0,
+            "timeout": 6,
+            "error": 0,
+            "auto": 12
+          },
+          "error": {
+            "games": 2,
+            "won": 0,
+            "lost": 0,
+            "timeout": 0,
+            "error": 2,
+            "auto": 2
+          }
+        }
+      }
+    ]
+  },
+  "rawFiles": [
+    {
+      "file": "partidas_completas_hard_43001.json",
+      "blob": "1963bc272440ad8b30f21a39d569dfe94fa60d3b"
+    },
+    {
+      "file": "partidas_completas_n_e_h_43001.json",
+      "blob": "db546d15ddec887f48c7e713b1c404651da659ff"
+    },
+    {
+      "file": "partidas_completas_n_h_43002.json",
+      "blob": "9416430e950c0262acae9f970275d334f1b154d0"
+    },
+    {
+      "file": "partidas_completas_e_h_43002.json",
+      "blob": "f3e775eafb6e901e3c921343d55df834e3115914"
+    },
+    {
+      "file": "partidas_completas_correccion_resultados.json",
+      "blob": "76111e8c4bcde45dd86a015e84d32aeb3f7921d6"
+    },
+    {
+      "file": "partidas_completas_replay_43002.json",
+      "blob": "67a49b74060ae1a185a0968afebcaefb08dc0027"
+    },
+    {
+      "file": "partidas_completas_normal_43001.json",
+      "blob": "9ca8af2ee355118a857b0c980ea395ed3aae7b2b"
+    },
+    {
+      "file": "partidas_completas_agente2_resultados.json",
+      "blob": "c283e8998d9c282fe4f7cd21560aa9b1008d1a37"
+    }
+  ],
+  "limitations": "Two seeds, provisional victory conditions and simple agents; 16 Mutation runs use availability fixture. Auto on authorizes 80, only a few automatic orders actually occurred. Not balanced, no human or browser end-to-end validation, no art. Preserve negative runs and original imperial target separately."
+}
