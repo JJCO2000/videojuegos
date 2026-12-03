@@ -7,6 +7,7 @@ function baseTick(s){if(s.turn>=MAX||populationTotal(s)===0)throw Error('Partida
  const income=stepTrade(s,cap,tr,production.income,production.incomeByOwner);
  if(s.materialMode)finishMaterials(s,prev,tr);
  if(s.military)militarySupply(s,cap);
+ if(s.legacies)s.legacyEconomic=legacyEconomicObservation(s,tr,true);
  stepDemography(s,prev,ev,tr);
  return finishTick(s,prev,ev,tr,income,oldFunds,transport,production);
 }

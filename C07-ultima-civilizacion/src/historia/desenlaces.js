@@ -24,9 +24,9 @@ function endingStatus(s){
 // LXVII: historical evidence, not yet validated victory conditions. Keep the old trial IDs.
 const LEGACY_RULES=Object.freeze({tradeShare:.1,deterioration:.35,trialDuration:5});
 const LEGACY_TRIALS=Object.freeze({agrarianTrial:{id:'agrarianTrial',domain:'agriculture',status:'experimental',duration:LEGACY_RULES.trialDuration},tradeTrial:{id:'tradeTrial',domain:'internalTrade',status:'experimental',duration:LEGACY_RULES.trialDuration},imperialTrial:{id:'imperialTrial',domain:'territory',status:'experimental',duration:1}});
-function legacyEconomicObservation(s){
+function legacyEconomicObservation(s,trades=s.trades,preDemography=false){
  const out={};for(const id of Object.keys(s.civilizations)){
- const own=s.cells.filter(c=>c.ownerId===id),need=own.reduce((n,c)=>n+(c.diagnostic?.foodNeed??0),0),output=own.reduce((n,c)=>n+(c.production??0),0),imports=s.trades.filter(t=>t.resource==='food'&&s.cells[t.to].ownerId===id&&s.cells[t.from].ownerId===id).reduce((n,t)=>n+t.amount,0),built=own.some(c=>c.pop>0&&c.structures?.some(x=>x.typeId==='farm'&&x.status==='operational')&&c.farm>0&&c.production>0);
+ const own=s.cells.filter(c=>c.ownerId===id),need=own.reduce((n,c)=>n+(preDemography?demand(c,'food'):(c.diagnostic?.foodNeed??0)),0),output=own.reduce((n,c)=>n+(c.production??0),0),imports=trades.filter(t=>t.resource==='food'&&s.cells[t.to].ownerId===id&&s.cells[t.from].ownerId===id).reduce((n,t)=>n+t.amount,0),built=own.some(c=>c.pop>0&&c.structures?.some(x=>x.typeId==='farm'&&x.status==='operational'&&x.laborCycle===s.turn&&x.laborAssigned>0&&x.condition>0)&&c.farm>0&&c.production>0&&c.water>0&&c.condition>0&&damagedLaborCoverage(c,'farm')>0);
  out[id]={turn:s.turn,foodRatio:need>0?output/need:null,tradeRatio:need>0?imports/need:null,foodNeed:need,foodOutput:output,foodTransferred:imports,built,agrarianTrial:need>0&&output>=need&&built,tradeTrial:need>0&&imports>=need*LEGACY_RULES.tradeShare};
  }return out;
 }
@@ -42,7 +42,7 @@ function recordLegacies(s,economic){
  for(const [id,r] of Object.entries(s.legacies)){
  const o=legacyObservation(s,id,economic?.[id]??null);
  if(r.lastTurn!==s.turn){
- for(const [key,yes] of Object.entries(o.goals)){r.streaks[key]=yes?(r.streaks[key]??0)+1:0;if(yes&&r.streaks[key]>=LEGACY_TRIALS[key].duration&&!Object.hasOwn(r.achieved,key))r.achieved[key]={turn:s.turn,evidence:clone(o)};}
+ for(const [key,yes] of Object.entries(o.goals)){r.streaks[key]=yes?(r.lastTurn===s.turn-1?(r.streaks[key]??0):0)+1:0;if(yes&&r.streaks[key]>=LEGACY_TRIALS[key].duration&&!Object.hasOwn(r.achieved,key))r.achieved[key]={turn:s.turn,evidence:clone(o)};}
  r.lastTurn=s.turn;
  }
  for(const [key,val] of Object.entries(o.metrics))if(Number.isFinite(val))r.peaks[key]=Math.max(r.peaks[key]??val,val);
