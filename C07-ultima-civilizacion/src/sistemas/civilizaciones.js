@@ -17,7 +17,7 @@ function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations
 }
 function civilizationIncome(s,byOwner,owner,amount){if(s.civilizations)byOwner[owner]=(byOwner[owner]??0)+amount;return amount;}
 function civilizationProjection(s){return Object.values(s.civilizations).map(a=>({id:a.id,human:a.human,capital:a.capital,funds:a.funds,income:a.income,tech:clone(a.tech),science:a.science,research:a.research,offers:[...a.offers],expansion:clone(a.expansion),regions:s.cells.filter(c=>c.ownerId===a.id).map(c=>c.id),residents:s.cells.filter(c=>c.ownerId===a.id).reduce((n,c)=>n+c.pop,0)}));}
-function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
+function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy','recruit','demobilize','declareWar','campaign'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
 function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).some(c=>c.pop)||s.turn%12!==0)return;
  if(a.expansion.policy!=='off'&&a.expansion.budget===0&&a.funds>=EXPANSION_RULES.reserveFunds+20){action(s,'expansionBudget',20,'small',id);return;}
  if(!a.research&&a.offers.length&&a.funds>=RULES.scienceCost)action(s,'research',a.offers[0],'small',id);
@@ -47,18 +47,18 @@ function transferTerritory(s,regionId,to,reason){
  const seats={};for(const a of [source,target]){
   const owned=s.cells.filter(x=>owner(x.id)===a.id);seats[a.id]=owned.some(x=>x.id===a.capital)?a.capital:([...owned].sort((x,y)=>y.pop-x.pop||x.id-y.id)[0]?.id??null);
  }
- c.ownerId=to;s.queue=retained;source.capital=seats[from];target.capital=seats[to];
- const record={kind:'territory',eventId:'territoryTransfer',consequenceId:'ownershipChanged',id:regionId,from,to,reason,turn:s.turn,transferred,cancelled,capitalAfter:seats,financialDelta:0,populationDelta:0};
+ const demobilized=c.soldiers??0;if(s.military)c.soldiers=0;c.ownerId=to;s.queue=retained;source.capital=seats[from];target.capital=seats[to];
+ const record={kind:'territory',eventId:'territoryTransfer',consequenceId:'ownershipChanged',id:regionId,from,to,reason,turn:s.turn,transferred,cancelled,capitalAfter:seats,...(s.military?{demobilized}:{}),financialDelta:0,populationDelta:0};
  (s.territoryLog??=[]).push(record);s.events.unshift({...record,text:label(c)+': cambio de propietario.'});return record;
 }
 // Reuse the economic graph. Forecast of surplus food deliverable to a region, after existing
 // civilian demand and residual road capacity. No invented stores or military consumption yet.
-function supplyPotential(s,regionId){
+function supplyPotential(s,regionId,residual=null,limit=Infinity){
  const c=s.cells[regionId];if(!s.civilizations||!c)throw Error('Región no disponible');
- const cap=Object.fromEntries(s.edges.map(e=>[e.id,e.active&&s.cells[e.a].ownerId===c.ownerId&&s.cells[e.b].ownerId===c.ownerId?techValue(s,'logistics',8,c.ownerId)*eventRouteFactor(s,e):0]));
- for(const t of s.trades)for(const id of t.path??[])if(Object.hasOwn(cap,id))cap[id]=Math.max(0,cap[id]-t.amount);
+ const cap=residual?{...residual}:Object.fromEntries(s.edges.map(e=>[e.id,e.active&&s.cells[e.a].ownerId===c.ownerId&&s.cells[e.b].ownerId===c.ownerId?techValue(s,'logistics',8,c.ownerId)*eventRouteFactor(s,e):0]));
+ if(!residual)for(const t of s.trades)for(const id of t.path??[])if(Object.hasOwn(cap,id))cap[id]=Math.max(0,cap[id]-t.amount);
  const {d,p}=paths(s,regionId,cap);
  const sources=s.cells.filter(x=>x.ownerId===c.ownerId&&Number.isFinite(d[x.id])).map(x=>({id:x.id,distance:d[x.id],path:route(p,x.id),surplus:tradeSurplus(x.food,demand(x,'food'))})).filter(x=>x.surplus>0).sort((a,b)=>a.distance-b.distance||a.id-b.id);
- let available=0;const allocations=[];for(const x of sources){const amount=tradeTransfer(x.surplus,x.surplus,x.path.map(id=>cap[id]));if(amount<=0)continue;for(const id of x.path)cap[id]-=amount;available+=amount;allocations.push({...x,amount});}
+ let available=0;const allocations=[];for(const x of sources){const amount=tradeTransfer(x.surplus,Math.max(0,limit-available),x.path.map(id=>cap[id]));if(amount<=0)continue;for(const id of x.path)cap[id]-=amount;available+=amount;allocations.push({...x,amount});}
  return {regionId,ownerId:c.ownerId,available,allocations,unit:'food',kind:'potentialNotReserved'};
 }
