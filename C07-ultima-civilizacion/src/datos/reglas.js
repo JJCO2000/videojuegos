@@ -3,4 +3,4 @@ const RULES=Object.freeze({version:'0.13',wear:INFRASTRUCTURE_RULES.wear,conflic
 
 // Technology modifiers, single source (historical UI definition schema retained).
 const TECH_EFFECTS=Object.freeze({"irrigation":{"parameter":"farmOutputFactor","value":1.45},"purification":{"parameter":"removalFactor","value":1.5},"logistics":{"parameter":"routeCapacity","value":12},"circular":{"parameter":"emissionFactor","value":0.6},"storage":{"parameter":"foodLimit","value":120},"resilience":{"parameter":"wearFactor","value":0.65}});
-function techValue(s,id,fallback){return s.tech?.[id]?TECH_EFFECTS[id].value:fallback;}
+function techValue(s,id,fallback,ownerId){return civilizationAccount(s,ownerId).tech?.[id]?TECH_EFFECTS[id].value:fallback;}
