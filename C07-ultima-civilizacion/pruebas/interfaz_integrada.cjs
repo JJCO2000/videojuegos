@@ -17,12 +17,13 @@ function smoke(ui,workerSource,html,makeContext){
  const chooseRegion=id=>nodes.map.onkeydown({key:'Enter',target:{dataset:{i:String(id)}},preventDefault(){}});
  let z=flush();ck(z.type==='state'&&!z.view.completeMode,'historical startup');ck(nodes.integratedPanel.hidden,'hidden in old mode');
  nodes.completeMode.checked=true;nodes.balanceDifficulty.value='normal';nodes.expansionPolicy.value='off';z=click('reset');ck(z.type==='state'&&z.view.completeMode,'integrated startup');ck(!nodes.integratedPanel.hidden);ck(nodes.governmentList.textContent.includes('civilization.0'));ck(nodes.identitySelect.options.length>100);ck(nodes.identityCard.textContent.length>0);
+ ck(nodes.finishGame.disabled,'no premature finish');z=click('finishGame');ck(z.type==='error','validator rejects premature finish');ck(nodes.notice.textContent.includes('legado'));z=responses.filter(x=>x.type==='state').at(-1);
  const own=z.view.controlledOwnerId,c=z.view.cells.find(c=>c.ownerId===own&&c.pop>0&&z.view.cells.some(d=>d.ownerId!==own&&Math.abs(c.x-d.x)+Math.abs(c.y-d.y)===1));ck(!!c);chooseRegion(c.id);ck(!nodes.recruit.disabled);
  z=click('recruit');ck(z.type==='state'&&z.view.cells[c.id].soldiers===2,'paid recruit');z=click('demobilize');ck(z.type==='state'&&z.view.cells[c.id].soldiers===0);z=click('recruit');ck(z.type==='state');
  z=click('declareWar');ck(z.type==='state'&&z.view.military.wars.length>0);z=click('campaign');ck(z.type==='state'&&z.view.military.pending.length===1);
  z=click('step');ck(z.type==='state'&&z.view.turn===1&&z.view.military.log.some(x=>x.eventId==='battle'));z=click('offerPeace');ck(z.type==='state'&&z.view.military.peaceOffers.length>0);
  z=click('setBorder');ck(z.type==='state'&&z.view.closedBorders.includes(own));ck(nodes.setBorder.textContent==='Abrir frontera');z=click('setBorder');ck(z.type==='state'&&!z.view.closedBorders.includes(own));
- ck(nodes.finishGame.disabled,'no premature finish');z=click('finishGame');ck(z.type==='error','validator rejects premature finish');ck(nodes.notice.textContent.includes('legado'));
+ ck(z.view.endings.find(e=>e.id===own).achieved.conquestTrial,'conquest recorded');ck(!nodes.finishGame.disabled,'finish enabled after conquest');z=click('finishGame');ck(z.type==='state'&&z.view.worldEnding.outcome==='won','victory via UI');
  z=click('export');ck(z.type==='export'&&z.data.completeMode);ck(downloads.length===1);
  nodes.completeMode.checked=false;nodes.balanceDifficulty.value='';nodes.settlementMode.checked=false;z=click('reset');ck(z.type==='state'&&!z.view.completeMode);ck(nodes.integratedPanel.hidden);
  return {uiChecks:checks,requests:requests.length,responses:responses.length,scope:'real Worker/UI code with mock DOM, not browser'};
