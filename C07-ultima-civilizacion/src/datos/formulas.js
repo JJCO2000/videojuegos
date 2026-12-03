@@ -10,7 +10,9 @@ const FORMULA_DOMAINS=Object.freeze({
       "constructionDuration",
       "SERVICE_COSTS",
       "roadTerrainCost",
-      "repairEntityCost"
+      "repairEntityCost",
+      "CONSTRUCTION_WORK_PER_TICK",
+      "constructionWorkRemaining"
     ]
   },
   "labor": {
@@ -32,7 +34,9 @@ const FORMULA_DOMAINS=Object.freeze({
       "mortalityComponents",
       "demographicHazard",
       "demographicBirthRate",
-      "demographicFlows"
+      "demographicFlows",
+      "populationTotal",
+      "need"
     ]
   },
   "environment": {
@@ -43,7 +47,8 @@ const FORMULA_DOMAINS=Object.freeze({
       "lakeWaterBalance",
       "floodIntensity",
       "waterQualityLoss",
-      "waterSupply"
+      "waterSupply",
+      "waterBalance"
     ]
   },
   "pollution": {
@@ -51,7 +56,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/contaminacion.js",
     "symbols": [
       "pollutionFraction",
-      "POLLUTION_RULES"
+      "POLLUTION_RULES",
+      "pollutionBalance"
     ]
   },
   "production": {
@@ -79,7 +85,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "MATERIAL_RULES",
       "extractionPotential",
-      "mineralConsumption"
+      "mineralConsumption",
+      "mineralBalance"
     ]
   },
   "trade": {
@@ -90,7 +97,9 @@ const FORMULA_DOMAINS=Object.freeze({
       "tradeScore",
       "tradeSurplus",
       "tradeTransfer",
-      "tradeIncome"
+      "tradeIncome",
+      "market",
+      "value"
     ]
   },
   "eventProbability": {
@@ -108,7 +117,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "MIGRATION_RULES",
       "MORTALITY_PROFILES",
-      "migrationTravelRisk"
+      "migrationTravelRisk",
+      "journeyFatalities"
     ]
   },
   "climate": {
@@ -157,7 +167,16 @@ const FORMULA_DOMAINS=Object.freeze({
     "systemId": "expansion",
     "source": "formulas/expansion.js",
     "symbols": [
-      "expansionDemand"
+      "expansionDemand",
+      "expansionEligibility"
+    ]
+  },
+  "network": {
+    "systemId": "economy",
+    "source": "formulas/redes.js",
+    "symbols": [
+      "shortestNetworkPaths",
+      "route"
     ]
   }
 });

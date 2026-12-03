@@ -7,3 +7,7 @@ function constructionDuration(baseTime,type,multiplier,units){return baseTime+(t
 const SERVICE_COSTS=Object.freeze({repairCost:10,reliefCost:12,scienceCost:2});
 function roadTerrainCost(a,b){return round(1+Math.abs(a-b)/180);}
 function repairEntityCost(units,condition,repairGain){return Math.ceil(SERVICE_COSTS.repairCost*units*Math.min(1,(1-condition)/repairGain));}
+
+// Existing work rate: one cycle per tick, no material or workforce gating in active rules.
+const CONSTRUCTION_WORK_PER_TICK=1;
+function constructionWorkRemaining(left){return left-CONSTRUCTION_WORK_PER_TICK;}

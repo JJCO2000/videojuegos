@@ -3,17 +3,9 @@ function initializeExpansion(s,policy='balanced'){s.expansion={policy:'balanced'
 function setExpansionPolicy(s,policy,record=true){if(!s.expansion||!Object.hasOwn(EXPANSION_POLICIES,policy))throw Error('Política de expansión no disponible');s.expansion.policy=policy;if(record)s.orders.push({turn:s.turn+1,type:'expansionPolicy',id:policy,cost:0});}
 function setExpansionBudget(s,amount){if(!s.expansion||!EXPANSION_RULES.budgetOptions.includes(amount))throw Error('Presupuesto no disponible');s.expansion.budget=amount;s.expansion.settings.push({turn:s.turn,budget:amount});s.orders.push({turn:s.turn+1,type:'expansionBudget',id:amount,cost:0});}
 function expansionCandidate(s,c,type){
- const d=EXPANSION_TYPES[type],eventId=d.eventId,policy=EXPANSION_POLICIES[s.expansion.policy],R=EXPANSION_RULES;
+ const d=EXPANSION_TYPES[type],eventId=d.eventId;
  let validation=null,space=true;const quote=project(s,type,c.id);try{checkStructure(s,type,c.id,"small");}catch(e){space=false;}try{validateOrder(s,type,c.id);}catch(e){validation=e.message;}
- const projected={...c};for(const q of c.structures??[])if(q.status==='building')projected[q.typeId]+=STRUCTURE_SCALE[q.sizeTier].units;
- projected[type]+=1;const labor=allocateLabor(projected),workOK=LABOR.priority.every(k=>labor.assigned[k]===labor.demands[k]);
- const waterEnough=c.water>=need(c),needsMet=c.support>=R.essentialSupport&&waterEnough&&c.food>=need(c)*R.stockHorizon;
- const housing=c.reserveHousing+c.housing*STRUCTURE_TYPES.housing.capacity.residents;
- const demand=expansionDemand(c,type,housing,R);
- const oreNeed=projected.industry*MATERIAL_RULES.orePerCapacity;
- const potentialExtraction=extractionPotential(c,labor.unemployed);
- const ctx={farmDemand:demand>0,goodsDemand:demand>0,housingDemand:demand>0,space,funds:!!quote&&s.funds-quote.cost>=R.reserveFunds&&s.expansion.budget>=quote.cost,labor:workOK&&c.pop>0,waterEnough,farmTech:!d.requiredTech||!!s.tech[d.requiredTech],industryTech:!d.requiredTech||!!s.tech[d.requiredTech],industryInputs:waterEnough&&c.ore+potentialExtraction+1e-9>=oreNeed,needsMet,hunger:!needsMet,doctrine:policy.focus,cooldownActive:(s.expansion.cooldowns[eventId+':'+c.id]??0)>s.turn};
- const missing=catalog[eventId].requires.filter(k=>ctx[k]!==true);if(validation)missing.push('constructionValidator');if(c.condition<R.minCondition||c.conflict)missing.push('stableInfrastructure');if(type!=='farm'&&!needsMet)missing.push('essentialNeeds');if(ctx.cooldownActive)missing.push('cooldown');
+ const {ctx,demand,missing}=expansionEligibility(s,c,type,quote,space,validation);
  const viability=clamp(c.condition,0,1),p=expansionProbability(eventId,ctx,demand,viability,missing.length,s.expansion.policy);
  return {type,eventId,regionId:c.id,quote,demand,viability,p,missing,validation,policy:s.expansion.policy,conditions:Object.fromEntries(catalog[eventId].requires.map(k=>[k,ctx[k]]))};
 }

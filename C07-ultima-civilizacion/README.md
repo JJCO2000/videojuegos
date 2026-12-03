@@ -42,3 +42,5 @@ Los valores de XXXVII se conservan en `src/probabilidades/migracion.js`. El regi
 
 ### XLII — Separación de cálculo y aplicación
 Producción por sector, emisión y tratamiento, flujos demográficos enteros, trabajo por entidad, geografía, demanda/probabilidad de expansión, intercambio y consumo mineral tienen fórmulas localizadas. Ver `src/formulas/README.md` y `src/datos/formulas.js`. El motor aplica los resultados sin cambiar coeficientes. La guía documental de cada carpeta de Drive define propósito y límites. Copias versionadas no son otra fuente editable.
+
+XLIII: red de transporte, elegibilidad de expansión, balances por dominio, avance de obra y mortalidad de viaje localizados en fórmulas/probabilidades; misma física, validadores, RNG y cache. La guía maestra de Drive es el punto de entrada y el índice vigente contiene el estado.

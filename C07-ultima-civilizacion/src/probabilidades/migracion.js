@@ -7,3 +7,5 @@ function migrationParameterIndex(){return Object.fromEntries(Object.entries(MIGR
 
 // Fraction of a group expected to die on arrival; rounding is seeded by the caller.
 function migrationTravelRisk({mountain,lakeExposure,flood,road}){const R=MIGRATION_RULES;const factors={mountain:mountain?R.mountainRisk:0,lake:R.lakeRisk*clamp(lakeExposure,0,1),flood:R.floodRisk*clamp(flood,0,1)};return {factors,risk:clamp(Object.values(factors).reduce((n,x)=>n+x,0)*(road?R.roadProtection:1),0,R.maxRisk)};}
+
+function journeyFatalities(people,risk,draw){const expected=people*risk;return Math.min(people,Math.floor(expected)+(draw<expected%1?1:0));}

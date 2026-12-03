@@ -17,4 +17,4 @@ function materialPlan(c){
  return throughput;
 }
 function materialDemand(c){return Math.min(MATERIAL_RULES.stockLimit,c.materials?.required??0);}
-function finishMaterials(s,prev,tr){for(const c of s.cells){const m=c.materials;m.imports=tr.filter(x=>x.resource==='ore'&&x.to===c.id).reduce((n,x)=>n+x.amount,0);m.exports=tr.filter(x=>x.resource==='ore'&&x.from===c.id).reduce((n,x)=>n+x.amount,0);}const sum=(a,k)=>a.reduce((n,c)=>n+c[k],0);const total=k=>s.cells.reduce((n,c)=>n+c.materials[k],0);s.materialBalance={before:sum(prev,'ore'),after:sum(s.cells,'ore'),depositBefore:sum(prev,'oreDeposit'),depositAfter:sum(s.cells,'oreDeposit'),extracted:total('extracted'),consumed:total('consumed'),imports:total('imports'),exports:total('exports')};}
+function finishMaterials(s,prev,tr){for(const c of s.cells){const m=c.materials;m.imports=tr.filter(x=>x.resource==='ore'&&x.to===c.id).reduce((n,x)=>n+x.amount,0);m.exports=tr.filter(x=>x.resource==='ore'&&x.from===c.id).reduce((n,x)=>n+x.amount,0);}s.materialBalance=mineralBalance(prev,s.cells);}
