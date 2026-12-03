@@ -1,5 +1,6 @@
 // R10. Cambiar aquí una referencia visual cambia todas sus apariciones, no el estado físico.
 const VISUALS=Object.freeze({
+ 'visual.placeholder':{fill:'#8b8b8b'},
  "state.infrastructure.damaged":{fill:"#bd7370"},"action.repair.region":{fill:"#8cde87"},"action.repair.structure":{fill:"#5dc6e8"},
  "migration.group":{fill:"#f2e7c4"},"migration.mountain":{fill:"#9c856d"},"migration.lake":{fill:"#65a2ba"},"migration.flood":{fill:"#489ac2"},"state.remains":{fill:"#776c67"},"state.sanitation":{fill:"#916b93"},
  'event.rain':{fill:'#6fa9ce'},'event.drought':{fill:'#d5b478'},'event.flood':{fill:'#428fb5'},'event.landslide':{fill:'#9b795a'},'event.storm':{fill:'#879fb7'},'event.fire':{fill:'#ce7549'},'event.harvest':{fill:'#a8ce78'},'event.cropFailure':{fill:'#c3a15e'},'event.breakdown':{fill:'#bd7370'},'route.broken':{fill:'#b96652'},
