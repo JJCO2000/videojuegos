@@ -26,3 +26,6 @@ XXXIII experimental entity mode: stable building IDs, reservation, three size ti
 XXXIV: modo entidades incorpora condición individual y avería de granja, industria o tratamiento, con reparación puntual. La infraestructura regional sigue separada y las inundaciones no implican exposición por edificio. Sin inventarios nuevos, ni promoción de balance.
 
 XXXV: optional `materials` experiment extends entities with one finite regional mineral deposit, extraction from spare labor and industrial input recipe; no new structures, no individual ore warehouses, no new random events. Industrial water uses prior-cycle availability to avoid a circular same-cycle dependence. Mineral trade after food/goods and available next cycle. Default and earlier modes preserved. `node pruebas/materiales.cjs`; see Drive control before promoting.
+
+
+XXXVI: identity documentation and domain folders; [architecture](src/background/IDENTIDAD.md), [registry](src/datos/registro/IDENTIDAD.md), [labor](src/sistemas/trabajadores/IDENTIDAD.md), [entities](src/sistemas/entidades/IDENTIDAD.md), [materials and trade](src/sistemas/materiales/IDENTIDAD.md). No gameplay or probability change intended. Verification required before merge.

@@ -12,8 +12,10 @@
 
 - XXX: `src/probabilidades/catalogo.js` es la única fuente editable de tasas, horizontes, modificadores y parámetros de eventos. No duplicar en experimentos ni renderer. Aplicar por viabilidad, duración, cooldown y efectos reales. No ampliar alcance MVP; conservar referencias upstream y distinguir valores exactos de adaptaciones.
 
-- XXXII: use stable domain IDs and declarative effect relations; `datos/registro.js` generates an index from canonical catalogs, not a second source. `datos/eventos.js` maps active event IDs to phase, condition references, operation and parameter keys; pending contexts never execute. Visual assets by ID; engine never imports renderer. Keep algorithms as functions. Validate all links and paired behavior before merging.
+- XXXII: use stable domain IDs and declarative effect relations; `datos/registro/registro.js` generates an index from canonical catalogs, not a second source. `datos/eventos.js` maps active event IDs to phase, condition references, operation and parameter keys; pending contexts never execute. Visual assets by ID; engine never imports renderer. Keep algorithms as functions. Validate all links and paired behavior before merging.
 
 - XXXIII: in optional entities mode, instance identity/lifecycle/size are authoritative and compatibility counts are derived; reserve footprint atomically with funds, never create production during construction. Reuse existing algorithms first; document source, license, adaptations and negative tests. Regional condition and material inventory are still not per-instance.
 
 - XXXV: materials mode is opt-in; extraction uses only unassigned workers, mineral deposits and inventory are conserved, industry consumption and active emissions share throughput, and mineral imports use the existing road capacity after food/goods. Never infer that a new resource improves the product from accounting checks alone.
+
+- XXXVI: keep domain identity cards adjacent to code; registry exports derived labor, capacity and trade identities. Null visualId means absent; reserved contexts remain non-executable. Do not duplicate rules in cards.
