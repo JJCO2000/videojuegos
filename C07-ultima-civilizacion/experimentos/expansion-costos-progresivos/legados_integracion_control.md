@@ -1,0 +1,2 @@
+# LXVII — Corrección de control
+Primer ensayo directo falló: escenario asumía granja inicial inexistente. Construir granja pagando y esperar finalización; luego preparar observaciones controladas, sin afirmar producción natural. Capturar observación económica real antes de demografía, fin de obras y conquista, con demanda previa y transferencias reales; exigir granja operativa con trabajadores asignados en ese ciclo, cobertura, agua y producción. Contar solo ciclos consecutivos, no llamadas repetidas o saltos. Mantener hitos experimentales y separar validación de victoria.
