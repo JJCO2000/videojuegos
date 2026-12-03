@@ -15,3 +15,5 @@ function constructionWorkRemaining(left){return left-CONSTRUCTION_WORK_PER_TICK;
 // LVIII: automatic construction only; one local same-type installation adds 25%.
 const AUTOMATIC_COST_STEP=.25;
 function automaticConstructionCost(baseCost,priorCount){return Math.ceil(baseCost*(1+AUTOMATIC_COST_STEP*priorCount));}
+
+function orientedConstructionCost(baseCost,factor){return Math.ceil(baseCost*factor);}

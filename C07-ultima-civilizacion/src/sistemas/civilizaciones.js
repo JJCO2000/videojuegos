@@ -65,158 +65,16 @@ function supplyPotential(s,regionId,residual=null,limit=Infinity){
 
 // Minimal succession: government changes without changing physical state. A single inhabited
 // non-capital region can form a new government if a succession crisis actually fragments it.
-const SUCCESSION_RULES=Object.freeze({interval:20,maxSplitProbability:.35});
+
 function initializeCompleteMode(s){s.completeMode=true;for(const a of Object.values(s.civilizations)){a.orientation=null;a.mutationUnlocked=false;}s.closedBorders=[];s.politics={nextId:2,generation:Object.fromEntries(Object.keys(s.civilizations).map(id=>[id,1])),log:[]};}
-function successionPressure(c){return clamp((c.unrest+c.scarcity+1-c.condition)/3,0,1);}
-function successionStep(s){if(!s.completeMode||s.turn%SUCCESSION_RULES.interval!==0||!s.turn)return;for(const id of Object.keys(s.civilizations)){const own=s.cells.filter(c=>c.ownerId===id&&c.pop>0);if(!own.length)continue;const a=s.civilizations[id],generation=++s.politics.generation[id];const event={eventId:'successionCrisis',ownerId:id,generation,turn:s.turn};s.politics.log.push(event);if(own.length<2)continue;const c=own.filter(c=>c.id!==a.capital).sort((a,b)=>successionPressure(b)-successionPressure(a)||a.id-b.id)[0];if(!c)continue;const p=SUCCESSION_RULES.maxSplitProbability*successionPressure(c);if(uniform(s.seed,s.turn,'secession',c.id)<p)createSecession(s,c.id);}}
-function createSecession(s,regionId){const c=s.cells[regionId];if(!s.completeMode||!c||!c.pop)throw Error('Escisión no disponible');const from=c.ownerId,a=s.civilizations[from],own=s.cells.filter(x=>x.ownerId===from);if(own.filter(x=>x.pop>0).length<2||c.id===a.capital)throw Error('Escisión requiere gobierno restante');const id='civilization.'+s.politics.nextId,share=round(a.funds*c.pop/own.reduce((n,x)=>n+x.pop,0));const next={id,capital:c.id,human:false,orientation:null,mutationUnlocked:false,funds:share,income:0,spent:0,tech:clone(a.tech),science:0,research:null,offers:[],expansion:{...clone(a.expansion),policy:'balanced',budget:0,initialBudget:0,cooldowns:{},settings:[],lastDecision:null}};s.civilizations[id]=next;try{transferTerritory(s,c.id,id,'secession');}catch(e){delete s.civilizations[id];throw e;}a.funds=round(a.funds-share);s.politics.nextId++;s.politics.generation[id]=1;s.legacies[id]={initialRegions:[c.id],achieved:{},peaks:{},streaks:{},lastTurn:s.turn-1,current:null};drawResearch(civilizationScope(s,id));const r={eventId:'secession',turn:s.turn,from,to:id,regionId,transferredFunds:share};s.politics.log.push(r);s.events.unshift({kind:'politics',...r,text:'Nuevo gobierno independiente.'});return r;}
+
+function successionStep(s){if(!s.completeMode||s.turn%SUCCESSION_RULES.interval!==0||!s.turn)return;for(const id of Object.keys(s.civilizations)){const own=s.cells.filter(c=>c.ownerId===id&&c.pop>0);if(!own.length)continue;const a=s.civilizations[id],generation=++s.politics.generation[id];const event={eventId:'successionCrisis',ownerId:id,generation,turn:s.turn};s.politics.log.push(event);if(own.length<2)continue;const c=own.filter(c=>c.id!==a.capital).sort((a,b)=>successionPressure(b)-successionPressure(a)||a.id-b.id)[0];if(!c)continue;const p=secessionChance(c);if(uniform(s.seed,s.turn,'secession',c.id)<p)createSecession(s,c.id);}}
+function createSecession(s,regionId){const c=s.cells[regionId];if(!s.completeMode||!c||!c.pop)throw Error('Escisión no disponible');const from=c.ownerId,a=s.civilizations[from],own=s.cells.filter(x=>x.ownerId===from);if(own.filter(x=>x.pop>0).length<2||c.id===a.capital)throw Error('Escisión requiere gobierno restante');const id='civilization.'+s.politics.nextId,share=secessionFunds(a.funds,c.pop,own.reduce((n,x)=>n+x.pop,0));const next={id,capital:c.id,human:false,orientation:null,mutationUnlocked:false,funds:share,income:0,spent:0,tech:clone(a.tech),science:0,research:null,offers:[],expansion:{...clone(a.expansion),policy:'balanced',budget:0,initialBudget:0,cooldowns:{},settings:[],lastDecision:null}};s.civilizations[id]=next;try{transferTerritory(s,c.id,id,'secession');}catch(e){delete s.civilizations[id];throw e;}a.funds=round(a.funds-share);s.politics.nextId++;s.politics.generation[id]=1;s.legacies[id]={initialRegions:[c.id],achieved:{},peaks:{},streaks:{},lastTurn:s.turn-1,current:null};drawResearch(civilizationScope(s,id));const r={eventId:'secession',turn:s.turn,from,to:id,regionId,transferredFunds:share};s.politics.log.push(r);s.events.unshift({kind:'politics',...r,text:'Nuevo gobierno independiente.'});return r;}
 
 // LXXII — provisional active doctrine, separate from permanent knowledge. One selection per government; exceptional mutation can replace it once.
-const ORIENTATIONS=Object.freeze({
-  "industrial": {
-    "id": "industrial",
-    "name": "Industrial",
-    "rarity": "principal",
-    "suborientations": {
-      "manufacturing": {
-        "id": "industrial.manufacturing",
-        "name": "Manufactura",
-        "parentOrientationId": "industrial",
-        "effectId": "construction.industry",
-        "factor": 0.8,
-        "systemId": "construction",
-        "description": "Construir industrias cuesta menos."
-      },
-      "clean": {
-        "id": "industrial.clean",
-        "name": "Industria limpia",
-        "parentOrientationId": "industrial",
-        "effectId": "industryEmission",
-        "factor": 0.75,
-        "systemId": "pollution",
-        "description": "Menor contaminación industrial directa."
-      }
-    }
-  },
-  "commercial": {
-    "id": "commercial",
-    "name": "Comercial",
-    "rarity": "principal",
-    "suborientations": {
-      "network": {
-        "id": "commercial.network",
-        "name": "Red comercial",
-        "parentOrientationId": "commercial",
-        "effectId": "construction.road",
-        "factor": 0.8,
-        "systemId": "construction",
-        "description": "Carreteras más económicas."
-      },
-      "logistics": {
-        "id": "commercial.logistics",
-        "name": "Logística",
-        "parentOrientationId": "commercial",
-        "effectId": "routeCapacity",
-        "factor": 1.25,
-        "systemId": "trade",
-        "description": "Mayor capacidad de transporte."
-      }
-    }
-  },
-  "agricultural": {
-    "id": "agricultural",
-    "name": "Agrícola",
-    "rarity": "principal",
-    "suborientations": {
-      "intensive": {
-        "id": "agricultural.intensive",
-        "name": "Cultivo intensivo",
-        "parentOrientationId": "agricultural",
-        "effectId": "farmOutput",
-        "factor": 1.25,
-        "systemId": "production",
-        "description": "Mayor producción de granjas operativas."
-      },
-      "water": {
-        "id": "agricultural.water",
-        "name": "Gestión hídrica",
-        "parentOrientationId": "agricultural",
-        "effectId": "construction.filter",
-        "factor": 0.8,
-        "systemId": "construction",
-        "description": "Instalaciones de tratamiento más económicas."
-      }
-    }
-  },
-  "war": {
-    "id": "war",
-    "name": "Guerra",
-    "rarity": "principal",
-    "suborientations": {
-      "recruitment": {
-        "id": "war.recruitment",
-        "name": "Reclutamiento",
-        "parentOrientationId": "war",
-        "effectId": "recruitCost",
-        "factor": 0.8,
-        "systemId": "military",
-        "description": "Menor coste de reclutar, sin crear habitantes."
-      },
-      "supply": {
-        "id": "war.supply",
-        "name": "Abastecimiento",
-        "parentOrientationId": "war",
-        "effectId": "campaignFood",
-        "factor": 0.8,
-        "systemId": "military",
-        "description": "Menor ración adicional militar."
-      }
-    }
-  },
-  "nomadic": {
-    "id": "nomadic",
-    "name": "Nómada",
-    "rarity": "principal",
-    "suborientations": {
-      "settlement": {
-        "id": "nomadic.settlement",
-        "name": "Nuevos asentamientos",
-        "parentOrientationId": "nomadic",
-        "effectId": "construction.housing",
-        "factor": 0.8,
-        "systemId": "construction",
-        "description": "Vivienda más económica."
-      },
-      "expedition": {
-        "id": "nomadic.expedition",
-        "name": "Exploración",
-        "parentOrientationId": "nomadic",
-        "effectId": "voluntaryRisk",
-        "factor": 0.5,
-        "systemId": "migration",
-        "description": "Menor riesgo en desplazamientos voluntarios."
-      }
-    }
-  },
-  "mutation": {
-    "id": "mutation",
-    "name": "Mutación",
-    "rarity": "exceptional",
-    "suborientations": {
-      "adaptation": {
-        "id": "mutation.adaptation",
-        "name": "Adaptación excepcional",
-        "parentOrientationId": "mutation",
-        "effectId": "construction.*",
-        "factor": 0.85,
-        "systemId": "construction",
-        "description": "Coste reducido de todas las construcciones."
-      }
-    }
-  }
-});
-const MUTATION_RULES=Object.freeze({probabilityPerDiscovery:.005});
-function orientationBranch(id){if(typeof id!=='string')return null;const [parent,child,...rest]=id.split('.');return !rest.length?ORIENTATIONS[parent]?.suborientations?.[child]??null:null;}
-function orientationFactor(s,effect,ownerId){if(!s.completeMode)return 1;const b=orientationBranch(civilizationAccount(s,ownerId).orientation?.suborientationId);return b&&(b.effectId===effect||b.effectId==='construction.*'&&effect.startsWith('construction.'))?b.factor:1;}
+
+
+
+
 function chooseOrientation(s,id){if(!s.completeMode||endingStatus(s).ended)throw Error('Orientación no disponible');const a=civilizationAccount(s),b=orientationBranch(id);if(!b||a.orientation?.orientationId==='mutation'||(b.parentOrientationId==='mutation'?!a.mutationUnlocked:!!a.orientation))throw Error('Orientación no disponible');a.orientation={orientationId:b.parentOrientationId,suborientationId:b.id,turn:s.turn};s.orders.push({turn:s.turn+1,type:'chooseOrientation',id,cost:0,consequenceId:'orientationActivated',effectId:b.effectId,factor:b.factor});s.events.unshift({kind:'orientation',ownerId:a.id,orientationId:b.parentOrientationId,suborientationId:b.id,visualId:'suborientation.'+b.id,text:ORIENTATIONS[b.parentOrientationId].name+' · '+b.name});}
-function discoverMutation(s){if(!s.completeMode)return false;const a=civilizationAccount(s);if(a.mutationUnlocked||!Object.keys(a.tech).length||uniform(s.seed,s.turn,'orientationMutation',a.id)>=MUTATION_RULES.probabilityPerDiscovery)return false;a.mutationUnlocked=true;s.events.unshift({kind:'orientation',ownerId:a.id,visualId:'orientation.mutation',consequenceId:'mutationUnlocked',text:'Mutación excepcional disponible.'});return true;}
+function discoverMutation(s){if(!s.completeMode)return false;const a=civilizationAccount(s);const p=mutationChance(a.mutationUnlocked,Object.keys(a.tech).length);if(!p||uniform(s.seed,s.turn,'orientationMutation',a.id)>=p)return false;a.mutationUnlocked=true;s.events.unshift({kind:'orientation',ownerId:a.id,visualId:'orientation.mutation',consequenceId:'mutationUnlocked',text:'Mutación excepcional disponible.'});return true;}

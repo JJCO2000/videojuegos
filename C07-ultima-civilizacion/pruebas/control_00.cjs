@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),m=require('./motor.cjs'),fs=require('node:fs'),path=require('node:path');
+let checks=0;const ck=(v,msg)=>{assert(v,msg);checks++},eq=(a,b,msg)=>{assert.deepEqual(a,b,msg);checks++};
+const r=m.registrySnapshot(),root=path.join(__dirname,'../src'),sources=Object.entries(r.formulaDomains);
+const ids=sources.flatMap(([id,d])=>d.symbols);eq(new Set(ids).size,ids.length);eq(Object.keys(r.formulaContracts).length,ids.length);
+for(const [domain,d] of sources){const src=fs.readFileSync(path.join(root,d.source),'utf8');for(const id of d.symbols){const c=r.formulaContracts[id];ck(c.source===d.source&&c.systemId===d.systemId&&c.domain===domain);const isFunction=new RegExp('^function '+id+'\\b','m').test(src);if(isFunction){ck(c.kind==='calculation',id+' signature missing');ck(c.inputs.length>0&&c.outputs.length>0,id+' I/O');}else ck(c.kind==='parameterCatalog',id+' parameter metadata');}}
+for(const x of [0,.1,.5,1])for(const y of [0,.1,.5,1])for(const z of [0,.1,.5,1]){const c={unrest:x,scarcity:y,condition:z};const p=m.secessionChance(c);ck(Number.isFinite(p)&&p>=0&&p<=m.SUCCESSION_RULES.maxSplitProbability);ck(Math.abs(p-.35*(x+y+1-z)/3)<1e-12);const w=m.warInitiativeChance(x,y,z);ck(w>=0&&w<=1);}
+for(const unlocked of [true,false])for(const n of [0,1,6])eq(m.mutationChance(unlocked,n),unlocked||!n?0:.005);
+for(const funds of [0,.1,1,20,100])for(const pop of [1,2,10,100])for(const n of [1,2,10,100].filter(n=>n>=pop)){const a=m.secessionFunds(funds,pop,n);ck(a>=0&&a<=funds+1e-9);ck(Math.abs(a+Math.round((funds-a)*10)/10-funds)<1e-8);}
+for(const stock of [0,1,2,10,100])for(const need of [0,1,10])for(const dest of [0,1,10])for(const cap of [0,.1,1,8])for(const cash of [0,.1,1,20]){const q=m.foreignTradeQuote(stock,need,dest,need,cap,cash);ck(Number.isFinite(q.amount)&&Number.isFinite(q.payment));ck(q.amount>=0&&q.amount<=m.tradeSurplus(stock,need)+1e-8&&q.amount<=Math.max(0,need-dest)+1e-8&&q.amount<=cap+1e-8);ck(q.payment>=0&&q.payment<=cash+1e-8);if(q.amount>0)ck(q.payment>0);}
+console.log(JSON.stringify({control00Checks:checks,domains:sources.length,symbols:ids.length,calculationContracts:Object.values(r.formulaContracts).filter(c=>c.kind==='calculation').length,parameterContracts:Object.values(r.formulaContracts).filter(c=>c.kind==='parameterCatalog').length}));
