@@ -6,6 +6,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "B",
       "constructionCost",
+      "AUTOMATIC_COST_STEP",
+      "automaticConstructionCost",
       "constructionTerrainMultiplier",
       "constructionDuration",
       "SERVICE_COSTS",
@@ -108,7 +110,9 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "catalog",
       "probability",
-      "expansionProbability"
+      "expansionProbability",
+      "EXPANSION_SATURATION_STEP",
+      "expansionSaturation"
     ]
   },
   "travelProbability": {
@@ -168,7 +172,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/expansion.js",
     "symbols": [
       "expansionDemand",
-      "expansionEligibility"
+      "expansionEligibility",
+      "regionalSameTypeCount"
     ]
   },
   "difficulty": {

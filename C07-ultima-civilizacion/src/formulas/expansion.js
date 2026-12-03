@@ -14,3 +14,6 @@ function expansionEligibility(s,c,type,quote,space,validation){
  const missing=catalog[eventId].requires.filter(k=>ctx[k]!==true);if(validation)missing.push('constructionValidator');if(c.condition<R.minCondition||c.conflict)missing.push('stableInfrastructure');if(type!=='farm'&&!needsMet)missing.push('essentialNeeds');if(ctx.cooldownActive)missing.push('cooldown');
  return {ctx,demand,missing};
 }
+
+// Count live/reserved installations, not all regional infrastructure or capacity units.
+function regionalSameTypeCount(c,type){return (c?.structures??[]).filter(e=>e.typeId===type&&['operational','building'].includes(e.status)).length;}

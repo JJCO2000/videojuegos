@@ -4,10 +4,10 @@ function setExpansionPolicy(s,policy,record=true){if(!s.expansion||!Object.hasOw
 function setExpansionBudget(s,amount){if(!s.expansion||!EXPANSION_RULES.budgetOptions.includes(amount))throw Error('Presupuesto no disponible');s.expansion.budget=amount;s.expansion.settings.push({turn:s.turn,budget:amount});s.orders.push({turn:s.turn+1,type:'expansionBudget',id:amount,cost:0});}
 function expansionCandidate(s,c,type){
  const d=EXPANSION_TYPES[type],eventId=d.eventId;
- let validation=null,space=true;const quote=project(s,type,c.id);try{checkStructure(s,type,c.id,"small");}catch(e){space=false;}try{validateOrder(s,type,c.id);}catch(e){validation=e.message;}
+ let validation=null,space=true;const priorCount=regionalSameTypeCount(c,type),quote=project(s,type,c.id,'small',true);try{checkStructure(s,type,c.id,"small");}catch(e){space=false;}try{validateOrder(s,type,c.id,'small',true);}catch(e){validation=e.message;}
  const {ctx,demand,missing}=expansionEligibility(s,c,type,quote,space,validation);
- const viability=clamp(c.condition,0,1),p=expansionProbability(eventId,ctx,demand,viability,missing.length,s.expansion.policy);
- return {type,eventId,regionId:c.id,quote,demand,viability,p,missing,validation,policy:s.expansion.policy,conditions:Object.fromEntries(catalog[eventId].requires.map(k=>[k,ctx[k]]))};
+ const viability=clamp(c.condition,0,1),p=expansionProbability(eventId,ctx,demand,viability,missing.length,s.expansion.policy,priorCount);
+ return {type,eventId,regionId:c.id,quote,priorCount,baseCost:project(s,type,c.id).cost,saturation:expansionSaturation(priorCount),demand,viability,p,missing,validation,policy:s.expansion.policy,conditions:Object.fromEntries(catalog[eventId].requires.map(k=>[k,ctx[k]]))};
 }
 function needForExpansion(c,type){return demand(c,type==='farm'?'food':'goods');}
 function expansionStep(s){
@@ -22,10 +22,10 @@ function expansionStep(s){
  const proposals=s.cells.filter(c=>c.pop).flatMap(c=>Object.keys(EXPANSION_TYPES).map(type=>expansionCandidate(s,c,type)));
  const eligible=proposals.filter(p=>p.p>0),selected=eligible.filter(p=>uniform(s.seed,s.turn,p.eventId,p.regionId)<p.p).sort((a,b)=>b.p-a.p||a.regionId-b.regionId||a.type.localeCompare(b.type))[0];
  if(!selected){record(eligible.length?'noDraw':'noEligibleProject',{eligible:eligible.length,blocked:proposals.length-eligible.length});return;}
- const {type,eventId,regionId,p,demand,viability,conditions}=selected;const visualId=catalog[eventId].visualId;
+ const {type,eventId,regionId,p,demand,viability,conditions,priorCount,baseCost,saturation}=selected;const visualId=catalog[eventId].visualId;
  // Same atomic validator/reservation; no direct increment, no free construction.
- order(s,type,regionId,'small',{eventId,visualId,policy:x.policy,probability:p,demand,viability,conditions,decisionCycle:s.turn});
+ order(s,type,regionId,'small',{eventId,visualId,policy:x.policy,probability:p,demand,viability,conditions,priorCount,baseCost,saturation,decisionCycle:s.turn});
  x.cooldowns[eventId+':'+regionId]=s.turn+catalog[eventId].cooldown+1;
- x.budget-=selected.quote.cost;const q=s.queue.at(-1);record('ordered',{eligible:eligible.length,eventId,regionId,type,entityId:q.entityId,cost:selected.quote.cost,budgetAfter:x.budget,probability:p,visualId});
+ const q=s.queue.at(-1);record('ordered',{eligible:eligible.length,eventId,regionId,type,entityId:q.entityId,cost:selected.quote.cost,budgetAfter:x.budget,probability:p,visualId});
  s.events.unshift({kind:'build',id:regionId,eventId,entityId:q.entityId,visualId,text:label(s.cells[regionId])+': iniciativa '+B[type].name+' ('+selected.quote.cost+' fondos; '+selected.quote.time+' ciclos).'});
 }

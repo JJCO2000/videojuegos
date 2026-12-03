@@ -11,3 +11,7 @@ function repairEntityCost(units,condition,repairGain){return Math.ceil(SERVICE_C
 // Existing work rate: one cycle per tick, no material or workforce gating in active rules.
 const CONSTRUCTION_WORK_PER_TICK=1;
 function constructionWorkRemaining(left){return left-CONSTRUCTION_WORK_PER_TICK;}
+
+// LVIII: automatic construction only; one local same-type installation adds 25%.
+const AUTOMATIC_COST_STEP=.25;
+function automaticConstructionCost(baseCost,priorCount){return Math.ceil(baseCost*(1+AUTOMATIC_COST_STEP*priorCount));}

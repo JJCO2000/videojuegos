@@ -85,4 +85,7 @@ function uniform(seed,cycle,id,target){let h=2166136261;for(const ch of JSON.str
 function propose(seed,cycle,id,target,state){const p=probability(id,state);const u=uniform(seed,cycle,id,target);return {id,target,cycle,p,occurs:u<p,visualId:catalog[id].visualId,effect:catalog[id].effect};}
 if(typeof module!=='undefined')module.exports={catalog,probability,propose,toCycle,relation20,war20,uniform,EVENT_RULES};
 
-function expansionProbability(eventId,ctx,demand,viability,missingCount,policy){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability:0;}
+// LVIII: local same-type saturation; other risks and eligibility unchanged.
+const EXPANSION_SATURATION_STEP=1;
+function expansionSaturation(priorCount){return 1/(1+EXPANSION_SATURATION_STEP*priorCount);}
+function expansionProbability(eventId,ctx,demand,viability,missingCount,policy,priorCount=0){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability*expansionSaturation(priorCount):0;}
