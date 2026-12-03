@@ -1,0 +1,12 @@
+# LIV — Control de rutas alternativas de prevención
+2026-12-03. Base LIII 6119f6a7, motor LII dc83e6180699cce9e4c2a63d986cc8b2f0dc2aa04a34ecdf7a915e2f8d4e73cf. Objetivo y umbral en prevencion_alternativa_preregistro.md. Resultado: 60 partidas, 2 semillas nuevas (24601–24602), 6756 ciclos, 305304 comprobaciones. Resultados completos por partida y trayectoria en prevencion_alternativa_resultados.json (commit 03fb91bea8a5d36d18b98876bd06e25083f3d6db). Se ejecutó JavaScript V8 aislado con el motor extraído del HTML LII y hash SHA256 idéntico al motor compilado de LIII; adaptadores de API Node para el runner, no navegador ni Android. Reproducción Node en CI prevista; no declarar equivalencia hasta verificarla.
+| Variante | Auto extinguidas | Ciencia temprana P115 | Otras ciencias | Sin ciencia | Refugio |
+|---|---:|---:|---:|---:|---:|
+| Baseline | 2/2 | 26.03 | 19.46 | 23.19 | 36.73 |
+| Referencia LIII | 2/2 | 106.60 | 19.46 | 23.19 | 107.05 |
+| Pressure | 0/2 | 52.55 | 45.88 | 49.34 | 62.78 |
+| Supply | 2/2 | 29.25 | 17.78 | 23.19 | 38.12 |
+| Both | 0/2 | 66.27 | 49.43 | 49.34 | 72.86 |
+| Balanced | 0/2 | 88.02 | 49.43 | 49.34 | 80.04 |
+Todas las estrategias de intervención vivas; 10 órdenes/partida. Dos semillas, no inferir universalidad. Ninguna variante pasa el criterio de dos rutas de recuperación, una sin resiliencia. Reducción de desgaste basal .55→.20 deja sobrevivir auto; refuerzo de oferta de suministro no basta, incluso empeora otras ciencias en esta muestra. Rechazar promoción de las cinco alternativas probadas; conservar referencia LIII sin promover. No escalar esos candidatos a presupuestos o niveles: el filtro inicial falló. Próximo contraste recomendado: diagnosticar por región pérdida de capacidad efectiva, escasez y daño acumulado, comparar redistribución de órdenes de construcción, alivio y reparación con misma cantidad y presupuesto, antes de ajustar parámetros. No agregar mecánica por inercia.
+Prueba paralela complementaria (rama c07-liii-common-prevention-screen, PR #2): GitHub Actions run 47184071404, 280 partidas, 28689 ciclos, 1294977 comprobaciones, 60 pares auto/una campaña idénticos. Normal 80: base adaptativa 66.29%, combinación .25+oferta 104.50%, solo factor 93.02%, solo oferta 68.35%; 2 semillas 24101–24102 ya usadas en LIII, no nuevas respecto a ese estudio. Costes de reparación 195/80/130/175; campaña agente LAB no jugable. No promover ni fusionar campaña. Mantener main y dificultad intactos.
