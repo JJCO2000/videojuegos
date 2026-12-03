@@ -11,6 +11,6 @@ with sync_playwright() as w:
  assert page.evaluate('s.cells[0].farm===3&&s.cells[0].entityInstances[0].status==="operational"&&s.cells[0].structureMarkers[0].visualId==="structure.farm.large"');checks.append('completion and visual id')
  page.locator('summary').last.click()
  with page.expect_download() as d:page.locator('#export').click()
- data=json.loads(Path(d.value.path()).read_text());assert data['entityMode'] and data['structureRevision']=='XXXIII' and data['history'][-1]['cells'][0]['structures'];checks.append('historical export')
+ data=json.loads(Path(d.value.path()).read_text());assert data['entityMode'] and data['structureRevision']=='XXXIV' and data['history'][-1]['cells'][0]['structures'];checks.append('historical export')
  page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');checks.append('mobile width');assert not errors,errors;b.close()
 print(json.dumps(checks))

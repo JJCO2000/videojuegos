@@ -21,6 +21,7 @@ const EVENT_EFFECTS=Object.freeze({
  stormRouteCapacityReduced:{systemId:'trade',targetType:'road',field:'adjacentRouteCapacity',operation:'factor',parameter:'stormRouteFactor',unit:'ratio'},
  vegetationLost:{systemId:'environment',targetType:'region',field:'deforestation',operation:'boundedAdd',parameter:'fireVegetationLoss',unit:'ratio'},
  fireFoodProductionReduced:{systemId:'production',targetType:'region',field:'foodProduction',operation:'factor',parameter:'fireProductionFactor',unit:'ratio'},
+ entityBreakdownDamage:{systemId:'structures',targetType:'structure',field:'condition',operation:'damageStructure',parameter:'breakdownDamage',unit:'ratio',targetInstance:true},
  regionalBreakdownDamage:{systemId:'infrastructure',targetType:'region',field:'condition',operation:'subtract',parameter:'breakdownDamage',unit:'ratio'},
  foodProductionIncreased:{systemId:'production',targetType:'region',field:'foodProduction',operation:'factor',parameter:'goodHarvestFactor',unit:'ratio'},
  cropFoodProductionReduced:{systemId:'production',targetType:'region',field:'foodProduction',operation:'factor',parameter:'cropFailureFactor',unit:'ratio'}
@@ -36,11 +37,12 @@ const EVENT_CONTEXTS=Object.freeze([
  ['drought','industryWaterShort','industry',['droughtActive','industryWaterShort'],'industryInputLimited','event.drought.industry'],
  ['wildfire','woodInputShort','industry',['woodRecipe','woodStockShort'],'industryInputLimited','event.fire.industry'],
  ['landslide','marketIsolation','market',['roadClosed','noAlternateRoute'],'importsInterrupted','event.landslide.market'],
- ['breakdown','industryFailure','industry',['industryOperating','entityWorn'],'entityConditionReduced','event.breakdown.industry'],
- ['breakdown','filterFailure','filter',['filterOperating','entityWorn'],'treatmentReduced','event.breakdown.filter'],
+ ['breakdown','industryFailure','industry',['industryOperating','entityOrInfrastructureWorn'],'entityConditionReduced','event.breakdown.industry'],
+ ['breakdown','filterFailure','filter',['filterOperating','entityOrInfrastructureWorn'],'treatmentReduced','event.breakdown.filter'],
+ ['breakdown','farmFailure','farm',['farmOperating','entityOrInfrastructureWorn'],'farmCapacityReduced','event.breakdown.farm'],
  ['PROPOSED.faunaLoss','animalInputShort','industry',['faunaLoss','animalRecipe','animalStockShort'],'industryInputLimited','event.fauna.industry']
-].map(([eventId,subeventId,entityType,conditionIds,consequenceId,visualId])=>Object.freeze({id:eventId+'.'+subeventId,eventId,subeventId,entityType,conditionIds,consequenceId,visualId,fallbackVisualId:catalog[eventId]?.visualId??null,status:'pending'})));
-function eventDefinition(id){const base=catalog[id];if(!base)return null;const runtime=EVENT_RUNTIME[id];return {id,scope:base.scope,conditionIds:base.requires,visualId:base.visualId,status:runtime?'active':'disabled',name:runtime?.name??id,effectIds:runtime?.effects??[],phase:runtime?.phase??null,runtimeScope:runtime?'region':null};}
+].map(([eventId,subeventId,entityType,conditionIds,consequenceId,visualId])=>Object.freeze({id:eventId+'.'+subeventId,eventId,subeventId,entityType,conditionIds,consequenceId,visualId,fallbackVisualId:catalog[eventId]?.visualId??null,status:eventId==='breakdown'&&['industryFailure','filterFailure','farmFailure'].includes(subeventId)?'experimental':'pending',...(eventId==='breakdown'&&['industryFailure','filterFailure','farmFailure'].includes(subeventId)?{effectIds:['entityBreakdownDamage']}:{})})));
+function eventDefinition(id){const base=catalog[id];if(!base)return null;const runtime=EVENT_RUNTIME[id];return {id,scope:base.scope,conditionIds:base.requires,visualId:base.visualId,status:runtime?'active':'disabled',name:runtime?.name??id,effectIds:runtime?.effects??[],phase:runtime?.phase??null,runtimeScope:runtime?'region':null,...(id==='breakdown'?{experimentalEffectIds:['entityBreakdownDamage'],experimentalTarget:'structure'}:{})};}
 function eventParameter(id,field){const e=EVENT_RUNTIME[id]?.effects.map(k=>EVENT_EFFECTS[k]).find(x=>x.field===field);if(!e?.parameter)throw Error('Missing effect parameter '+id+':'+field);return EVENT_RULES[e.parameter];}
 
 function eventsInPhase(phase){return Object.keys(EVENT_RUNTIME).filter(id=>EVENT_RUNTIME[id].phase===phase).sort((a,b)=>EVENT_RUNTIME[a].priority-EVENT_RUNTIME[b].priority);}

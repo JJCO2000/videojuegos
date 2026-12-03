@@ -22,3 +22,5 @@ XXXI-A/B: experimental `newWorld(seed,'labor')` / checkbox al reiniciar. V0.13 s
 XXXII: data-driven registry, event effects and action routing, resources and technology parameter references. No change intended to V0.13/B balance. `registrySnapshot()` exports a generated cross-domain map; pending contexts are not executable. `visualImage()` optionally resolves a local image path from the existing visual registry. SVG fallback remains. Labor B remains opt-in, not promoted to default. Individual entities and inputs remain pending.
 
 XXXIII experimental entity mode: stable building IDs, reservation, three size tiers and per-instance labor projection; physical output uses base-capacity equivalent counts derived from completed instances. Regional condition is still inherited, not localized. Default and labor B modes remain unchanged. No new event activation.
+
+XXXIV: modo entidades incorpora condición individual y avería de granja, industria o tratamiento, con reparación puntual. La infraestructura regional sigue separada y las inundaciones no implican exposición por edificio. Sin inventarios nuevos, ni promoción de balance.
