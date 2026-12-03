@@ -1,14 +1,12 @@
-# Última civilización — C07+08
-Laboratorio de estrategia y simulación. La propuesta: descubrir en qué puede convertirse una civilización, especializarla y afrontar consecuencias visibles. Estado: base V0.12 con refactor XXV y catálogos XXVII; no versión comercial.
+# Última civilización (C07+08)
+
+Laboratorio estructural V0.12-C2, fase XXVII. La hipótesis de producto es especialización con consecuencias visibles. No es un MVP comercial aprobado.
 
 ## Ejecutar
-Requiere Python 3 y Node 22+. `npm run build` genera `dist/index.html`, `dist/worker.js`, `dist/ui.js`, `dist/style.css`, `dist/autonomo.html` y motor de pruebas; abrir `dist/autonomo.html` en navegador compatible con Worker. Para desarrollo web multiparte: servir `dist` con un servidor estático. `npm test` comprueba sistema, catálogos y regresión de 10 semillas; no requiere instalar dependencias npm. La prueba browser_refactor.py requiere Playwright y Chromium.
+Requisitos: Node.js 22 y Python 3. `npm run build` genera `dist/autonomo.html` (laboratorio offline) y `dist/index.html`, `style.css`, `ui.js`, `worker.js` (distribución web). Para multiparte, usar un servidor HTTP local; `npm run serve` es una opción de desarrollo. `npm test` reconstruye la fuente y ejecuta controles de motor, catálogo, regresión y protocolo. `pruebas/browser_refactor.py` requiere Playwright para Python y Chromium (`/usr/bin/chromium`). El motor se compila desde la misma fuente en ambos formatos, no existe segundo motor móvil.
 
-## Android (configuración inicial, no probada)
-Capacitor v8: dependencias 8.6.0 propuestas y configuración webDir=dist, appId provisional. Tras instalar Node, Android Studio/SDK y dependencias, generar lockfile validado, `npx cap add android`, `npm run android:sync`, `npx cap open android`. No hay todavía proyecto Android ni APK probado. Referencias oficiales: https://capacitorjs.com/docs/v8/getting-started y https://capacitorjs.com/docs/v8/android . Phaser se mantiene como candidato de representación, no instalado.
+## Estado y límites
+Catálogo inicial de ambientes y recursos visuales integrado; se separan `biomeId`, `settlementRole`, `ownerId`. Las capacidades físicas antiguas de capital/puerto siguen como perfiles de balance transitorios, no clima real. Desierto está reservado (no generado); todos los territorios tienen dueño provisional `civilization.0`, sin IA rival/conquista. Las instalaciones siguen siendo contadores regionales, no entidades individuales con tamaño/capacidad/empleo. El catálogo gráfico es provisional. Las fórmulas previas se conservan. Todavía faltan latitud, economía laboral, expansión autónoma, guerra, sucesión, persistencia y pruebas de jugabilidad. Ver controles en Drive; la regla XXIV prevalece sobre nuevos diseños, no se afirma implementada.
 
-## Organización
-`src/datos` catálogos y parámetros; `src/ambientes` IDs de biomas; `src/sistemas` reglas; `src/background` orquestación y Worker; `src/diseño` interfaz y registro visual; `src/historia`, `src/dialogos` lectura de eventos. `pruebas/fixtures/motor_V012.cjs` es fixture congelado de regresión, no motor de producción. TinyQueue 3.0.0 conserva licencia ISC en fuente y builds. No copiar código externo sin revisar licencia.
-
-## Limitaciones
-Biomas derivados provisionalmente de perfiles anteriores; clima/latitud, clasificación física independiente, tamaños/huella, asignación laboral explícita y rivales/conquista pendientes. ownerId provisional del jugador. Catálogo visual modifica franjas de bioma y puntos, no imágenes definitivas. La regresión excluye únicamente nuevos metadatos explícitos y no prueba diversión. Consultar AGENTS.md.
+## Publicación
+Fuente JavaScript + Worker, renderer SVG provisional; candidato Phaser para mapa 2D y Capacitor v8 para Android después de prueba nativa. Configuración inicial `capacitor.config.json` con webDir=dist y dependencias 8.6.0 declaradas, pero no instaladas ni verificadas en Android; `npm run android:sync` requiere dependencias y proyecto Android previamente creados. El appId es provisional. Phaser no instalado. No requiere Expo. `dist/` y motor generado se ignoran en Git; fixture histórico se conserva solo para pruebas. No se publican builds comerciales ni se incluyen credenciales.

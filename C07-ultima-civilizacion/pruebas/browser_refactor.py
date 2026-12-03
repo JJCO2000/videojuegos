@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
-p=Path(__file__).resolve().parent.parent/'Ultima_civilizacion_V012_refactor.html';checks=[]
+p=Path(__file__).resolve().parent.parent/'dist/autonomo.html';checks=[]
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':1280,'height':1000},accept_downloads=True);errs=[];page.on('pageerror',lambda e:errs.append(str(e)));page.set_content(p.read_text());page.wait_for_function('!busy&&s?.turn===0');checks.append('worker init')
  a=page.locator('[data-type="industry"]').bounding_box();z=page.locator('[data-i="0"]').bounding_box();page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2);page.mouse.down();page.mouse.move(z['x']+z['width']/2,z['y']+z['height']/2,steps=12);page.mouse.up();page.wait_for_function('!busy&&s.queue.some(q=>q.type==="industry"&&q.id===0)');checks.append('drag')

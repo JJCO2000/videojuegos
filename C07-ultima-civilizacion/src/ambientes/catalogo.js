@@ -1,10 +1,18 @@
-// Clasificación provisional sin alterar el perfil físico histórico. Latitud/clima pendientes.
-const BIOMES=Object.freeze({mountain:{name:'Montaña',visualId:'terrain.mountain'},valley:{name:'Valle',visualId:'terrain.valley'},coast:{name:'Costa',visualId:'terrain.coast'},forest:{name:'Bosque',visualId:'terrain.forest'},plain:{name:'Llanura',visualId:'terrain.plain'},desert:{name:'Desierto',visualId:'terrain.desert'}});
-const LEGACY_TERRAIN={Sierra:'mountain',Valle:'valley',Costa:'coast',Bosque:'forest',Llanura:'plain'};
-function assignRegionReferences(c){
- c.biomeId=LEGACY_TERRAIN[c.type]??(c.y===N-1?'coast':c.y===0?'mountain':c.flow>=8?'valley':'plain');
- c.settlementId=c.type==='Capital'?'capital':c.type==='Puerto'?'port':null;
- c.ownerId='civilization-player'; // titular provisional; no simulación territorial aún
- c.biomeVisualId=BIOMES[c.biomeId].visualId;
- return c;
+// R02/R10. Identidad física separada del rol urbano y de la apariencia.
+// Valores heredados de V0.12: no son todavía un modelo de clima por latitud.
+const BIOMES=Object.freeze({
+ mountain:Object.freeze({name:'Sierra',visualId:'terrain.mountain',fertility:25,minerals:95,access:35}),
+ valley:Object.freeze({name:'Valle',visualId:'terrain.valley',fertility:95,minerals:30,access:65}),
+ coast:Object.freeze({name:'Costa',visualId:'terrain.coast',fertility:50,minerals:30,access:35}),
+ forest:Object.freeze({name:'Bosque',visualId:'terrain.forest',fertility:60,minerals:40,access:35}),
+ plain:Object.freeze({name:'Llanura',visualId:'terrain.plain',fertility:75,minerals:45,access:35}),
+ desert:Object.freeze({name:'Desierto',visualId:'terrain.desert',available:false})
+});
+const SETTLEMENTS=Object.freeze({capital:Object.freeze({name:'Capital',fertility:45,minerals:40,access:85,pop:180,marketBonus:90}),port:Object.freeze({name:'Puerto',fertility:35,minerals:30,access:95,pop:110,marketBonus:70})});
+function regionName(c){return SETTLEMENTS[c.settlementRole]?.name??BIOMES[c.biomeId].name}
+function physicalProfile(c){return SETTLEMENTS[c.settlementRole]??BIOMES[c.biomeId]}
+function classifyBiome(c,random){return c.y===0?'mountain':c.flow>=8?'valley':c.y===N-1?'coast':random()<.5?'forest':'plain'}
+function initializeIdentity(c,capital,port,random,seed){c.ownerId='civilization.0';c.settlementRole=c.id===capital?'capital':c.id===port?'port':null; // no nuevos sorteos en flujo histórico
+ const independent=()=>rng((seed^Math.imul(c.id+1,2654435761))>>>0)();
+ c.biomeId=classifyBiome(c,c.settlementRole?independent:random);
 }
