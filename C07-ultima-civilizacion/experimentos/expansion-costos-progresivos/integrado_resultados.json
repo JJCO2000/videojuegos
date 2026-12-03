@@ -1,0 +1,39 @@
+{
+  "candidate": "553293f2f54dc8158300411352b6c62b0c508059",
+  "checks": 5060,
+  "integrated": {
+    "seeds": 20,
+    "seedRange": [
+      37001,
+      37020
+    ],
+    "cycles": 900,
+    "foreign": 20,
+    "controlledSplits": 20,
+    "checks": 4840
+  },
+  "finish": {
+    "seeds": 20,
+    "seedRange": [
+      37101,
+      37120
+    ],
+    "controlledVictories": 20,
+    "checks": 220
+  },
+  "worker": {
+    "init": "state",
+    "tick": "state",
+    "setBorder": "state",
+    "prematureFinish": "error (expected)",
+    "export": "export"
+  },
+  "ci": [
+    {
+      "id": 47211784595,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "limitations": "V8 reconstruction from source and exact diffs; controlled trade and political transfers, not natural victory validation. UI controls not exposed; completeMode Worker opt-in. No formal balance, no main merge."
+}

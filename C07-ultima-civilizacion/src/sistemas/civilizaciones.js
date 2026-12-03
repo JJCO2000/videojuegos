@@ -5,7 +5,7 @@ function civilizationAccount(s,id){if(!s.civilizations)return s;const a=s.civili
 function civilizationScope(s,id){if(!s.civilizations)return s;const actor=id??s.actorId??s.controlledOwnerId,a=civilizationAccount(s,actor);return new Proxy(s,{get(target,k){if(k==='actorId')return actor;return CIV_ACCOUNT_FIELDS.includes(k)?a[k]:Reflect.get(target,k);},set(target,k,v){if(CIV_ACCOUNT_FIELDS.includes(k)){a[k]=v;return true;}return Reflect.set(target,k,v);}});}
 function ownedCells(s){return s.civilizations?s.cells.filter(c=>c.ownerId===(s.actorId??s.controlledOwnerId)):s.cells;}
 function canGovernRegion(s,id){return !s.civilizations||s.cells[id]?.ownerId===(s.actorId??s.controlledOwnerId);}
-function canGovernEdge(s,e){return !s.civilizations||!!e&&canGovernRegion(s,e.a)&&canGovernRegion(s,e.b);}
+function canGovernEdge(s,e){return !s.civilizations||!!e&&(canGovernRegion(s,e.a)&&canGovernRegion(s,e.b)||s.completeMode&&(canGovernRegion(s,e.a)||canGovernRegion(s,e.b))&&foreignTradeAllowed(s,s.cells[e.a].ownerId,s.cells[e.b].ownerId));}
 function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations||s.orders.length)throw Error('Inicialización política no disponible');
  const ids=['civilization.0','civilization.1'],left=s.cells[s.capital].x<N/2,initial=s.funds;
  for(const c of s.cells)c.ownerId=ids[(c.x<N/2)===left?0:1];
@@ -17,7 +17,7 @@ function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations
 }
 function civilizationIncome(s,byOwner,owner,amount){if(s.civilizations)byOwner[owner]=(byOwner[owner]??0)+amount;return amount;}
 function civilizationProjection(s){return Object.values(s.civilizations).map(a=>({id:a.id,human:a.human,capital:a.capital,funds:a.funds,income:a.income,tech:clone(a.tech),science:a.science,research:a.research,offers:[...a.offers],expansion:clone(a.expansion),regions:s.cells.filter(c=>c.ownerId===a.id).map(c=>c.id),residents:s.cells.filter(c=>c.ownerId===a.id).reduce((n,c)=>n+c.pop,0),...(s.legacies||s.military?{governmentStatus:governmentStatus(s,a.id).status}:{})}));}
-function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy','recruit','demobilize','declareWar','campaign','offerPeace','acceptPeace'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
+function validateActorAction(s,type,id){if(!s.civilizations)return;if(!ownedCells(s).some(c=>c.pop))throw Error('Civilización sin habitantes residentes');if(['research','expansionBudget','expansionPolicy','recruit','demobilize','declareWar','campaign','offerPeace','acceptPeace','setBorder'].includes(type))return;if(type==='repairStructure'){const c=s.cells.find(c=>c.structures?.some(e=>e.id===id));if(!c||!canGovernRegion(s,c.id))throw Error('Entidad fuera de territorio');return;}if(!canGovernRegion(s,id))throw Error('Región fuera de territorio');}
 function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).some(c=>c.pop))return;const intent=rivalMilitaryIntent(s,id);if(intent){action(s,intent.type,intent.arg,'small',id);return;}if(s.turn%12!==0)return;
  if(a.expansion.policy!=='off'&&a.expansion.budget===0&&a.funds>=EXPANSION_RULES.reserveFunds+20){action(s,'expansionBudget',20,'small',id);return;}
  if(!a.research&&a.offers.length&&a.funds>=RULES.scienceCost)action(s,'research',a.offers[0],'small',id);
@@ -26,11 +26,11 @@ function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).s
 // LXIV: internal resolver only; a future validated conquest or political event calls this.
 // No player action grants ownership. Region, inhabitants, stock, biomes and structures are authoritative.
 function transferTerritory(s,regionId,to,reason){
- if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','politicalTransfer'].includes(reason))throw Error('Transferencia territorial inválida');
+ if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','politicalTransfer','secession'].includes(reason))throw Error('Transferencia territorial inválida');
  const c=s.cells[regionId],from=c.ownerId;if(from===to||!Object.hasOwn(s.civilizations,from))throw Error('Propietario inválido');
  const source=s.civilizations[from],target=s.civilizations[to];
  if(reason==='conquest'&&!neighbors(regionId).some(j=>s.cells[j].ownerId===to))throw Error('Conquista no adyacente');
- if(!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
+ if(!(reason==='secession'&&s.completeMode&&c.pop>0&&!s.cells.some(x=>x.ownerId===to))&&!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
  // Precompute all ownership and queue changes before committing any mutation.
  const owner=id=>id===regionId?to:s.cells[id].ownerId,retained=[],transferred=[],cancelled=[];
  for(const q of s.queue){
@@ -62,3 +62,11 @@ function supplyPotential(s,regionId,residual=null,limit=Infinity){
  let available=0;const allocations=[];for(const x of sources){const amount=tradeTransfer(x.surplus,Math.max(0,limit-available),x.path.map(id=>cap[id]));if(amount<=0)continue;for(const id of x.path)cap[id]-=amount;available+=amount;allocations.push({...x,amount});}
  return {regionId,ownerId:c.ownerId,available,allocations,unit:'food',kind:'potentialNotReserved'};
 }
+
+// Minimal succession: government changes without changing physical state. A single inhabited
+// non-capital region can form a new government if a succession crisis actually fragments it.
+const SUCCESSION_RULES=Object.freeze({interval:20,maxSplitProbability:.35});
+function initializeCompleteMode(s){s.completeMode=true;s.closedBorders=[];s.politics={nextId:2,generation:Object.fromEntries(Object.keys(s.civilizations).map(id=>[id,1])),log:[]};}
+function successionPressure(c){return clamp((c.unrest+c.scarcity+1-c.condition)/3,0,1);}
+function successionStep(s){if(!s.completeMode||s.turn%SUCCESSION_RULES.interval!==0||!s.turn)return;for(const id of Object.keys(s.civilizations)){const own=s.cells.filter(c=>c.ownerId===id&&c.pop>0);if(!own.length)continue;const a=s.civilizations[id],generation=++s.politics.generation[id];const event={eventId:'successionCrisis',ownerId:id,generation,turn:s.turn};s.politics.log.push(event);const c=own.filter(c=>c.id!==a.capital).sort((a,b)=>successionPressure(b)-successionPressure(a)||a.id-b.id)[0];if(!c)continue;const p=SUCCESSION_RULES.maxSplitProbability*successionPressure(c);if(uniform(s.seed,s.turn,'secession',c.id)<p)createSecession(s,c.id);}}
+function createSecession(s,regionId){const c=s.cells[regionId];if(!s.completeMode||!c||!c.pop)throw Error('Escisión no disponible');const from=c.ownerId,a=s.civilizations[from],own=s.cells.filter(x=>x.ownerId===from);if(own.filter(x=>x.pop>0).length<2||c.id===a.capital)throw Error('Escisión requiere gobierno restante');const id='civilization.'+s.politics.nextId,share=round(a.funds*c.pop/own.reduce((n,x)=>n+x.pop,0));const next={id,capital:c.id,human:false,funds:share,income:0,spent:0,tech:clone(a.tech),science:0,research:null,offers:[],expansion:{...clone(a.expansion),policy:'balanced',budget:0,initialBudget:0,cooldowns:{},settings:[],lastDecision:null}};s.civilizations[id]=next;try{transferTerritory(s,c.id,id,'secession');}catch(e){delete s.civilizations[id];throw e;}a.funds=round(a.funds-share);s.politics.nextId++;s.politics.generation[id]=1;s.legacies[id]={initialRegions:[c.id],achieved:{},peaks:{},streaks:{},lastTurn:s.turn-1,current:null};drawResearch(civilizationScope(s,id));const r={eventId:'secession',turn:s.turn,from,to:id,regionId,transferredFunds:share};s.politics.log.push(r);s.events.unshift({kind:'politics',...r,text:'Nuevo gobierno independiente.'});return r;}
