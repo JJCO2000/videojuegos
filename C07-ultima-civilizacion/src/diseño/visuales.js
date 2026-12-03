@@ -1,5 +1,18 @@
 // R10. Cambiar aquí una referencia visual cambia todas sus apariciones, no el estado físico.
 const VISUALS=Object.freeze({
+ "scene.worldDry":{fill:"#c9aa70"},
+ "scene.localDry":{fill:"#b68a4d"},
+ "scene.wetGreen":{fill:"#63a846"},
+ "scene.vegetationLost":{fill:"#5a4635"},
+ "scene.cropStress":{fill:"#a46632"},
+ "scene.cropAbundant":{fill:"#c9db58"},
+ "scene.infrastructureWear":{fill:"#5f4038"},
+ "scene.abandoned":{fill:"#313638"},
+ "scene.localFlood":{fill:"#4599c9"},
+ "scene.rain":{fill:"#d1edff"},
+ "scene.fire":{fill:"#ed7534"},
+ "scene.storm":{fill:"#4b536f"},
+ "scene.civilConflict":{fill:"#a36baf"},
  'visual.placeholder':{fill:'#8b8b8b'},
  "state.infrastructure.damaged":{fill:"#bd7370"},"action.repair.region":{fill:"#8cde87"},"action.repair.structure":{fill:"#5dc6e8"},
  "migration.group":{fill:"#f2e7c4"},"migration.mountain":{fill:"#9c856d"},"migration.lake":{fill:"#65a2ba"},"migration.flood":{fill:"#489ac2"},"state.remains":{fill:"#776c67"},"state.sanitation":{fill:"#916b93"},
@@ -13,3 +26,16 @@ function regionVisual(c,registry=VISUALS){return {terrain:visualAsset(c.terrainV
 
 // Optional local asset path. A visual-only substitution cannot mutate the Worker.
 function visualImage(id,x,y,width,height,registry=VISUALS){const a=visualAsset(id,registry);if(!a.image)return '';if(!/^assets\/[a-zA-Z0-9_./-]+\.(png|webp|svg|jpg)$/.test(a.image)||a.image.split('/').includes('..'))throw Error('Ruta visual inválida: '+id);return `<image href="${typeof EMBEDDED_VISUALS!=='undefined'?(EMBEDDED_VISUALS[a.image]??a.image):a.image}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`;}
+
+function sceneMarkup(layer,x,y,w=154,h=103){
+ const {visualId:id,intensity:i,cardId}=layer,fill=visualAsset(id).fill,asset=visualImage(id,x,y,w,h);
+ const open='<g data-visual-card="'+cardId+'" pointer-events="none">',close='</g>';
+ if(asset)return open+asset+close;
+ const rect=(opacity)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fill+'" opacity="'+opacity+'"/>';
+ if(id==='scene.rain')return open+Array.from({length:12},(_,j)=>{const a=x+8+(j%6)*25,b=y+9+Math.floor(j/6)*44;return '<path d="M'+a+' '+b+'l-6 16" stroke="'+fill+'" stroke-width="2" opacity=".85"/>';}).join('')+close;
+ if(id==='scene.cropStress'||id==='scene.cropAbundant')return open+Array.from({length:4},(_,j)=>'<path d="M'+(x+13+j*12)+' '+(y+65)+'v22" stroke="'+fill+'" stroke-width="5" opacity="'+i+'"/>').join('')+close;
+ if(id==='scene.infrastructureWear')return open+'<path d="M'+(x+w-20)+' '+(y+10)+'l-11 14 8 7 -9 15" stroke="'+fill+'" stroke-width="3" opacity="'+i+'" fill="none"/>'+close;
+ if(id==='scene.fire')return open+'<path d="M'+(x+12)+' '+(y+36)+'q-8 -14 4 -28 q0 10 7 12 q7 -13 10 -17 q10 24 -5 35Z" fill="'+fill+'" opacity=".9"/>'+close;
+ if(id==='scene.civilConflict')return open+'<path d="M'+(x+w-33)+' '+(y+64)+'l19 19m0 -19l-19 19" stroke="'+fill+'" stroke-width="5" opacity=".9"/>'+close;
+ return open+rect(id==='scene.localFlood'?Math.min(.85,.35+i*.5):id==='scene.abandoned'?.45:Math.min(.78,i*.8))+close;
+}
