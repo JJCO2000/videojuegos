@@ -298,17 +298,17 @@ const FORMULA_SIGNATURES=Object.freeze({
   ],
   "probabilityByPressure": [
     "p:probability",
-    "pressure:normalized",
+    "pressure:signedIndex",
     "p:probability"
   ],
   "eventPressure": [
     "id:eventId",
     "s:conditionContext",
-    "pressure:normalized"
+    "pressure:signedIndex"
   ],
   "centeredEventExposure": [
     "value:ratio",
-    "pressure:normalized"
+    "pressure:signedIndex"
   ],
   "scienceOfferWeight": [
     "rarityWeight:weight",
@@ -322,7 +322,7 @@ const FORMULA_SIGNATURES=Object.freeze({
   "journeyFatalities": [
     "people:people",
     "risk:ratio",
-    "draw:probability",
+    "draw:uniform[0,1)",
     "fatalities:people"
   ],
   "droughtCalendar": [

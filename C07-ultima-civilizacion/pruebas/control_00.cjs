@@ -166,3 +166,67 @@ const sourceFiles=allSources(root).map(file=>({file:path.relative(root,file).spl
 const consumerCandidates=Object.fromEntries(contracts.map(c=>{const regex=new RegExp('\\b'+c.id+'\\s*\\(','g');return [c.id,sourceFiles.flatMap(({file,lines})=>lines.flatMap((line,i)=>{const count=[...line.matchAll(regex)].length-(new RegExp('^function\\s+'+c.id+'\\b').test(line)?1:0);return count>0?[{file,line:i+1,count}]:[];}))];}));
 const report={calculations:covered.size,boundaryCases,consumerCandidateLocations:Object.values(consumerCandidates).reduce((n,a)=>n+a.length,0),withoutLexicalCandidates:Object.keys(consumerCandidates).filter(id=>!consumerCandidates[id].length),scope:'executed boundary fixtures and lexical call candidates, not exhaustive domain/caller proof'};
 console.log(JSON.stringify({ce01Boundary:report}));
+
+// CE01 advance 4: instrument actual call paths, not only direct formula fixtures.
+// Recreate only the historical duplicated flood expression for an A/B regression;
+// all other source and coefficients are identical to the candidate.
+const previousFlood="Math.max(.25,clamp((c.discharge/Math.max(1,c.flow)-RULES.floodThreshold)/2,0,1))",canonicalFlood="Math.max(.25,floodIntensity(c.discharge,c.flow,RULES.floodThreshold))";
+ck(compiled.split(canonicalFlood).length===2,'one canonical flood event consumer');
+const oldFloodCore=compiled.replace(canonicalFlood,previousFlood);
+const eps=1e-8,nearNonnegative=x=>Number.isFinite(x)&&x>=-eps,nearUnit=x=>nearNonnegative(x)&&x<=1+eps;
+const checksByFormula={},preconditionCounts={};let runtimeCalls=0,preconditionChecks=0;
+let auditContext='';
+function inputCheck(id,ok){preconditionChecks++;preconditionCounts[id]=(preconditionCounts[id]??0)+1;ck(ok,'runtime precondition '+id+' '+auditContext);}
+function auditInput(id,a){
+ switch(id){
+ case 'conditionedLaborCoverage': inputCheck(id,a[1]>0&&Number.isFinite(a[1])&&a[0].every(e=>nearNonnegative(e.laborAssigned)&&nearUnit(e.condition??1))&&a[0].reduce((n,e)=>n+e.laborAssigned,0)<=a[1]+eps);break;
+ case 'secessionFunds':inputCheck(id,nearNonnegative(a[0])&&Number.isInteger(a[1])&&a[1]>=0&&Number.isInteger(a[2])&&a[2]>0&&a[1]<=a[2]);break;
+ case 'repairEntityCost':inputCheck(id,Number.isInteger(a[0])&&a[0]>=1&&nearUnit(a[1])&&Number.isFinite(a[2])&&a[2]>0);break;
+ case 'constructionWorkRemaining':inputCheck(id,Number.isInteger(a[0])&&a[0]>=1);break;
+ case 'constructionCost':inputCheck(id,nearNonnegative(a[0])&&nearNonnegative(a[1])&&Number.isInteger(a[2])&&a[2]>=1);break;
+ case 'demographicFlows':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&nearUnit(a[1])&&nearNonnegative(a[2])&&nearUnit(a[3])&&nearUnit(a[4]));break;
+ case 'demographicBirthRate':inputCheck(id,a.slice(0,4).every(nearUnit)&&a.slice(4).every(nearNonnegative));break;
+ case 'allocateLabor':inputCheck(id,['pop','initialPop','farm','filter','industry'].every(k=>Number.isInteger(a[0][k])&&a[0][k]>=0)&&Number.isInteger(a[0].soldiers??0)&&(a[0].soldiers??0)>=0);break;
+ case 'lakeWaterBalance':inputCheck(id,a.every(nearNonnegative));break;
+ case 'floodIntensity':case 'waterQualityLoss':inputCheck(id,a.every(nearNonnegative));break;
+ case 'mineralConsumption':inputCheck(id,a.every(nearNonnegative));break;
+ case 'tradeTransfer':inputCheck(id,nearNonnegative(a[0])&&nearNonnegative(a[1])&&a[2].length>0&&a[2].every(nearNonnegative));break;
+ case 'foreignTradeQuote':inputCheck(id,a.every(nearNonnegative));break;
+ case 'tradeScore':inputCheck(id,nearNonnegative(a[1])&&(nearNonnegative(a[2])||a[2]===Infinity));break;
+ case 'probabilityByPressure':inputCheck(id,nearUnit(a[0]));break;
+ case 'expansionProbability':inputCheck(id,nearUnit(a[2])&&nearUnit(a[3])&&Number.isInteger(a[4])&&a[4]>=0&&Number.isInteger(a[6]??0)&&(a[6]??0)>=0);break;
+ case 'journeyFatalities':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&nearUnit(a[1])&&a[2]>=0&&a[2]<1);break;
+ case 'battleLosses':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&a.slice(1).every(nearNonnegative));break;
+ case 'shortestNetworkPaths':inputCheck(id,Number.isInteger(a[0])&&a[0]>0&&Number.isInteger(a[2])&&a[2]>=0&&a[2]<a[0]&&a[1].every(e=>Number.isInteger(e.a)&&e.a>=0&&e.a<a[0]&&Number.isInteger(e.b)&&e.b>=0&&e.b<a[0]&&nearNonnegative(e.cost)));break;
+ case 'scienceOfferWeight':inputCheck(id,Number.isFinite(a[0])&&a[0]>0&&Number.isFinite(a[1]));break;
+ }
+}
+function auditCall(id,fn,args){auditInput(id,args);const out=fn(...args);runtimeCalls++;checksByFormula[id]=(checksByFormula[id]??0)+1;
+ if(id==='shortestNetworkPaths'){ck(out.d.every(v=>nearNonnegative(v)||v===Infinity),'runtime graph distances');}
+ else ck(finiteTree(out),'runtime finite result '+id+' '+auditContext);
+ if(['probability','probabilityByPressure','expansionProbability','warInitiativeChance','secessionChance','mutationChance','demographicHazard','floodIntensity','waterQualityLoss','conditionedLaborCoverage'].includes(id))ck(nearUnit(out),'bounded runtime '+id+' '+auditContext);
+ return out;
+}
+const instrument=contracts.map(c=>c.id+'=((fn)=>(...args)=>auditCall('+JSON.stringify(c.id)+',fn,args))('+c.id+');').join('\n');
+const instrumented=vm.runInNewContext(compiled+'\n'+instrument+'\n({newWorld,cycle,view,action,endingStatus,afterWaterEvents})',{module:{exports:{}},auditCall});
+const historical=vm.runInNewContext(oldFloodCore+'\n({newWorld,cycle,view,action,endingStatus,afterWaterEvents})',{module:{exports:{}}});
+let pairedWorlds=0,pairedCycles=0,pairedProjections=0;
+function sameState(a,b,where){eq(JSON.stringify(a),JSON.stringify(b),where);}
+function runPair(args,scenario){
+ auditContext=scenario+' initialization';const a=instrumented.newWorld(...args),b=historical.newWorld(...args);pairedWorlds++;sameState(a,b,scenario+' initial');
+ if(a.completeMode){for(const [engine,s] of [[instrumented,a],[historical,b]]){engine.action(s,'chooseOrientation','agricultural.intensive');engine.action(s,'expansionBudget',80);}sameState(a,b,scenario+' orders');}
+ for(let t=1;t<=28;t++){if(instrumented.endingStatus(a).ended)break;auditContext=scenario+' turn '+t;instrumented.cycle(a);historical.cycle(b);sameState(a,b,auditContext);pairedCycles++;
+ if(t===1||t===14||t===28){sameState(instrumented.view(a),historical.view(b),auditContext+' projection');pairedProjections++;}}
+}
+for(const seed of [42,43,44]){
+ for(const mode of ['legacy','probabilistic','labor','entities','materials','expansion','settlement'])runPair([seed,mode],'seed '+seed+' '+mode);
+ for(const difficulty of ['normal','hell'])runPair([seed,'settlement','balanced','standard',difficulty,true,true,true,true],'seed '+seed+' complete '+difficulty);
+}
+// Force the exact affected branch without changing the production event probabilities.
+let forcedFloodCases=0;
+for(const discharge of [0,1,5,20,100])for(const flow of [0,1,5,20]){
+ auditContext='prepared flood '+discharge+'/'+flow;const a=instrumented.newWorld(42,'probabilistic'),b=historical.newWorld(42,'probabilistic');
+ for(const s of [a,b]){s.turn=1;const c=s.cells[0];c.discharge=discharge;c.flow=flow;s.eventState.active.push({id:'flood',target:c.id,start:1,end:2});}
+ instrumented.afterWaterEvents(a);historical.afterWaterEvents(b);sameState(a,b,auditContext);forcedFloodCases++;
+}
+console.log(JSON.stringify({ce01Runtime:{pairedWorlds,pairedCycles,pairedProjections,forcedFloodCases,runtimeCalls,preconditionChecks,preconditionFormulaCount:Object.keys(preconditionCounts).length,formulaCount:Object.keys(checksByFormula).length,unobservedFormulas:contracts.map(c=>c.id).filter(id=>!checksByFormula[id]),preconditionCounts,scope:'actual sampled consumers; exact A/B against former flood expression; not universal proof'}}));
