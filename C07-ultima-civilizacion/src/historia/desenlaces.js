@@ -2,6 +2,7 @@
 // Multiple legacies are independent; unimplemented domains are explicitly pending.
 const ENDING_DEFINITIONS=Object.freeze({
  extinction:{id:'extinction',status:'runtime',terminal:true,conditionId:'populationZero',visualId:null},
+ legacyComplete:{id:'legacyComplete',status:'experimental',terminal:true,conditionId:'provisionalLegacy',visualId:null},
  horizon:{id:'horizon',status:'runtime',terminal:true,conditionId:'simulationHorizon',visualId:null},
  agrarianLegacy:{id:'agrarianLegacy',status:'pending',terminal:false,requires:['validatedAgrarianVictoryRule']},
  commercialLegacy:{id:'commercialLegacy',status:'pending',terminal:false,requires:['validatedCommercialVictoryRule','intercivilizationTrade']},
@@ -17,8 +18,8 @@ const ENDING_DEFINITIONS=Object.freeze({
  stagnation:{id:'stagnation',status:'pending',terminal:false,requires:['validatedStagnationRule']}
 });
 function endingStatus(s){
- const p=populationTotal(s),id=p===0?'extinction':s.turn>=MAX?'horizon':null;
- return {id,ended:id!==null,outcome:id==='extinction'?'lost':id==='horizon'?'timeout':'playing'};
+ const p=populationTotal(s),id=s.completedGame?'legacyComplete':p===0?'extinction':s.turn>=MAX?'horizon':null;
+ return {id,ended:id!==null,outcome:id==='legacyComplete'?'won':id==='extinction'?'lost':id==='horizon'?'timeout':'playing'};
 }
 
 // LXVII: historical evidence, not yet validated victory conditions. Keep the old trial IDs.
@@ -49,5 +50,8 @@ function recordLegacies(s,economic){
  r.current=o;
  }
 }
-function civilizationEnding(s,id){const r=s.legacies[id],world=endingStatus(s);return {id,world,government:governmentStatus(s,id).status,achieved:clone(r.achieved),peaks:clone(r.peaks),current:clone(r.current),victoryValidated:false,canGovern:governmentStatus(s,id).status==='active'&&!world.ended};}
+function civilizationEnding(s,id){const r=s.legacies[id],world=endingStatus(s),government=governmentStatus(s,id).status,qualifying=['agrarianTrial','foreignTradeTrial','imperialTrial'].filter(k=>Object.hasOwn(r.achieved,k));return {id,world,government,achieved:clone(r.achieved),peaks:clone(r.peaks),current:clone(r.current),victoryValidated:false,...(s.completeMode?{provisionalVictory:qualifying.length>0,qualifying,canFinish:qualifying.length>0&&government==='active'&&!world.ended,subfinals:Object.entries(r.current?.states??{}).filter(([k,v])=>['deteriorated','disconnected','borderClosed','fragmented'].includes(k)&&v===true).map(([k])=>k)}:{}),canGovern:government==='active'&&!world.ended};}
 function continueGovernment(s,id){if(!s.legacies||endingStatus(s).ended||!Object.hasOwn(s.civilizations,id)||id===s.controlledOwnerId||governmentStatus(s,s.controlledOwnerId).status==='active'||governmentStatus(s,id).status!=='active')throw Error('Continuación no disponible');const from=s.controlledOwnerId;s.controlledOwnerId=id;for(const a of Object.values(s.civilizations))a.human=a.id===id;s.orders.push({turn:s.turn+1,type:'continueGovernment',id,ownerId:id,from,cost:0});}
+
+// A provisional victory records achievement without automatically stopping history.
+function finishGame(s){if(!s.completeMode||endingStatus(s).ended||!civilizationEnding(s,s.controlledOwnerId).canFinish)throw Error('No hay legado suficiente para cerrar partida');const id=s.controlledOwnerId;s.completedGame={ownerId:id,turn:s.turn,qualifying:civilizationEnding(s,id).qualifying,subfinals:civilizationEnding(s,id).subfinals};s.orders.push({turn:s.turn,type:'finishGame',id,ownerId:id,cost:0});}
