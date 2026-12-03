@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),m=require('./motor.cjs'),{outcomeDistribution}=require('../experimentos/expansion-costos-progresivos/distribucion_desenlaces.cjs');
 const s=m.newWorld(1,'settlement','balanced','standard','normal');
 const original=structuredClone(s);assert.deepEqual(m.endingStatus(s),{id:null,ended:false,outcome:'playing'});assert.deepEqual(s,original);
-assert.equal(m.view(s).ended,m.view(s).outcome.ended);
+assert.equal(m.view(s).ended,m.endingStatus(s).ended);
 for(const d of Object.values(m.ENDING_DEFINITIONS)){if(d.status==='pending'){assert.equal(d.terminal,false);assert(d.requires.length>0);}}
 const empty=m.newWorld(1,'settlement','balanced','standard','normal');for(const c of empty.cells)c.pop=0;assert.equal(m.populationTotal(empty),0);assert.deepEqual(m.endingStatus(empty),{id:'extinction',ended:true,outcome:'lost'});
 assert.equal(m.view(empty).ended,true);
