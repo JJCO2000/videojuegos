@@ -27,3 +27,5 @@ El índice ahora contiene 16 dominios y 64 símbolos. `produccion.js` posee las 
 
 ## XLIII — Límites y redes
 `redes.js`: Dijkstra/recorrido de ruta sin mutación del estado; cache en `sistemas/economia.js`. `expansion.js`: condiciones y demanda, recibe resultado del validador. `costos.js`: ritmo actual de obra (un ciclo por tick), no activa trabajo o consumo progresivo. `ambiente.js`, `contaminacion.js`, `materiales.js`: agregaciones de balances. `poblacion.js`: población total y necesidad; `comercio.js`: valoración y mercado. `probabilidades/migracion.js`: redondeo de fallecidos con sorteo suministrado. Sin cambio de balance. No convertir cada operación elemental en módulo ni migrar a ES modules sin prueba específica.
+
+XLVII: `dificultad.js` es fuente única de multiplicadores deterministas de balance; `datos/mantenimiento.js` identifica consecuencias y referencias visuales. No mezclar perfiles históricos de mortalidad con los nuevos.

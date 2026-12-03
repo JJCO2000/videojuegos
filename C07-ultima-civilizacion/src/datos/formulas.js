@@ -171,6 +171,11 @@ const FORMULA_DOMAINS=Object.freeze({
       "expansionEligibility"
     ]
   },
+  "difficulty": {
+    "systemId": "motor",
+    "source": "formulas/dificultad.js",
+    "symbols": ["DIFFICULTIES", "difficultyWear", "difficultyExtraHazard"]
+  },
   "network": {
     "systemId": "economy",
     "source": "formulas/redes.js",
