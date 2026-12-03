@@ -8,7 +8,7 @@ function stepDemography(s,prev,ev,tr){
  c.diagnostic.riskParts={base:.003,scarcity:MORT*deficit,chronic:CHRONIC*c.stress,pollution:TOX*poison**2,crowd:.06*crowd,critical:Math.max(0,c.stress-.70)*1.5};const birthRate=BR*fs*ws*Math.max(0,1-.9*poison)*(1-c.stress)*Math.max(0,1-old/(Math.max(1,housing)*2));
  let expectedD=old*hazard+c.dCarry,dead=Math.min(old,Math.floor(expectedD+1e-9));c.dCarry=dead===old?0:expectedD-dead;
  let expectedB=old*birthRate+c.bCarry,born=old-dead>0?Math.floor(expectedB):0;c.bCarry=old-dead>0?expectedB-born:0;
- c.diagnostic.dead=dead;c.diagnostic.born=born;c.pop=old-dead+born;c.births+=born;c.deaths+=dead;s.births+=born;s.deaths+=dead;c.risk=hazard;c.health=round(100*(1-c.stress));
+ if(c.labor)c.diagnostic.labor=clone(c.labor);c.diagnostic.dead=dead;c.diagnostic.born=born;c.pop=old-dead+born;c.births+=born;c.deaths+=dead;s.births+=born;s.deaths+=dead;c.risk=hazard;c.health=round(100*(1-c.stress));
  c.food=Math.min(s.tech?.storage?120:80,Math.max(0,c.food-f));c.goods=Math.min(40,Math.max(0,c.goods-g));
  if(dead||born||deficit>.2)ev.push({kind:dead?'danger':'warning',id:c.id,dead,born,deficit,text:`${label(c)}: ${dead?'−'+dead+' habitantes · ':''}${born?'+'+born+' nacimientos · ':''}carencia ${Math.round(deficit*100)}%`});
  c.lastDelta=c.pop-prev[c.id].pop;c.foodDelta=round(c.food-prev[c.id].food);c.goodsDelta=round(c.goods-prev[c.id].goods);c.waterDelta=round(c.water-prev[c.id].water);c.pollDelta=round(c.poll-prev[c.id].poll);c.healthDelta=round(c.health-prev[c.id].health);}

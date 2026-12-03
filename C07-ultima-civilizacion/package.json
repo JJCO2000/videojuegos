@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "python3 build.py",
-    "test": "npm run build && node pruebas/system12.cjs && node pruebas/catalogos.cjs && node pruebas/regresion.cjs && node pruebas/portabilidad.cjs && node experimentos/eventos/test.cjs && node pruebas/eventos_runtime.cjs",
+    "test": "npm run build && node pruebas/system12.cjs && node pruebas/catalogos.cjs && node pruebas/regresion.cjs && node pruebas/portabilidad.cjs && node experimentos/eventos/test.cjs && node pruebas/eventos_runtime.cjs && node pruebas/trabajadores.cjs",
     "android:sync": "npm run build && cap sync android",
     "serve": "python3 -m http.server 8000 --directory dist"
   },
