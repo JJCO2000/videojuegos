@@ -24,6 +24,7 @@ function expansionStep(s){
  if(x.policy==='off'||s.turn>=MAX||!s.cells.some(c=>c.pop)){record('paused');return;}
  // Commands were executed before the tick; the same cycle is reserved for the player.
  if(s.orders.some(o=>o.turn===s.turn&&o.origin!=='auto')){record('manualPriority');return;}
+ if(s.migration&&s.turn%MIGRATION_RULES.autoInterval!==0){record('settlementCadence');return;}
  if(x.budget<=0){record('budgetNotAuthorized');return;}
  if(s.queue.some(q=>q.origin==='auto')){record('automaticWorkInProgress');return;}
  const proposals=s.cells.filter(c=>c.pop).flatMap(c=>Object.keys(EXPANSION_TYPES).map(type=>expansionCandidate(s,c,type)));

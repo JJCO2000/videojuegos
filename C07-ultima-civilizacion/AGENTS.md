@@ -21,3 +21,5 @@
 - XXXVI: opt-in expansion shares the manual construction validator, validates demand and future capacity before the seeded draw, reserves funds/space, and yields to manual orders. Policies are priorities, not doctrines. Preserve off mode and blocked event IDs; do not promote by technical tests alone.
 
 - XXXVI reconciliation: automatic expansion starts with zero delegated budget. Priorities remain distinct from doctrines. An explicit player command authorizes remaining budget (0/20/40/80); actual projects debit treasury and authorization together via the common validator. Preserve manual priority, existing queued works, decision history and all competing experiments.
+
+- XXXVII: opt-in slow migration counts residents and groups in transit exactly once; deaths attributed to region of arrival/exposure, road/terrain/flood risks from actual state. Historical deaths never imply disease alone; the temporary remains marker and sanitary risk are explicit fictional abstractions. Preserve old modes and do not promote extreme difficulty until recovery and human tests.
