@@ -1,0 +1,57 @@
+{
+  "candidate": "0d25a1b41675e6eadd09984b4a3876b69e99e56e",
+  "cards": 177,
+  "visuals": 165,
+  "placeholderAliases": 92,
+  "categories": {
+    "biome": 6,
+    "settlement": 2,
+    "entity": 13,
+    "structure": 12,
+    "resource": 7,
+    "technology": 6,
+    "action": 21,
+    "event": 29,
+    "context": 13,
+    "migration": 7,
+    "maintenance": 3,
+    "expansion": 3,
+    "ending": 15,
+    "legacy": 4,
+    "orientation": 6,
+    "presentation": 14,
+    "visual": 16
+  },
+  "directIdentityChecks": 1050,
+  "uiSmoke": {
+    "checks": 26,
+    "requests": 14,
+    "responses": 14
+  },
+  "workerDirect": [
+    "integrated init",
+    "tick",
+    "border",
+    "forecast",
+    "export",
+    "historical init",
+    "tick"
+  ],
+  "ci": [
+    [
+      {
+        "id": 47212658939,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    [
+      {
+        "id": 47213043694,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  ],
+  "limitations": "Direct V8 reconstruction of exact source and build alias generation; UI smoke real Worker and UI source in mock DOM, not real browser or Android. 92 placeholder aliases not final art. Orientation identities pending and no suborientations defined. UI controls operational but no complete human playthrough demonstrated."
+}
