@@ -22,3 +22,43 @@ function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).s
  if(a.expansion.policy!=='off'&&a.expansion.budget===0&&a.funds>=EXPANSION_RULES.reserveFunds+20){action(s,'expansionBudget',20,'small',id);return;}
  if(!a.research&&a.offers.length&&a.funds>=RULES.scienceCost)action(s,'research',a.offers[0],'small',id);
 }
+
+// LXIV: internal resolver only; a future validated conquest or political event calls this.
+// No player action grants ownership. Region, inhabitants, stock, biomes and structures are authoritative.
+function transferTerritory(s,regionId,to,reason){
+ if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','politicalTransfer'].includes(reason))throw Error('Transferencia territorial inválida');
+ const c=s.cells[regionId],from=c.ownerId;if(from===to||!Object.hasOwn(s.civilizations,from))throw Error('Propietario inválido');
+ const source=s.civilizations[from],target=s.civilizations[to];
+ if(reason==='conquest'&&!neighbors(regionId).some(j=>s.cells[j].ownerId===to))throw Error('Conquista no adyacente');
+ if(!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
+ // Precompute all ownership and queue changes before committing any mutation.
+ const owner=id=>id===regionId?to:s.cells[id].ownerId,retained=[],transferred=[],cancelled=[];
+ for(const q of s.queue){
+  if(q.type==='road'){
+   const e=s.edges.find(e=>e.id===q.id);if(!e)throw Error('Obra vial inválida');
+   if(e.a!==regionId&&e.b!==regionId){retained.push(q);continue;}
+   if(owner(e.a)!==owner(e.b)){cancelled.push({id:q.id,ownerId:q.ownerId,left:q.left,reason:'borderSplit'});continue;}
+   retained.push({...q,ownerId:owner(e.a)});if(q.ownerId!==owner(e.a))transferred.push({id:q.id,from:q.ownerId,to:owner(e.a),type:q.type});continue;
+  }
+  if(q.id!==regionId){retained.push(q);continue;}
+  if(!c.structures?.some(e=>e.id===q.entityId&&e.status==='building'))throw Error('Reserva territorial inválida');
+  retained.push({...q,ownerId:to});transferred.push({id:q.entityId,from:q.ownerId,to,type:q.type});
+ }
+ const seats={};for(const a of [source,target]){
+  const owned=s.cells.filter(x=>owner(x.id)===a.id);seats[a.id]=owned.some(x=>x.id===a.capital)?a.capital:([...owned].sort((x,y)=>y.pop-x.pop||x.id-y.id)[0]?.id??null);
+ }
+ c.ownerId=to;s.queue=retained;source.capital=seats[from];target.capital=seats[to];
+ const record={kind:'territory',eventId:'territoryTransfer',consequenceId:'ownershipChanged',id:regionId,from,to,reason,turn:s.turn,transferred,cancelled,capitalAfter:seats,financialDelta:0,populationDelta:0};
+ (s.territoryLog??=[]).push(record);s.events.unshift({...record,text:label(c)+': cambio de propietario.'});return record;
+}
+// Reuse the economic graph. Forecast of surplus food deliverable to a region, after existing
+// civilian demand and residual road capacity. No invented stores or military consumption yet.
+function supplyPotential(s,regionId){
+ const c=s.cells[regionId];if(!s.civilizations||!c)throw Error('Región no disponible');
+ const cap=Object.fromEntries(s.edges.map(e=>[e.id,e.active&&s.cells[e.a].ownerId===c.ownerId&&s.cells[e.b].ownerId===c.ownerId?techValue(s,'logistics',8,c.ownerId)*eventRouteFactor(s,e):0]));
+ for(const t of s.trades)for(const id of t.path??[])if(Object.hasOwn(cap,id))cap[id]=Math.max(0,cap[id]-t.amount);
+ const {d,p}=paths(s,regionId,cap);
+ const sources=s.cells.filter(x=>x.ownerId===c.ownerId&&Number.isFinite(d[x.id])).map(x=>({id:x.id,distance:d[x.id],path:route(p,x.id),surplus:tradeSurplus(x.food,demand(x,'food'))})).filter(x=>x.surplus>0).sort((a,b)=>a.distance-b.distance||a.id-b.id);
+ let available=0;const allocations=[];for(const x of sources){const amount=tradeTransfer(x.surplus,x.surplus,x.path.map(id=>cap[id]));if(amount<=0)continue;for(const id of x.path)cap[id]-=amount;available+=amount;allocations.push({...x,amount});}
+ return {regionId,ownerId:c.ownerId,available,allocations,unit:'food',kind:'potentialNotReserved'};
+}
