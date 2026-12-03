@@ -39,3 +39,6 @@ Los valores de XXXVII se conservan en `src/probabilidades/migracion.js`. El regi
 
 ### XLI — localización de fórmulas
 `src/formulas/README.md` identifica archivos por dominio (costos, trabajadores, población, ambiente, clima, contaminación, producción, materiales, comercio, infraestructura, sociedad, ciencia). `src/probabilidades/` conserva tasas y riesgos. `datos/formulas.js` enlaza símbolos y propietario al índice generado. No es migración a módulos ES ni cambio de balance. `node pruebas/formulas.cjs` verifica ubicación y aritmética. Laboratorios XXXIX/XL conservados; usar sus revisiones originales para reproducir hashes históricos.
+
+### XLII — Separación de cálculo y aplicación
+Producción por sector, emisión y tratamiento, flujos demográficos enteros, trabajo por entidad, geografía, demanda/probabilidad de expansión, intercambio y consumo mineral tienen fórmulas localizadas. Ver `src/formulas/README.md` y `src/datos/formulas.js`. El motor aplica los resultados sin cambiar coeficientes. La guía documental de cada carpeta de Drive define propósito y límites. Copias versionadas no son otra fuente editable.

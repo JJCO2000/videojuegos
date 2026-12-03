@@ -7,3 +7,6 @@ function allocateLabor(c){
  for(const k of LABOR.priority){assigned[k]=Math.min(remaining,demands[k]);remaining-=assigned[k];coverage[k]=demands[k]?assigned[k]/demands[k]:0;}
  return {population:c.pop,available,demands,assigned,coverage,unemployed:remaining,employed:available-remaining};
 }
+
+function assignedStructureLabor(required,remaining){return Math.min(required,remaining??0);}
+function conditionedLaborCoverage(live,demand){return live.reduce((n,e)=>n+e.laborAssigned*(e.condition??1),0)/demand;}

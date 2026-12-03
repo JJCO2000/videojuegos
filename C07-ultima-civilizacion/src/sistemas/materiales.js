@@ -7,7 +7,7 @@ function materialPlan(c){
  const desired=c.industry*damagedLaborCoverage(c,'industry')*other*waterRatio;
  const extracted=extractionPotential(c,workers,other);
  c.oreDeposit-=extracted;c.ore+=extracted;
- const required=desired*MATERIAL_RULES.orePerCapacity,consumed=Math.min(required,c.ore),throughput=consumed/MATERIAL_RULES.orePerCapacity;
+ const {required,consumed,throughput}=mineralConsumption(desired,c.ore);
  c.ore-=consumed;
  c.materials={workers,extracted,required,consumed,short:Math.max(0,required-consumed),throughput,imports:0,exports:0,waterRatio};
  // Only workers actually needed for extraction are employed; remaining labor stays unemployed.

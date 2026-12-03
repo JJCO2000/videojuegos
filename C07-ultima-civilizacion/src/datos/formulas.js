@@ -18,7 +18,9 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/trabajadores.js",
     "symbols": [
       "LABOR",
-      "allocateLabor"
+      "allocateLabor",
+      "assignedStructureLabor",
+      "conditionedLaborCoverage"
     ]
   },
   "population": {
@@ -29,7 +31,8 @@ const FORMULA_DOMAINS=Object.freeze({
       "demographicStress",
       "mortalityComponents",
       "demographicHazard",
-      "demographicBirthRate"
+      "demographicBirthRate",
+      "demographicFlows"
     ]
   },
   "environment": {
@@ -57,7 +60,17 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "PRODUCTION_FACTORS",
       "productiveEnvironment",
-      "legacyProductionWork"
+      "legacyProductionWork",
+      "activeIndustryEmission",
+      "filterRemoval",
+      "staffedFoodOutput",
+      "materialGoodsOutput",
+      "materialIndustryIncome",
+      "staffedGoodsOutput",
+      "staffedIndustryIncome",
+      "legacyFoodOutput",
+      "legacyGoodsOutput",
+      "legacyIndustryIncome"
     ]
   },
   "materials": {
@@ -65,7 +78,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/materiales.js",
     "symbols": [
       "MATERIAL_RULES",
-      "extractionPotential"
+      "extractionPotential",
+      "mineralConsumption"
     ]
   },
   "trade": {
@@ -73,7 +87,10 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/comercio.js",
     "symbols": [
       "demand",
-      "tradeScore"
+      "tradeScore",
+      "tradeSurplus",
+      "tradeTransfer",
+      "tradeIncome"
     ]
   },
   "eventProbability": {
@@ -81,7 +98,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "probabilidades/catalogo.js",
     "symbols": [
       "catalog",
-      "probability"
+      "probability",
+      "expansionProbability"
     ]
   },
   "travelProbability": {
@@ -124,6 +142,22 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "SCIENCE_RULES",
       "researchProgress"
+    ]
+  },
+  "geography": {
+    "systemId": "geography",
+    "source": "formulas/geografia.js",
+    "symbols": [
+      "terrainHill",
+      "terrainHeight",
+      "terrainRain"
+    ]
+  },
+  "expansion": {
+    "systemId": "expansion",
+    "source": "formulas/expansion.js",
+    "symbols": [
+      "expansionDemand"
     ]
   }
 });

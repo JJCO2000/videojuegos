@@ -6,8 +6,7 @@ function stepDemography(s,prev,ev,tr){
  const parts=mortalityComponents(deficit,c.stress,poison,crowd),baseHazard=demographicHazard(parts);
  const sanitation=s.migration?sanitaryRisk(c):0;const hazard=s.migration?clamp(baseHazard*mortalityMultiplier(s)+sanitation,0,1):baseHazard;
  c.diagnostic.riskParts=parts;if(s.migration)c.diagnostic.riskParts={...c.diagnostic.riskParts,multiplier:mortalityMultiplier(s),sanitation};const birthRate=demographicBirthRate(fs,ws,poison,c.stress,old,housing);
- let expectedD=old*hazard+c.dCarry,dead=Math.min(old,Math.floor(expectedD+1e-9));c.dCarry=dead===old?0:expectedD-dead;
- let expectedB=old*birthRate+c.bCarry,born=old-dead>0?Math.floor(expectedB):0;c.bCarry=old-dead>0?expectedB-born:0;
+ const {dead,born,dCarry,bCarry}=demographicFlows(old,hazard,birthRate,c.dCarry,c.bCarry);c.dCarry=dCarry;c.bCarry=bCarry;
  if(c.labor)c.diagnostic.labor=clone(c.labor);if(s.materialMode)c.diagnostic.materials=clone(c.materials);c.diagnostic.dead=dead;c.diagnostic.born=born;c.pop=old-dead+born;c.births+=born;c.deaths+=dead;s.births+=born;s.deaths+=dead;if(s.migration)c.remains=c.remains*(1-MIGRATION_RULES.remainsDecay)+dead;c.risk=hazard;c.health=round(100*(1-c.stress));
  c.food=Math.min(techValue(s,'storage',80),Math.max(0,c.food-f));c.goods=Math.min(40,Math.max(0,c.goods-g));
  if(dead||born||deficit>.2)ev.push({kind:dead?'danger':'warning',id:c.id,dead,born,deficit,text:`${label(c)}: ${dead?'−'+dead+' habitantes · ':''}${born?'+'+born+' nacimientos · ':''}carencia ${Math.round(deficit*100)}%`});

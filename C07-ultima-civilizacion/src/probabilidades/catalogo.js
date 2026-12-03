@@ -84,3 +84,5 @@ function probability(id,s={}){
 function uniform(seed,cycle,id,target){let h=2166136261;for(const ch of JSON.stringify([seed,cycle,id,target])){h=Math.imul(h^ch.charCodeAt(0),16777619)}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);return ((h^(h>>>16))>>>0)/4294967296;}
 function propose(seed,cycle,id,target,state){const p=probability(id,state);const u=uniform(seed,cycle,id,target);return {id,target,cycle,p,occurs:u<p,visualId:catalog[id].visualId,effect:catalog[id].effect};}
 if(typeof module!=='undefined')module.exports={catalog,probability,propose,toCycle,relation20,war20,uniform,EVENT_RULES};
+
+function expansionProbability(eventId,ctx,demand,viability,missingCount,policy){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability:0;}
