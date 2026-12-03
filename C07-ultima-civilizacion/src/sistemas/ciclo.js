@@ -5,6 +5,7 @@ function baseTick(s){if(s.turn>=MAX||s.cells.every(c=>c.pop===0))throw Error('Pa
  if(s.eventState){afterWaterEvents(s);for(const e of s.edges)cap[e.id]*=eventRouteFactor(s,e);}
  const production=stepProduction(s,prev,ev,transport);
  const income=stepTrade(s,cap,tr,production.income);
+ if(s.materialMode)finishMaterials(s,prev,tr);
  stepDemography(s,prev,ev,tr);
  return finishTick(s,prev,ev,tr,income,oldFunds,transport,production);
 }

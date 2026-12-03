@@ -24,3 +24,5 @@ XXXII: data-driven registry, event effects and action routing, resources and tec
 XXXIII experimental entity mode: stable building IDs, reservation, three size tiers and per-instance labor projection; physical output uses base-capacity equivalent counts derived from completed instances. Regional condition is still inherited, not localized. Default and labor B modes remain unchanged. No new event activation.
 
 XXXIV: modo entidades incorpora condición individual y avería de granja, industria o tratamiento, con reparación puntual. La infraestructura regional sigue separada y las inundaciones no implican exposición por edificio. Sin inventarios nuevos, ni promoción de balance.
+
+XXXV: optional `materials` experiment extends entities with one finite regional mineral deposit, extraction from spare labor and industrial input recipe; no new structures, no individual ore warehouses, no new random events. Industrial water uses prior-cycle availability to avoid a circular same-cycle dependence. Mineral trade after food/goods and available next cycle. Default and earlier modes preserved. `node pruebas/materiales.cjs`; see Drive control before promoting.

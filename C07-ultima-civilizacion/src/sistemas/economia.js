@@ -14,6 +14,6 @@ function paths(s,from,capacity=null){
  const result={d,p};if(cached.size>=128)cached.clear();cached.set(signature,result);return result;
 }
 function route(p,to){const out=[];while(p[to]){out.unshift(p[to].e);to=p[to].a}return out}
-function demand(c,resource){return resource==='food'?need(c):Math.ceil(c.pop/45)}
+function demand(c,resource){return resource==='ore'?materialDemand(c):resource==='food'?need(c):Math.ceil(c.pop/45)}
 function tradeScore(c,deficit,d,res='food'){return Number.isFinite(d)&&deficit>0?market(c)*Math.min(1,deficit/Math.max(1,demand(c,res)))/Math.pow(1+d,1.5):0}
 function quote(s,from,resource='food',cap=null){const {d,p}=paths(s,from,cap);return s.cells.filter(c=>c.id!==from).map(c=>({id:c.id,distance:d[c.id],deficit:Math.max(0,demand(c,resource)-c[resource]),score:tradeScore(c,Math.max(0,demand(c,resource)-c[resource]),d[c.id],resource),path:route(p,c.id)})).sort((a,b)=>b.score-a.score||a.id-b.id)}
