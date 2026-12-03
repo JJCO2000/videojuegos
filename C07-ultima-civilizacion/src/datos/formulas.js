@@ -116,7 +116,8 @@ const FORMULA_DOMAINS=Object.freeze({
       "DYNAMIC_PROBABILITY_RULES",
       "probabilityByPressure",
       "EVENT_PRESSURE_FORMULAS",
-      "eventPressure"
+      "eventPressure",
+      "centeredEventExposure"
     ]
   },
   "travelProbability": {
