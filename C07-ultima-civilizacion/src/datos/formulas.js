@@ -163,7 +163,9 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "SCIENCE_RULES",
       "researchProgress",
-      "scienceOpportunityContext"
+      "scienceOpportunityContext",
+      "RESEARCH_FOCUS_FACTOR",
+      "focusedResearchWeight"
     ]
   },
   "geography": {

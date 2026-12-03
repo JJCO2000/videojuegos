@@ -4,3 +4,14 @@ const RULES=Object.freeze({version:'0.13',wear:INFRASTRUCTURE_RULES.wear,conflic
 // Technology modifiers, single source (historical UI definition schema retained).
 const TECH_EFFECTS=Object.freeze({"irrigation":{"parameter":"farmOutputFactor","value":1.45},"purification":{"parameter":"removalFactor","value":1.5},"logistics":{"parameter":"routeCapacity","value":12},"circular":{"parameter":"emissionFactor","value":0.6},"storage":{"parameter":"foodLimit","value":120},"resilience":{"parameter":"wearFactor","value":0.65}});
 function techValue(s,id,fallback){return s.tech?.[id]?TECH_EFFECTS[id].value:fallback;}
+
+// LXII: index derived from one technology classification, following AEON TECH_UNLOCKS.
+// AEON contributors (c) 2026, MIT; notice in experimentos/expansion-costos-progresivos/AEON_LICENSE.txt.
+const TECH_BRANCH=Object.freeze({irrigation:'agriculture',storage:'agriculture',purification:'hydraulic',logistics:'commerce',circular:'industry',resilience:'resilience'});
+const RESEARCH_FOCUS=Object.freeze(['neutral',...new Set(Object.values(TECH_BRANCH))]);
+const TECH_BY_BRANCH=Object.freeze(Object.fromEntries(RESEARCH_FOCUS.slice(1).map(k=>[k,Object.freeze(Object.keys(TECH_BRANCH).filter(t=>TECH_BRANCH[t]===k))])));
+// Preserve legacy fixture; current settlement logistics is independent of irrigation.
+const SETTLEMENT_TECH_PREREQUISITES=Object.freeze({logistics:null});
+function technologyPrerequisite(s,k){return s.migration&&Object.hasOwn(SETTLEMENT_TECH_PREREQUISITES,k)?SETTLEMENT_TECH_PREREQUISITES[k]:RULES.tech[k].prereq;}
+function technologyEligible(s,k){return Object.hasOwn(RULES.tech,k)&&!s.tech[k]&&(!technologyPrerequisite(s,k)||!!s.tech[technologyPrerequisite(s,k)]);}
+function technologyDefinitions(s){return s.migration?Object.fromEntries(Object.entries(RULES.tech).map(([k,t])=>[k,{...t,prereq:technologyPrerequisite(s,k),branch:TECH_BRANCH[k]}])):RULES.tech;}
