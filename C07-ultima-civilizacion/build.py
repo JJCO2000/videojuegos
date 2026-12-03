@@ -14,7 +14,7 @@ for e in reg['expansions'].values(): aliases[e['visualId']]={'alias':e['fallback
 for e in reg['entities'].values():
  if e.get('prototype'):
   for tier in reg['structureScale']: aliases[e['visualId']+'.'+tier]={'alias':e['visualId']}
-ui=src/'diseño'; worker=core+'\n'+(src/'background/worker.js').read_text(); visual=(ui/'visuales.js').read_text(); visual=visual.replace('const VISUALS=Object.freeze({','const VISUALS=Object.freeze({\n ...'+json.dumps(aliases)+',',1); script=visual+'\n'+(ui/'ui.js').read_text(); style=(ui/'style.css').read_text(); template=(ui/'index.html').read_text(); template=template.replace('/*DIFFICULTIES*/',''.join('<option value="'+d['id']+'">'+d['name']+' (daño ×'+str(d['wear'])+', carencias ×'+str(d['scarcity'])+')</option>' for d in reg['difficulties'].values()))
+ui=src/'diseño'; worker=core+'\n'+(src/'background/worker.js').read_text(); visual=(ui/'visuales.js').read_text(); visual=visual.replace('const VISUALS=Object.freeze({','const VISUALS=Object.freeze({\n ...'+json.dumps(aliases)+',',1); script=visual+'\n'+(ui/'ui.js').read_text(); style=(ui/'style.css').read_text(); template=(ui/'index.html').read_text(); template=template.replace('/*DIFFICULTIES*/',''.join('<option value="'+d['id']+'">'+d['name']+' (daño ×'+str(d['wear'])+', carencias ×'+str(d['scarcity'])+')</option>' for d in reg['difficulties'].values() if d['id']!='reference'))
 assets=ui/'assets'
 if assets.is_dir(): shutil.copytree(assets,dist/'assets',dirs_exist_ok=True)
 embedded={}
