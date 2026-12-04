@@ -29,7 +29,7 @@ function transferTerritory(s,regionId,to,reason){
  if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','politicalTransfer','secession'].includes(reason))throw Error('Transferencia territorial inválida');
  const c=s.cells[regionId],from=c.ownerId;if(from===to||!Object.hasOwn(s.civilizations,from))throw Error('Propietario inválido');
  const source=s.civilizations[from],target=s.civilizations[to];
- if(reason==='conquest'&&!neighbors(regionId).some(j=>s.cells[j].ownerId===to))throw Error('Conquista no adyacente');
+ if(reason==='conquest'&&!neighbors(regionId,s.geography).some(j=>s.cells[j].ownerId===to))throw Error('Conquista no adyacente');
  if(!(reason==='secession'&&s.completeMode&&c.pop>0&&!s.cells.some(x=>x.ownerId===to))&&!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
  // Precompute all ownership and queue changes before committing any mutation.
  const owner=id=>id===regionId?to:s.cells[id].ownerId,retained=[],transferred=[],cancelled=[];
