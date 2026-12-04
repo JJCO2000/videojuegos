@@ -170,7 +170,7 @@ console.log(JSON.stringify({ce01Boundary:report}));
 // CE01 advance 4: instrument actual call paths, not only direct formula fixtures.
 // Recreate only the historical duplicated flood expression for an A/B regression;
 // all other source and coefficients are identical to the candidate.
-const previousFlood="Math.max(.25,clamp((c.discharge/Math.max(1,c.flow)-RULES.floodThreshold)/2,0,1))",canonicalFlood="Math.max(.25,floodIntensity(c.discharge,c.flow,RULES.floodThreshold))";
+const previousFlood="Math.max(.25,clamp((c.discharge/Math.max(1,c.flow)-RULES.floodThreshold)/2,0,1))",canonicalFlood="Math.max(.25,floodIntensity(c.discharge,c.flow,EVENT_RULES.floodThreshold))";
 ck(compiled.split(canonicalFlood).length===2,'one canonical flood event consumer');
 const oldFloodCore=compiled.replace(canonicalFlood,previousFlood);
 const eps=1e-8,nearNonnegative=x=>Number.isFinite(x)&&x>=-eps,nearUnit=x=>nearNonnegative(x)&&x<=1+eps;
@@ -425,3 +425,42 @@ ck(pv.CLIMATE_LEGACY.floodDuration<pv.CLIMATE_LEGACY.floodEvery&&pv.CLIMATE_LEGA
 for(const [id,d] of Object.entries(migrationMeta)){const schema=r.formulaContracts.MIGRATION_RULES.parameterSchema[id];ck(!!schema,'migration leaf schema '+id);eq(schema.unit,d.unit,'migration unit concordance');eq(schema.horizon,d.horizon,'migration horizon concordance');}
 ck(!validRange.unit(-.01)&&!validRange.unit(1.01)&&!validRange.positive(0)&&!validRange.positiveInteger(.5)&&!validRange.nonnegative(Infinity),'range negative controls');
 console.log(JSON.stringify({ce02CatalogSchema:{catalogs:pc.length,parameterLeaves,schemaPatterns,lexicalCatalogLocations,catalogAudit:parameterAudit,scope:'schema coverage and admissible current values; semantic consumer/key audit and duplicated ownership pending'}}));
+
+// CE02 advance 2: trace the compatibility facade and event-effect parameter ownership.
+const rulesSource=fs.readFileSync(path.join(root,'datos/reglas.js'),'utf8');
+const aliasMatches=[...rulesSource.matchAll(/\b([A-Za-z]\w*):([A-Z][A-Z_]+)\.([A-Za-z]\w*)\b/g)];
+const aliases=Object.fromEntries(aliasMatches.map(([,key,owner,field])=>[key,{owner,field}]));
+eq(Object.keys(aliases).length,aliasMatches.length,'unique RULES aliases');
+const facade=vm.runInNewContext(compiled+'\n({RULES,EVENT_RULES,EVENT_RUNTIME,EVENT_EFFECTS,TECH_EFFECTS,owners:Object.fromEntries(['+[...new Set(Object.values(aliases).map(a=>a.owner))].map(id=>'['+JSON.stringify(id)+','+id+']').join(',')+']),eventParameter})',{module:{exports:{}}});
+const facadeKeys=Object.keys(facade.RULES).filter(k=>!['version','tech'].includes(k)).sort();
+eq(Object.keys(aliases).sort(),facadeKeys,'every facade parameter points to a canonical owner');
+for(const [key,a] of Object.entries(aliases)){ck(Object.hasOwn(facade.owners[a.owner],a.field),key+' canonical parameter exists');ck(facade.RULES[key]===facade.owners[a.owner][a.field],key+' alias is not independently editable');}
+const weatherEffectKeys=new Set(),durationKeys=new Set();
+for(const [id,spec] of Object.entries(facade.EVENT_RUNTIME)){
+ ck(Object.hasOwn(pv.catalog,id),id+' runtime registered');
+ if(spec.durationKey){ck(Number.isInteger(facade.EVENT_RULES[spec.durationKey])&&facade.EVENT_RULES[spec.durationKey]>0,id+' valid duration parameter');durationKeys.add(spec.durationKey);}
+ for(const effectId of spec.effects){const e=facade.EVENT_EFFECTS[effectId];ck(!!e,id+' valid effect reference');if(e.parameter){ck(Object.hasOwn(facade.EVENT_RULES,e.parameter)&&Number.isFinite(facade.EVENT_RULES[e.parameter]),id+' canonical effect value');eq(facade.eventParameter(id,e.field),facade.EVENT_RULES[e.parameter],id+' reads same parameter');weatherEffectKeys.add(e.parameter);}}
+}
+for(const e of Object.values(facade.EVENT_EFFECTS))if(e.parameter)ck(Number.isFinite(facade.EVENT_RULES[e.parameter]),'all effect parameters exist');
+eq(Object.keys(facade.RULES.tech).sort(),Object.keys(facade.TECH_EFFECTS).sort(),'technology effect keys');
+for(const [id,t] of Object.entries(facade.RULES.tech)){ck(t.cost>0&&Object.hasOwn(facade.RULES.rarityWeights,t.rarity)&&(t.prereq===null||Object.hasOwn(facade.RULES.tech,t.prereq)),'technology references '+id);ck(Number.isFinite(facade.TECH_EFFECTS[id].value)&&facade.TECH_EFFECTS[id].value>0,'technology parameter '+id);}
+// Counterfactual constants in isolated compiled copies, not changes to live configuration.
+function replaceOnce(source,oldText,newText){ck(source.split(oldText).length===2,'unique counterfactual source '+oldText);return source.replace(oldText,newText);}
+const eventChanged=replaceOnce(compiled,'wetRecentCycles:2,floodThreshold:1.35','wetRecentCycles:2,floodThreshold:100');
+const legacyChanged=replaceOnce(compiled,'floodFactor:2.6,floodThreshold:1.35','floodFactor:2.6,floodThreshold:100');
+function floodProbe(source){
+ const e=vm.runInNewContext(source+'\n({newWorld,afterWaterEvents,stepWater,eventContext})',{module:{exports:{}}});
+ const a=e.newWorld(42,'probabilistic');a.turn=1;const c=a.cells[0];c.discharge=3;c.flow=1;a.eventState.active.push({id:'flood',target:c.id,start:1,end:2});const eligible=e.eventContext(a,c,'flood',1).highWater;e.afterWaterEvents(a);
+ const b=e.newWorld(42,'legacy');b.turn=1;b.floodWeather=true;
+ for(const z of b.cells){z.lake=false;z.lakeVolume=0;z.rain=3;z.flow=1;z.down=-1;}
+ e.stepWater(b,b.cells.map(z=>({...z})),[]);
+ return {eventIntensity:c.flood,eligible,legacyIntensity:Array.from(b.cells,z=>z.flood)};
+}
+const baselineFlood=floodProbe(compiled),eventVariant=floodProbe(eventChanged),legacyVariant=floodProbe(legacyChanged);
+ck(baselineFlood.eligible&&baselineFlood.eventIntensity>.25&&baselineFlood.legacyIntensity.some(x=>x>0),'nontrivial flood control');
+ck(!eventVariant.eligible&&eventVariant.eventIntensity===.25,'event threshold changes eligibility and prepared event intensity');
+eq(eventVariant.legacyIntensity,baselineFlood.legacyIntensity,'event parameter does not affect legacy climate');
+eq(legacyVariant.eventIntensity,baselineFlood.eventIntensity,'legacy parameter does not affect probabilistic intensity');
+eq(legacyVariant.eligible,baselineFlood.eligible,'legacy parameter does not affect probabilistic eligibility');
+ck(legacyVariant.legacyIntensity.every(x=>x===0),'legacy threshold changes legacy intensity');
+console.log(JSON.stringify({ce02Ownership:{facadeAliases:Object.keys(aliases).length,weatherDurationKeys:durationKeys.size,weatherEffectKeys:weatherEffectKeys.size,technologyKeys:Object.keys(facade.TECH_EFFECTS).length,floodIsolationCases:3,baselineFlood,eventVariant,legacyVariant,scope:'canonical facade links, event references and isolated parameter perturbation; not complete key-consumer census'}}));
