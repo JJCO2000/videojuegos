@@ -456,6 +456,58 @@
           "groupCases": 60,
           "balances": 330
         }
+      },
+      "trajectoryEvidence": {
+        "stage": "CE05.02.02.03",
+        "classification": "partial",
+        "sourceCommit": "f510f23c4995f14f0e5a1e5ebf5c18d0a1f34fd3",
+        "ciRun": 47304566224,
+        "ciJob": 144944183696,
+        "test": "pruebas/control_ce05_trajectory.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "runs": 30,
+          "cycles": 360,
+          "balances": {
+            "population": 360,
+            "water": 360,
+            "pollution": 360,
+            "mineral": 540,
+            "production": 11520,
+            "trade": 900,
+            "route": 8640,
+            "consumption": 11520,
+            "funds": 720
+          },
+          "total": 34920,
+          "byMode": {
+            "legacy": 180,
+            "materials": 180
+          }
+        },
+        "observed": "30 natural trajectories × 12 cycles, 360 exact instrumented/uninstrumented state replays and 34920 balance assertions.",
+        "limitations": "Legacy/materials only, no new orders or research, no integrated foreign/political/assisted monetary ledger; production and consumption use authoritative formulas; no claim universal accounting.",
+        "contractAccepted": false
       }
     },
     {
@@ -936,7 +988,110 @@
       "status": "evidenceCandidate",
       "gap": "Prosperidad sostenida sin industria requiere criterio y trayectoria; no basta sobrevivir",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "trajectoryEvidence": {
+        "stage": "CE05.02.02.03",
+        "classification": "directedPhysical",
+        "sourceCommit": "f510f23c4995f14f0e5a1e5ebf5c18d0a1f34fd3",
+        "ciRun": 47304566224,
+        "ciJob": 144944183696,
+        "test": "pruebas/control_ce05_trajectory.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "originGrowthPct": {
+              "min": 40.97222222222223,
+              "mean": 41.71296296296297,
+              "max": 42.50000000000001
+            },
+            "receiverGrowthPct": {
+              "min": 46.296296296296305,
+              "mean": 46.959876543209866,
+              "max": 47.91666666666667
+            },
+            "fundGrowth": {
+              "min": 30.599999999999994,
+              "mean": 34.093333333333334,
+              "max": 36.80000000000001
+            },
+            "importTotal": {
+              "min": 31,
+              "mean": 34.666666666666664,
+              "max": 38
+            }
+          },
+          "historical": {
+            "count": 3,
+            "originGrowthPct": {
+              "min": 40.97222222222223,
+              "mean": 41.71296296296297,
+              "max": 42.50000000000001
+            },
+            "receiverGrowthPct": {
+              "min": 46.296296296296305,
+              "mean": 46.95987654320987,
+              "max": 47.91666666666667
+            },
+            "fundGrowth": {
+              "min": 32.69999999999999,
+              "mean": 33.66666666666666,
+              "max": 34.19999999999999
+            },
+            "importTotal": {
+              "min": 31,
+              "mean": 34.666666666666664,
+              "max": 38
+            }
+          },
+          "additional": {
+            "count": 12,
+            "originGrowthPct": {
+              "min": 40.97222222222223,
+              "mean": 41.71296296296297,
+              "max": 42.50000000000001
+            },
+            "receiverGrowthPct": {
+              "min": 46.296296296296305,
+              "mean": 46.95987654320987,
+              "max": 47.91666666666667
+            },
+            "fundGrowth": {
+              "min": 30.599999999999994,
+              "mean": 34.20000000000001,
+              "max": 36.80000000000001
+            },
+            "importTotal": {
+              "min": 31,
+              "mean": 34.666666666666664,
+              "max": 38
+            }
+          }
+        },
+        "observed": "All 15 fixtures grow in both connected regions and funds rise over 6 controlled economic phases; no industry, effective agricultural transfers, zero essential scarcity.",
+        "limitations": "Directed fixed favorable inputs, no climate/social/wear phases; not full prosperity, long-run or goods sufficiency proof.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T04",
@@ -1308,7 +1463,149 @@
       "status": "evidenceCandidate",
       "gap": "Aislar hacinamiento de escasez, medir presión y viaje",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "trajectoryEvidence": {
+        "stage": "CE05.02.02.03",
+        "classification": "directedPhysical",
+        "sourceCommit": "f510f23c4995f14f0e5a1e5ebf5c18d0a1f34fd3",
+        "ciRun": 47304566224,
+        "ciJob": 144944183696,
+        "test": "pruebas/control_ce05_trajectory.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "roomy": {
+              "pop": 253,
+              "capacity": 480,
+              "unrest": 0.36,
+              "risk": 0.003,
+              "crowdRisk": 0,
+              "scarcity": 0,
+              "departures": 0
+            },
+            "packed": {
+              "pop": 221,
+              "capacity": 24,
+              "unrest": 0.4727294419970632,
+              "risk": 0.057,
+              "crowdRisk": 0.054,
+              "scarcity": 0,
+              "departures": 6
+            },
+            "departures": {
+              "min": 6,
+              "mean": 6,
+              "max": 6
+            },
+            "roomyHazard": {
+              "min": 0.003,
+              "mean": 0.0030000000000000005,
+              "max": 0.003
+            },
+            "packedHazard": {
+              "min": 0.057,
+              "mean": 0.05700000000000002,
+              "max": 0.057
+            }
+          },
+          "historical": {
+            "count": 3,
+            "roomy": {
+              "pop": 253,
+              "capacity": 480,
+              "unrest": 0.36,
+              "risk": 0.003,
+              "crowdRisk": 0,
+              "scarcity": 0,
+              "departures": 0
+            },
+            "packed": {
+              "pop": 221,
+              "capacity": 24,
+              "unrest": 0.4727294419970632,
+              "risk": 0.057,
+              "crowdRisk": 0.054,
+              "scarcity": 0,
+              "departures": 6
+            },
+            "departures": {
+              "min": 6,
+              "mean": 6,
+              "max": 6
+            },
+            "roomyHazard": {
+              "min": 0.003,
+              "mean": 0.0030000000000000005,
+              "max": 0.003
+            },
+            "packedHazard": {
+              "min": 0.057,
+              "mean": 0.057,
+              "max": 0.057
+            }
+          },
+          "additional": {
+            "count": 12,
+            "roomy": {
+              "pop": 253,
+              "capacity": 480,
+              "unrest": 0.36,
+              "risk": 0.003,
+              "crowdRisk": 0,
+              "scarcity": 0,
+              "departures": 0
+            },
+            "packed": {
+              "pop": 221,
+              "capacity": 24,
+              "unrest": 0.4727294419970632,
+              "risk": 0.057,
+              "crowdRisk": 0.054,
+              "scarcity": 0,
+              "departures": 6
+            },
+            "departures": {
+              "min": 6,
+              "mean": 6,
+              "max": 6
+            },
+            "roomyHazard": {
+              "min": 0.003,
+              "mean": 0.0029999999999999996,
+              "max": 0.003
+            },
+            "packedHazard": {
+              "min": 0.057,
+              "mean": 0.057000000000000016,
+              "max": 0.057
+            }
+          }
+        },
+        "observed": "All 15 pairs: housing capacity 480 vs 24, hazard .003 vs .057, unrest .36 vs .472729, 0 vs 6 departures, population including transit reconciles.",
+        "limitations": "Forced initial unrest .5 in both branches; tests effect conditional on this context, not universal autonomous migration or rendered saturation.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T08",
