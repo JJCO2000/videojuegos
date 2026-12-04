@@ -1537,7 +1537,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep permanent knowledge and one-time orientation separate; ordinary paid doctrine changes not implemented; no new complex doctrine economy.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -1777,8 +1780,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
-        "next": "Comprobar mantenimiento/abandono; marcador y CE06.",
+        "reason": "15 populated industrial installations become abandoned with zero workers when empty; regional repair also tested. No per-installation maintenance economy or actual artwork.",
+        "next": "Retain verified aggregate function; presentation later; no further physical detail.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -1786,7 +1789,217 @@
         "stage": "CE05.03",
         "priority": "minimumStrategyCheck",
         "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
-        "pendingTest": "pruebas/control_ce05_strategy.cjs"
+        "testResult": "success"
+      },
+      "strategyEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "90b5a9afa6bb8626e726779183f61fde759b4533",
+        "ciRun": 47393972356,
+        "ciJob": 145254430716,
+        "test": "pruebas/control_ce05_strategy.cjs",
+        "testResult": "success",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "observed": "15 populated industrial installations become abandoned with zero workers when empty; regional repair also tested. No per-installation maintenance economy or actual artwork.",
+        "rows": [
+          {
+            "id": "T01/T08",
+            "seed": 42,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 43,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 44,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 58222435,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 2039487110,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1780633942,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1763592465,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 2139723604,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1082395314,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1655321549,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1037546610,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1111882848,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1664101221,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1971696974,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 223965318,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          }
+        ],
+        "contractAccepted": false
       }
     },
     {
@@ -1827,7 +2040,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep aggregate employment, food and scarcity; no household income model; direct unemployment-to-income/discontent link not demonstrated.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -1963,8 +2179,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Directed fixed favorable inputs, no climate/social/wear phases; not full prosperity, long-run or goods sufficiency proof.",
-        "next": "Validar trayectoria completa y prosperidad sostenida.",
+        "reason": "15 controlled six-phase agriculture/trade cases; both populations and funds grow without industry; no scarcity in the two regions. Not long-run balance.",
+        "next": "Retain verified aggregate function; long-run strategic balance tested separately.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -1972,7 +2188,1192 @@
         "stage": "CE05.03",
         "priority": "minimumStrategyCheck",
         "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
-        "pendingTest": "pruebas/control_ce05_strategy.cjs"
+        "testResult": "success"
+      },
+      "strategyEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "90b5a9afa6bb8626e726779183f61fde759b4533",
+        "ciRun": 47393972356,
+        "ciJob": 145254430716,
+        "test": "pruebas/control_ce05_strategy.cjs",
+        "testResult": "success",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "observed": "15 controlled six-phase agriculture/trade cases; both populations and funds grow without industry; no scarcity in the two regions. Not long-run balance.",
+        "rows": [
+          {
+            "id": "T03",
+            "seed": 42,
+            "group": "historical",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.8
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.1
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.5
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 131
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 136.9
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.7
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.7
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 43,
+            "group": "historical",
+            "start": {
+              "origin": 132,
+              "receiver": 54,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 140,
+                "receiver": 57,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.2
+              },
+              {
+                "turn": 2,
+                "origin": 149,
+                "receiver": 61,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.5
+              },
+              {
+                "turn": 3,
+                "origin": 157,
+                "receiver": 66,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.2
+              },
+              {
+                "turn": 4,
+                "origin": 167,
+                "receiver": 70,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 132
+              },
+              {
+                "turn": 5,
+                "origin": 177,
+                "receiver": 75,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 137.9
+              },
+              {
+                "turn": 6,
+                "origin": 187,
+                "receiver": 79,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 144.1
+              }
+            ],
+            "end": {
+              "origin": 187,
+              "receiver": 79,
+              "funds": 144.1
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 44,
+            "group": "historical",
+            "start": {
+              "origin": 144,
+              "receiver": 60,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 153,
+                "receiver": 64,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115
+              },
+              {
+                "turn": 2,
+                "origin": 162,
+                "receiver": 68,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.5
+              },
+              {
+                "turn": 3,
+                "origin": 171,
+                "receiver": 73,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.1
+              },
+              {
+                "turn": 4,
+                "origin": 182,
+                "receiver": 78,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 132.1
+              },
+              {
+                "turn": 5,
+                "origin": 192,
+                "receiver": 82,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 138.2
+              },
+              {
+                "turn": 6,
+                "origin": 203,
+                "receiver": 88,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 144.2
+              }
+            ],
+            "end": {
+              "origin": 203,
+              "receiver": 88,
+              "funds": 144.2
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 58222435,
+            "group": "random",
+            "start": {
+              "origin": 132,
+              "receiver": 54,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 140,
+                "receiver": 57,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.2
+              },
+              {
+                "turn": 2,
+                "origin": 149,
+                "receiver": 61,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.5
+              },
+              {
+                "turn": 3,
+                "origin": 157,
+                "receiver": 66,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.3
+              },
+              {
+                "turn": 4,
+                "origin": 167,
+                "receiver": 70,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 132.1
+              },
+              {
+                "turn": 5,
+                "origin": 177,
+                "receiver": 75,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 137.9
+              },
+              {
+                "turn": 6,
+                "origin": 187,
+                "receiver": 79,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 143.9
+              }
+            ],
+            "end": {
+              "origin": 187,
+              "receiver": 79,
+              "funds": 143.9
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 2039487110,
+            "group": "random",
+            "start": {
+              "origin": 144,
+              "receiver": 60,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 153,
+                "receiver": 64,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.2
+              },
+              {
+                "turn": 2,
+                "origin": 162,
+                "receiver": 68,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.9
+              },
+              {
+                "turn": 3,
+                "origin": 171,
+                "receiver": 73,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.7
+              },
+              {
+                "turn": 4,
+                "origin": 182,
+                "receiver": 78,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 133
+              },
+              {
+                "turn": 5,
+                "origin": 192,
+                "receiver": 82,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 139.3
+              },
+              {
+                "turn": 6,
+                "origin": 203,
+                "receiver": 88,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 145.5
+              }
+            ],
+            "end": {
+              "origin": 203,
+              "receiver": 88,
+              "funds": 145.5
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1780633942,
+            "group": "random",
+            "start": {
+              "origin": 132,
+              "receiver": 54,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 140,
+                "receiver": 57,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.2
+              },
+              {
+                "turn": 2,
+                "origin": 149,
+                "receiver": 61,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.5
+              },
+              {
+                "turn": 3,
+                "origin": 157,
+                "receiver": 66,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.3
+              },
+              {
+                "turn": 4,
+                "origin": 167,
+                "receiver": 70,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 132.2
+              },
+              {
+                "turn": 5,
+                "origin": 177,
+                "receiver": 75,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 138.2
+              },
+              {
+                "turn": 6,
+                "origin": 187,
+                "receiver": 79,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 144.4
+              }
+            ],
+            "end": {
+              "origin": 187,
+              "receiver": 79,
+              "funds": 144.4
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1763592465,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.9
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.2
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.6
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 131.1
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 136.9
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.5
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.5
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 2139723604,
+            "group": "random",
+            "start": {
+              "origin": 132,
+              "receiver": 54,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 140,
+                "receiver": 57,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.2
+              },
+              {
+                "turn": 2,
+                "origin": 149,
+                "receiver": 61,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.5
+              },
+              {
+                "turn": 3,
+                "origin": 157,
+                "receiver": 66,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 126.3
+              },
+              {
+                "turn": 4,
+                "origin": 167,
+                "receiver": 70,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 132.1
+              },
+              {
+                "turn": 5,
+                "origin": 177,
+                "receiver": 75,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 137.8
+              },
+              {
+                "turn": 6,
+                "origin": 187,
+                "receiver": 79,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 143.7
+              }
+            ],
+            "end": {
+              "origin": 187,
+              "receiver": 79,
+              "funds": 143.7
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1082395314,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.8
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.3
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 130.7
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 136.4
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 141.9
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 141.9
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1655321549,
+            "group": "random",
+            "start": {
+              "origin": 144,
+              "receiver": 60,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 153,
+                "receiver": 64,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.4
+              },
+              {
+                "turn": 2,
+                "origin": 162,
+                "receiver": 68,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 121.2
+              },
+              {
+                "turn": 3,
+                "origin": 171,
+                "receiver": 73,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 127.1
+              },
+              {
+                "turn": 4,
+                "origin": 182,
+                "receiver": 78,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 133.4
+              },
+              {
+                "turn": 5,
+                "origin": 192,
+                "receiver": 82,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 139.6
+              },
+              {
+                "turn": 6,
+                "origin": 203,
+                "receiver": 88,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 145.6
+              }
+            ],
+            "end": {
+              "origin": 203,
+              "receiver": 88,
+              "funds": 145.6
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1037546610,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.4
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.9
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 131.5
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 137.3
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.9
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.9
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1111882848,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.8
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.1
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.5
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 130.9
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 136.7
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.3
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.3
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1664101221,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.9
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 120.3
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.8
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 131.3
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 137.1
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.7
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.7
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 1971696974,
+            "group": "random",
+            "start": {
+              "origin": 144,
+              "receiver": 60,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 153,
+                "receiver": 64,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 115.4
+              },
+              {
+                "turn": 2,
+                "origin": 162,
+                "receiver": 68,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 121.3
+              },
+              {
+                "turn": 3,
+                "origin": 171,
+                "receiver": 73,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 127.3
+              },
+              {
+                "turn": 4,
+                "origin": 182,
+                "receiver": 78,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 133.8
+              },
+              {
+                "turn": 5,
+                "origin": 192,
+                "receiver": 82,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 140.3
+              },
+              {
+                "turn": 6,
+                "origin": 203,
+                "receiver": 88,
+                "foodProduction": 50.64705882352941,
+                "imported": 7,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 146.6
+              }
+            ],
+            "end": {
+              "origin": 203,
+              "receiver": 88,
+              "funds": 146.6
+            }
+          },
+          {
+            "id": "T03",
+            "seed": 223965318,
+            "group": "random",
+            "start": {
+              "origin": 120,
+              "receiver": 48,
+              "funds": 110
+            },
+            "trace": [
+              {
+                "turn": 1,
+                "origin": 127,
+                "receiver": 51,
+                "foodProduction": 50.64705882352941,
+                "imported": 4,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 114.7
+              },
+              {
+                "turn": 2,
+                "origin": 136,
+                "receiver": 55,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 119.9
+              },
+              {
+                "turn": 3,
+                "origin": 143,
+                "receiver": 58,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 125.3
+              },
+              {
+                "turn": 4,
+                "origin": 153,
+                "receiver": 63,
+                "foodProduction": 50.64705882352941,
+                "imported": 5,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 130.8
+              },
+              {
+                "turn": 5,
+                "origin": 161,
+                "receiver": 67,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 136.7
+              },
+              {
+                "turn": 6,
+                "origin": 171,
+                "receiver": 71,
+                "foodProduction": 50.64705882352941,
+                "imported": 6,
+                "originScarcity": 0,
+                "receiverScarcity": 0,
+                "funds": 142.4
+              }
+            ],
+            "end": {
+              "origin": 171,
+              "receiver": 71,
+              "funds": 142.4
+            }
+          }
+        ],
+        "contractAccepted": false
       }
     },
     {
@@ -2150,9 +3551,9 @@
       },
       "disposition": {
         "stage": "CE05.03",
-        "status": "partial",
-        "reason": "One demography phase, no sustained hunger trajectory or individual access. Actual geological mineral grade inherited from seed; ore stock fixed at 30. Goods/ore normalized after production to isolate food purchases. Ledger net-zero, not exhaustive finalizer accounting; other CE04 evidence complements.",
-        "next": "Comprobar déficit sostenido, no exigir acceso individual sin decisión.",
+        "status": "demonstratedBounded",
+        "reason": "15 controlled six-phase persistent shortage counterfactuals; population 240→42 vs 343 with supplied food; identical imposed demographic inputs across seeds. Importation separately tested.",
+        "next": "Retain verified aggregate function; long-run strategic balance tested separately.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -2160,7 +3561,772 @@
         "stage": "CE05.03",
         "priority": "minimumStrategyCheck",
         "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
-        "pendingTest": "pruebas/control_ce05_strategy.cjs"
+        "testResult": "success"
+      },
+      "strategyEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "90b5a9afa6bb8626e726779183f61fde759b4533",
+        "ciRun": 47393972356,
+        "ciJob": 145254430716,
+        "test": "pruebas/control_ce05_strategy.cjs",
+        "testResult": "success",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "observed": "15 controlled six-phase persistent shortage counterfactuals; population 240→42 vs 343 with supplied food; identical imposed demographic inputs across seeds. Importation separately tested.",
+        "rows": [
+          {
+            "id": "T04",
+            "seed": 42,
+            "group": "historical",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 43,
+            "group": "historical",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 44,
+            "group": "historical",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 58222435,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 2039487110,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1780633942,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1763592465,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 2139723604,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1082395314,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1655321549,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1037546610,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1111882848,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1664101221,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 1971696974,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          },
+          {
+            "id": "T04",
+            "seed": 223965318,
+            "group": "random",
+            "trace": [
+              {
+                "turn": 1,
+                "shortage": 20,
+                "risk": 0.12400000000000001,
+                "pop": 211,
+                "fedPopulation": 255
+              },
+              {
+                "turn": 2,
+                "shortage": 18,
+                "risk": 0.13870000000000002,
+                "pop": 181,
+                "fedPopulation": 271
+              },
+              {
+                "turn": 3,
+                "shortage": 16,
+                "risk": 0.14899,
+                "pop": 155,
+                "fedPopulation": 288
+              },
+              {
+                "turn": 4,
+                "shortage": 13,
+                "risk": 0.24604300000000012,
+                "pop": 116,
+                "fedPopulation": 305
+              },
+              {
+                "turn": 5,
+                "shortage": 10,
+                "risk": 0.3591301000000002,
+                "pop": 75,
+                "fedPopulation": 323
+              },
+              {
+                "turn": 6,
+                "shortage": 7,
+                "risk": 0.4382910699999999,
+                "pop": 42,
+                "fedPopulation": 343
+              }
+            ]
+          }
+        ],
+        "contractAccepted": false
       }
     },
     {
@@ -2192,8 +4358,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Producción sensible a agua; demanda específica agrícola y señal de cultivo seco no demostradas.",
-        "next": "Comprobar contrafactual agua/cosecha y decidir alcance de demanda y representación.",
+        "reason": "15 controlled working farms; same labor and geography within each pair; water 80→5, food 50.6471→12.6618; no individual crop irrigation model or art.",
+        "next": "Retain verified aggregate function; presentation later; no further physical detail.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -2201,7 +4367,232 @@
         "stage": "CE05.03",
         "priority": "minimumStrategyCheck",
         "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
-        "pendingTest": "pruebas/control_ce05_strategy.cjs"
+        "testResult": "success"
+      },
+      "strategyEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "90b5a9afa6bb8626e726779183f61fde759b4533",
+        "ciRun": 47393972356,
+        "ciJob": 145254430716,
+        "test": "pruebas/control_ce05_strategy.cjs",
+        "testResult": "success",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "observed": "15 controlled working farms; same labor and geography within each pair; water 80→5, food 50.6471→12.6618; no individual crop irrigation model or art.",
+        "rows": [
+          {
+            "id": "T05",
+            "seed": 42,
+            "group": "historical",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 43,
+            "group": "historical",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 44,
+            "group": "historical",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 58222435,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 2039487110,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1780633942,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1763592465,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 2139723604,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1082395314,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1655321549,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1037546610,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1111882848,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1664101221,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 1971696974,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          },
+          {
+            "id": "T05",
+            "seed": 223965318,
+            "group": "random",
+            "water": [
+              80,
+              5
+            ],
+            "food": [
+              50.64705882352941,
+              12.661764705882353
+            ]
+          }
+        ],
+        "contractAccepted": false
       }
     },
     {
@@ -2572,8 +4963,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Capacidad ociosa y desgaste regional existen; mantenimiento individual de vivienda vacía no demostrado.",
-        "next": "Contrastar vivienda ociosa; no inventar mantenimiento individual sin decisión.",
+        "reason": "15 cases of nominal housing capacity 255 with 12 residents and general repair .5→.98; no individual vacancy simulation or upkeep.",
+        "next": "Retain verified aggregate function; presentation later; no further physical detail.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -2581,7 +4972,220 @@
         "stage": "CE05.03",
         "priority": "minimumAggregate",
         "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
-        "pendingTest": "pruebas/control_ce05_strategy.cjs"
+        "testResult": "success",
+        "scopeResolution": "Use aggregate housing and regional maintenance; no individual home occupancy/upkeep.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
+      },
+      "strategyEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "90b5a9afa6bb8626e726779183f61fde759b4533",
+        "ciRun": 47393972356,
+        "ciJob": 145254430716,
+        "test": "pruebas/control_ce05_strategy.cjs",
+        "testResult": "success",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "observed": "15 cases of nominal housing capacity 255 with 12 residents and general repair .5→.98; no individual vacancy simulation or upkeep.",
+        "rows": [
+          {
+            "id": "T01/T08",
+            "seed": 42,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 43,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 44,
+            "group": "historical",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 58222435,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 2039487110,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1780633942,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1763592465,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 2139723604,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1082395314,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1655321549,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1037546610,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1111882848,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1664101221,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 1971696974,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          },
+          {
+            "id": "T01/T08",
+            "seed": 223965318,
+            "group": "random",
+            "abandoned": "abandoned",
+            "capacity": 255,
+            "pop": 12,
+            "repair": [
+              0.5,
+              0.98
+            ]
+          }
+        ],
+        "contractAccepted": false
       }
     },
     {
@@ -3341,7 +5945,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep migration, civil conflict and existing secession; no dedicated rebellion simulator.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -3382,7 +5989,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep transfer and shared regional costs; separate administration charge not implemented.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -3542,7 +6152,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep supply isolation and existing local-pressure secession; no direct isolation coefficient.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -3627,7 +6240,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Use generation change and succession event; no named ruler/dynasty simulation.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
@@ -4172,7 +6788,7 @@
       },
       "disposition": {
         "stage": "CE05.03",
-        "status": "partial",
+        "status": "demonstratedBounded",
         "reason": "45 valid orders/60 atomic rejections and 30 diagnostics verified; explicit cost warning and valid manual action demonstrated.",
         "next": "Preserve existing functional repair; no additional cost model.",
         "contractAccepted": false,
@@ -4606,7 +7222,10 @@
       "executionScope": {
         "stage": "CE05.03",
         "priority": "minimumAggregate",
-        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "scopeResolution": "Keep contextual research and orientation; explicit chosen branch weighting/cost not demonstrated.",
+        "authority": "User general simulation direction 04 Dec; specific implementation limits are assistant decisions, not explicit contract waivers",
+        "contractWaived": false
       }
     },
     {
