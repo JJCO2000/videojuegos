@@ -88,7 +88,7 @@ for(const [key,e] of expected){
  assert(renderer.visualAsset(c.visualId),'visual reference resolves '+key);
  categoryCounts[c.category]=(categoryCounts[c.category]??0)+1;statusCounts[status]=(statusCounts[status]??0)+1;visualCounts[visual.kind]=(visualCounts[visual.kind]??0)+1;
  (sharedVisuals[c.visualId]??=[]).push(key);
- cards.push({cardId:key,sourceId:e.id,category:c.category,source:e.source,origin:e.origin,systemId:c.systemId,declaredStatus:c.status,inventoryStatus:status,scope:c.scope??null,chain,visual});
+ cards.push({cardId:key,sourceId:e.id,category:c.category,source:e.source,origin:e.origin,systemId:c.systemId,declaredStatus:c.status,inventoryStatus:status,scope:c.scope??null,chain,visual,causalContract:c.causalContract??null});
 }
 exactKeys(Object.keys(renderer.VISUALS),Object.keys(sharedVisuals),'every generated visual reference accounted for');
 assert.equal(Object.keys(sharedVisuals).length,183,'visual baseline');
