@@ -832,7 +832,7 @@
         "message"
       ],
       "authority": "authority",
-      "notes": "Single live state in Worker; structured-clone message boundary. Headless tests call same engine."
+      "notes": "Single live state in Worker; structured-clone message boundary. Headless tests call same engine. Unknown messages and malformed initialization/action/rating envelopes reject explicitly; input validation at message boundary."
     },
     "renderer": {
       "id": "renderer",
