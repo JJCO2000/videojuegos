@@ -76,7 +76,7 @@ function identityCausalContract(c,r){
  if(cat==='ending')return make('terminal','historia/desenlaces.js','endingStatus','function endingStatus(','outcome','categorical','Terminal outcome; legacyComplete is provisional, not validated victory.');
  if(cat==='legacy')return make('observation','historia/desenlaces.js','recordLegacies','r.achieved[key]','achieved','trial','Evidence of experimental trial, not a validated victory.',{conditionFunction:'legacyObservation',duration:r.endingModel.trials[id].duration});
  if(cat==='orientation'||cat==='suborientation'){
-  const effects=({"construction.industry":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.road":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.filter":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.housing":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.*":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"industryEmission":["formulas/produccion.js","activeIndustryEmission","orientationFactor(s,'industryEmission'","pollution/cycle"],"routeCapacity":["sistemas/intercambio.js","tradeRouteCapacity","orientationFactor(","units/cycle"],"farmOutput":["formulas/produccion.js","staffedFoodOutput","orientationFactor(s,'farmOutput'","food/cycle"],"recruitCost":["sistemas/guerra.js","militaryRecruit","orientationFactor(s,'recruitCost'","funds"],"campaignFood":["formulas/guerra.js","campaignFood","campaignFood","food/cycle"],"voluntaryRisk":["sistemas/migracion.js","relocatePopulation","orientationFactor(s,'voluntaryRisk'","ratio"]}),consumers=c.effectIds.map(k=>{const x=effects[k];return {id:k,source:x[0],functionId:x[1],anchor:x[2],unit:x[3]};});
+  const effects=({"construction.industry":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.road":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.filter":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.housing":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.*":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"industryEmission":["formulas/produccion.js","activeIndustryEmission","orientationFactor(s,'industryEmission'","pollution/cycle"],"routeCapacity":["sistemas/intercambio.js","tradeRouteCapacity","orientationFactor(","units/cycle"],"farmOutput":["formulas/produccion.js","staffedFoodOutput","orientationFactor(s,'farmOutput'","food/cycle"],"recruitCost":["sistemas/guerra.js","militaryRecruit","orientationFactor(s,'recruitCost'","funds"],"campaignFood":["sistemas/guerra.js","militarySupply","orientationFactor(s,\'campaignFood\'","food/cycle"],"voluntaryRisk":["sistemas/migracion.js","relocatePopulation","orientationFactor(s,'voluntaryRisk'","ratio"]}),consumers=c.effectIds.map(k=>{const x=effects[k];return {id:k,source:x[0],functionId:x[1],anchor:x[2],unit:x[3]};});
   return make(cat==='orientation'?'choiceGroup':'transition','sistemas/civilizaciones.js','chooseOrientation','a.orientation=','orientation','suborientationId','Only the selected branch applies; mutation requires unlock, not all parent effects simultaneously.',{consumers});
  }
  if(cat==='presentation'&&c.eventId){
@@ -90,4 +90,48 @@ function identityCausalContract(c,r){
   return make('command',source,fn,'function '+fn+'(',null,null,'Command entry; validates and delegates. Detailed subsystem effects verified in associated causal cards and CE04/CE05.');
  }
  return make('definition',r.systems[c.systemId],null,null,null,null,'Entity, resource, technology or terrain definition; no independent event chain required.');
+}
+
+// Conditions can be prerequisites, observed predicates, modifiers or historical
+// names. In particular a road reduces migration risk; absence of road is not
+// a required condition for a death. Keep historical IDs, specify actual role.
+function identityConditionUse(c,id){
+ const q=c.causalContract,kind=q.kind,base={cardId:c.id,status:kind==='pending'?'pending':c.status,systemId:c.systemId,source:q.conditionSource??q.source,functionId:q.conditionFunction??q.functionId,role:'predicate',meaning:q.meaning,anchor:q.anchor};
+ if(kind==='pending')return {...base,role:'reserved',source:null,functionId:null,anchor:null};
+ const entry=(anchor,meaning,role='predicate',extra={})=>({...base,anchor,meaning,role,...extra});
+ if(c.category==='event'&&kind==='event'){
+  const map={dryRecent:['dryRecent:c.dryCycles>=','dry-cycle threshold'],river:['river:c.flow>=','river threshold or lake'],highWater:['highWater:c.discharge>=','discharge relative to normal flow'],mountain:["mountain:c.biomeId==='mountain'","mountain biome"],wetRecent:['wetRecent:c.wetCycles>0','recent wet cycles'],coastal:["coastal:c.biomeId==='coast'","coastal biome"],vegetation:["vegetation:c.biomeId==='forest'","forest with vegetation remaining"],farm:['farm:c.farm>0&&c.pop>0','inhabited region with farm'],waterEnough:['waterEnough:c.water>=need(c)','water meets demand'],waterShort:['waterShort:c.water<need(c)','water below demand'],worn:['worn:c.structures?canBreak','worn region or eligible damaged installation'],operating:['operating:c.structures?canBreak','operation/assigned labor required']};
+  if(map[id])return entry(...map[id]);
+ }
+ if(kind==='reservation'){
+  const map={farmDemand:'farmDemand:demand>0',goodsDemand:'goodsDemand:demand>0',housingDemand:'housingDemand:demand>0',space:'space,funds:',funds:'s.funds-quote.cost>=R.reserveFunds',labor:'labor:workOK&&c.pop>0',waterEnough:'waterEnough=c.water>=need(c)',farmTech:'farmTech:!d.requiredTech',industryTech:'industryTech:!d.requiredTech',industryInputs:'industryInputs:waterEnough&&c.ore'};
+  return entry(map[id]??'const missing=catalog[eventId].requires',id+' evaluated by expansionEligibility; additional construction validator, infrastructure and budget gates also apply');
+ }
+ if(c.category==='context'){
+  const map={lakeCapacityExceeded:['c.lake&&c.discharge>0','lake discharge after reservoir balance; flood must be active'],floodActive:["eventActive(s,'flood',c.id,t)",'flood active in region'],marketExposed:['c.pop>0&&roads.length','inhabited region with reduced incident road capacity'],industryExposed:["['farm','industry'].includes(e.typeId)",'operational assigned industry, positive condition and lower productive factor'],farmExposed:["['farm','industry'].includes(e.typeId)",'operational assigned farm, positive condition and lower productive factor'],roadExposed:['cap[e.id]<tradeRouteCapacity(s,e)','effective capacity less than nominal'],droughtActive:["eventActive(s,'drought',c.id,t)",'drought active'],farmWaterShort:["e.typeId==='farm'&&ratio<1",'farm water coverage less than one'],industryWaterShort:["e.typeId==='industry'&&c.materials?.waterRatio<1",'industry prior water coverage less than one'],roadClosed:['change.lostReachability?.length','closed road from landslide record'],noAlternateRoute:['change.lostReachability?.length','previously reachable destinations no longer reachable; not necessarily all routes'],industryOperating:["const candidates=breakdownCandidates(c)",'actual selected eligible industry instance'],filterOperating:["const candidates=breakdownCandidates(c)",'actual selected eligible filter instance'],farmOperating:["const candidates=breakdownCandidates(c)",'actual selected eligible farm instance'],entityOrInfrastructureWorn:["const candidates=breakdownCandidates(c)",'eligible candidate has assigned workers and regional or individual wear']};
+  if(map[id])return entry(...map[id]);
+ }
+ if(c.category==='migration'){
+  if(id==='unrestHigh')return entry('pressure<RULES.flightThreshold','combined unrest, scarcity or population-collapse pressure; historical ID');
+  if(id==='destination')return entry('if(!candidates.length)continue','eligible adjacent destination with available capacity');
+  if(id==='roughTerrain')return entry("const mountain=a.biomeId==='mountain'||b.biomeId==='mountain'",'mountain exposure contributes to risk','riskComponent');
+  if(id==='unprotectedRoute')return entry('const {factors,risk}=migrationTravelRisk','road protection reduces combined risk; absence of road is NOT a prerequisite for deaths','modifier');
+  if(id==='lakeExposure')return entry('const lake=b.lake&&b.lakeVolume>0','lake volume relative to capacity','riskComponent');
+  if(id==='floodExposure')return entry('const flood=clamp(Math.max(a.flood,b.flood),0,1)','maximum flood exposure of origin and destination','riskComponent');
+  if(id==='journeyComplete')return entry('if(s.turn<g.arrival)','arrival cycle reached');
+  if(id==='recentDeathsHigh')return entry(c.sourceId==='sanitation'?'remainsHigh(c)':'c.remains>=Math.max','remaining load, not cumulative deaths');
+  if(id==='unsafeWater')return entry('qualityLoss(c)>=MIGRATION_RULES.sanitaryWaterLoss','water quality loss above sanitary threshold');
+  if(id==='inhabited')return entry('c.pop>0&&remainsHigh(c)','living residents required');
+ }
+ if(c.category==='maintenance'){
+  const map={regionalDamageApplied:['c.condition<old','regional condition actually decreased'],regionalConditionRepairable:['condition(c)>=INFRASTRUCTURE_RULES.regionalRepairThreshold','repair requires condition below threshold'],regionalRepairFundsAvailable:['s.funds<RULES.repairCost','sufficient repair funds'],operationalStructureDamaged:['!q.eligible','operational damaged installation; quote evaluates eligibility'],structureRepairFundsAvailable:['s.funds<q.cost','sufficient quoted repair funds'],inhabited:[c.sourceId==='structureRepair'?'!q.eligible':'!c?.pop','inhabited region required']};
+  if(map[id])return entry(...map[id]);
+ }
+ if(c.category==='ending'){
+  const map={populationZero:['p===0','global living population including transit is zero'],simulationHorizon:['s.turn>=MAX','configured horizon reached'],provisionalLegacy:['s.completedGame','explicit accepted finish after provisional trial, not automatic victory']};
+  if(map[id])return entry(...map[id]);
+ }
+ if(c.category==='orientation'||c.category==='suborientation')return entry(id==='mutationUnlocked'?'!a.mutationUnlocked':'!!a.orientation',id==='mutationUnlocked'?'mutation unlocked; no second mutation, complete mode and game not ended':'initial branch available only without an existing orientation; complete mode and game not ended');
+ if(c.category==='presentation'&&id==='journeyComplete')return entry('if(s.turn<g.arrival)','arrival due; voluntary arrival attributed only if destination owner remains original');
+ return base;
 }

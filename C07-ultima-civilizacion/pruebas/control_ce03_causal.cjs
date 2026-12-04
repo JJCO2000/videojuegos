@@ -14,7 +14,7 @@ for(const c of Object.values(cards)){
  if(q.functionId)verifySource(q.source,q.functionId,q.anchor);
  if(q.conditionFunction){const source=q.conditionSource??q.source;verifySource(source,q.conditionFunction,'function '+q.conditionFunction+'(');}
  for(const d of q.consumers??[])verifySource(d.source,d.functionId,d.anchor);
- for(const id of c.conditionIds){const d=r.conditions[id];assert(d,c.id+' condition '+id);const matches=d.uses.filter(x=>x.cardId===c.id);assert.equal(matches.length,1);const use=matches[0];if(q.kind==='pending'){assert.equal(use.status,'pending');assert.equal(use.source,null);}else{assert(use.source&&use.functionId,c.id+' condition evaluator');}bindings.add(id);conditionUses++;}
+ for(const id of c.conditionIds){const d=r.conditions[id];assert(d,c.id+' condition '+id);const matches=d.uses.filter(x=>x.cardId===c.id);assert.equal(matches.length,1);const use=matches[0];if(q.kind==='pending'){assert.equal(use.status,'pending');assert.equal(use.source,null);}else{assert(use.source&&use.functionId&&use.anchor&&use.meaning&&use.role,c.id+' condition evaluator');verifySource(use.source,use.functionId,use.anchor);}bindings.add(id);conditionUses++;}
  if(q.kind==='pending'){assert(!q.functionId&&!q.measure,'pending no executable claim');continue;}
  if(c.consequenceId)assert(r.consequences[c.consequenceId],c.id+' consequence');
  if(c.category==='context')assert(q.measure&&q.unit&&q.functionId,c.id+' context measure');
@@ -51,5 +51,36 @@ let pendingChecks=0;for(const id of Object.keys(m.catalog).filter(id=>!m.ACTIVE_
 assert.equal(pendingChecks,20);
 let orientationCases=0;for(const o of Object.values(r.orientations))for(const b of Object.values(o.suborientations)){const s=fixture(42),id=s.controlledOwnerId;if(o.id==='mutation')s.civilizations[id].mutationUnlocked=true;m.action(s,'chooseOrientation',b.id);const card=cards['suborientation.'+b.id],order=s.orders.at(-1);assert.equal(order.consequenceId,card.consequenceId);assert.equal(order.effectId,b.effectId);assert.equal(order.factor,b.factor);assert.equal(m.orientationFactor(s,b.effectId==='construction.*'?'construction.farm':b.effectId,id),b.factor);assert(s.events.some(x=>x.visualId===card.visualId));orientationCases++;}
 let terminalCases=0;for(const id of ['extinction','horizon','legacyComplete']){const s=fixture(42);if(id==='extinction')for(const c of s.cells)c.pop=0;if(id==='horizon')s.turn=1000;if(id==='legacyComplete')s.completedGame={ownerId:s.controlledOwnerId};const d=m.endingStatus(s),card=cards['ending.'+id];assert.equal(d.id,id);assert(d.ended);assert.equal(card.consequenceId,'ending.'+id);terminalCases++;}
-const result={cards:179,buildOnly:16,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,pendingChecks,orientationCases,terminalCases,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
+// Actual migration transitions: risk is joint, dominant visual is not an attribution
+// of every death to a single cause. Same physical group accounting.
+let migrationCases=0,maintenanceCases=0,expansionCases=0;
+for(const cause of ['mountain','lake','flood','arrival']){
+ const s=m.newWorld(11001,'settlement','off'),a=s.cells[0],b=s.cells[1],edge=s.edges.find(z=>z.a===0&&z.b===1);a.biomeId=b.biomeId='plain';a.lake=b.lake=false;a.flood=b.flood=0;edge.active=false;
+ if(cause==='mountain')a.biomeId='mountain';if(cause==='lake'){b.lake=true;b.lakeVolume=b.lakeCapacity=10;}if(cause==='flood')a.flood=b.flood=1;
+ a.pop=200;a.pop-=100;s.migration.groups=[{id:'migration.fixture',from:0,to:1,people:100,departure:1,arrival:5,visualId:'migration.group'}];s.turn=5;
+ const pop=m.populationTotal(s),dest=b.pop,events=[],risk=e.migrationExposure(s,a,b).risk;e.migrationStep(s,s.cells.map(c=>c.pop),events);
+ const x=events.find(z=>z.groupId==='migration.fixture'),card=cards['migration.'+cause];assert(x&&card);assert.equal(x.visualId,card.visualId);assert.equal(x.subeventId,card.subeventId);assert.equal(x.dead+x.arrived,100);assert.equal(b.pop-dest,x.arrived);assert.equal(m.populationTotal(s)+x.dead,pop);near(x.risk,risk);assert.equal(s.migration.groups.length,0);if(cause==='arrival')assert.equal(x.dead,0);else assert(x.dead>0);migrationCases++;
+}
+{
+ const s=m.newWorld(42,'settlement','off'),c=s.cells[0];c.pop=1;c.remains=0;c.poll=0;assert.equal(e.sanitaryRisk(c),0);c.remains=1000;assert(e.remainsHigh(c));assert.equal(e.sanitaryRisk(c),0);assert.equal(m.regionProjection(c).fatalityVisualId,cards['migration.remains'].visualId);c.poll=10000;assert(e.sanitaryRisk(c)>0);assert.equal(m.regionProjection(c).fatalityVisualId,cards['migration.sanitation'].visualId);c.pop=0;assert.equal(e.sanitaryRisk(c),0);migrationCases+=3;
+}
+{
+ const s=m.newWorld(42,'settlement','off','standard','normal',true),c=s.cells.find(c=>c.pop>0);s.funds=1000;c.condition=.3;
+ const verify=(x,card)=>{eq([x.subeventId,x.conditionIds,x.consequenceId,x.entityType,x.visualId,x.unit],[card.subeventId,card.conditionIds,card.consequenceId,card.entityType,card.visualId,card.causalContract.unit]);near(x.magnitude,x.after-x.before);assert.equal(x.regionId,c.id);assert.equal(x.originId,c.id);assert(Number.isInteger(x.cycle));};
+ m.action(s,'repair',c.id);verify(s.orders.at(-1).effect,cards['maintenance.regionalRepair']);maintenanceCases++;
+ m.action(s,'farm',c.id);for(let i=0;i<4;i++)m.cycle(s);const farm=c.structures.find(x=>x.typeId==='farm'&&x.status==='operational');assert(farm);farm.condition=.3;s.funds=1000;m.action(s,'repairStructure',farm.id);const x=s.orders.at(-1).effect;verify(x,cards['maintenance.structureRepair']);assert.equal(x.targetId,farm.id);maintenanceCases++;
+ m.cycle(s);assert(c.maintenance.lastDamage);verify(c.maintenance.lastDamage,cards['maintenance.regionalWear']);assert(c.maintenance.lastDamage.magnitude<0);maintenanceCases++;
+}
+// Witness each expansion reservation under its actual selection algorithm.
+// A controlled fixture provides demand only for the intended type; no free build.
+for(const type of ['farm','industry','housing']){
+ let found=false;
+ for(let seed=1;seed<=512&&!found;seed++){
+  const s=m.newWorld(seed,'expansion','balanced'),c=s.cells[s.capital];for(const z of s.cells)if(z!==c)z.pop=0;c.pop=250;c.initialPop=100;c.water=100;c.food=type==='farm'?0:1000;c.goods=type==='industry'?0:1000;c.support=1;c.condition=1;c.ore=100;c.oreDeposit=1000;c.reserveHousing=type==='housing'?c.pop:1000;s.funds=1000;s.expansion.budget=80;s.turn=1;
+  const candidate=e.expansionCandidate(s,c,type);assert(candidate.p>0,type+' eligible');const funds=s.funds,budget=s.expansion.budget,old=c[type];m.expansionStep(s);const order=s.orders.find(o=>o.origin==='auto');if(!order)continue;
+  assert.equal(order.type,type);const card=cards['expansion.'+type];assert.equal(order.eventId,card.eventId??r.expansions[type].eventId);assert.equal(order.visualId,card.visualId);assert(Object.values(order.conditions).every(Boolean));assert.equal(c[type],old,'no instant production capacity');near(s.funds,funds-order.cost);near(s.expansion.budget,budget-order.cost);const q=s.queue.find(q=>q.entityId===order.entityId);assert(q&&q.left>0);assert(c.structures.some(z=>z.id===order.entityId&&z.status==='building'));found=true;expansionCases++;
+ }
+ assert(found,type+' reservation witnessed');
+}
+const result={cards:179,buildOnly:16,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,pendingChecks,orientationCases,terminalCases,migrationCases,maintenanceCases,expansionCases,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
 fs.writeFileSync(path.join(dist,'ce03_causal_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce03CausalEvidence:result}));
