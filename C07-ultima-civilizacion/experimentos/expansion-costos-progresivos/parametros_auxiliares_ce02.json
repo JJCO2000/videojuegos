@@ -775,6 +775,11 @@
     },
     {
       "source": "sistemas/civilizaciones.js",
+      "anchor": "Math.max(...s.cells.map(c=>c.x)))/2",
+      "reason": "midpoint of configured horizontal extent for initial two-owner laboratory partition; structural, not balance coefficient"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
       "anchor": "N/2",
       "reason": "two-way partition of fixed topology"
     },
