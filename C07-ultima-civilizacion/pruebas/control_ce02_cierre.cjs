@@ -1,0 +1,90 @@
+'use strict';
+// CE02.07 independent cumulative regression: actual immutable historical Git source,
+// not a reconstruction of substitutions from the new code.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.join(__dirname,'..'),repository=path.join(root,'..'),prefix='C07-ultima-civilizacion/';
+const BASE='34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6';
+const git=(...args)=>cp.execFileSync('git',['-C',repository,...args],{encoding:'utf8',maxBuffer:16*1024*1024});
+assert.equal(git('rev-parse',BASE+'^{commit}').trim(),BASE,'historical source pinned');
+const build=git('show',BASE+':'+prefix+'build.py'),names=[...build.match(/names=\[([^\n]+)\]/)[1].matchAll(/'([^']+\.js)'/g)].map(m=>m[1]);
+assert.equal(names.length,64,'historical core file list');
+const before=names.map(n=>git('show',BASE+':'+prefix+'src/'+n)).join('\n');
+const after=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
+const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot})',{module:{exports:{}}});
+const a=get(after),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
+const index=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
+function acceptInventory(r){
+ assert.equal(r.mainCatalogs+r.auxiliaryCatalogs,51);
+ assert.equal(r.fields.length,924);
+ assert.equal(new Set(r.fields.map(f=>f.catalog+'.'+f.key)).size,r.fields.length,'unique field identities');
+ assert.equal(r.sourceScope.length,64);assert.equal(new Set(r.sourceScope).size,64);
+ for(const f of r.fields){assert(f.unit&&f.horizon&&f.status&&r.sourceScope.includes(f.source),'field owner/unit/horizon '+f.catalog+'.'+f.key);if(f.numeric)assert(f.refs?.length>0,'numeric reference '+f.catalog+'.'+f.key);}
+ assert.equal(r.fields.filter(f=>f.numeric).length,435);
+ assert.equal(r.inline.count,74);assert.equal(r.inline.classified,r.inline.count);assert.deepEqual(r.inline.remaining,[]);
+ assert.equal(r.localRules.length,14);assert(r.localRules.every(q=>!q.decision.includes('pending')));
+}
+acceptInventory(index);
+const invalid=JSON.parse(json(index));invalid.fields.find(f=>f.numeric).refs=[];assert.throws(()=>acceptInventory(invalid),'missing reference must reject closure');
+const duplicate=JSON.parse(json(index));duplicate.fields[1]=duplicate.fields[0];assert.throws(()=>acceptInventory(duplicate),'duplicate identity must reject closure');
+const pending=JSON.parse(json(index));pending.localRules[0].decision='pending';assert.throws(()=>acceptInventory(pending),'unresolved local rule must reject closure');
+assert.equal(Object.values(a.registrySnapshot().formulaContracts).filter(c=>c.kind==='calculation').length,84,'CE01 calculation inventory preserved');
+const changes=git('diff','--name-only',BASE,'HEAD','--',prefix).trim().split('\n');
+assert(!changes.some(p=>/\/src\/diseño\/|\/src\/background\/worker\.js$|\/android\/|\/ios\/|\/capacitor\.config/.test(p)),'no renderer, worker or native distribution changes in CE02 scope');
+const cases=[
+ ['legacy',['legacy']],['probabilistic',['probabilistic']],['labor',['labor']],['entities',['entities']],['materials',['materials']],['expansion',['expansion','balanced']],['settlement',['settlement','balanced']],['rivals',['settlement','balanced','standard','normal',true,true,false,false]],['military',['settlement','balanced','standard','normal',true,true,true,false]],['integrated',['settlement','balanced','standard','hell',true,true,true,true]]
+];
+let pairs=0,cycles=0,projections=0,accepted=0,rejected=0,ends=0;
+const tally={};
+const commands=(e,s,t)=>{
+ const owner=s.controlledOwnerId,account=e.civilizationAccount(s,owner),own=s.cells.filter(c=>c.pop>0&&(!s.civilizations||c.ownerId===owner)),c=own[0];
+ if(!c)return null;
+ if(t===0&&account.offers.length)return ['research',account.offers[0]];
+ if(t===1)return ['farm',c.id];
+ if(t===3)return ['industry',c.id];
+ if(t===5)return ['filter',c.id];
+ if(t===7)return ['housing',c.id];
+ if(t===9)return ['road',c.id];
+ if(t===12)return ['repair',c.id];
+ if(t===15&&s.expansion&&!s.civilizations||t===15&&s.civilizations&&account.expansion)return ['expansionBudget',40];
+ if(t===18&&s.completeMode&&!account.orientation)return ['chooseOrientation','agricultural.intensive'];
+ if(t===21)return ['not-a-real-action',c.id];
+ return null;
+};
+function apply(e,s,cmd){try{e.action(s,...cmd);return {ok:true};}catch(err){return {ok:false,message:err.message};}}
+for(const seed of [0,17,42,97])for(const [label,args] of cases){
+ const x=a.newWorld(seed,...args),y=b.newWorld(seed,...args);const tag=label+'/'+seed;
+ eq(x,y,'actual historical initial state '+tag);pairs++;
+ for(const [e,s] of [[a,x],[b,y]])e.civilizationAccount(s,s.controlledOwnerId).funds=250;
+ for(let t=0;t<36;t++){
+  eq(a.endingStatus(x),b.endingStatus(y),'ending status '+tag+'/'+t);
+  if(a.endingStatus(x).ended){ends++;break;}
+  const cmd=commands(a,x,t);if(cmd){
+   const first=apply(a,x,cmd),second=apply(b,y,cmd);eq(first,second,'command result '+tag+'/'+cmd[0]);eq(x,y,'state after command '+tag+'/'+cmd[0]);
+   if(first.ok)accepted++;else rejected++;const row=tally[cmd[0]]??={accepted:0,rejected:0};row[first.ok?'accepted':'rejected']++;
+  }
+  a.cycle(x);b.cycle(y);eq(x,y,'cumulative historical state '+tag+'/'+t);cycles++;
+  if(t===0||t===11||t===23||t===35){eq(a.view(x),b.view(y),'cumulative historical projection '+tag+'/'+t);projections++;}
+ }
+}
+assert.equal(pairs,40);assert(cycles>=1000&&projections>=100&&accepted>0&&rejected>0,'nonvacuous global coverage');
+for(const key of ['research','farm','industry','filter','housing','road','repair','expansionBudget','chooseOrientation'])assert(tally[key]&&tally[key].accepted>0,'command actually accepted '+key);
+assert(tally['not-a-real-action']?.rejected>0,'invalid action actually rejected');
+// Independently verify the one approved deliberate behavioral change, public relief
+// command: normalize only food in the OLD state, never hide other differences.
+let reliefCases=0,deliberateDifferences=0,destroyedCases=0,compatibleCases=0;
+for(const [label,args] of cases.filter(([k])=>['legacy','probabilistic','materials','settlement','integrated'].includes(k)))for(const storage of [false,true])for(const stock of [0,60,79,80,81,100,119,120,150]){
+ const x=a.newWorld(42,...args),y=b.newWorld(42,...args),owner=x.controlledOwnerId,id=x.cells.find(c=>c.pop>0&&(!x.civilizations||c.ownerId===owner)).id;
+ for(const [e,s] of [[a,x],[b,y]]){const account=e.civilizationAccount(s,owner);account.funds=100;account.tech.storage=storage;s.cells[id].food=stock;s.cells[id].unrest=.8;}
+ eq(x,y,'relief fixture '+label);
+ eq(apply(a,x,['relief',id]),{ok:true},'new aid accepted');eq(apply(b,y,['relief',id]),{ok:true},'old aid accepted');
+ const expected=stock+Math.min(18,Math.max(0,(storage?120:80)-stock)),old=Math.min(80,stock+18);
+ assert.equal(x.cells[id].food,expected,'new intended food');assert.equal(y.cells[id].food,old,'old historical food');
+ if(expected!==old)deliberateDifferences++;else compatibleCases++;
+ if(old<stock)destroyedCases++;
+ y.cells[id].food=expected;eq(x,y,'only allowed difference is aid food '+label+'/'+storage+'/'+stock);reliefCases++;
+}
+assert.equal(reliefCases,90);assert(deliberateDifferences>0&&destroyedCases>0&&compatibleCases>0);
+const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
+const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
+fs.writeFileSync(path.join(root,'dist','ce02_closure_evidence.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({ce02CumulativeClosure:result}));

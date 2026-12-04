@@ -26,3 +26,7 @@ jobs:
           node-version: '22'
       - run: python3 --version
       - run: npm test
+      - name: Compare actual CE01 baseline (CE02.07)
+        run: |
+          git fetch --no-tags --depth=1 origin 34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6
+          node pruebas/control_ce02_cierre.cjs
