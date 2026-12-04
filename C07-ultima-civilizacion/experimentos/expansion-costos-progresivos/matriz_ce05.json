@@ -419,7 +419,44 @@
       "status": "evidenceCandidate",
       "gap": "Balance completo de fuentes/sumideros monetarios y stocks, no solo transferencias",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "networkEvidence": {
+        "stage": "CE05.02.02.02",
+        "classification": "partial",
+        "observed": "330 successful checks: food transfer and foreign payment net conservation, pollution mass and population accounting in specified phases.",
+        "limitations": "Not a complete full-cycle ledger for all resource and monetary sources/sinks. No separate capacity-debit or no-mutation assertion in this test beyond observed road closure, source stocks and conservation; retain existing CE04 capacity and atomicity evidence. Complete cumulative accounting in .02.03.",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "test": "pruebas/control_ce05_network.cjs",
+        "evidence": "dist/ce05_network_evidence.json",
+        "sourceCommit": "e62a076957494cbf34fc7b0ada15fb6ccadfe6a2",
+        "ciRun": 47303361303,
+        "ciJob": 144940144356,
+        "contractAccepted": false,
+        "metrics": {
+          "groupCases": 60,
+          "balances": 330
+        }
+      }
     },
     {
       "id": "R06",
@@ -927,7 +964,153 @@
       "status": "evidenceCandidate",
       "gap": "Contrastar industria y déficit con red abierta/cerrada y fondos; acceso individual pendiente",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "networkEvidence": {
+        "stage": "CE05.02.02.02",
+        "classification": "directedPartial",
+        "observed": "15/15: eight food units imported for 2.8 funds with connected and solvent buyer; zero imports with road cut or buyer funds zero. Aggregate scarcity and hazard improve; industry actually produces goods before exchange.",
+        "limitations": "One demography phase, no sustained hunger trajectory or individual access. Actual geological mineral grade inherited from seed; ore stock fixed at 30. Goods/ore normalized after production to isolate food purchases. Ledger net-zero, not exhaustive finalizer accounting; other CE04 evidence complements.",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "test": "pruebas/control_ce05_network.cjs",
+        "evidence": "dist/ce05_network_evidence.json",
+        "sourceCommit": "e62a076957494cbf34fc7b0ada15fb6ccadfe6a2",
+        "ciRun": 47303361303,
+        "ciJob": 144940144356,
+        "contractAccepted": false,
+        "metrics": {
+          "all": {
+            "imported": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "payment": {
+              "min": 2.8,
+              "mean": 2.7999999999999994,
+              "max": 2.8
+            },
+            "openScarcity": {
+              "min": 0.6,
+              "mean": 0.6372746094485227,
+              "max": 0.6666666666666667
+            },
+            "closedScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "poorScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.1451895969863839,
+              "mean": 0.15120876467708316,
+              "max": 0.15583333333333335
+            },
+            "closedHazard": {
+              "min": 0.1935895969863839,
+              "mean": 0.1950985369338119,
+              "max": 0.19616666666666666
+            }
+          },
+          "historical": {
+            "imported": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "payment": {
+              "min": 2.8,
+              "mean": 2.7999999999999994,
+              "max": 2.8
+            },
+            "openScarcity": {
+              "min": 0.6363636363636364,
+              "mean": 0.6517347386912605,
+              "max": 0.6666666666666667
+            },
+            "closedScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "poorScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.1511818181818182,
+              "mean": 0.1535412823891085,
+              "max": 0.15583333333333335
+            },
+            "closedHazard": {
+              "min": 0.19518181818181818,
+              "mean": 0.19568137900746596,
+              "max": 0.19616666666666666
+            }
+          },
+          "additional": {
+            "imported": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "payment": {
+              "min": 2.8,
+              "mean": 2.8000000000000003,
+              "max": 2.8
+            },
+            "openScarcity": {
+              "min": 0.6,
+              "mean": 0.633659577137838,
+              "max": 0.6666666666666667
+            },
+            "closedScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "poorScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.1451895969863839,
+              "mean": 0.15062563524907682,
+              "max": 0.15583333333333335
+            },
+            "closedHazard": {
+              "min": 0.1935895969863839,
+              "mean": 0.19495282641539843,
+              "max": 0.19616666666666666
+            }
+          }
+        }
+      }
     },
     {
       "id": "T05",
@@ -981,7 +1164,123 @@
       "status": "evidenceCandidate",
       "gap": "Prueba dirigida de alimento con corte, acumulación local y déficit remoto",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "networkEvidence": {
+        "stage": "CE05.02.02.02",
+        "classification": "directedPhysical",
+        "observed": "15/15: real landslide resolver disables sole road, retains four food units at origin relative to connected case, destination scarcity 0→1; hazard .003→.124.",
+        "limitations": "Single isolated edge and phase; identical transferred quantity is fixture-driven, not independent evidence of balance across natural networks.",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "test": "pruebas/control_ce05_network.cjs",
+        "evidence": "dist/ce05_network_evidence.json",
+        "sourceCommit": "e62a076957494cbf34fc7b0ada15fb6ccadfe6a2",
+        "ciRun": 47303361303,
+        "ciJob": 144940144356,
+        "contractAccepted": false,
+        "metrics": {
+          "all": {
+            "retained": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "openScarcity": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "cutScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.003,
+              "mean": 0.0030000000000000005,
+              "max": 0.003
+            },
+            "cutHazard": {
+              "min": 0.12400000000000001,
+              "mean": 0.12400000000000005,
+              "max": 0.12400000000000001
+            }
+          },
+          "historical": {
+            "retained": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "openScarcity": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "cutScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.003,
+              "mean": 0.0030000000000000005,
+              "max": 0.003
+            },
+            "cutHazard": {
+              "min": 0.12400000000000001,
+              "mean": 0.12400000000000001,
+              "max": 0.12400000000000001
+            }
+          },
+          "additional": {
+            "retained": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "openScarcity": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "cutScarcity": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "openHazard": {
+              "min": 0.003,
+              "mean": 0.0029999999999999996,
+              "max": 0.003
+            },
+            "cutHazard": {
+              "min": 0.12400000000000001,
+              "mean": 0.12400000000000004,
+              "max": 0.12400000000000001
+            }
+          }
+        }
+      }
     },
     {
       "id": "T07",
@@ -1133,7 +1432,168 @@
       "status": "evidenceCandidate",
       "gap": "Aislar industria aguas arriba y retardo en región receptora",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "networkEvidence": {
+        "stage": "CE05.02.02.02",
+        "classification": "directedPhysical",
+        "observed": "15/15: downstream pollution 0 on first phase, 36 second phase, reduced actual water and crop output and increased demographic hazard; marker water.polluted vs water.clean.",
+        "limitations": "Natural selected downstream link, imposed initial stocks/causal controls, two production phases; actual rendered water color awaits CE06/art.",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "test": "pruebas/control_ce05_network.cjs",
+        "evidence": "dist/ce05_network_evidence.json",
+        "sourceCommit": "e62a076957494cbf34fc7b0ada15fb6ccadfe6a2",
+        "ciRun": 47303361303,
+        "ciJob": 144940144356,
+        "contractAccepted": false,
+        "metrics": {
+          "all": {
+            "pollFirst": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pollSecond": {
+              "min": 36,
+              "mean": 36,
+              "max": 36
+            },
+            "waterClean": {
+              "min": 9.5,
+              "mean": 11.173333333333336,
+              "max": 13.3
+            },
+            "waterPolluted": {
+              "min": 0.5,
+              "mean": 0.6133333333333333,
+              "max": 1
+            },
+            "hazardClean": {
+              "min": 0.003,
+              "mean": 0.03911706238206238,
+              "max": 0.06344285714285713
+            },
+            "hazardPolluted": {
+              "min": 0.4265933255393773,
+              "mean": 0.4511375448593518,
+              "max": 0.4737428571428572
+            },
+            "foodClean": {
+              "min": 1.2394957983193278,
+              "mean": 2.680395095100977,
+              "max": 4.82620320855615
+            },
+            "foodPolluted": {
+              "min": 0.06127450980392157,
+              "mean": 0.15454068807009982,
+              "max": 0.35294117647058826
+            }
+          },
+          "historical": {
+            "pollFirst": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pollSecond": {
+              "min": 36,
+              "mean": 36,
+              "max": 36
+            },
+            "waterClean": {
+              "min": 9.5,
+              "mean": 10.266666666666667,
+              "max": 11
+            },
+            "waterPolluted": {
+              "min": 0.5,
+              "mean": 0.5333333333333333,
+              "max": 0.6
+            },
+            "hazardClean": {
+              "min": 0.028130769230769223,
+              "mean": 0.04389874847374847,
+              "max": 0.05785714285714286
+            },
+            "hazardPolluted": {
+              "min": 0.4328461538461539,
+              "mean": 0.4480157814407815,
+              "max": 0.4612428571428572
+            },
+            "foodClean": {
+              "min": 2.0972850678733033,
+              "mean": 2.7876804567981037,
+              "max": 3.4926470588235294
+            },
+            "foodPolluted": {
+              "min": 0.10180995475113122,
+              "mean": 0.14563132945485888,
+              "max": 0.18382352941176472
+            }
+          },
+          "additional": {
+            "pollFirst": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pollSecond": {
+              "min": 36,
+              "mean": 36,
+              "max": 36
+            },
+            "waterClean": {
+              "min": 9.5,
+              "mean": 11.4,
+              "max": 13.3
+            },
+            "waterPolluted": {
+              "min": 0.5,
+              "mean": 0.6333333333333333,
+              "max": 1
+            },
+            "hazardClean": {
+              "min": 0.003,
+              "mean": 0.037921640859140855,
+              "max": 0.06344285714285713
+            },
+            "hazardPolluted": {
+              "min": 0.4265933255393773,
+              "mean": 0.4519179857139944,
+              "max": 0.4737428571428572
+            },
+            "foodClean": {
+              "min": 1.2394957983193278,
+              "mean": 2.6535737546766955,
+              "max": 4.82620320855615
+            },
+            "foodPolluted": {
+              "min": 0.06127450980392157,
+              "mean": 0.15676802772391008,
+              "max": 0.35294117647058826
+            }
+          }
+        }
+      }
     },
     {
       "id": "T12",
@@ -1230,6 +1690,137 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "networkEvidence": {
+        "stage": "CE05.02.02.02",
+        "classification": "directedPhysical",
+        "observed": "15/15: forced flood event regional condition 1→.85, route capacity 8→4, actual farm output reduced in every exposure, isFlooded true.",
+        "limitations": "Intensity explicitly set to .25–.65; not natural flood frequency or hydrological propagation; area rendering awaits CE06.",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "test": "pruebas/control_ce05_network.cjs",
+        "evidence": "dist/ce05_network_evidence.json",
+        "sourceCommit": "e62a076957494cbf34fc7b0ada15fb6ccadfe6a2",
+        "ciRun": 47303361303,
+        "ciJob": 144940144356,
+        "contractAccepted": false,
+        "metrics": {
+          "all": {
+            "healthyCapacity": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "floodCapacity": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "healthyProduction": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529413,
+              "max": 18.647058823529413
+            },
+            "floodProduction": {
+              "min": 9.153374999999999,
+              "mean": 11.076508333333333,
+              "max": 13.274375000000001
+            },
+            "productionLossPct": {
+              "min": 28.812499999999996,
+              "mean": 40.59916666666666,
+              "max": 50.91250000000001
+            },
+            "condition": {
+              "min": 0.85,
+              "mean": 0.8499999999999998,
+              "max": 0.85
+            }
+          },
+          "historical": {
+            "healthyCapacity": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "floodCapacity": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "healthyProduction": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529413,
+              "max": 18.647058823529413
+            },
+            "floodProduction": {
+              "min": 9.153374999999999,
+              "mean": 10.183625,
+              "max": 11.213875
+            },
+            "productionLossPct": {
+              "min": 39.8625,
+              "mean": 45.38750000000001,
+              "max": 50.91250000000001
+            },
+            "condition": {
+              "min": 0.85,
+              "mean": 0.85,
+              "max": 0.85
+            }
+          },
+          "additional": {
+            "healthyCapacity": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "floodCapacity": {
+              "min": 4,
+              "mean": 4,
+              "max": 4
+            },
+            "healthyProduction": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529417,
+              "max": 18.647058823529413
+            },
+            "floodProduction": {
+              "min": 9.153374999999999,
+              "mean": 11.299729166666665,
+              "max": 13.274375000000001
+            },
+            "productionLossPct": {
+              "min": 28.812499999999996,
+              "mean": 39.402083333333344,
+              "max": 50.91250000000001
+            },
+            "condition": {
+              "min": 0.85,
+              "mean": 0.8499999999999998,
+              "max": 0.85
+            }
+          }
+        }
       }
     },
     {
