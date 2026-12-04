@@ -85,7 +85,7 @@ function referenceAudit(s){
  eq('identity',regions.size,s.cells.length,'regions unique');eq('identity',edgeIds.size,s.edges.length,'routes unique');
  ck('identity',ownerIds.has(s.controlledOwnerId),'controlled owner');
  for(const c of s.cells){
-  ck('identity',ownerIds.has(c.ownerId)&&m.BIOMES[c.biomeId]&&m.SETTLEMENTS[c.settlementRole],'region identity');
+  ck('identity',ownerIds.has(c.ownerId)&&m.BIOMES[c.biomeId]&&(c.settlementRole===null||m.SETTLEMENTS[c.settlementRole]),'region identity');
   ck('identity',c.down===-1||regions.has(c.down),'drainage reference');
   ck('capacity',m.footprintUsed(c)<=m.STRUCTURE_LIMITS.regionFootprint,'regional footprint');
   for(const x of c.structures){observed.structures++;ck('identity',!structureIds.has(x.id)&&x.regionId===c.id,'structure identity');structureIds.add(x.id);
