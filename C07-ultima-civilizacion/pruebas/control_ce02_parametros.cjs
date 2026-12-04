@@ -83,6 +83,6 @@ for(const engine of [capNow,doubleSupport,doubleGoods,halfFertility])for(const m
  const s=engine.newWorld(seed,mode),D=engine.DEMOGRAPHY,P=engine.PRODUCTION_FACTORS;
  for(const c of s.cells){eq(c.capacity,Math.min(c.reserveHousing,c.water*D.residentsPerEssentialUnit,c.fertility/P.fertilityDivisor*D.residentsPerEssentialUnit),'initial support limits');capacityInitialCases++;}
 }
-const probe=(e)=>{const c={fertility:68,farm:0};return e.legacyFoodOutput(c,{tech:{}},1,1);};
-eq(probe(capNow),4,'base fertility output');eq(probe(halfFertility),2,'fertility parameter affects production');
+const fertilityProbe=(e)=>{const c={fertility:68,farm:0};return e.legacyFoodOutput(c,{tech:{}},1,1);};
+eq(fertilityProbe(capNow),4,'base fertility output');eq(fertilityProbe(halfFertility),2,'fertility parameter affects production');
 console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,projections:capProjections,demandCases,capacityInitialCases,isolatedParameters:3,scope:'exact state regression and isolated demand/initial capacity/food production links; remaining per-key and coefficient review pending'}}));
