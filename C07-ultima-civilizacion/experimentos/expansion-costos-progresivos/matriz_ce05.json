@@ -336,6 +336,44 @@
         "next": "Censo de referencias dinámicas y propietarios.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "identity": 16692,
+          "projection": 360
+        },
+        "observed": {
+          "structures": 959,
+          "groups": 269,
+          "events": 1144
+        },
+        "limitation": "Active sampled structures, groups, trade and events; no exhaustive all-mode reference census.",
+        "contractAccepted": false
       }
     },
     {
@@ -380,6 +418,42 @@
         "next": "Censo de capacidades/unidades y límites.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "capacity": 33345,
+          "labor": 11520
+        },
+        "observed": {
+          "structures": 959
+        },
+        "limitation": "Derived counts, occupied footprint, prototype requirements and resource units in integrated worlds; not every entity type or unit.",
+        "contractAccepted": false
       }
     },
     {
@@ -445,6 +519,46 @@
         "next": "Comprobar ramas de producción e insumos obligatorios.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "gates": 17246,
+          "production": 11520,
+          "labor": 11520,
+          "mineral": 12600
+        },
+        "observed": {
+          "zeroIndustryThroughput": 5743,
+          "positiveIndustry": 17,
+          "zeroFilterCoverage": 5760
+        },
+        "limitation": "Actual material throughput gates and labor checked; zero filter coverage counted, not new direct removal assertion. Prior T12 controls remain evidence.",
+        "contractAccepted": false
       }
     },
     {
@@ -586,6 +700,54 @@
         "next": "Balance integrado con órdenes/propietarios; no incluir asistencia comercial aún.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "funds": 8366,
+          "production": 11520,
+          "mineral": 12600,
+          "trade": 2160,
+          "route": 51840,
+          "militaryFood": 360,
+          "consumption": 11520,
+          "population": 360,
+          "water": 360,
+          "pollution": 360
+        },
+        "observed": {
+          "sciencePayments": 297,
+          "domesticTrades": 1354,
+          "foreignTrades": 44,
+          "supplyAllocations": 193,
+          "secessions": 3
+        },
+        "limitation": "Integrated ledger on 360 sampled cycles; lake extraction remains absent, not a full universal conservation proof.",
+        "contractAccepted": false
       }
     },
     {
@@ -670,6 +832,44 @@
         "next": "Ampliar comprobación de fuentes/sumideros y reservas simultáneas aplicables.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "funds": 8366,
+          "capacity": 33345,
+          "identity": 16692
+        },
+        "observed": {
+          "actions": 90,
+          "automaticOrders": 47
+        },
+        "limitation": "Actual ledger and queue references, not exhaustive simultaneous reservations; separate repair suite failed downstream.",
+        "contractAccepted": false
       }
     },
     {
@@ -739,6 +939,43 @@
         "next": "Cobertura de validador y prioridades; conservar límites.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "funds": 8366,
+          "replay": 375
+        },
+        "observed": {
+          "actions": 90,
+          "automaticOrders": 47
+        },
+        "limitation": "Sampled actual orders, separate negative tests retained; does not certify new road repair.",
+        "contractAccepted": false
       }
     },
     {
@@ -786,6 +1023,40 @@
         "next": "Verificar dominios aleatorios y repetición exacta.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "replay": 375,
+          "projection": 360
+        },
+        "observed": {},
+        "limitation": "375 instrumented/original state comparisons and 360 projection checks; not independent random-domain coverage.",
+        "contractAccepted": false
       }
     },
     {
@@ -832,6 +1103,43 @@
         "next": "Censo de transiciones críticas y campos causales.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "integratedAuditEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "a5fb5d28f060b0e81f201fb31ec2b5c179450c09",
+        "ciRun": 47318162632,
+        "ciJob": 144990446866,
+        "test": "pruebas/control_ce05_integrated_audit.cjs",
+        "testResult": "passed (overall workflow failed later at repair test)",
+        "runs": 15,
+        "cycles": 360,
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "counts": {
+          "identity": 16692
+        },
+        "observed": {
+          "events": 1144,
+          "missingInlineEventUnits": 1165,
+          "missingInlineEffectTargets": 1164
+        },
+        "limitation": "Confirmed missing metadata on raw effect records; 1165 absent units and 1164 absent explicit targets. Partial only, no correction in audit.",
+        "contractAccepted": false
       }
     },
     {
