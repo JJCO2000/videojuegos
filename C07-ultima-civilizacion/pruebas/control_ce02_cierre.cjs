@@ -10,7 +10,7 @@ const build=git('show',BASE+':'+prefix+'build.py'),names=[...build.match(/names=
 assert.equal(names.length,64,'historical core file list');
 const before=names.map(n=>git('show',BASE+':'+prefix+'src/'+n)).join('\n');
 const after=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
-const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability})',{module:{exports:{}}});
+const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability,legacyView:typeof diagnosticBaseline==='function'?s=>{const corrected=diagnose;diagnose=diagnosticBaseline;try{return view(s)}finally{diagnose=corrected}}:view})',{module:{exports:{}}});
 const a=get(after),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
 const index=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
 function acceptInventory(r){
@@ -76,7 +76,7 @@ for(const seed of [0,17,42,97])for(const [label,args] of cases){
    if(first.ok)accepted++;else rejected++;const row=tally[cmd[0]]??={accepted:0,rejected:0};row[first.ok?'accepted':'rejected']++;
   }
   a.cycle(x);b.cycle(y);eq(x,y,'cumulative historical state '+tag+'/'+t);cycles++;
-  if(t===0||t===11||t===23||t===35){eq(a.view(x),b.view(y),'cumulative historical projection '+tag+'/'+t);projections++;}
+  if(t===0||t===11||t===23||t===35){const current=a.view(x),prior=a.legacyView(x);eq(prior,b.view(y),'cumulative historical projection '+tag+'/'+t);for(const c of current.cells){eq(c.explanation.facts,prior.cells[c.id].explanation.facts,'unchanged diagnostic facts');c.explanation={...c.explanation,causes:prior.cells[c.id].explanation.causes,options:prior.cells[c.id].explanation.options};}eq(current,prior,'only authorized diagnosis text differs '+tag+'/'+t);projections++;}
  }
 }
 assert.equal(pairs,40);assert(cycles>=1000&&projections>=100&&accepted>0&&rejected>0,'nonvacuous global coverage');
