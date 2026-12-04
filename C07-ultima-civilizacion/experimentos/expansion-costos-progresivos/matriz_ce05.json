@@ -289,6 +289,11 @@
         "next": "Revisar fórmulas y mutaciones en interfaz; CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -374,6 +379,11 @@
         },
         "limitation": "Active sampled structures, groups, trade and events; no exhaustive all-mode reference census.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -454,6 +464,11 @@
         },
         "limitation": "Derived counts, occupied footprint, prototype requirements and resource units in integrated worlds; not every entity type or unit.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -559,6 +574,11 @@
         },
         "limitation": "Actual material throughput gates and labor checked; zero filter coverage counted, not new direct removal assertion. Prior T12 controls remain evidence.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -696,8 +716,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
-        "next": "Balance integrado con órdenes/propietarios; no incluir asistencia comercial aún.",
+        "reason": "360 integrated cycles include sources/sinks, trade, funds and actual lake withdrawal; bounded coverage, not universal proof.",
+        "next": "Preserve integrated evidence; avoid modeling individual consumption.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -762,6 +782,11 @@
         "totalGrossExtraction": 1021.942431526729,
         "maxAbsolutePopulationDeltaAt24": 2,
         "scope": "Simple local lake balance in complete mode; no new coefficient, detailed consumption or watershed model; actual CI passed. Historical counterfactual separately verified."
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -927,6 +952,11 @@
         "observed": "15 own-road completions, cost debited once, no early activation, no rival debit.",
         "limitation": "Bounded road/order evidence, not all combinations; original full acceptance remains open.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1076,6 +1106,11 @@
         "observed": "Own and permitted border edge orders accepted; duplicate, foreign and closed-border orders reject atomically; invalid industry without funds rejects.",
         "limitation": "Bounded road/order evidence, not all combinations; original full acceptance remains open.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1157,6 +1192,11 @@
         "observed": {},
         "limitation": "375 instrumented/original state comparisons and 360 projection checks; not independent random-domain coverage.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1199,8 +1239,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Not all critical non-event transitions emit all applicable origin/target/unit/duration fields; no claim of every realized output loss",
-        "next": "Censo de transiciones críticas y campos causales.",
+        "reason": "Active event effects now include causal metadata; 2330 checks passed, zero missing units/targets. Broader non-event transitions not exhaustively audited.",
+        "next": "Retain event records; only extend if a strategic consequence lacks traceability.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -1240,6 +1280,23 @@
         },
         "limitation": "Confirmed missing metadata on raw effect records; 1165 absent units and 1164 absent explicit targets. Partial only, no correction in audit.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
+      },
+      "causalRepairEvidence": {
+        "sourceCommit": "076802f8945b8220b3498a2c5020bbeba5be7a80",
+        "ciRun": 47386584020,
+        "ciJob": 145228407491,
+        "cycles": 360,
+        "runs": 15,
+        "effectRecords": 1165,
+        "causalAssertions": 2330,
+        "missingUnits": 0,
+        "missingTargets": 0,
+        "scope": "Active event records in sampled integrated mode; no claim all non-event transitions covered."
       }
     },
     {
@@ -1273,6 +1330,11 @@
         "next": "CE06: integración visual y activos cuando autorizados.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1301,8 +1363,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Diagnóstico de déficits y opciones existe; no cobertura exhaustiva ni viabilidad contextual.",
-        "next": "Auditar alertas críticas y opciones viables en CE05.03; presentación CE06.",
+        "reason": "Feasibility checked by actual action on isolated state; explicit costs and blockers verified in 30 projections. Not every critical alert exhaustively validated.",
+        "next": "Retain diagnosis; check usability in CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -1360,6 +1422,11 @@
         "observed": "15 solvent crisis projections contain feasible actions and explicit industrial cost warning; 15 insolvent projections contain blockers and no misleading warning; queries nonmutating. Manual feasible industry remains accepted.",
         "limitation": "Verified contextual subset, no exhaustive alert census or real browser rendering.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1391,6 +1458,11 @@
         "next": "Validación humana; CE06 no la sustituye.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "laterValidation",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1424,6 +1496,11 @@
         "next": "CE06 medición en navegador.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "laterValidation",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1456,6 +1533,11 @@
         "next": "Decisión de alcance explícita antes de cambiar reglas.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1502,6 +1584,11 @@
         "next": "Verificar manifiestos históricos, negativos y versiones.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1546,6 +1633,11 @@
         "next": "Control de trazabilidad de cambios vigentes; valor humano pendiente.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1592,6 +1684,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1624,6 +1721,11 @@
         "next": "Documentar hipótesis y valor por sistema; validación humana/comercial.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "laterValidation",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1679,6 +1781,12 @@
         "next": "Comprobar mantenimiento/abandono; marcador y CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumStrategyCheck",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "pendingTest": "pruebas/control_ce05_strategy.cjs"
       }
     },
     {
@@ -1715,6 +1823,11 @@
         "next": "Decidir representación mínima agregada, no simular economía individual sin autorización.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -1854,6 +1967,12 @@
         "next": "Validar trayectoria completa y prosperidad sostenida.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumStrategyCheck",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "pendingTest": "pruebas/control_ce05_strategy.cjs"
       }
     },
     {
@@ -2036,6 +2155,12 @@
         "next": "Comprobar déficit sostenido, no exigir acceso individual sin decisión.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumStrategyCheck",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "pendingTest": "pruebas/control_ce05_strategy.cjs"
       }
     },
     {
@@ -2071,6 +2196,12 @@
         "next": "Comprobar contrafactual agua/cosecha y decidir alcance de demanda y representación.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumStrategyCheck",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "pendingTest": "pruebas/control_ce05_strategy.cjs"
       }
     },
     {
@@ -2222,6 +2353,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2400,6 +2536,11 @@
         "next": "Representación de saturación en CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2435,6 +2576,12 @@
         "next": "Contrastar vivienda ociosa; no inventar mantenimiento individual sin decisión.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions.",
+        "pendingTest": "pruebas/control_ce05_strategy.cjs"
       }
     },
     {
@@ -2483,6 +2630,11 @@
         "next": "Representación de suministro en CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2538,6 +2690,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2736,6 +2893,11 @@
         "next": "Representación de agua en CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2792,6 +2954,11 @@
         "next": "Representación de instalación inactiva en CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -2853,6 +3020,11 @@
         "totalGrossExtraction": 1021.942431526729,
         "maxAbsolutePopulationDeltaAt24": 2,
         "scope": "Simple local lake balance in complete mode; no new coefficient, detailed consumption or watershed model; actual CI passed. Historical counterfactual separately verified."
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3033,6 +3205,11 @@
         "next": "Representación de exposición en CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3160,6 +3337,11 @@
         "next": "Distinguir conflicto y rebelión; decisión de alcance.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3196,6 +3378,11 @@
         "next": "Decidir costo administrativo mínimo; no complejizar guerra.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3351,6 +3538,11 @@
         "next": "Conservar aislamiento/suministro y decidir vínculo político, representación CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3431,6 +3623,11 @@
         "next": "Evento generacional existente; verificar historia/proyección.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3524,6 +3721,11 @@
         "next": "Representación del mapa dividido CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3605,6 +3807,11 @@
         "next": "Requisito visible en CE06; conocimiento no exime costo.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3787,6 +3994,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3874,6 +4086,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -3956,8 +4173,8 @@
       "disposition": {
         "stage": "CE05.03",
         "status": "partial",
-        "reason": "Explicit opportunity-cost warning not implemented by forecast alone, no full-game consequence comparison.",
-        "next": "Aviso explícito de costo de oportunidad y consecuencia real; revisar corrección mínima.",
+        "reason": "45 valid orders/60 atomic rejections and 30 diagnostics verified; explicit cost warning and valid manual action demonstrated.",
+        "next": "Preserve existing functional repair; no additional cost model.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -4016,6 +4233,11 @@
         "observed": "15 solvent crisis projections contain feasible actions and explicit industrial cost warning; 15 insolvent projections contain blockers and no misleading warning; queries nonmutating. Manual feasible industry remains accepted.",
         "limitation": "Explicit decision support is verified in projection before order, not full human comprehension or every crisis trajectory.",
         "contractAccepted": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4093,6 +4315,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4166,6 +4393,11 @@
         "next": "Verificar representación real CE06; no arte definitivo aún.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "presentationLater",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4215,6 +4447,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4264,6 +4501,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4320,6 +4562,11 @@
         "next": "Conservar evidencia; aceptación independiente CE05.04.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "retainFunctionalEvidence",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4355,6 +4602,11 @@
         "next": "Contrastar reglas de ciencia y orientación; decisión explícita de alcance.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "minimumAggregate",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     },
     {
@@ -4659,6 +4911,11 @@
         "next": "Meta P20 desviada: mantener 40–50%, decisión de equilibrio separada; no ajustar por inferencia.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "executionScope": {
+        "stage": "CE05.03",
+        "priority": "laterValidation",
+        "decision": "No expansion of simulation detail under current user direction; original criterion retained; does not waive or accept unmet contractual conditions."
       }
     }
   ],
