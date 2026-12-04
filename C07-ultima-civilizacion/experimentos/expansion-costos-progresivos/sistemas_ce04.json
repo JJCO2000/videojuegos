@@ -1301,6 +1301,22 @@
       "latency": "nextCycleUse",
       "producerAnchor": "s.tech[k]=true",
       "consumerAnchor": "staffedFoodOutput(c,s,l,ratio,other)"
+    },
+    {
+      "from": "motor",
+      "to": "cycle",
+      "field": "physical state delegated to baseTick",
+      "latency": "sameCycle",
+      "producerAnchor": "baseTick(s);",
+      "consumerAnchor": "function baseTick(s)"
+    },
+    {
+      "from": "cycle",
+      "to": "finalization",
+      "field": "physical phase results and ledgers",
+      "latency": "baseTickEnd",
+      "producerAnchor": "return finishTick(s,prev,ev,tr,income,oldFunds,transport,production)",
+      "consumerAnchor": "function finishTick(s,prev,ev,tr,income,oldFunds,transport,production)"
     }
   ],
   "openReview": [
