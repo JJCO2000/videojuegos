@@ -2279,7 +2279,98 @@
       "status": "evidenceCandidate",
       "gap": "Distinguir presión sostenida de detonante instantáneo, rebelión no equivale a guerra",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "politicsEvidence": {
+        "stage": "CE05.02.03.01",
+        "classification": "directedPartial",
+        "sourceCommit": "f400a25825f50e49a339cc07bcd3ab4cc1cb6108",
+        "ciRun": 47306335143,
+        "ciJob": 144950181786,
+        "test": "pruebas/control_ce05_politics.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "frozenAdditional": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "departures": {
+              "min": 33,
+              "mean": 33,
+              "max": 33
+            },
+            "calmDepartures": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "civilConflict": 15,
+            "travelDeaths": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            }
+          },
+          "historical": {
+            "count": 3,
+            "departures": {
+              "min": 33,
+              "mean": 33,
+              "max": 33
+            },
+            "calmDepartures": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "civilConflict": 3,
+            "travelDeaths": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            }
+          },
+          "random": {
+            "count": 12,
+            "departures": {
+              "min": 33,
+              "mean": 33,
+              "max": 33
+            },
+            "calmDepartures": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "civilConflict": 12,
+            "travelDeaths": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            }
+          }
+        },
+        "observed": "15 pairs, sustained shortage yields 33 departures vs 0 and civil conflict vs none, ownership and living population reconcile.",
+        "limitations": "Controlled social phases, no full natural trajectory; civil conflict is not political rebellion.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T16",
@@ -2336,7 +2427,125 @@
       "status": "evidenceCandidate",
       "gap": "Aislar conectividad y riesgo separatista en la misma región",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "politicsEvidence": {
+        "stage": "CE05.02.03.01",
+        "classification": "directedPartial",
+        "sourceCommit": "f400a25825f50e49a339cc07bcd3ab4cc1cb6108",
+        "ciRun": 47306335143,
+        "ciJob": 144950181786,
+        "test": "pruebas/control_ce05_politics.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "frozenAdditional": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "connectedPotential": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "isolatedPotential": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "connectedCoverage": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "isolatedCoverage": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pressureChance": {
+              "min": 0.11666666666666665,
+              "mean": 0.11666666666666668,
+              "max": 0.11666666666666665
+            }
+          },
+          "historical": {
+            "count": 3,
+            "connectedPotential": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "isolatedPotential": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "connectedCoverage": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "isolatedCoverage": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pressureChance": {
+              "min": 0.11666666666666665,
+              "mean": 0.11666666666666665,
+              "max": 0.11666666666666665
+            }
+          },
+          "random": {
+            "count": 12,
+            "connectedPotential": {
+              "min": 8,
+              "mean": 8,
+              "max": 8
+            },
+            "isolatedPotential": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "connectedCoverage": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "isolatedCoverage": {
+              "min": 0,
+              "mean": 0,
+              "max": 0
+            },
+            "pressureChance": {
+              "min": 0.11666666666666665,
+              "mean": 0.11666666666666668,
+              "max": 0.11666666666666665
+            }
+          }
+        },
+        "observed": "Conquered region loses supply potential and garrison coverage when sole route closes. At equal local pressure secession probability is unchanged; scarcity raises probability to 0.116667.",
+        "limitations": "Conquest resolver directly invoked, not battle; supply isolation has no direct secession coefficient.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T18",
@@ -2362,7 +2571,53 @@
       "status": "evidenceCandidate",
       "gap": "Caso dirigido de sucesión cohesionada sin fragmentación",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "politicsEvidence": {
+        "stage": "CE05.02.03.01",
+        "classification": "directedPartial",
+        "sourceCommit": "f400a25825f50e49a339cc07bcd3ab4cc1cb6108",
+        "ciRun": 47306335143,
+        "ciJob": 144950181786,
+        "test": "pruebas/control_ce05_politics.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "frozenAdditional": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "events": 30
+          },
+          "historical": {
+            "count": 3,
+            "events": 6
+          },
+          "random": {
+            "count": 12,
+            "events": 24
+          }
+        },
+        "observed": "15 strong worlds: generation increases without territorial or physical mutation.",
+        "limitations": "Generation/event, no named ruler or visual acceptance.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T19",
@@ -2388,7 +2643,66 @@
       "status": "evidenceCandidate",
       "gap": "Revisar condición disputada y baja cohesión; no atribuir toda escisión a sucesión",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "politicsEvidence": {
+        "stage": "CE05.02.03.01",
+        "classification": "directedPartial",
+        "sourceCommit": "f400a25825f50e49a339cc07bcd3ab4cc1cb6108",
+        "ciRun": 47306335143,
+        "ciJob": 144950181786,
+        "test": "pruebas/control_ce05_politics.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "frozenAdditional": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "splits": 14,
+            "draws": 41,
+            "noDraw": 27,
+            "noSplitSeeds": [
+              1780633942
+            ]
+          },
+          "historical": {
+            "count": 3,
+            "splits": 3,
+            "draws": 7,
+            "noDraw": 4,
+            "noSplitSeeds": []
+          },
+          "random": {
+            "count": 12,
+            "splits": 11,
+            "draws": 34,
+            "noDraw": 23,
+            "noSplitSeeds": [
+              1780633942
+            ]
+          }
+        },
+        "observed": "14/15 crisis worlds split within ten succession opportunities; 41 draws, 27 without split. All actual outcomes agree with real draw; population, funds, physical state conserved.",
+        "limitations": "Stopped at first split; not an estimated frequency, one no-split seed remains valid; map rendering pending.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T20",
