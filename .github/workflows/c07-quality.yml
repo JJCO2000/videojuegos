@@ -67,3 +67,23 @@ jobs:
       - name: Minimum strategic relationships
         if: always() && steps.build.outcome == 'success'
         run: node pruebas/control_ce05_strategy.cjs
+
+  browser-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Build exact game source
+        run: npm run build
+      - name: Install isolated browser test tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/c07-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/c07-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Real Chromium diagnostic
+        run: NODE_PATH="$RUNNER_TEMP/c07-browser/node_modules" node pruebas/control_ce06_browser.cjs
