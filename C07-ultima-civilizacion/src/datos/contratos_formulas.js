@@ -781,7 +781,7 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "tradeTransfer": {
     "dependencies": [],
-    "inputDomain": "finite nonnegative surplus,deficit and capacity entries",
+    "inputDomain": "finite nonnegative surplus; nonnegative finite deficit or Infinity for an unlimited forecast; finite nonnegative capacity entries (empty for local supply)",
     "outputDomain": "transfer>=0 and <=every bound"
   },
   "tradeIncome": {

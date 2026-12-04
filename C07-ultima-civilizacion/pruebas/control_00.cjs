@@ -190,7 +190,7 @@ function auditInput(id,a){
  case 'lakeWaterBalance':inputCheck(id,a.every(nearNonnegative));break;
  case 'floodIntensity':case 'waterQualityLoss':inputCheck(id,a.every(nearNonnegative));break;
  case 'mineralConsumption':inputCheck(id,a.every(nearNonnegative));break;
- case 'tradeTransfer':inputCheck(id,nearNonnegative(a[0])&&nearNonnegative(a[1])&&a[2].length>0&&a[2].every(nearNonnegative));break;
+ case 'tradeTransfer':inputCheck(id,nearNonnegative(a[0])&&(nearNonnegative(a[1])||a[1]===Infinity)&&Array.isArray(a[2])&&a[2].every(nearNonnegative));break;
  case 'foreignTradeQuote':inputCheck(id,a.every(nearNonnegative));break;
  case 'tradeScore':inputCheck(id,nearNonnegative(a[1])&&(nearNonnegative(a[2])||a[2]===Infinity));break;
  case 'probabilityByPressure':inputCheck(id,nearUnit(a[0]));break;
@@ -199,6 +199,34 @@ function auditInput(id,a){
  case 'battleLosses':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&a.slice(1).every(nearNonnegative));break;
  case 'shortestNetworkPaths':inputCheck(id,Number.isInteger(a[0])&&a[0]>0&&Number.isInteger(a[2])&&a[2]>=0&&a[2]<a[0]&&a[1].every(e=>Number.isInteger(e.a)&&e.a>=0&&e.a<a[0]&&Number.isInteger(e.b)&&e.b>=0&&e.b<a[0]&&nearNonnegative(e.cost)));break;
  case 'scienceOfferWeight':inputCheck(id,Number.isFinite(a[0])&&a[0]>0&&Number.isFinite(a[1]));break;
+
+ case 'campaignFood':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0);break;
+ case 'warInitiativeChance':inputCheck(id,a.every(Number.isFinite));break;
+ case 'battleChance':inputCheck(id,a.slice(2).every(nearUnit)&&a.slice(0,2).every(c=>Number.isInteger(c.soldiers??0)&&(c.soldiers??0)>=0&&nearNonnegative(c.pop)));break;
+ case 'militaryStrength':inputCheck(id,Number.isInteger(a[0].soldiers??0)&&(a[0].soldiers??0)>=0&&nearNonnegative(a[0].water)&&nearUnit(a[0].stress)&&nearUnit(a[0].flood)&&nearUnit(a[0].condition??1)&&Number.isFinite(a[1]));break;
+ case 'recruitable':inputCheck(id,Number.isInteger(a[0].pop)&&a[0].pop>=0&&Number.isInteger(a[0].soldiers??0)&&(a[0].soldiers??0)>=0);break;
+ case 'successionPressure':case 'secessionChance':inputCheck(id,[a[0].unrest,a[0].scarcity,a[0].condition].every(nearUnit));break;
+ case 'mutationChance':inputCheck(id,typeof a[0]==='boolean'&&Number.isInteger(a[1])&&a[1]>=0);break;
+ case 'need':inputCheck(id,Number.isInteger(a[0].pop)&&a[0].pop>=0);break;
+ case 'populationTotal':inputCheck(id,a[0].cells.every(c=>Number.isInteger(c.pop)&&c.pop>=0)&&(a[0].migration?.groups??[]).every(g=>Number.isInteger(g.people)&&g.people>=0));break;
+ case 'demographicStress':case 'mortalityComponents':inputCheck(id,a.every(nearUnit));break;
+ case 'demographicHazard':inputCheck(id,Object.values(a[0]).every(nearNonnegative));break;
+ case 'socialUnrest':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&a.slice(1).every(nearUnit));break;
+ case 'researchProgress':case 'tradeIncome':inputCheck(id,nearNonnegative(a[0]));break;
+ case 'tradeSurplus':inputCheck(id,a.every(nearNonnegative));break;
+ case 'assignedStructureLabor':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&(a[1]==null||Number.isInteger(a[1])&&a[1]>=0));break;
+ case 'constructionTerrainMultiplier':case 'roadTerrainCost':case 'terrainHill':inputCheck(id,a.every(Number.isFinite));break;
+ case 'constructionDuration':inputCheck(id,Number.isInteger(a[0])&&a[0]>0&&typeof a[1]==='string'&&nearNonnegative(a[2])&&Number.isInteger(a[3])&&a[3]>0);break;
+ case 'orientedConstructionCost':inputCheck(id,a.every(nearNonnegative));break;
+ case 'automaticConstructionCost':inputCheck(id,nearNonnegative(a[0])&&Number.isInteger(a[1])&&a[1]>=0);break;
+ case 'expansionSaturation':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0);break;
+ case 'terrainHeight':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&a[0]<4&&Number.isFinite(a[1])&&a[2]>=0&&a[2]<1);break;
+ case 'terrainRain':inputCheck(id,a[0]>=0&&a[0]<1);break;
+ case 'centeredEventExposure':inputCheck(id,Number.isFinite(a[0]));break;
+ case 'difficultyWear':inputCheck(id,nearNonnegative(a[0])&&nearNonnegative(a[1].wear));break;
+ case 'difficultyExtraHazard':inputCheck(id,Object.values(a[0]).every(nearNonnegative)&&a[1].scarcity>=1);break;
+ case 'infrastructureDamage':inputCheck(id,nearNonnegative(a[0])&&nearUnit(a[1]??0)&&nearUnit(a[3]??0)&&nearNonnegative(a[4]));break;
+ case 'migrationTravelRisk':inputCheck(id,Number.isFinite(a[0].lakeExposure)&&Number.isFinite(a[0].flood));break;
  }
 }
 function auditCall(id,fn,args){auditInput(id,args);const out=fn(...args);runtimeCalls++;checksByFormula[id]=(checksByFormula[id]??0)+1;
@@ -230,3 +258,57 @@ for(const discharge of [0,1,5,20,100])for(const flow of [0,1,5,20]){
  instrumented.afterWaterEvents(a);historical.afterWaterEvents(b);sameState(a,b,auditContext);forcedFloodCases++;
 }
 console.log(JSON.stringify({ce01Runtime:{pairedWorlds,pairedCycles,pairedProjections,forcedFloodCases,runtimeCalls,preconditionChecks,preconditionFormulaCount:Object.keys(preconditionCounts).length,formulaCount:Object.keys(checksByFormula).length,unobservedFormulas:contracts.map(c=>c.id).filter(id=>!checksByFormula[id]),preconditionCounts,scope:'actual sampled consumers; exact A/B against former flood expression; not universal proof'}}));
+
+// CE01 advance 5: reach the five missing consumers with prepared states and real system calls.
+// Keep the natural paired-run counts separate from controlled fixtures.
+const sampledBefore={calls:runtimeCalls,preconditions:preconditionChecks,coverage:Object.keys(checksByFormula).length};
+const directed=vm.runInNewContext(compiled+'\n'+instrument+'\n({newWorld,cycle,action,damagedLaborCoverage,allocateStructureLabor,allocateLabor,militarySupply,resolveCampaigns,rivalMilitaryIntent,createSecession,populationTotal,need,uniform})',{module:{exports:{}},auditCall});
+const closeEnough=(a,b)=>Math.abs(a-b)<1e-7;
+let damagedCases=0,warCases=0,initiativeCases=0,secessionCases=0,localSupplyCases=0;
+for(const seed of [42,43,44]){
+ auditContext='prepared damaged farm '+seed;
+ const s=directed.newWorld(seed,'entities'),c=s.cells[s.capital];c.food=80;
+ directed.action(s,'farm',c.id);
+ directed.cycle(s);directed.cycle(s);
+ const e=c.structures.find(e=>e.typeId==='farm'&&e.status==='operational');
+ ck(!!e,'farm completed through real construction');c.pop=Math.max(c.pop,100);c.soldiers=0;c.labor=directed.allocateLabor(c);
+ for(const condition of [0,.25,.5,.75]){
+  e.condition=condition;directed.allocateStructureLabor(c,s.turn);
+  const demand=c.labor.demands.farm;
+  ck(demand>0&&e.laborAssigned>0,'positive farm labor demand');
+  ck(closeEnough(directed.damagedLaborCoverage(c,'farm'),e.laborAssigned*condition/demand),'damaged consumer oracle');
+  damagedCases++;
+ }
+}
+for(const seed of [34002,34004,34006]){
+ auditContext='prepared military '+seed;
+ const s=directed.newWorld(seed,'settlement','off','standard','normal',false,true,true,true),[a,b]=Object.keys(s.civilizations);
+ const x=s.cells.find(c=>c.ownerId===a&&s.edges.some(e=>e.a===c.id&&s.cells[e.b].ownerId===b||e.b===c.id&&s.cells[e.a].ownerId===b));
+ const y=s.cells.find(c=>c.ownerId===b&&s.edges.some(e=>e.a===x.id&&e.b===c.id||e.b===x.id&&e.a===c.id));
+ directed.action(s,'recruit',{regionId:x.id,count:12});directed.action(s,'recruit',{regionId:y.id,count:6},'small',b);
+ for(const c of s.cells){c.food=80;c.water=100;c.condition=1;c.stress=0;c.flood=0;c.scarcity=0;}s.turn=6;
+ const initiativeBefore=checksByFormula.warInitiativeChance??0;
+ const unchanged=JSON.stringify(s);directed.rivalMilitaryIntent(s,a);eq(JSON.stringify(s),unchanged,'initiative read only');
+ ck((checksByFormula.warInitiativeChance??0)>initiativeBefore,'real initiative consumer reached');initiativeCases++;
+ directed.action(s,'declareWar',b);directed.action(s,'campaign',{from:x.id,to:y.id});
+ const cap=Object.fromEntries(s.edges.map(e=>[e.id,0])),pop=directed.populationTotal(s),beforeFunds=Object.values(s.civilizations).reduce((n,a)=>n+a.funds,0);
+ directed.militarySupply(s,cap);
+ ck(s.military.supply.some(q=>q.regionId===x.id&&q.coverage===1&&q.allocations.some(z=>z.id===x.id&&z.path.length===0)),'local supply needs no road');
+ ck(closeEnough(s.military.foodBalance.before-s.military.foodBalance.consumed,s.military.foodBalance.after),'food conservation');localSupplyCases++;
+ directed.resolveCampaigns(s);const battle=s.military.log.find(z=>z.eventId==='battle');
+ ck(battle&&['victory','defeat'].includes(battle.outcome),'real battle resolution reached');
+ ck(directed.populationTotal(s)===pop-battle.attackLoss-battle.defenseLoss,'battle population conservation');
+ ck(closeEnough(Object.values(s.civilizations).reduce((n,a)=>n+a.funds,0),beforeFunds),'battle did not create funds');warCases++;
+ // Independent secession state avoids mixing conquest and political fixtures.
+ const q=directed.newWorld(seed,'settlement','off','standard','normal',false,true,true,true),owner=q.controlledOwnerId,account=q.civilizations[owner];
+ const own=q.cells.filter(c=>c.ownerId===owner&&c.pop>0),region=own.find(c=>c.id!==account.capital),totalResidents=own.reduce((n,c)=>n+c.pop,0);
+ ck(!!region&&totalResidents>0,'eligible secession fixture');const prevFunds=account.funds,prevPop=directed.populationTotal(q),allFunds=Object.values(q.civilizations).reduce((n,a)=>n+a.funds,0);
+ const noMutation=JSON.stringify(q);assert.throws(()=>directed.createSecession(q,account.capital));eq(JSON.stringify(q),noMutation,'capital secession rejected atomically');
+ const split=directed.createSecession(q,region.id);
+ eq(split.transferredFunds,Math.round(prevFunds*region.pop/totalResidents*10)/10,'secession funds oracle');
+ ck(closeEnough(Object.values(q.civilizations).reduce((n,a)=>n+a.funds,0),allFunds),'secession funds conserved');
+ eq(directed.populationTotal(q),prevPop,'secession population conserved');eq(region.ownerId,split.to,'secession transferred territory');secessionCases++;
+}
+eq(Object.keys(checksByFormula).sort(),contracts.map(c=>c.id).sort(),'all indexed calculations reached through actual consumers');
+for(const id of ['conditionedLaborCoverage','campaignFood','battleLosses','secessionFunds','warInitiativeChance'])ck((preconditionCounts[id]??0)>0,id+' real consumer precondition reached');
+console.log(JSON.stringify({ce01DirectedConsumers:{naturalCoverage:sampledBefore.coverage,combinedCoverage:Object.keys(checksByFormula).length,damagedCases,warCases,initiativeCases,secessionCases,localSupplyCases,additionalCalls:runtimeCalls-sampledBefore.calls,additionalPreconditions:preconditionChecks-sampledBefore.preconditions,preconditionFormulaCount:Object.keys(preconditionCounts).length,remainingPreconditionFormulas:contracts.map(c=>c.id).filter(id=>!preconditionCounts[id]),scope:'prepared valid states plus sampled actual consumers; not exhaustive domain proof'}}));
