@@ -11,7 +11,10 @@ assert.equal(names.length,64,'historical core file list');
 const before=names.map(n=>git('show',BASE+':'+prefix+'src/'+n)).join('\n');
 const after=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
 const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability,legacyView:typeof diagnosticBaseline==="function"?s=>{const corrected=diagnose;diagnose=diagnosticBaseline;try{return view(s)}finally{diagnose=corrected}}:view})',{module:{exports:{}}});
-const a=get(after),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
+// Historical counterfactual removes exactly the new withdrawal statement, not its effects from live output.
+const withdrawal=" if(s.completeMode){const extractions=[];for(const c of s.cells){if(!c.lake||!prev[c.id].pop)continue;const before=c.lakeVolume,amount=lakeSupplyContribution(c);c.lakeVolume-=amount;extractions.push({regionId:c.id,turn:s.turn,before,after:c.lakeVolume,amount,unit:'water/cycle'});}const h=s.waterBalance;s.waterBalance={...waterBalance(h.before,h.rain,h.evap,h.sea,s.cells),extraction:extractions.reduce((n,x)=>n+x.amount,0),extractions};}\n";
+assert.equal(after.split(withdrawal).length,2,'exact new hydraulic sink statement');
+const a=get(after.replace(withdrawal,'')),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
 const index=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
 function acceptInventory(r){
  assert.equal(r.mainCatalogs+r.auxiliaryCatalogs,51);
@@ -101,6 +104,6 @@ for(const [label,args] of cases.filter(([k])=>['legacy','probabilistic','materia
 }
 assert.equal(reliefCases,90);assert(deliberateDifferences>0&&destroyedCases>0&&compatibleCases>0);
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
-const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,rainOverrideCases,rainBiomePositiveProbe:1,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,ce02ScopeCommit:CE02_ACCEPTED,ce02ScopeChangedPaths:ce02Paths.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
+const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,rainOverrideCases,rainBiomePositiveProbe:1,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,ce02ScopeCommit:CE02_ACCEPTED,ce02ScopeChangedPaths:ce02Paths.length,scope:'actual historical source vs current engine with only the new hydraulic withdrawal disabled in this historical counterfactual; intentional aid difference isolated; actual current extraction tested separately; no balance claim'};
 fs.writeFileSync(path.join(root,'dist','ce02_closure_evidence.json'),JSON.stringify(result,null,2));
 console.log(JSON.stringify({ce02CumulativeClosure:result}));
