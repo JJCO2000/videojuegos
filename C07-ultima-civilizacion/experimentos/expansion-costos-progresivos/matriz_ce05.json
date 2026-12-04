@@ -646,7 +646,44 @@
       "status": "evidenceCandidate",
       "gap": "Prioridad manual misma fase; T24",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "ordersEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.03.02",
+        "test": "pruebas/control_ce05_orders.cjs",
+        "classification": "directedPartial",
+        "metrics": {
+          "cases": 45,
+          "rejects": 60,
+          "checks": 572
+        },
+        "observed": "45 groups, 60 rejected invalid orders without mutation, 572 assertions.",
+        "limitations": "Bounded command coverage, not universal proof."
+      }
     },
     {
       "id": "R08",
@@ -2729,7 +2766,53 @@
       "status": "evidenceCandidate",
       "gap": "Probar tecnología adquirida con fondos insuficientes",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "ordersEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.03.02",
+        "test": "pruebas/control_ce05_orders.cjs",
+        "classification": "directedPartial",
+        "metrics": {
+          "count": 15,
+          "cost": {
+            "min": 2,
+            "mean": 2,
+            "max": 2
+          },
+          "modifier": {
+            "min": 1.45,
+            "mean": 1.4499999999999995,
+            "max": 1.45
+          },
+          "rejections": 30
+        },
+        "observed": "15 paid discoveries; knowledge retained in projection despite rejected construction for funds or space.",
+        "limitations": "Irrigation modifies productivity, not a prerequisite of all basic buildings; rendered requirements pending."
+      }
     },
     {
       "id": "T21",
@@ -3009,7 +3092,58 @@
       "status": "evidenceCandidate",
       "gap": "Orden industrial perjudicial factible; aviso explícito de oportunidad pendiente",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "ordersEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.03.02",
+        "test": "pruebas/control_ce05_orders.cjs",
+        "classification": "directedPartial",
+        "metrics": {
+          "count": 15,
+          "cost": {
+            "min": 20,
+            "mean": 21.666666666666668,
+            "max": 25
+          },
+          "goods": {
+            "min": 5,
+            "mean": 5,
+            "max": 5
+          },
+          "emission": {
+            "min": 24,
+            "mean": 24,
+            "max": 24
+          },
+          "forecastAvailable": 15
+        },
+        "observed": "15 actual paid manual orders despite food shortage, goods 0→5, emissions 24, forecast available and read-only.",
+        "limitations": "Explicit opportunity-cost warning not implemented by forecast alone, no full-game consequence comparison."
+      }
     },
     {
       "id": "T24",
@@ -3036,7 +3170,49 @@
       "status": "evidenceCandidate",
       "gap": "Probar concurrencia secuencial en mismo ciclo y prioridad manual",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "ordersEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.03.02",
+        "test": "pruebas/control_ce05_orders.cjs",
+        "classification": "directedPartial",
+        "metrics": {
+          "count": 15,
+          "priority": 15,
+          "budgetAfter": {
+            "min": 80,
+            "mean": 80,
+            "max": 80
+          },
+          "rejections": 30
+        },
+        "observed": "15 manual-priority decisions, one reservation only, automatic budget remains 80.",
+        "limitations": "Same cycle sequential resolver, not concurrent threads or all owner configurations."
+      }
     },
     {
       "id": "T25",
@@ -3063,7 +3239,45 @@
       "status": "evidenceCandidate",
       "gap": "Cambio exclusivamente asset aún requiere contrafactual y arte real CE06/posterior",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "trajectoryInvarianceEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.04",
+        "test": "pruebas/control_ce05_invariance_trajectory.cjs",
+        "classification": "directedPartial",
+        "metrics": {
+          "visualCases": 15,
+          "naturalDesertRefs": 8,
+          "fixtureRefs": 9,
+          "pairedCycles": 75
+        },
+        "observed": "15 resolver cases; 8 natural desert references plus 9 synthetic fallback references, 75 paired cycles exactly equal.",
+        "limitations": "Synthetic asset path overrides in memory, actual art/pixel/browser acceptance pending."
+      }
     },
     {
       "id": "T26",
@@ -3248,7 +3462,275 @@
       "status": "evidenceCandidate",
       "gap": "No demuestra meta histórica 40–50% pérdida a 20 ciclos; reproducir sin intervención y separar modos",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "trajectoryInvarianceEvidence": {
+        "sourceCommit": "c8e4a1f16764c981556f0ad727d9f01e2a084c54",
+        "ciRun": 47306981544,
+        "ciJob": 144952397789,
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "random": [
+            58222435,
+            2039487110,
+            1780633942,
+            1763592465,
+            2139723604,
+            1082395314,
+            1655321549,
+            1037546610,
+            1111882848,
+            1664101221,
+            1971696974,
+            223965318
+          ]
+        },
+        "contractAccepted": false,
+        "stage": "CE05.02.04",
+        "test": "pruebas/control_ce05_invariance_trajectory.cjs",
+        "classification": "measuredTargetDeviation",
+        "metrics": {
+          "all": {
+            "normal": {
+              "count": 15,
+              "loss20Pct": {
+                "min": 44.284572342126296,
+                "mean": 51.469812544500925,
+                "max": 61.14890400604687
+              },
+              "extinct": 15,
+              "extinctionCycles": {
+                "min": 79,
+                "mean": 81.73333333333333,
+                "max": 85
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hard": {
+              "count": 15,
+              "loss20Pct": {
+                "min": 45.32374100719424,
+                "mean": 52.62280431281444,
+                "max": 62.05593348450491
+              },
+              "extinct": 15,
+              "extinctionCycles": {
+                "min": 70,
+                "mean": 72.6,
+                "max": 75
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "extreme": {
+              "count": 15,
+              "loss20Pct": {
+                "min": 48.601119104716226,
+                "mean": 56.0143884934866,
+                "max": 64.92819349962207
+              },
+              "extinct": 15,
+              "extinctionCycles": {
+                "min": 55,
+                "mean": 58,
+                "max": 61
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hell": {
+              "count": 15,
+              "loss20Pct": {
+                "min": 61.741835147744936,
+                "mean": 68.11694245865246,
+                "max": 75.66137566137566
+              },
+              "extinct": 15,
+              "extinctionCycles": {
+                "min": 43,
+                "mean": 43.8,
+                "max": 46
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            }
+          },
+          "historical": {
+            "normal": {
+              "count": 3,
+              "loss20Pct": {
+                "min": 44.284572342126296,
+                "mean": 46.30464658704085,
+                "max": 49.91708126036484
+              },
+              "extinct": 3,
+              "extinctionCycles": {
+                "min": 82,
+                "mean": 83,
+                "max": 85
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hard": {
+              "count": 3,
+              "loss20Pct": {
+                "min": 45.32374100719424,
+                "mean": 47.40259199679709,
+                "max": 51.16086235489221
+              },
+              "extinct": 3,
+              "extinctionCycles": {
+                "min": 73,
+                "mean": 73.66666666666667,
+                "max": 75
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "extreme": {
+              "count": 3,
+              "loss20Pct": {
+                "min": 48.601119104716226,
+                "mean": 50.90867875015153,
+                "max": 55.0580431177446
+              },
+              "extinct": 3,
+              "extinctionCycles": {
+                "min": 57,
+                "mean": 57.666666666666664,
+                "max": 58
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hell": {
+              "count": 3,
+              "loss20Pct": {
+                "min": 61.741835147744936,
+                "mean": 63.6701202086233,
+                "max": 66.9983416252073
+              },
+              "extinct": 3,
+              "extinctionCycles": {
+                "min": 43,
+                "mean": 44.333333333333336,
+                "max": 45
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            }
+          },
+          "random": {
+            "normal": {
+              "count": 12,
+              "loss20Pct": {
+                "min": 48.167938931297705,
+                "mean": 52.76110403386596,
+                "max": 61.14890400604687
+              },
+              "extinct": 12,
+              "extinctionCycles": {
+                "min": 79,
+                "mean": 81.41666666666667,
+                "max": 84
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hard": {
+              "count": 12,
+              "loss20Pct": {
+                "min": 49.083969465648856,
+                "mean": 53.927857391818776,
+                "max": 62.05593348450491
+              },
+              "extinct": 12,
+              "extinctionCycles": {
+                "min": 70,
+                "mean": 72.33333333333333,
+                "max": 75
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "extreme": {
+              "count": 12,
+              "loss20Pct": {
+                "min": 53.05343511450382,
+                "mean": 57.29081592932036,
+                "max": 64.92819349962207
+              },
+              "extinct": 12,
+              "extinctionCycles": {
+                "min": 55,
+                "mean": 58.083333333333336,
+                "max": 61
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            },
+            "hell": {
+              "count": 12,
+              "loss20Pct": {
+                "min": 64.73282442748092,
+                "mean": 69.22864802115974,
+                "max": 75.66137566137566
+              },
+              "extinct": 12,
+              "extinctionCycles": {
+                "min": 43,
+                "mean": 43.666666666666664,
+                "max": 46
+              },
+              "p115Pct": {
+                "min": 0,
+                "mean": 0,
+                "max": 0
+              }
+            }
+          }
+        },
+        "observed": "60 natural solo idle trajectories, 3842 cycles, 3842 population balances; all extinct by 115, normal loss P20 mean 51.4698%, historical 46.3046%, random 52.7611%; historical 40–50% target not met by pooled/random panels.",
+        "limitations": "No formal holdout, no human strategy, no rival, no difficulty tuning. Historical P20 criterion remains open; no statistical generalization or target reduction."
+      }
     }
   ],
   "scope": "Initial exact contract census and candidate evidence. Not 48 accepted requirements."
