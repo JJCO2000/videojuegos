@@ -82,5 +82,45 @@ for(const type of ['farm','industry','housing']){
  }
  assert(found,type+' reservation witnessed');
 }
-const result={cards:179,buildOnly:16,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,ownerChanges,pendingChecks,orientationCases,terminalCases,migrationCases,maintenanceCases,expansionCases,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
+// Actual direct effect consumers and their lookup chains. No additional event draw.
+let activeEventCases=0,activeEffectCases=0;
+for(const id of m.ACTIVE_EVENTS){
+ const s=m.newWorld(42,'probabilistic'),c=s.cells[0],edge=s.edges.find(z=>z.a===c.id||z.b===c.id);edge.active=true;c.condition=1;c.deforestation=0;s.turn=1;
+ const card=cards['event.'+id],chains=card.causalContract.effects,x=force(s,c,id);assert(x,id+' directed effect');assert.equal(x.visualId,card.visualId);
+ const active=chains.filter(d=>d.activation!=='entityModeReplacement');assert.equal(x.changes.length,active.length);
+ for(let i=0;i<active.length;i++){
+  const d=active[i],change=x.changes[i];verifySource(d.source,d.functionId,'function '+d.functionId+'(');
+  assert.equal(d.eventId,id);eq(d.conditionIds,card.conditionIds);assert.equal(d.consequenceId,d.id);assert(r.consequences[d.id]&&r.entities[d.entityType]);assert.equal(d.visualId,card.visualId);assert.equal(d.duration,x.end-x.start+1);assert.equal(change.field,d.field);
+  const amount=d.parameterId?m.EVENT_RULES[d.parameterId]:null;
+  if(d.functionId==='eventWaterInput')near(m.eventWaterInput(s,c,s.turn),d.operation==='add'?c.rain+amount:c.rain*amount);
+  else if(d.functionId==='eventRouteFactor')near(m.eventRouteFactor(s,edge),amount);
+  else if(d.functionId==='eventCropFactor')near(m.eventCropFactor(s,c),amount);
+  else if(d.operation==='closeRoad')assert(s.edges.some(z=>z.id===change.target&&!z.active));
+  else if(d.operation==='subtract')near(change.after,Math.max(0,change.before-amount));
+  else if(d.operation==='boundedAdd')near(change.after,Math.min(1,change.before+amount));
+  activeEffectCases++;
+ }
+ activeEventCases++;
+}
+assert.equal(activeEventCases,9);assert.equal(activeEffectCases,11);
+const alternate=cards['event.breakdown'].causalContract.effects.find(x=>x.activation==='entityModeReplacement');assert.equal(alternate.entityType,'structure');assert.equal(alternate.consequenceId,'entityBreakdownDamage');assert.equal(breakdownCases,3);
+// Acceptance independent of the implementation that generated the inventory.
+function acceptInventory(inv){
+ assert.equal(inv.cards.length,195);assert.equal(new Set(inv.cards.map(c=>c.cardId)).size,195);assert.equal(inv.visualIds,183);assert.equal(inv.issues.length,0);
+ for(const row of inv.cards){
+  const c=cards[row.cardId];if(!c){assert.equal(row.origin,'buildOnlyReference');assert.equal(row.inventoryStatus,'presentationOnly');assert.equal(row.causalContract,null);continue;}
+  const q=row.causalContract;assert(q&&q.kind);eq(q,c.causalContract,'inventory contract exact '+row.cardId);assert.equal(row.chain.visualId,c.visualId);assert(row.visual.chain.includes(c.visualId));
+  if(q.kind==='pending'){assert.equal(q.source,null);assert.equal(q.functionId,null);assert.equal(q.measure,null);}
+  else if(q.functionId)assert(q.source&&q.anchor);
+ }
+}
+acceptInventory(manifest);
+let closureNegative=0;for(const mutate of [
+ x=>x.cards.pop(),
+ x=>x.cards[0].chain.visualId='invalidVisual',
+ x=>{const row=x.cards.find(c=>c.causalContract?.kind==='pending');row.causalContract.measure='inventedEffect';},
+ x=>{const row=x.cards.find(c=>c.causalContract?.kind==='event');row.causalContract.effects[0].unit='invalidUnit';}
+]){const copy=JSON.parse(JSON.stringify(manifest));mutate(copy);assert.throws(()=>acceptInventory(copy));closureNegative++;}
+assert(ownerChanges>0,'historical owner case actually exercised');
+const result={cards:179,buildOnly:16,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,ownerChanges,pendingChecks,orientationCases,terminalCases,migrationCases,maintenanceCases,expansionCases,activeEventCases,activeEffectCases,closureNegative,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
 fs.writeFileSync(path.join(dist,'ce03_causal_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce03CausalEvidence:result}));
