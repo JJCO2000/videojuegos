@@ -44,3 +44,35 @@ eq(visuals.length,15);eq(runs.length,60);
 const result={seeds,visualCases:visuals.length,desertRefs,fixtureRefs,pairedCycles,trajectoryRuns:runs.length,cycles:runs.reduce((n,x)=>n+x.cycles,0),balances,checks,visuals,runs,scope:'T25 resolver-only synthetic texture paths, no real assets/browser; T30 descriptive solo idle trajectory, not formal holdout or forced acceptance'};
 fs.writeFileSync(path.join(__dirname,'../dist/ce05_invariance_trajectory_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce05InvarianceTrajectory:result}));
 })();
+
+
+/* CXXVIII: T30 diagnostic preregistration. No runtime changes.
+ * 50 new development seeds, same solo/off/standard Normal scenario as T30.
+ * SHA256 namespace fixes seeds before results. 200 reserved holdout seeds
+ * are not executed or inspected here. The mean must remain in [0.40,0.50].
+ * Outside target is reported, never converted into a successful acceptance.
+ * No coefficient tuning on this sample; historical 15 seeds remain separate.
+ */
+(function(){
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),m=require('./motor.cjs');
+const seedAt=i=>crypto.createHash('sha256').update('C07-T30-CXXVIII-v1:'+i).digest().readUInt32BE(0);
+const all=Array.from({length:250},(_,i)=>seedAt(i));
+assert.equal(new Set(all).size,250);
+const historical=[42,43,44,58222435,2039487110,1780633942,1763592465,2139723604,1082395314,1655321549,1037546610,1111882848,1664101221,1971696974,223965318];
+assert(all.every(x=>!historical.includes(x)));
+const rows=[];let checks=0;
+for(const seed of all.slice(0,50)){
+ const s=m.newWorld(seed,'settlement','off','standard','normal',true),p0=m.populationTotal(s),trace=[p0];
+ assert(p0>0);assert.equal(s.expansion.policy,'off');assert.equal(s.expansion.budget,0);
+ while(s.turn<115&&m.populationTotal(s)>0){m.cycle(s);const p=m.populationTotal(s);assert.equal(p,s.initialPop+s.births-s.deaths-s.displaced);checks++;trace.push(p);}
+ assert.equal(s.orders.length,0);assert.equal(s.expansion.budget,0);
+ const p20=trace[20]??0,p115=trace[115]??0;
+ rows.push({seed,p0,p20,p115,loss20:1-p20/p0,cycles:s.turn,extinct:p115===0,trace});
+}
+const mean=rows.reduce((a,b)=>a+b.loss20,0)/rows.length;
+const sd=Math.sqrt(rows.reduce((a,b)=>a+(b.loss20-mean)**2,0)/(rows.length-1));
+const half=2.009575*sd/Math.sqrt(rows.length);
+const result={scope:'development only; no acceptance; no tuning; Normal solo idle',seedNamespace:'C07-T30-CXXVIII-v1',n:rows.length,holdoutReserved:200,mean,sd,ci95:[mean-half,mean+half],target:[.40,.50],targetObserved:mean>=.40&&mean<=.50,extinct:rows.filter(x=>x.extinct).length,cycles:rows.reduce((a,b)=>a+b.cycles,0),checks,rows};
+fs.writeFileSync(path.join(__dirname,'../dist/ce05_t30_development.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({ce05T30Development:{...result,rows:rows.map(({trace,...r})=>r)}}));
+})();
