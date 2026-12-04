@@ -79,7 +79,7 @@
   for(let t=0;t<24;t++){
    if(m.endingStatus(b).ended)break;
    for(const key of Object.keys(w.records))delete w.records[key];w.cycle(a);m.cycle(b);assert.equal(JSON.stringify(a),JSON.stringify(b),'trace preserves full state');
-   const h=a.waterBalance,p=a.mass;near(h.before+h.rain,h.after+h.evap+h.sea,'water balance');balances.water++;
+   const h=a.waterBalance,p=a.mass;near(h.before+h.rain,h.after+h.evap+h.sea+(h.extraction??0),'water balance');balances.water++;
    near(p.before+p.emitted,p.after+p.removed+p.decayed+p.exported,'pollution balance');balances.pollution++;
    near(m.populationTotal(a),a.initialPop+a.births-a.deaths-a.displaced,'population with transit');balances.population++;
    if(a.materialMode){const x=a.materialBalance;near(x.before+x.extracted,x.after+x.consumed,'mineral stock');near(x.depositBefore,x.depositAfter+x.extracted,'deposit');near(x.imports,x.exports,'mineral trade');balances.mineral+=3;}
