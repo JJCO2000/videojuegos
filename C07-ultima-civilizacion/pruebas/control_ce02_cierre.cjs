@@ -10,7 +10,7 @@ const build=git('show',BASE+':'+prefix+'build.py'),names=[...build.match(/names=
 assert.equal(names.length,64,'historical core file list');
 const before=names.map(n=>git('show',BASE+':'+prefix+'src/'+n)).join('\n');
 const after=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
-const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability,legacyView:typeof diagnosticBaseline==='function'?s=>{const corrected=diagnose;diagnose=diagnosticBaseline;try{return view(s)}finally{diagnose=corrected}}:view})',{module:{exports:{}}});
+const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability,legacyView:typeof diagnosticBaseline==="function"?s=>{const corrected=diagnose;diagnose=diagnosticBaseline;try{return view(s)}finally{diagnose=corrected}}:view})',{module:{exports:{}}});
 const a=get(after),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
 const index=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
 function acceptInventory(r){
