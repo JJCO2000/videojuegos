@@ -870,6 +870,49 @@
         },
         "limitation": "Actual ledger and queue references, not exhaustive simultaneous reservations; separate repair suite failed downstream.",
         "contractAccepted": false
+      },
+      "repairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "8c30b3fb86270a8c9a6f4f95a10b3aaac17da9e6",
+        "repairSource": "580ef71a86a7129c6db6d75e69f9c8a478908bbf",
+        "ciRun": 47318905457,
+        "ciJob": 144992985059,
+        "test": "pruebas/control_ce05_repairs.cjs",
+        "testResult": "passed fast-repairs; cumulative verify pending at registration",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "accepted": 45,
+        "rejected": 60,
+        "diagnostics": 30,
+        "roadCost": {
+          "min": 12,
+          "mean": 17.533333333333335,
+          "max": 26
+        },
+        "roadTime": {
+          "min": 2,
+          "mean": 2,
+          "max": 2
+        },
+        "observed": "15 own-road completions, cost debited once, no early activation, no rival debit.",
+        "limitation": "Bounded road/order evidence, not all combinations; original full acceptance remains open.",
+        "contractAccepted": false
       }
     },
     {
@@ -975,6 +1018,49 @@
           "automaticOrders": 47
         },
         "limitation": "Sampled actual orders, separate negative tests retained; does not certify new road repair.",
+        "contractAccepted": false
+      },
+      "repairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "8c30b3fb86270a8c9a6f4f95a10b3aaac17da9e6",
+        "repairSource": "580ef71a86a7129c6db6d75e69f9c8a478908bbf",
+        "ciRun": 47318905457,
+        "ciJob": 144992985059,
+        "test": "pruebas/control_ce05_repairs.cjs",
+        "testResult": "passed fast-repairs; cumulative verify pending at registration",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "accepted": 45,
+        "rejected": 60,
+        "diagnostics": 30,
+        "roadCost": {
+          "min": 12,
+          "mean": 17.533333333333335,
+          "max": 26
+        },
+        "roadTime": {
+          "min": 2,
+          "mean": 2,
+          "max": 2
+        },
+        "observed": "Own and permitted border edge orders accepted; duplicate, foreign and closed-border orders reject atomically; invalid industry without funds rejects.",
+        "limitation": "Bounded road/order evidence, not all combinations; original full acceptance remains open.",
         "contractAccepted": false
       }
     },
@@ -1217,6 +1303,49 @@
         "decision": "Use existing validator and causal facts for minimal diagnostic coverage; no new visual artwork.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "repairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "8c30b3fb86270a8c9a6f4f95a10b3aaac17da9e6",
+        "repairSource": "580ef71a86a7129c6db6d75e69f9c8a478908bbf",
+        "ciRun": 47318905457,
+        "ciJob": 144992985059,
+        "test": "pruebas/control_ce05_repairs.cjs",
+        "testResult": "passed fast-repairs; cumulative verify pending at registration",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "accepted": 45,
+        "rejected": 60,
+        "diagnostics": 30,
+        "roadCost": {
+          "min": 12,
+          "mean": 17.533333333333335,
+          "max": 26
+        },
+        "roadTime": {
+          "min": 2,
+          "mean": 2,
+          "max": 2
+        },
+        "observed": "15 solvent crisis projections contain feasible actions and explicit industrial cost warning; 15 insolvent projections contain blockers and no misleading warning; queries nonmutating. Manual feasible industry remains accepted.",
+        "limitation": "Verified contextual subset, no exhaustive alert census or real browser rendering.",
+        "contractAccepted": false
       }
     },
     {
@@ -3816,6 +3945,49 @@
         "decision": "Keep partial; review a minimal warning using existing causal/financial data, without changing order eligibility.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "repairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "8c30b3fb86270a8c9a6f4f95a10b3aaac17da9e6",
+        "repairSource": "580ef71a86a7129c6db6d75e69f9c8a478908bbf",
+        "ciRun": 47318905457,
+        "ciJob": 144992985059,
+        "test": "pruebas/control_ce05_repairs.cjs",
+        "testResult": "passed fast-repairs; cumulative verify pending at registration",
+        "seeds": [
+          42,
+          43,
+          44,
+          58222435,
+          2039487110,
+          1780633942,
+          1763592465,
+          2139723604,
+          1082395314,
+          1655321549,
+          1037546610,
+          1111882848,
+          1664101221,
+          1971696974,
+          223965318
+        ],
+        "cases": 15,
+        "accepted": 45,
+        "rejected": 60,
+        "diagnostics": 30,
+        "roadCost": {
+          "min": 12,
+          "mean": 17.533333333333335,
+          "max": 26
+        },
+        "roadTime": {
+          "min": 2,
+          "mean": 2,
+          "max": 2
+        },
+        "observed": "15 solvent crisis projections contain feasible actions and explicit industrial cost warning; 15 insolvent projections contain blockers and no misleading warning; queries nonmutating. Manual feasible industry remains accepted.",
+        "limitation": "Explicit decision support is verified in projection before order, not full human comprehension or every crisis trajectory.",
+        "contractAccepted": false
       }
     },
     {
