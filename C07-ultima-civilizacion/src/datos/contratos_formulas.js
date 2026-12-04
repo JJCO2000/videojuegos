@@ -629,9 +629,11 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "outputDomain": "finite stock/flow accounting record; no implicit residual"
   },
   "pollutionFraction": {
-    "dependencies": [],
+    "dependencies": [
+      "POLLUTION_RULES"
+    ],
     "inputDomain": "valid region discharge/lakeVolume>=0; lake defaults to c.lake",
-    "outputDomain": "fraction in [0,.5]"
+    "outputDomain": "fraction in [0,POLLUTION_RULES.transportShare]"
   },
   "pollutionBalance": {
     "dependencies": [],
@@ -1506,7 +1508,7 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "floodDivisor|ratio|positive|cycle"
   ],
   "POLLUTION_RULES": [
-    "wasteLeak wasteRetention|fraction|unit|cycle"
+    "wasteLeak wasteRetention decayShare transportShare wasteFromEmissionShare|fraction|unit|cycle"
   ],
   "PRODUCTION_FACTORS": [
     "stress conflict flood|fraction|unit|cycle"
@@ -1583,7 +1585,8 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "unrestRate unrestDecay|coefficient|unit|cycle",
     "unrestThreshold flightThreshold|ratio|unit|cycle",
     "flightRate|fraction|unit|departure",
-    "reliefEffect|unrestReduction|unit|relief"
+    "reliefEffect|unrestReduction|unit|relief",
+    "flightPopulationThreshold flightCollapsePressure flightUnrestTolerance flightScarcityTolerance|ratio|unit|departure"
   ],
   "SCIENCE_RULES": [
     "scienceRate|multiplier|positive|cycle"
