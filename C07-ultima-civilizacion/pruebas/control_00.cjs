@@ -354,3 +354,39 @@ eq(Object.keys(checksByFormula).sort(),contracts.map(c=>c.id).sort(),'all indexe
 eq(Object.keys(preconditionCounts).sort(),contracts.map(c=>c.id).sort(),'every calculation has at least one runtime input check');
 for(const id of ['conditionedLaborCoverage','campaignFood','battleLosses','secessionFunds','warInitiativeChance'])ck((preconditionCounts[id]??0)>0,id+' real consumer precondition reached');
 console.log(JSON.stringify({ce01DirectedConsumers:{naturalCoverage:sampledBefore.coverage,combinedCoverage:Object.keys(checksByFormula).length,damagedCases,warCases,initiativeCases,secessionCases,localSupplyCases,additionalCalls:runtimeCalls-sampledBefore.calls,additionalPreconditions:preconditionChecks-sampledBefore.preconditions,preconditionFormulaCount:Object.keys(preconditionCounts).length,remainingPreconditionFormulas:contracts.map(c=>c.id).filter(id=>!preconditionCounts[id]),scope:'prepared valid states plus sampled actual consumers; not exhaustive domain proof'}}));
+
+// CE01 advance 7: inventory completeness within the 20 canonical owner files and base utilities.
+// This is deliberately scoped: inline arithmetic elsewhere is not declared fully inventoried.
+const owners=new Set([...Object.values(r.formulaDomains).map(d=>d.source),'datos/base.js']);
+let inventoryDeclarations=0;
+for(const owner of owners){
+ const content=fs.readFileSync(path.join(root,owner),'utf8');
+ const declared=[...content.matchAll(/^(?:function|class|const)\s+([A-Za-z_$][\w$]*)\b/gm)].map(m=>m[1]);
+ if(owner==='datos/base.js')for(const id of ['COUNT','MAX','round','clone']){ck(new RegExp(',\\s*'+id+'\\s*=').test(content),id+' multi-declaration');declared.push(id);}
+ for(const id of declared){ck(graph[id]?.source===owner,id+' inventoried in '+owner);inventoryDeclarations++;}
+ const expected=Object.values(graph).filter(n=>n.source===owner).map(n=>n.id).sort();
+ eq([...new Set(declared)].sort(),expected,owner+' exact inventory');
+}
+const auxCards=r.formulaAuxiliaryContracts;
+ck(auxCards&&Object.keys(auxCards).length===46,'auxiliary cards separate from 84 calculations');
+for(const [id,node] of Object.entries(auxCards)){ck(node.id===id&&node.source===graph[id].source&&typeof node.kind==='string',id+' auxiliary classification');eq(node.dependencies,graph[id].dependencies,id+' auxiliary edges');ck(!Object.hasOwn(r.formulaContracts,id),id+' no duplicate formula contract');}
+const utility=vm.runInNewContext(compiled+'\n({N,COUNT,MAX,clone,key,rng,neighbors,uniform,toCycle,probClamp,migrationParameterIndex})',{module:{exports:{}}});
+eq(utility.COUNT,utility.N**2,'grid count');ck(Number.isInteger(utility.MAX)&&utility.MAX>0,'valid horizon');
+for(const seed of [0,1,42,4294967295]){const a=utility.rng(seed),b=utility.rng(seed);for(let i=0;i<32;i++){const x=a();ck(x>=0&&x<1,'sequential draw bounds');eq(x,b(),'sequential reproducibility');}}
+for(let i=0;i<utility.COUNT;i++){const ns=utility.neighbors(i);ck(new Set(ns).size===ns.length,'unique neighbors');for(const j of ns){ck(j!==i&&utility.neighbors(j).includes(i),'symmetric adjacency');eq(utility.key(i,j),utility.key(j,i),'canonical edge ID');}}
+const original={v:[{n:1}]},copied=utility.clone(original);copied.v[0].n=2;eq(original.v[0].n,1,'independent clone');
+const migrationMeta=utility.migrationParameterIndex();for(const [id,p] of Object.entries(migrationMeta)){eq(p.id,id,'migration parameter ID');eq(p.value,m.MIGRATION_RULES[id],'migration metadata references canonical value');}
+let limitCases=0;const limits=(ok,msg)=>{ck(ok,msg);limitCases++;};
+for(const stock of [0,.1,1,10,100])for(const deficit of [0,.1,1,10,Infinity])for(const capacity of [[],[0],[.1],[1,10],[100,1]]){const q=boundaryFns.tradeTransfer(stock,deficit,capacity);limits(Number.isFinite(q)&&q>=0&&q===Math.min(stock,deficit,...capacity),'trade local and unlimited demand bounds');}
+for(const volume of [0,.1,1,100])for(const inflow of [0,.1,1,100])for(const capacity of [0,.1,1,100]){
+ const q=boundaryFns.lakeWaterBalance(volume,inflow,capacity);limits(Object.values(q).every(nonnegative)&&q.volume<=capacity+eps&&Math.abs(volume+inflow-q.volume-q.evaporation-q.discharge)<eps,'lake capacity and conservation');
+}
+for(const pop of [0,1,10,100,10000])for(const hazard of [0,.001,.2,.999,1])for(const births of [0,.001,.075])for(const dCarry of [0,.1,.9999999995])for(const bCarry of [0,.1,.999]){
+ const q=boundaryFns.demographicFlows(pop,hazard,births,dCarry,bCarry);limits(Number.isInteger(q.dead)&&q.dead>=0&&q.dead<=pop&&Number.isInteger(q.born)&&q.born>=0&&q.dCarry>=-eps&&q.dCarry<1+eps&&q.bCarry>=0&&q.bCarry<1+eps&&(q.dead!==pop||q.born===0&&q.dCarry===0&&q.bCarry===0),'demographic integer bounds and carry tolerance');
+}
+for(const p of [0,.0001,.01,.5,.99,.9999,1]){
+ let last=-1;for(const pressure of [-100,-1,-.5,0,.5,1,100]){const q=boundaryFns.probabilityByPressure(p,pressure);limits(unit(q)&&q>=last,'odds monotonic');last=q;}
+ for(const pressure of [NaN,Infinity,-Infinity])limits(Math.abs(boundaryFns.probabilityByPressure(p,pressure)-p)<eps,'nonfinite pressure neutral by contract');
+}
+for(const volume of [0,.1,1,100])for(const discharge of [0,.1,1,100])limits(boundaryFns.pollutionFraction({lake:true,lakeVolume:volume,discharge})>=0&&boundaryFns.pollutionFraction({lake:true,lakeVolume:volume,discharge})<=.5,'lake pollution fraction cap');
+console.log(JSON.stringify({ce01Inventory:{ownerFiles:owners.size,inventoryDeclarations,auxiliaryCards:Object.keys(auxCards).length,graphNodes:graphIds.length,limitCases,scope:'canonical owners/base only; selected numerical grids and utility contracts'}}));

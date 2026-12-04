@@ -1080,7 +1080,7 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "route": {
     "dependencies": [],
-    "inputDomain": "acyclic valid predecessor array and valid destination",
+    "inputDomain": "acyclic predecessor array of null or {a:regionId,e:edgeId} records; valid destination",
     "outputDomain": "ordered edge IDs; empty route for origin or unreachable"
   }
 });
@@ -1092,19 +1092,25 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "id": "N",
     "source": "datos/base.js",
     "dependencies": [],
-    "role": "grid dimension"
+    "role": "grid dimension",
+    "kind": "parameter",
+    "unit": "grid side"
   },
   "clamp": {
     "id": "clamp",
     "source": "datos/base.js",
     "dependencies": [],
-    "role": "bounded numeric value"
+    "role": "bounded numeric value",
+    "kind": "numericUtility",
+    "unit": "same unit as input; finite ordered bounds"
   },
   "round": {
     "id": "round",
     "source": "datos/base.js",
     "dependencies": [],
-    "role": "round to accounting precision"
+    "role": "round to accounting precision",
+    "kind": "numericUtility",
+    "unit": "same unit; accounting precision 0.1"
   },
   "neighbors": {
     "id": "neighbors",
@@ -1112,49 +1118,61 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "N"
     ],
-    "role": "grid adjacency"
+    "role": "grid adjacency",
+    "kind": "utility",
+    "unit": "region ID -> adjacent region IDs"
   },
   "EVENT_RULES": {
     "id": "EVENT_RULES",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "canonical event parameters"
+    "role": "canonical event parameters",
+    "kind": "supportingCatalog"
   },
   "relation20": {
     "id": "relation20",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "reserved relationship probabilities"
+    "role": "reserved relationship probabilities",
+    "kind": "supportingCatalog"
   },
   "war20": {
     "id": "war20",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "reserved doctrine probabilities"
+    "role": "reserved doctrine probabilities",
+    "kind": "supportingCatalog"
   },
   "toCycle": {
     "id": "toCycle",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "convert horizon probability to per-cycle under constant independent risk"
+    "role": "convert horizon probability to per-cycle under constant independent risk",
+    "kind": "random",
+    "unit": "horizon probability -> cycle probability, positive horizon"
   },
   "probClamp": {
     "id": "probClamp",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "clamp probability"
+    "role": "clamp probability",
+    "kind": "numericUtility",
+    "unit": "finite scalar -> [0,1]"
   },
   "rows": {
     "id": "rows",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "canonical event rows"
+    "role": "canonical event rows",
+    "kind": "supportingCatalog"
   },
   "uniform": {
     "id": "uniform",
     "source": "probabilidades/catalogo.js",
     "dependencies": [],
-    "role": "seeded draw in [0,1)"
+    "role": "seeded draw in [0,1)",
+    "kind": "random",
+    "unit": "seed, cycle, event ID, target -> draw in [0,1)"
   },
   "propose": {
     "id": "propose",
@@ -1164,49 +1182,59 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "uniform",
       "catalog"
     ],
-    "role": "event proposal without applying effects"
+    "role": "event proposal without applying effects",
+    "kind": "random",
+    "unit": "seed and eligible context -> proposal, does not mutate world"
   },
   "EXPANSION_POLICIES": {
     "id": "EXPANSION_POLICIES",
     "source": "datos/expansion.js",
     "dependencies": [],
-    "role": "policy catalogue"
+    "role": "policy catalogue",
+    "kind": "supportingCatalog"
   },
   "EXPANSION_RULES": {
     "id": "EXPANSION_RULES",
     "source": "datos/expansion.js",
     "dependencies": [],
-    "role": "expansion parameters"
+    "role": "expansion parameters",
+    "kind": "supportingCatalog"
   },
   "EXPANSION_TYPES": {
     "id": "EXPANSION_TYPES",
     "source": "datos/expansion.js",
     "dependencies": [],
-    "role": "expansion definitions"
+    "role": "expansion definitions",
+    "kind": "supportingCatalog"
   },
   "SETTLEMENTS": {
     "id": "SETTLEMENTS",
     "source": "ambientes/catalogo.js",
     "dependencies": [],
-    "role": "settlement parameters"
+    "role": "settlement parameters",
+    "kind": "supportingCatalog"
   },
   "STRUCTURE_SCALE": {
     "id": "STRUCTURE_SCALE",
     "source": "datos/entidades.js",
     "dependencies": [],
-    "role": "scale catalogue"
+    "role": "scale catalogue",
+    "kind": "supportingCatalog"
   },
   "STRUCTURE_TYPES": {
     "id": "STRUCTURE_TYPES",
     "source": "datos/entidades.js",
     "dependencies": [],
-    "role": "capacity catalogue"
+    "role": "capacity catalogue",
+    "kind": "supportingCatalog"
   },
   "TinyQueue": {
     "id": "TinyQueue",
     "source": "sistemas/tinyqueue.js",
     "dependencies": [],
-    "role": "priority queue helper; ISC"
+    "role": "priority queue helper; ISC",
+    "kind": "algorithmUtility",
+    "unit": "priority queue"
   },
   "RULES": {
     "id": "RULES",
@@ -1220,13 +1248,16 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "SOCIETY_RULES",
       "SCIENCE_RULES"
     ],
-    "role": "compatibility facade, not second editable source"
+    "role": "compatibility facade, not second editable source",
+    "kind": "compatibilityFacade",
+    "unit": "canonical parameter references"
   },
   "TECH_EFFECTS": {
     "id": "TECH_EFFECTS",
     "source": "datos/reglas.js",
     "dependencies": [],
-    "role": "technology effect catalogue"
+    "role": "technology effect catalogue",
+    "kind": "supportingCatalog"
   },
   "techValue": {
     "id": "techValue",
@@ -1235,31 +1266,36 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "civilizationAccount",
       "TECH_EFFECTS"
     ],
-    "role": "read technology modifier"
+    "role": "read technology modifier",
+    "kind": "supportingRead"
   },
   "civilizationAccount": {
     "id": "civilizationAccount",
     "source": "sistemas/civilizaciones.js",
     "dependencies": [],
-    "role": "read canonical account"
+    "role": "read canonical account",
+    "kind": "supportingRead"
   },
   "ownedCells": {
     "id": "ownedCells",
     "source": "sistemas/civilizaciones.js",
     "dependencies": [],
-    "role": "read owned regions"
+    "role": "read owned regions",
+    "kind": "supportingRead"
   },
   "condition": {
     "id": "condition",
     "source": "sistemas/infraestructura.js",
     "dependencies": [],
-    "role": "read regional condition or default 1"
+    "role": "read regional condition or default 1",
+    "kind": "supportingRead"
   },
   "staffed": {
     "id": "staffed",
     "source": "sistemas/infraestructura.js",
     "dependencies": [],
-    "role": "historical workforce factor"
+    "role": "historical workforce factor",
+    "kind": "supportingRead"
   },
   "laborCoverage": {
     "id": "laborCoverage",
@@ -1267,13 +1303,15 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "staffed"
     ],
-    "role": "read labor coverage"
+    "role": "read labor coverage",
+    "kind": "supportingRead"
   },
   "liveStructures": {
     "id": "liveStructures",
     "source": "sistemas/entidades.js",
     "dependencies": [],
-    "role": "filter operational entities"
+    "role": "filter operational entities",
+    "kind": "supportingRead"
   },
   "damagedLaborCoverage": {
     "id": "damagedLaborCoverage",
@@ -1283,7 +1321,8 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "liveStructures",
       "conditionedLaborCoverage"
     ],
-    "role": "effective labor coverage"
+    "role": "effective labor coverage",
+    "kind": "supportingRead"
   },
   "qualityLoss": {
     "id": "qualityLoss",
@@ -1291,7 +1330,8 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "waterQualityLoss"
     ],
-    "role": "regional water quality loss"
+    "role": "regional water quality loss",
+    "kind": "supportingRead"
   },
   "materialDemand": {
     "id": "materialDemand",
@@ -1299,7 +1339,8 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "MATERIAL_RULES"
     ],
-    "role": "ore demand"
+    "role": "ore demand",
+    "kind": "supportingRead"
   },
   "needForExpansion": {
     "id": "needForExpansion",
@@ -1307,13 +1348,15 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "demand"
     ],
-    "role": "resource demand for expansion"
+    "role": "resource demand for expansion",
+    "kind": "supportingRead"
   },
   "ORIENTATIONS": {
     "id": "ORIENTATIONS",
     "source": "datos/orientaciones.js",
     "dependencies": [],
-    "role": "orientation catalogue"
+    "role": "orientation catalogue",
+    "kind": "supportingCatalog"
   },
   "orientationBranch": {
     "id": "orientationBranch",
@@ -1321,13 +1364,15 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "dependencies": [
       "ORIENTATIONS"
     ],
-    "role": "read branch"
+    "role": "read branch",
+    "kind": "supportingRead"
   },
   "eventActive": {
     "id": "eventActive",
     "source": "sistemas/eventos.js",
     "dependencies": [],
-    "role": "read active event"
+    "role": "read active event",
+    "kind": "supportingRead"
   },
   "eventCropFactor": {
     "id": "eventCropFactor",
@@ -1336,7 +1381,8 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "eventActive",
       "eventParameter"
     ],
-    "role": "conditional crop multiplier"
+    "role": "conditional crop multiplier",
+    "kind": "supportingRead"
   },
   "eventParameter": {
     "id": "eventParameter",
@@ -1346,19 +1392,83 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "EVENT_EFFECTS",
       "EVENT_RULES"
     ],
-    "role": "resolve runtime event parameter"
+    "role": "resolve runtime event parameter",
+    "kind": "supportingRead"
   },
   "EVENT_RUNTIME": {
     "id": "EVENT_RUNTIME",
     "source": "datos/eventos.js",
     "dependencies": [],
-    "role": "runtime event links"
+    "role": "runtime event links",
+    "kind": "supportingCatalog"
   },
   "EVENT_EFFECTS": {
     "id": "EVENT_EFFECTS",
     "source": "datos/eventos.js",
     "dependencies": [],
-    "role": "event effect declarations"
+    "role": "event effect declarations",
+    "kind": "supportingCatalog"
+  },
+  "COUNT": {
+    "id": "COUNT",
+    "source": "datos/base.js",
+    "dependencies": [
+      "N"
+    ],
+    "role": "number of grid regions",
+    "kind": "parameter",
+    "unit": "regions"
+  },
+  "MAX": {
+    "id": "MAX",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "simulation horizon",
+    "kind": "parameter",
+    "unit": "cycles"
+  },
+  "clone": {
+    "id": "clone",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "JSON-compatible state copy",
+    "kind": "utility",
+    "unit": "JSON-compatible data"
+  },
+  "rng": {
+    "id": "rng",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "legacy seeded sequential random stream",
+    "kind": "random",
+    "unit": "uint32 seed -> generator of draws in [0,1)"
+  },
+  "key": {
+    "id": "key",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "canonical undirected route identifier",
+    "kind": "utility",
+    "unit": "region IDs -> edge ID"
+  },
+  "MIGRATION_PROBABILITY_META": {
+    "id": "MIGRATION_PROBABILITY_META",
+    "source": "probabilidades/migracion.js",
+    "dependencies": [],
+    "role": "parameter-unit and horizon declarations",
+    "kind": "metadata",
+    "unit": "structured unit/horizon declarations"
+  },
+  "migrationParameterIndex": {
+    "id": "migrationParameterIndex",
+    "source": "probabilidades/migracion.js",
+    "dependencies": [
+      "MIGRATION_PROBABILITY_META",
+      "MIGRATION_RULES"
+    ],
+    "role": "migration parameter registry projection",
+    "kind": "metadata",
+    "unit": "structured parameter cards"
   }
 });
 const FORMULA_CATALOG_DEPENDENCIES=Object.freeze({"catalog":["rows"],"EVENT_PRESSURE_FORMULAS":["DYNAMIC_PROBABILITY_RULES","EVENT_RULES","centeredEventExposure","probClamp"]});
