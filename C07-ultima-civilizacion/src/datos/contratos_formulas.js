@@ -1152,11 +1152,40 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "id": "neighbors",
     "source": "datos/base.js",
     "dependencies": [
-      "N"
+      "HISTORICAL_GEOGRAPHY"
     ],
-    "role": "grid adjacency",
+    "role": "query geographic adjacency; historical graph default",
     "kind": "utility",
-    "unit": "region ID -> adjacent region IDs"
+    "unit": "region ID, graph -> adjacent region IDs"
+  },
+  "geographicGraph": {
+    "id": "geographicGraph",
+    "source": "datos/base.js",
+    "dependencies": [],
+    "role": "validate finite symmetric geographic adjacency",
+    "kind": "utility",
+    "unit": "adjacency lists -> immutable validated graph"
+  },
+  "rectangularGraph": {
+    "id": "rectangularGraph",
+    "source": "datos/base.js",
+    "dependencies": [
+      "geographicGraph"
+    ],
+    "role": "historical ordered rectangular adjacency generator",
+    "kind": "utility",
+    "unit": "width and height in regions -> graph"
+  },
+  "HISTORICAL_GEOGRAPHY": {
+    "id": "HISTORICAL_GEOGRAPHY",
+    "source": "datos/base.js",
+    "dependencies": [
+      "N",
+      "rectangularGraph"
+    ],
+    "role": "historical compatibility graph",
+    "kind": "utility",
+    "unit": "validated adjacency lists"
   },
   "EVENT_RULES": {
     "id": "EVENT_RULES",
