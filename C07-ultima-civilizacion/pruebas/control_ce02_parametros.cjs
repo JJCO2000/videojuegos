@@ -86,3 +86,32 @@ for(const engine of [capNow,doubleSupport,doubleGoods,halfFertility])for(const m
 const fertilityProbe=(e)=>{const c={fertility:68,farm:0};return e.legacyFoodOutput(c,{tech:{}},1,1);};
 eq(fertilityProbe(capNow),4,'base fertility output');eq(fertilityProbe(halfFertility),2,'fertility parameter affects production');
 console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,projections:capProjections,demandCases,capacityInitialCases,isolatedParameters:3,scope:'exact state regression and isolated demand/initial capacity/food production links; remaining per-key and coefficient review pending'}}));
+
+// CE02.06.01: canonical water coefficients; separate scope prevents duplicate test identifiers.
+{
+ const reverse=[["evaporation:.22,floodDivisor:2,qualityDischargeFactor:2.8,qualityLakeFactor:2,qualityBuffer:8,maxQualityLoss:.95,baseSupply:5,dischargeSupplyFactor:.75,lakeSupplyLimit:5,conditionSupplyFloor:.30});","evaporation:.22,floodDivisor:2});"],["discharge*WATER_FORMULAS.qualityDischargeFactor+lakeVolume*WATER_FORMULAS.qualityLakeFactor+WATER_FORMULAS.qualityBuffer),0,WATER_FORMULAS.maxQualityLoss","discharge*2.8+lakeVolume*2+8),0,.95"],["(WATER_FORMULAS.baseSupply+(c.discharge??c.flow)*WATER_FORMULAS.dischargeSupplyFactor+(c.lake?Math.min(WATER_FORMULAS.lakeSupplyLimit,c.lakeVolume):0))","(5+(c.discharge??c.flow)*.75+(c.lake?Math.min(5,c.lakeVolume):0))"],["(WATER_FORMULAS.conditionSupplyFloor+(1-WATER_FORMULAS.conditionSupplyFloor)*condition(c))","(.30+.70*condition(c))"]];
+ let previous=core;for(const [next,old] of reverse)previous=replaceOne(previous,next,old);
+ const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,view,endingStatus,waterQualityLoss,waterSupply,WATER_FORMULAS})',{module:{exports:{}}});
+ const now=get(core),old=get(previous);let pairs=0,cycles=0,projections=0,qualityCases=0,supplyCases=0;
+ for(const seed of [42,43,44])for(const args of [[seed,'legacy'],[seed,'probabilistic'],[seed,'materials'],[seed,'settlement','balanced','standard','hell',true,true,true,true]]){
+  const a=now.newWorld(...args),b=old.newWorld(...args);eq(JSON.stringify(a),JSON.stringify(b),'water initial parity');pairs++;
+  for(let t=0;t<24;t++){if(now.endingStatus(a).ended)break;now.cycle(a);old.cycle(b);eq(JSON.stringify(a),JSON.stringify(b),'water exact state '+args.join('/')+' '+t);cycles++;if(t===0||t===23){eq(JSON.stringify(now.view(a)),JSON.stringify(old.view(b)),'water projection parity');projections++;}}
+ }
+ for(const poll of [0,1,10,100,1000])for(const discharge of [0,1,10,100])for(const lake of [0,1,10,100]){
+  const q=now.waterQualityLoss(poll,discharge,lake);eq(q,old.waterQualityLoss(poll,discharge,lake),'quality parity');ck(q>=0&&q<=.95,'quality bounded');qualityCases++;
+  for(const condition of [0,.1,.5,1]){const c={poll,discharge,lakeVolume:lake,lake:lake>0,condition,filter:0,pop:100,initialPop:100};const w=now.waterSupply(c);eq(w,old.waterSupply(c),'water supply parity');ck(Number.isFinite(w)&&w>=0,'valid water');supplyCases++;}
+ }
+ const variant=(a,b)=>get(replaceOne(core,a,b));
+ const c={poll:0,discharge:4,lakeVolume:10,lake:true,condition:.5,filter:0,pop:100,initialPop:100};
+ const base=now.waterSupply(c);
+ ck(variant('qualityDischargeFactor:2.8','qualityDischargeFactor:5.6').waterQualityLoss(10,4,0)<now.waterQualityLoss(10,4,0),'discharge dilution');
+ ck(variant('qualityLakeFactor:2,qualityBuffer','qualityLakeFactor:4,qualityBuffer').waterQualityLoss(10,0,4)<now.waterQualityLoss(10,0,4),'lake dilution');
+ ck(variant('qualityBuffer:8','qualityBuffer:16').waterQualityLoss(4,0,0)<now.waterQualityLoss(4,0,0),'quality buffer');
+ eq(variant('maxQualityLoss:.95','maxQualityLoss:.8').waterQualityLoss(1000,0,0),.8,'loss cap');
+ ck(variant('baseSupply:5,dischargeSupplyFactor','baseSupply:10,dischargeSupplyFactor').waterSupply(c)>base,'base supply');
+ ck(variant('dischargeSupplyFactor:.75','dischargeSupplyFactor:1.5').waterSupply(c)>base,'discharge supply');
+ ck(variant('lakeSupplyLimit:5','lakeSupplyLimit:10').waterSupply(c)>base,'lake supply');
+ const floor=variant('conditionSupplyFloor:.30','conditionSupplyFloor:.50');
+ ck(floor.waterSupply(c)>base,'condition floor');eq(floor.waterSupply({...c,condition:1}),now.waterSupply({...c,condition:1}),'healthy infrastructure unaffected by floor');
+ console.log(JSON.stringify({ce02Water:{pairs,cycles,projections,qualityCases,supplyCases,isolatedParameters:8,scope:'exact A/B under existing coefficients; isolated sensitivity and bounded water; auxiliary/key audit remains'}}));
+}

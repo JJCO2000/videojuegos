@@ -609,10 +609,11 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "waterQualityLoss": {
     "dependencies": [
-      "clamp"
+      "clamp",
+      "WATER_FORMULAS"
     ],
     "inputDomain": "finite poll,discharge,lakeVolume>=0",
-    "outputDomain": "loss in [0,.95]"
+    "outputDomain": "loss in [0,WATER_FORMULAS.maxQualityLoss]"
   },
   "waterSupply": {
     "dependencies": [
@@ -620,7 +621,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
       "qualityLoss",
       "condition",
       "STRUCTURE_TYPES",
-      "damagedLaborCoverage"
+      "damagedLaborCoverage",
+      "WATER_FORMULAS"
     ],
     "inputDomain": "valid region including discharge or flow,water and filter state",
     "outputDomain": "nonnegative rounded supply under valid region invariants"
@@ -1514,7 +1516,12 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
   ],
   "WATER_FORMULAS": [
     "evaporation|water/sqrt(capacity)/cycle|nonnegative|cycle",
-    "floodDivisor|ratio|positive|cycle"
+    "floodDivisor|ratio|positive|cycle",
+    "qualityDischargeFactor qualityLakeFactor|dilutionCoefficient|nonnegative|cycle",
+    "qualityBuffer|pollutionDilutionUnits|positive|cycle",
+    "maxQualityLoss conditionSupplyFloor|fraction|unit|cycle",
+    "baseSupply lakeSupplyLimit|water|nonnegative|cycle",
+    "dischargeSupplyFactor|water/dischargeUnit|nonnegative|cycle"
   ],
   "POLLUTION_RULES": [
     "wasteLeak wasteRetention decayShare transportShare wasteFromEmissionShare|fraction|unit|cycle"
