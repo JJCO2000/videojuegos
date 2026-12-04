@@ -528,7 +528,7 @@
       "range": "fixed 4x4",
       "horizon": "initialization",
       "owner": "makeWorld",
-      "decision": "fixed map layout; N not dynamically resizable; port row 12+draw*4 and fallback capital 5 are structural"
+      "decision": "historical map generator only; configured worlds supply adjacency and seats independently; legacy port row 12+draw*4 and fallback capital 5 preserved"
     },
     {
       "id": "pollutionExponent",
@@ -700,8 +700,8 @@
     },
     {
       "source": "sistemas/geografia.js",
-      "anchor": "port=12+Math.floor(r()*4)",
-      "reason": "fixed coast topology"
+      "anchor": "port=configuration?configuration.port:12+Math.floor(r()*4)",
+      "reason": "historical coast topology fallback; configured port supplied explicitly"
     },
     {
       "source": "sistemas/geografia.js",
