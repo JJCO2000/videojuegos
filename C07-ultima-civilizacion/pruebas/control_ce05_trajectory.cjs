@@ -67,7 +67,7 @@ for(const seed of seeds)for(const mode of ['legacy','materials']){
   const funds=b.funds;for(const k of Object.keys(w.ledgerRecords))delete w.ledgerRecords[k];
   w.cycle(a);m.cycle(b);assert.equal(JSON.stringify(a),JSON.stringify(b),'instrumentation preserves complete state');
   const h=a.waterBalance,q=a.mass;
-  near(h.before+h.rain,h.after+h.evap+h.sea,'water');balances.water++;
+  near(h.before+h.rain,h.after+h.evap+h.sea+(h.extraction??0),'water');balances.water++;
   near(q.before+q.emitted,q.after+q.removed+q.decayed+q.exported,'pollution');balances.pollution++;
   assert.equal(m.populationTotal(a),a.initialPop+a.births-a.deaths-a.displaced);balances.population++;
   if(a.materialMode){const x=a.materialBalance;near(x.before+x.extracted,x.after+x.consumed,'ore');near(x.depositBefore,x.depositAfter+x.extracted,'deposit');near(x.imports,x.exports,'ore transfer');balances.mineral+=3;}
