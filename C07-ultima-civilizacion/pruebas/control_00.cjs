@@ -372,7 +372,7 @@ const foreignArray=vm.runInNewContext("['N','COUNT']");
 eq(Array.from(foreignArray),['N','COUNT'],'cross-realm dependency list preserves order and values');
 ck(!Array.from(foreignArray).every((id,i)=>id===['COUNT','N'][i]),'comparison distinguishes changed dependencies');
 const auxCards=r.formulaAuxiliaryContracts;
-ck(auxCards&&Object.keys(auxCards).length===46,'auxiliary cards separate from 84 calculations');
+ck(auxCards&&Object.keys(auxCards).length===47,'auxiliary cards separate from 84 calculations');
 for(const [id,node] of Object.entries(auxCards)){ck(node.id===id&&node.source===graph[id].source&&typeof node.kind==='string',id+' auxiliary classification');eq(Array.from(node.dependencies),Array.from(graph[id].dependencies),id+' auxiliary edges');ck(!Object.hasOwn(r.formulaContracts,id),id+' no duplicate formula contract');}
 const utility=vm.runInNewContext(compiled+'\n({N,COUNT,MAX,clone,key,rng,neighbors,uniform,toCycle,probClamp,migrationParameterIndex})',{module:{exports:{}}});
 eq(utility.COUNT,utility.N**2,'grid count');ck(Number.isInteger(utility.MAX)&&utility.MAX>0,'valid horizon');
