@@ -36,6 +36,7 @@ jobs:
           git fetch --no-tags --depth=1 origin be37c301ba6074b6ae7f927704725b2dc0f665b0
           git fetch --no-tags --depth=1 origin b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
           git fetch --no-tags --depth=1 origin 580ef71a86a7129c6db6d75e69f9c8a478908bbf
+          git fetch --no-tags --depth=1 origin 9c6f5ab96ad9fe135e9cf2e940906773c2709990
           node pruebas/control_ce04_cierre.cjs
 
   fast-repairs:
@@ -58,3 +59,6 @@ jobs:
       - name: Integrated audit
         if: always() && steps.build.outcome == 'success'
         run: node pruebas/control_ce05_integrated_audit.cjs
+      - name: Verify actual lake withdrawal
+        if: always()
+        run: node pruebas/control_ce05_hydrology.cjs
