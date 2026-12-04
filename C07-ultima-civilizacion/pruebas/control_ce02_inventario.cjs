@@ -116,6 +116,7 @@ function keyStatus(c,key){
  if(c==='EVENT_RULES'&&key==='rainBase.jungle')return 'reservedBiome';
  if(c==='EVENT_RULES'&&key==='hydraulicProtection')return 'calculatorBranchNoActiveTechnology';
  if(c==='catalog'){
+  if(key==='rain.base')return 'overriddenReferenceRainBase';
   const id=key.split('.')[0];if(Object.hasOwn(runtime,id))return 'activeEvent';
   if(expansionIds.has(id))return 'experimentalExpansion';
   if(['warDeclaration','battle','successionCrisis','secession','scienceOffer'].includes(id))return 'historicalReferenceDistinctIntegratedResolver';

@@ -10,7 +10,7 @@ const build=git('show',BASE+':'+prefix+'build.py'),names=[...build.match(/names=
 assert.equal(names.length,64,'historical core file list');
 const before=names.map(n=>git('show',BASE+':'+prefix+'src/'+n)).join('\n');
 const after=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
-const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot})',{module:{exports:{}}});
+const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,action,view,endingStatus,civilizationAccount,registrySnapshot,probability})',{module:{exports:{}}});
 const a=get(after),b=get(before),json=JSON.stringify,eq=(x,y,msg)=>assert.equal(json(x),json(y),msg);
 const index=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
 function acceptInventory(r){
@@ -24,6 +24,13 @@ function acceptInventory(r){
  assert.equal(r.localRules.length,14);assert(r.localRules.every(q=>!q.decision.includes('pending')));
 }
 acceptInventory(index);
+assert.equal(index.fields.find(f=>f.catalog==='catalog'&&f.key==='rain.base').status,'overriddenReferenceRainBase','rain row base is overridden');
+assert.equal(index.fields.find(f=>f.catalog==='catalog'&&f.key==='rain.cooldown').status,'activeEvent','rain cooldown remains active');
+// Negative sensitivity for the overwritten row; positive sensitivity for actual biome owner.
+function variant(from,to){assert.equal(after.split(from).length,2,'unique parameter mutation anchor');return get(after.replace(from,to));}
+const rainRow=variant("['rain','region',.09,[],0,","['rain','region',.75,[],0,"),rainBiome=variant('rainBase:{desert:.01,plain:.09,','rainBase:{desert:.01,plain:.45,');
+let rainOverrideCases=0;for(const biome of ['desert','plain','forest','jungle','coast','mountain','valley','unknown'])for(const drought of [false,true])for(const mountainFavorable of [false,true])for(const deforestation of [0,1])for(const localRain of [0,3,10]){const ctx={biome,drought,mountainFavorable,deforestation,localRain};assert.equal(a.probability('rain',ctx),rainRow.probability('rain',ctx),'overridden rain base has no effect');rainOverrideCases++;}
+assert(rainBiome.probability('rain',{biome:'plain',localRain:3})>a.probability('rain',{biome:'plain',localRain:3}),'actual biome coefficient controls probability');
 const invalid=JSON.parse(json(index));invalid.fields.find(f=>f.numeric).refs=[];assert.throws(()=>acceptInventory(invalid),'missing reference must reject closure');
 const duplicate=JSON.parse(json(index));duplicate.fields[1]=duplicate.fields[0];assert.throws(()=>acceptInventory(duplicate),'duplicate identity must reject closure');
 const pending=JSON.parse(json(index));pending.localRules[0].decision='pending';assert.throws(()=>acceptInventory(pending),'unresolved local rule must reject closure');
@@ -85,6 +92,6 @@ for(const [label,args] of cases.filter(([k])=>['legacy','probabilistic','materia
 }
 assert.equal(reliefCases,90);assert(deliberateDifferences>0&&destroyedCases>0&&compatibleCases>0);
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
-const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
+const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,rainOverrideCases,rainBiomePositiveProbe:1,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
 fs.writeFileSync(path.join(root,'dist','ce02_closure_evidence.json'),JSON.stringify(result,null,2));
 console.log(JSON.stringify({ce02CumulativeClosure:result}));
