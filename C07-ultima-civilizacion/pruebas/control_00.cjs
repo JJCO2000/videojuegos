@@ -394,3 +394,34 @@ for(const p of [0,.0001,.01,.5,.99,.9999,1]){
 }
 for(const volume of [0,.1,1,100])for(const discharge of [0,.1,1,100])limits(boundaryFns.pollutionFraction({lake:true,lakeVolume:volume,discharge})>=0&&boundaryFns.pollutionFraction({lake:true,lakeVolume:volume,discharge})<=.5,'lake pollution fraction cap');
 console.log(JSON.stringify({ce01Inventory:{ownerFiles:owners.size,inventoryDeclarations,auxiliaryCards:Object.keys(auxCards).length,graphNodes:graphIds.length,limitCases,scope:'canonical owners/base only; selected numerical grids and utility contracts'}}));
+
+// CE02: validate every canonical catalog leaf, not another editable copy of the values.
+const pc=Object.values(r.formulaContracts).filter(c=>c.kind==='parameterCatalog');
+const pv=vm.runInNewContext(compiled+'\nObject.fromEntries(['+pc.map(c=>'['+JSON.stringify(c.id)+','+c.id+']').join(',')+'])',{module:{exports:{}}});
+const schemas=vm.runInNewContext(compiled+'\nPARAMETER_CATALOG_SCHEMAS',{module:{exports:{}}});
+eq(Object.keys(schemas).sort(),pc.map(c=>c.id).sort(),'exact 27 catalog schemas');
+function catalogLeaves(value,key='$'){return value!==null&&typeof value==='object'&&!Array.isArray(value)?Object.entries(value).flatMap(([name,x])=>catalogLeaves(x,key==='$'?name:key+'.'+name)):[{key,value}];}
+function schemaMatch(pattern,key){const p=pattern.split('.'),k=key.split('.');return p.length===k.length&&p.every((x,i)=>x==='*'||x===k[i]);}
+const validRange={unit:x=>Number.isFinite(x)&&x>=0&&x<=1,unitPositive:x=>Number.isFinite(x)&&x>0&&x<=1,nonnegative:x=>Number.isFinite(x)&&x>=0,positive:x=>Number.isFinite(x)&&x>0,atLeastOne:x=>Number.isFinite(x)&&x>=1,nonnegativeInteger:x=>Number.isInteger(x)&&x>=0,positiveInteger:x=>Number.isInteger(x)&&x>0,text:x=>typeof x==='string'&&x.length>0,boolean:x=>typeof x==='boolean',function:x=>typeof x==='function',idList:x=>Array.isArray(x)&&x.every(s=>typeof s==='string'&&s.length>0)&&new Set(x).size===x.length,scope:x=>['region','entity','route','pair','civilization'].includes(x),clock:x=>['cycle','decision'].includes(x)};
+let parameterLeaves=0,schemaPatterns=0,lexicalCatalogLocations=0;
+const parameterAudit=[];
+for(const c of pc){
+ const schema=c.parameterSchema;ck(schema&&Object.keys(schema).length>0,c.id+' schema');
+ const leaves=catalogLeaves(pv[c.id]),patterns=Object.keys(schema),seen=new Set();
+ for(const leaf of leaves){const match=patterns.filter(p=>schemaMatch(p,leaf.key));eq(match.length,1,c.id+'.'+leaf.key+' exactly one schema');const d=schema[match[0]];seen.add(match[0]);ck(typeof d.unit==='string'&&d.unit.length>0&&typeof d.horizon==='string'&&d.horizon.length>0,c.id+'.'+leaf.key+' units/horizon');ck(Object.hasOwn(validRange,d.range)&&validRange[d.range](leaf.value),c.id+'.'+leaf.key+' range '+d.range);parameterLeaves++;}
+ eq([...seen].sort(),patterns.sort(),c.id+' no orphan patterns');schemaPatterns+=patterns.length;
+ eq(c.declaredConsumerIds,Object.values(graph).filter(n=>n.dependencies.includes(c.id)).map(n=>n.id).sort(),c.id+' reverse references');
+ const re=new RegExp('\\b'+c.id+'\\b','g'),locations=sourceFiles.flatMap(({file,lines})=>lines.flatMap((line,i)=>{if(![...line.matchAll(re)].length||file===c.source&&new RegExp('^const\\s+'+c.id+'\\b').test(line))return [];return [{file,line:i+1}];})).filter(x=>!['datos/contratos_formulas.js','datos/formulas.js'].includes(x.file));
+ ck(locations.length>0,c.id+' consumer candidate exists');lexicalCatalogLocations+=locations.length;
+ parameterAudit.push({id:c.id,leaves:leaves.length,schemaPatterns:patterns.length,declaredConsumers:c.declaredConsumerIds.length,candidateLocations:locations.length});
+}
+eq(Object.keys(pv.catalog).length,29,'base event inventory');
+for(const [id,row] of Object.entries(pv.catalog)){eq(row.id,id,'event key identity');eq(row.clock,['scienceOffer','successionCrisis'].includes(id)?'decision':'cycle','event horizon');}
+for(const [id,fn] of Object.entries(pv.EVENT_PRESSURE_FORMULAS)){ck(Object.hasOwn(pv.catalog,id),'pressure event key exists');ck(Number.isFinite(fn({})),'missing observations neutral');}
+eq(Array.from(pv.LABOR.priority).sort(),['farm','filter','industry','subsistence'],'labor priority sectors');
+eq(Object.keys(pv.LABOR.workers).sort(),['farm','filter','industry'],'labor worker sectors');
+ck(pv.MILITARY_RULES.baseLoss<=pv.MILITARY_RULES.maxLoss,'battle loss ordering');
+ck(pv.CLIMATE_LEGACY.floodDuration<pv.CLIMATE_LEGACY.floodEvery&&pv.CLIMATE_LEGACY.droughtDuration<pv.CLIMATE_LEGACY.droughtEvery,'calendar ordering');
+for(const [id,d] of Object.entries(migrationMeta)){const schema=r.formulaContracts.MIGRATION_RULES.parameterSchema[id];ck(!!schema,'migration leaf schema '+id);eq(schema.unit,d.unit,'migration unit concordance');eq(schema.horizon,d.horizon,'migration horizon concordance');}
+ck(!validRange.unit(-.01)&&!validRange.unit(1.01)&&!validRange.positive(0)&&!validRange.positiveInteger(.5)&&!validRange.nonnegative(Infinity),'range negative controls');
+console.log(JSON.stringify({ce02CatalogSchema:{catalogs:pc.length,parameterLeaves,schemaPatterns,lexicalCatalogLocations,catalogAudit:parameterAudit,scope:'schema coverage and admissible current values; semantic consumer/key audit and duplicated ownership pending'}}));
