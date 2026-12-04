@@ -394,6 +394,25 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "12 pairs, 24 production phases and 72 balance checks in controlled fixtures.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
       }
     },
     {
@@ -508,6 +527,25 @@
         "observed": "30 natural trajectories × 12 cycles, 360 exact instrumented/uninstrumented state replays and 34920 balance assertions.",
         "limitations": "Legacy/materials only, no new orders or research, no integrated foreign/political/assisted monetary ledger; production and consumption use authoritative formulas; no claim universal accounting.",
         "contractAccepted": false
+      },
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "12 pairs, 24 production phases and 72 balance checks in controlled fixtures.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
       }
     },
     {
@@ -545,6 +583,44 @@
         "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
         "ciRun": 47296229616,
         "ciJob": 144916350687,
+        "contractAccepted": false
+      },
+      "expansionEvidence": {
+        "stage": "CE05.02.02.04",
+        "classification": "partial",
+        "sourceCommit": "d0d938e1196432726a0b966fade39ed907552516",
+        "ciRun": 47305385898,
+        "ciJob": 144946946284,
+        "test": "pruebas/control_ce05_expansion.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "opportunities": 96,
+          "noDraw": 81,
+          "completionPhases": 30,
+          "checks": 1733
+        },
+        "observed": "96 opportunities including 81 noDraw, 30 completion phases and 1733 assertions; actual atomic reservation, no duplicate debit or early production in tested farm cases.",
+        "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
         "contractAccepted": false
       }
     },
@@ -932,7 +1008,26 @@
       "status": "evidenceCandidate",
       "gap": "Evaluar subutilización y mantenimiento en caso dirigido; abandono y señal visual pendientes",
       "route": "physical",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "Industry goods 5→0, workers 20→0.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T02",
@@ -1700,7 +1795,26 @@
       "status": "evidenceCandidate",
       "gap": "Aislar pérdida de mano de obra y producción tras reclutar",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "Recruit all available labor, goods 5→0.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T11",
@@ -1919,7 +2033,26 @@
       "status": "evidenceCandidate",
       "gap": "Verificar filtro sin trabajadores; no inventar insumo adicional de filtro",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "Filter removal 22→0, local pollution 18→40.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T13",
@@ -2323,6 +2456,139 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "expansionEvidence": {
+        "stage": "CE05.02.02.04",
+        "classification": "directedPhysical",
+        "sourceCommit": "d0d938e1196432726a0b966fade39ed907552516",
+        "ciRun": 47305385898,
+        "ciJob": 144946946284,
+        "test": "pruebas/control_ce05_expansion.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "all": {
+            "count": 15,
+            "draws": {
+              "min": 2,
+              "mean": 6.4,
+              "max": 24
+            },
+            "cost": {
+              "min": 14,
+              "mean": 15.8,
+              "max": 17
+            },
+            "duration": {
+              "min": 2,
+              "mean": 2,
+              "max": 2
+            },
+            "capacity": {
+              "min": 16,
+              "mean": 16,
+              "max": 16
+            },
+            "before": {
+              "min": 2.6470588235294117,
+              "mean": 2.647058823529412,
+              "max": 2.6470588235294117
+            },
+            "after": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529413,
+              "max": 18.647058823529413
+            }
+          },
+          "historical": {
+            "count": 3,
+            "draws": {
+              "min": 3,
+              "mean": 4,
+              "max": 5
+            },
+            "cost": {
+              "min": 15,
+              "mean": 15.333333333333334,
+              "max": 16
+            },
+            "duration": {
+              "min": 2,
+              "mean": 2,
+              "max": 2
+            },
+            "capacity": {
+              "min": 16,
+              "mean": 16,
+              "max": 16
+            },
+            "before": {
+              "min": 2.6470588235294117,
+              "mean": 2.6470588235294117,
+              "max": 2.6470588235294117
+            },
+            "after": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529413,
+              "max": 18.647058823529413
+            }
+          },
+          "additional": {
+            "count": 12,
+            "draws": {
+              "min": 2,
+              "mean": 7,
+              "max": 24
+            },
+            "cost": {
+              "min": 14,
+              "mean": 15.916666666666666,
+              "max": 17
+            },
+            "duration": {
+              "min": 2,
+              "mean": 2,
+              "max": 2
+            },
+            "capacity": {
+              "min": 16,
+              "mean": 16,
+              "max": 16
+            },
+            "before": {
+              "min": 2.6470588235294117,
+              "mean": 2.647058823529412,
+              "max": 2.6470588235294117
+            },
+            "after": {
+              "min": 18.647058823529413,
+              "mean": 18.647058823529417,
+              "max": 18.647058823529413
+            }
+          }
+        },
+        "observed": "15/15 farms reserved by actual expansionStep draws, one debit, actual completion in two phases, actual output increases by 16 only after completion.",
+        "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
+        "contractAccepted": false
       }
     },
     {
@@ -2362,6 +2628,45 @@
         "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
         "ciRun": 47296229616,
         "ciJob": 144916350687,
+        "contractAccepted": false
+      },
+      "expansionEvidence": {
+        "stage": "CE05.02.02.04",
+        "classification": "directedPhysical",
+        "sourceCommit": "d0d938e1196432726a0b966fade39ed907552516",
+        "ciRun": 47305385898,
+        "ciJob": 144946946284,
+        "test": "pruebas/control_ce05_expansion.cjs",
+        "seedGroups": {
+          "historical": [
+            42,
+            43,
+            44
+          ],
+          "additional": [
+            51001,
+            51002,
+            51003,
+            51004,
+            51005,
+            51006,
+            51007,
+            51008,
+            51009,
+            51010,
+            51011,
+            51012
+          ]
+        },
+        "metrics": {
+          "water": 15,
+          "space": 15,
+          "probabilities": [
+            0
+          ]
+        },
+        "observed": "30/30 independent water/space gates: probability zero, no order/debit/capacity, state unchanged except diagnostic.",
+        "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
         "contractAccepted": false
       }
     },
@@ -2555,7 +2860,26 @@
       "status": "evidenceCandidate",
       "gap": "Cierre efectivo y persistencia de contaminación previa requieren prueba dirigida",
       "route": "directed",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "laborEvidence": {
+        "stage": "CE05.02.02.01",
+        "classification": "directedPartial",
+        "sourceCommit": "a595718dc3b03d6e5723f5ff378058502c7a6fae",
+        "ciRun": 47302459840,
+        "ciJob": 144937136865,
+        "test": "pruebas/control_ce05_labor.cjs",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "pairs": 12,
+        "phases": 24,
+        "balances": 72,
+        "observed": "Active emission 24→0, residual emission 1.8 persists; pollution 65.8→41.8.",
+        "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "contractAccepted": false
+      }
     },
     {
       "id": "T29",
