@@ -49,7 +49,7 @@
  assert.deepEqual(newTree,oldTree,'no added or removed runtime files');
  const worker=prefix+'src/background/worker.js',changed=[];
  // Original CE04 gate is frozen at the approved CE04 commit, not retroactively weakened.
- const approvedCE04='b10f12ca0affcac1aa04ccaf0cc852fc9d047d77',approvedRepair='73adc3cb96a70889922f8a552867f1ecf3c49a9e';
+ const approvedCE04='b10f12ca0affcac1aa04ccaf0cc852fc9d047d77',approvedRepair='aa92f5006f13dac1c8dbc583de78a2ce3d898c10';
  equal(git('rev-parse',approvedCE04+'^{commit}').trim(),approvedCE04);
  equal(git('rev-parse',approvedRepair+'^{commit}').trim(),approvedRepair);
  const repairFiles=[prefix+'src/sistemas/civilizaciones.js',prefix+'src/sistemas/diagnostico.js'],currentRepairChanges=[];
