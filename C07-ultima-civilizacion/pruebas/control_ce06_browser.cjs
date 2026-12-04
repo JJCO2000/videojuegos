@@ -1,0 +1,52 @@
+'use strict';
+// Real Chromium, exact generated builds, existing UI; no runtime source modifications.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright'),m=require('./motor.cjs');
+const dist=path.join(__dirname,'../dist'),rows=[],errors=[];
+const server=http.createServer((req,res)=>{const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html',file=path.resolve(dist,name);if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}const types={'.js':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream'});fs.createReadStream(file).pipe(res);});
+const p95=a=>a.length?[...a].sort((x,y)=>x-y)[Math.ceil(.95*a.length)-1]:null;
+async function main(){
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const [mode,url] of [['standalone',pathToFileURL(path.join(dist,'autonomo.html')).href],['http','http://127.0.0.1:'+server.address().port+'/']]){
+  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});
+  const page=await context.newPage(),faults=[];let checks=0;
+  const ck=(v,msg)=>{assert(v,mode+': '+msg);checks++;};
+  page.on('pageerror',e=>faults.push(e.message));page.on('requestfailed',r=>faults.push(r.url()+' '+r.failure()?.errorText));page.on('console',c=>{if(c.type()==='error')faults.push(c.text());});
+  await page.addInitScript(()=>{const Native=window.Worker;window.__trace={requests:[],responses:[],renders:[]};window.Worker=class extends Native{constructor(...args){super(...args);this.addEventListener('message',e=>{const r=window.__trace.requests[window.__trace.responses.length];window.__trace.responses.push({type:e.data.type,ack:e.data.ack??null,error:e.data.error??null,action:r?.action??null,requestType:r?.type??null,rtt:r?performance.now()-r.start:null});});}postMessage(message,...rest){window.__trace.requests.push({type:message.type,action:message.action??null,start:performance.now()});return super.postMessage(message,...rest);}};});
+  const ready=()=>page.waitForFunction(()=>typeof s!=='undefined'&&s!==null&&!busy&&document.querySelectorAll('#map [data-i]').length>0);
+  await page.goto(url);await ready();
+  ck(await page.locator('#cycle').textContent()==='Ciclo 0','historical startup');
+  ck(await page.locator('#integratedPanel').isHidden(),'historical panel hidden');
+  await page.evaluate(()=>{const actual=render;window.render=function(...args){const t=performance.now();try{return actual(...args)}finally{window.__trace.renders.push(performance.now()-t);}};});
+  const snapshot=()=>page.evaluate(()=>JSON.stringify(s));
+  const command=async(fn,type='state')=>{const n=await page.evaluate(()=>window.__trace.responses.length);await fn();await page.waitForFunction(n=>window.__trace.responses.length>n&&!busy,n);const r=await page.evaluate(()=>window.__trace.responses.at(-1));ck(r.type===type,'response '+JSON.stringify(r));return r;};
+  const click=(id,type)=>command(()=>page.locator('#'+id).click(),type);
+  await page.locator('#completeMode').check();await page.locator('#balanceDifficulty').selectOption('normal');await page.locator('#expansionPolicy').selectOption('off');await click('reset');
+  const w=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true);
+  const same=async(label)=>ck(await snapshot()===JSON.stringify(m.view(w)),label+' exact Worker projection vs Node motor');
+  await same('integrated startup');ck(await page.locator('#integratedPanel').isVisible(),'integrated panel visible');
+  const own=w.controlledOwnerId,id=w.civilizations[own].capital;
+  const select=async()=>{await page.locator('#map [data-i="'+id+'"]').press('Enter');ck((await page.locator('#governmentSelection').textContent()).includes(own),'own capital selected');};
+  await select();
+  await page.locator('#orientationChoice').selectOption('agricultural.intensive');await click('chooseOrientation');m.action(w,'chooseOrientation','agricultural.intensive');await same('orientation');
+  const research=await page.locator('#science button:not([disabled])').first().getAttribute('data-research');await command(()=>page.locator('#science button[data-research="'+research+'"]').click());m.action(w,'research',research);await same('research');
+  await page.locator('#soldierCount').fill('2');await click('recruit');m.action(w,'recruit',{regionId:id,count:2});await same('recruit');
+  await page.locator('#soldierCount').fill('999999');const before=await snapshot();await click('recruit','error');ck(await snapshot()===before,'rejected command does not change projection');ck((await page.locator('#notice').textContent()).length>0,'error displayed');
+  await page.locator('#soldierCount').fill('2');await click('demobilize');m.action(w,'demobilize',{regionId:id,count:2});await same('demobilize');
+  await page.locator('#tools [data-type="farm"]').press('Enter');await command(()=>page.locator('#map [data-i="'+id+'"]').press('Enter'));m.action(w,'farm',id,'small');await same('construction reservation');
+  const preForecast=await snapshot();await page.locator('#forecastAction').selectOption('housing');await click('forecast','forecast');ck(await snapshot()===preForecast,'forecast nonmutating');ck((await page.locator('#forecastResult').textContent()).length>0,'forecast response visible');
+  await click('setBorder');m.action(w,'setBorder',false);await same('border closed');await click('setBorder');m.action(w,'setBorder',true);await same('border open');
+  for(let i=0;i<5;i++){await click('step');m.cycle(w);await same('cycle '+(i+1));}
+  ck(w.cells[id].structures.some(e=>e.typeId==='farm'&&e.status==='operational'),'construction completed');ck((await page.locator('#cycle').textContent()).startsWith('Ciclo 5'),'cycle displayed');
+  await page.locator('details.panel > summary').click();const dl=page.waitForEvent('download');await click('export','export');const file=await (await dl).path(),exported=JSON.parse(fs.readFileSync(file,'utf8'));ck(exported.completeMode&&exported.seed===42&&exported.history.at(-1).turn===5,'export JSON');ck(JSON.stringify(exported.orders)===JSON.stringify(w.orders),'export orders exact');
+  const trace=await page.evaluate(()=>window.__trace);ck(trace.requests.length===trace.responses.length,'all requests responded');ck(faults.length===0,'browser errors '+JSON.stringify(faults));
+  const state=await snapshot();rows.push({mode,checks,requests:trace.requests.length,responses:trace.responses.length,workerRttP95Ms:p95(trace.responses.filter(x=>x.requestType==='tick').map(x=>x.rtt)),renderJsP95Ms:p95(trace.renders),tickSamples:trace.responses.filter(x=>x.requestType==='tick').length,renderSamples:trace.renders.length,finalStateHash:require('node:crypto').createHash('sha256').update(state).digest('hex'),errors:faults});
+  await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
+ }
+ assert.equal(rows[0].finalStateHash,rows[1].finalStateHash,'same physical projection in both generated builds');
+ const result={browser:browser.version(),builds:rows,scope:'actual Chromium and authentic generated workers, one deterministic UI journey per build; RTT includes worker calculation and transfer, render JS excludes paint; not isolated motor p95 or human usability'};
+ fs.writeFileSync(path.join(dist,'ce06_browser_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce06Browser:result}));
+ }finally{await browser.close();server.close();}
+}
+main().catch(e=>{console.error(e);server.close();process.exitCode=1;});
