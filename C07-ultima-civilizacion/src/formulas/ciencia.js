@@ -1,5 +1,5 @@
-const SCIENCE_RULES=Object.freeze({scienceRate:1});
-function researchProgress(healthy){return Math.max(.2,healthy/350)*RULES.scienceRate;}
+const SCIENCE_RULES=Object.freeze({scienceRate:1,minimumProgress:.2,healthyResidentsPerPoint:350,offerCount:3});
+function researchProgress(healthy){return Math.max(SCIENCE_RULES.minimumProgress,healthy/SCIENCE_RULES.healthyResidentsPerPoint)*RULES.scienceRate;}
 
 // Observations from the actual world; no new state or simulated research population.
 function scienceOpportunityContext(s){

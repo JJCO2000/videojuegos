@@ -499,18 +499,23 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "outputDomain": "nonnegative integer funds"
   },
   "constructionTerrainMultiplier": {
-    "dependencies": [],
+    "dependencies": [
+      "CONSTRUCTION_TERRAIN_RULES"
+    ],
     "inputDomain": "finite height",
     "outputDomain": "multiplier>=1"
   },
   "constructionDuration": {
-    "dependencies": [],
+    "dependencies": [
+      "CONSTRUCTION_TERRAIN_RULES"
+    ],
     "inputDomain": "integer baseTime>=1,known type,finite multiplier>=0,integer units>=1",
     "outputDomain": "positive integer cycles"
   },
   "roadTerrainCost": {
     "dependencies": [
-      "round"
+      "round",
+      "CONSTRUCTION_TERRAIN_RULES"
     ],
     "inputDomain": "finite heights a,b",
     "outputDomain": "cost>=1,one decimal"
@@ -920,7 +925,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "infrastructureDamage": {
     "dependencies": [
-      "RULES"
+      "RULES",
+      "INFRASTRUCTURE_RULES"
     ],
     "inputDomain": "finite turn>=0,scarcity/flood normalized or absent,conflict flag,techFactor>=0",
     "outputDomain": "nonnegative damage before final condition clamp"
@@ -936,7 +942,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "researchProgress": {
     "dependencies": [
-      "RULES"
+      "RULES",
+      "SCIENCE_RULES"
     ],
     "inputDomain": "finite healthy>=0",
     "outputDomain": "positive rate (baseline minimum)"
@@ -952,21 +959,26 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "outputDomain": "six pressures in [0,1] under valid world invariants"
   },
   "terrainHill": {
-    "dependencies": [],
+    "dependencies": [
+      "WORLD_RULES"
+    ],
     "inputDomain": "finite grid coordinates",
-    "outputDomain": "height in (0,180] except numerical underflow to 0"
+    "outputDomain": "height in (0,WORLD_RULES.hillAmplitude] except numerical underflow to 0"
   },
   "terrainHeight": {
     "dependencies": [
-      "N"
+      "N",
+      "WORLD_RULES"
     ],
     "inputDomain": "valid grid row integer,finite hill,draw in [0,1)",
     "outputDomain": "integer height; not universally nonnegative"
   },
   "terrainRain": {
-    "dependencies": [],
+    "dependencies": [
+      "WORLD_RULES"
+    ],
     "inputDomain": "draw in [0,1)",
-    "outputDomain": "integer rain in [2,4]"
+    "outputDomain": "integer rain from WORLD_RULES.rainBase to base+variation-1"
   },
   "expansionDemand": {
     "dependencies": [
@@ -1314,7 +1326,9 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
   "staffed": {
     "id": "staffed",
     "source": "sistemas/infraestructura.js",
-    "dependencies": [],
+    "dependencies": [
+      "PRODUCTION_FACTORS"
+    ],
     "role": "historical workforce factor",
     "kind": "supportingRead"
   },
@@ -1499,6 +1513,11 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "*.cost|funds|positive|order",
     "*.time|cycles|positiveInteger|construction"
   ],
+  "CONSTRUCTION_TERRAIN_RULES": [
+    "freeHeight|terrainHeight|nonnegative|order",
+    "heightDivisor roadSlopeDivisor|terrainHeight|positive|order",
+    "roadDelayThreshold|multiplier|positive|construction"
+  ],
   "AUTOMATIC_COST_STEP": [
     "$|multiplierIncrement/installation|nonnegative|automaticOrder"
   ],
@@ -1620,7 +1639,10 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
   ],
   "INFRASTRUCTURE_RULES": [
     "wear conflictWear floodWear|conditionCoefficient/cycle|unit|cycle",
-    "repairGain|conditionIncrement|unitPositive|repair"
+    "repairGain|conditionIncrement|unitPositive|repair",
+    "wearRampCycles|cycles|positiveInteger|cycle",
+    "scarcityWearShare criticalConditionWarning|fraction|unit|cycle",
+    "regionalRepairThreshold|fraction|unitPositive|repair"
   ],
   "SOCIETY_RULES": [
     "unrestRate unrestDecay|coefficient|unit|cycle",
@@ -1636,7 +1658,25 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "exitBudgetDivisor|divisor|positive|departure"
   ],
   "SCIENCE_RULES": [
-    "scienceRate|multiplier|positive|cycle"
+    "scienceRate|multiplier|positive|cycle",
+    "minimumProgress|sciencePoints/cycle|positive|cycle",
+    "healthyResidentsPerPoint|residents/point|positive|cycle",
+    "offerCount|technologyCount|positiveInteger|offer"
+  ],
+  "WORLD_RULES": [
+    "hillAmplitude coastHeight inlandHeight inlandRowHeight inlandVariation|terrainHeight|nonnegative|initialization",
+    "hillWidth|gridDistanceSquared|positive|initialization",
+    "coastVariation|terrainHeight|positiveInteger|initialization",
+    "rainBase|water/cycle|nonnegativeInteger|initialization",
+    "rainVariation|water/cycle|positiveInteger|initialization",
+    "mountainPopulation basePopulation|residents|positiveInteger|initialization",
+    "populationVariation|residents|positiveInteger|initialization",
+    "housingMultiplier|multiplier|positive|initialization",
+    "lakeDepthDivisor|terrainHeight/water|positive|initialization",
+    "lakeInitialFill|fraction|unit|initialization",
+    "initialFood initialGoods|resourceUnit|nonnegative|initialization",
+    "initialFunds|funds|nonnegative|initialization",
+    "valleyFlowThreshold|water/cycle|nonnegative|initialization"
   ],
   "DIFFICULTIES": [
     "*.wear *.scarcity|multiplier|atLeastOne|cycle"

@@ -400,7 +400,7 @@ const pc=Object.values(r.formulaContracts).filter(c=>c.kind==='parameterCatalog'
 const pv=vm.runInNewContext(compiled+'\nObject.fromEntries(['+pc.map(c=>'['+JSON.stringify(c.id)+','+c.id+']').join(',')+'])',{module:{exports:{}}});
 const schemas=vm.runInNewContext(compiled+'\nPARAMETER_CATALOG_SCHEMAS',{module:{exports:{}}});
 eq(Object.keys(schemas).sort(),pc.map(c=>c.id).sort(),'exact registered catalog schemas');
-ck(pc.length===28&&Object.hasOwn(schemas,'TRADE_RULES'),'27 baseline catalogs plus explicit trade catalog');
+ck(pc.length===30&&['TRADE_RULES','CONSTRUCTION_TERRAIN_RULES','WORLD_RULES'].every(id=>Object.hasOwn(schemas,id)),'27 baseline catalogs plus three explicit owners');
 function catalogLeaves(value,key='$'){return value!==null&&typeof value==='object'&&!Array.isArray(value)?Object.entries(value).flatMap(([name,x])=>catalogLeaves(x,key==='$'?name:key+'.'+name)):[{key,value}];}
 function schemaMatch(pattern,key){const p=pattern.split('.'),k=key.split('.');return p.length===k.length&&p.every((x,i)=>x==='*'||x===k[i]);}
 const validRange={unit:x=>Number.isFinite(x)&&x>=0&&x<=1,unitPositive:x=>Number.isFinite(x)&&x>0&&x<=1,nonnegative:x=>Number.isFinite(x)&&x>=0,positive:x=>Number.isFinite(x)&&x>0,atLeastOne:x=>Number.isFinite(x)&&x>=1,nonnegativeInteger:x=>Number.isInteger(x)&&x>=0,positiveInteger:x=>Number.isInteger(x)&&x>0,text:x=>typeof x==='string'&&x.length>0,boolean:x=>typeof x==='boolean',function:x=>typeof x==='function',idList:x=>Array.isArray(x)&&x.every(s=>typeof s==='string'&&s.length>0)&&new Set(x).size===x.length,scope:x=>['region','entity','route','pair','civilization'].includes(x),clock:x=>['cycle','decision'].includes(x)};

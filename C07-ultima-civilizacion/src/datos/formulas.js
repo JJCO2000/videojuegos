@@ -5,6 +5,7 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/costos.js",
     "symbols": [
       "B",
+      "CONSTRUCTION_TERRAIN_RULES",
       "constructionCost", "orientedConstructionCost",
       "AUTOMATIC_COST_STEP",
       "automaticConstructionCost",
@@ -170,6 +171,7 @@ const FORMULA_DOMAINS=Object.freeze({
     "systemId": "geography",
     "source": "formulas/geografia.js",
     "symbols": [
+      "WORLD_RULES",
       "terrainHill",
       "terrainHeight",
       "terrainRain"
