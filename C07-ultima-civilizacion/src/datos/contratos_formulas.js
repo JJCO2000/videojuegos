@@ -1471,7 +1471,150 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
     "unit": "structured parameter cards"
   }
 });
+// CE02 schema groups: paths | units | range | horizon. No copied parameter values.
+const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
+  "B": [
+    "*.visualId *.name *.description|text|text|definition",
+    "*.cost|funds|positive|order",
+    "*.time|cycles|positiveInteger|construction"
+  ],
+  "AUTOMATIC_COST_STEP": [
+    "$|multiplierIncrement/installation|nonnegative|automaticOrder"
+  ],
+  "SERVICE_COSTS": [
+    "repairCost reliefCost|funds|positive|order",
+    "scienceCost|funds/cycle|positive|cycle"
+  ],
+  "CONSTRUCTION_WORK_PER_TICK": [
+    "$|cyclesOfWork/cycle|positiveInteger|cycle"
+  ],
+  "LABOR": [
+    "participation subsistenceShare|fraction|unit|cycle",
+    "workers.*|people/capacityUnit|positiveInteger|cycle",
+    "priority|sectorId[]|idList|cycle"
+  ],
+  "DEMOGRAPHY": [
+    "base scarcity chronic pollution crowd|hazardCoefficient/cycle|unit|cycle",
+    "criticalThreshold|stressRatio|unit|cycle",
+    "criticalFactor|hazardCoefficient/cycle|nonnegative|cycle",
+    "birthRate|birthRate/cycle|unit|cycle",
+    "stressMemory stressDeficit stressPollution birthPollution|coefficient|unit|cycle",
+    "housingBirthFactor|housingMultiplier|positive|cycle"
+  ],
+  "WATER_FORMULAS": [
+    "evaporation|water/sqrt(capacity)/cycle|nonnegative|cycle",
+    "floodDivisor|ratio|positive|cycle"
+  ],
+  "POLLUTION_RULES": [
+    "wasteLeak wasteRetention|fraction|unit|cycle"
+  ],
+  "PRODUCTION_FACTORS": [
+    "stress conflict flood|fraction|unit|cycle"
+  ],
+  "MATERIAL_RULES": [
+    "depositMultiplier|ore/mineralIndex|nonnegative|initialization",
+    "stockLimit|ore|positive|cycle",
+    "extractionPerWorker|ore/worker/cycle|nonnegative|cycle",
+    "orePerCapacity|ore/capacityUnit/cycle|positive|cycle"
+  ],
+  "FOREIGN_TRADE": [
+    "price|funds/resourceUnit|positive|transfer"
+  ],
+  "catalog": [
+    "*.id|eventId|text|definition",
+    "*.scope|scope|scope|definition",
+    "*.base|probability|unit|rowClock",
+    "*.requires|conditionId[]|idList|eligibility",
+    "*.cooldown|cycles|nonnegativeInteger|afterEvent",
+    "*.effect|text|text|definition",
+    "*.visualId|visualId|text|definition",
+    "*.clock|clock|clock|definition"
+  ],
+  "EXPANSION_SATURATION_STEP": [
+    "$|multiplierIncrement/installation|nonnegative|proposal"
+  ],
+  "DYNAMIC_PROBABILITY_RULES": [
+    "sensitivity|oddsLogCoefficient|nonnegative|eligibleDraw",
+    "neutralExposure|exposureRatio|unit|eligibleDraw",
+    "maxPressure|signedIndexMagnitude|positive|eligibleDraw",
+    "rainReference|water/cycle|positive|eligibleDraw",
+    "slopeReference|terrainHeight|positive|eligibleDraw"
+  ],
+  "EVENT_PRESSURE_FORMULAS": [
+    "*|contextToSignedIndex|function|eligibleDraw"
+  ],
+  "SCIENCE_OFFER_RULES": [
+    "sensitivity|weightLogCoefficient|nonnegative|offer",
+    "neutral|pressureRatio|unit|offer"
+  ],
+  "MIGRATION_RULES": [
+    "departureShare|fraction|unit|departure",
+    "interval|cycles|positiveInteger|departure",
+    "baseDuration|cycles|positiveInteger|journey",
+    "roughDuration|cycles|nonnegativeInteger|journey",
+    "mountainRisk lakeRisk floodRisk maxRisk|probability|unit|arrival",
+    "roadProtection|multiplier|unit|arrival",
+    "remainsDecay|fraction|unit|cycle",
+    "sanitaryRatio|ratio|positive|cycle",
+    "sanitaryWaterLoss|fraction|unit|cycle",
+    "sanitaryHazard|riskIncrement|unit|cycle",
+    "autoInterval|cycles|positiveInteger|expansion"
+  ],
+  "MORTALITY_PROFILES": [
+    "*.name|text|text|definition",
+    "*.multiplier|hazardMultiplier|positive|cycle",
+    "*.labOnly|boolean|boolean|definition",
+    "*.until|cycles|positiveInteger|cycle"
+  ],
+  "CLIMATE_LEGACY": [
+    "floodEvery droughtEvery|cycles|positiveInteger|calendar",
+    "floodDuration droughtDuration|cycles|positiveInteger|event",
+    "floodFactor|rainMultiplier|positive|cycle",
+    "floodThreshold|dischargeRatio|positive|cycle",
+    "droughtStart|cycles|nonnegativeInteger|calendar",
+    "droughtFactor|rainMultiplier|unit|cycle",
+    "warning|cycles|nonnegativeInteger|calendar"
+  ],
+  "INFRASTRUCTURE_RULES": [
+    "wear conflictWear floodWear|conditionCoefficient/cycle|unit|cycle",
+    "repairGain|conditionIncrement|unitPositive|repair"
+  ],
+  "SOCIETY_RULES": [
+    "unrestRate unrestDecay|coefficient|unit|cycle",
+    "unrestThreshold flightThreshold|ratio|unit|cycle",
+    "flightRate|fraction|unit|departure",
+    "reliefEffect|unrestReduction|unit|relief"
+  ],
+  "SCIENCE_RULES": [
+    "scienceRate|multiplier|positive|cycle"
+  ],
+  "DIFFICULTIES": [
+    "*.wear *.scarcity|multiplier|atLeastOne|cycle"
+  ],
+  "MILITARY_RULES": [
+    "recruitCost|funds/soldier|positive|order",
+    "extraFoodPerSoldier|food/soldier/cycle|positive|cycle",
+    "minSupply|supplyRatio|unit|battle",
+    "terrainDefense|strengthMultiplierIncrement|nonnegative|battle",
+    "civilResistance|strength/resident|nonnegative|battle",
+    "baseLoss maxLoss|fraction|unit|battle"
+  ],
+  "MILITARY_AI_RULES": [
+    "interval|cycles|positiveInteger|decision",
+    "campaignThreshold|probabilityThreshold|unit|decision",
+    "maxInitiative|probability|unit|eligibleDecision",
+    "baselineOpportunity|ratio|unit|eligibleDecision"
+  ],
+  "SUCCESSION_RULES": [
+    "interval|cycles|positiveInteger|decision",
+    "maxSplitProbability|probability|unit|eligibleSuccession"
+  ],
+  "MUTATION_RULES": [
+    "probabilityPerDiscovery|probability|unit|eligibleDiscovery"
+  ]
+});
+function parameterCatalogContract(id,graph){const groups=PARAMETER_CATALOG_SCHEMAS[id];if(!groups)return {};const parameterSchema=Object.fromEntries(groups.flatMap(row=>{const [keys,unit,range,horizon]=row.split('|');return keys.split(' ').map(k=>[k,{unit,range,horizon}]);}));return {parameterSchema,declaredConsumerIds:Object.values(graph).filter(n=>n.dependencies.includes(id)).map(n=>n.id).sort(),parameterStatus:'sourceSchemaIndexedRuntimeValidationPending'};}
 const FORMULA_CATALOG_DEPENDENCIES=Object.freeze({"catalog":["rows"],"EVENT_PRESSURE_FORMULAS":["DYNAMIC_PROBABILITY_RULES","EVENT_RULES","centeredEventExposure","probClamp"]});
 function formulaDependencyGraph(){const indexed=Object.fromEntries(Object.values(FORMULA_DOMAINS).flatMap(d=>d.symbols.map(id=>[id,{id,source:d.source,dependencies:FORMULA_CONTRACT_DETAILS[id]?.dependencies??FORMULA_CATALOG_DEPENDENCIES[id]??[],kind:FORMULA_SIGNATURES[id]?'calculation':'parameterCatalog'}])));return {...FORMULA_AUXILIARY_CONTRACTS,...indexed};}
 function formulaDependencyClosure(id,graph){const seen=new Set(),pending=[...(graph[id]?.dependencies??[])];while(pending.length){const x=pending.pop();if(seen.has(x))continue;seen.add(x);for(const y of graph[x]?.dependencies??[])pending.push(y);}return [...seen].sort();}
-function formulaContractIndex(){const graph=formulaDependencyGraph();return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id],detail=FORMULA_CONTRACT_DETAILS[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:detail?'directSourceReviewed':'domainIndexed',...(detail?{...detail,dependencyRefs:detail.dependencies.map(key=>({id:key,source:graph[key]?.source??null})),transitiveDependencyIds:formulaDependencyClosure(id,graph),optionalInputs:FORMULA_OPTIONAL_INPUTS[id]??[],limitsStatus:'sourceReviewedRuntimeCoveragePending'}:{}),testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
+function formulaContractIndex(){const graph=formulaDependencyGraph();return Object.fromEntries(Object.entries(FORMULA_DOMAINS).flatMap(([domain,d])=>d.symbols.map(id=>{const sig=FORMULA_SIGNATURES[id],detail=FORMULA_CONTRACT_DETAILS[id];return [id,{id,domain,systemId:d.systemId,source:d.source,kind:sig?'calculation':'parameterCatalog',inputs:sig?sig.slice(0,-1):[],outputs:sig?[sig.at(-1)]:['canonicalParameters:structured'],status:'indexed',dependencyStatus:detail?'directSourceReviewed':'domainIndexed',...(detail?{...detail,dependencyRefs:detail.dependencies.map(key=>({id:key,source:graph[key]?.source??null})),transitiveDependencyIds:formulaDependencyClosure(id,graph),optionalInputs:FORMULA_OPTIONAL_INPUTS[id]??[],limitsStatus:'sampledRuntimeVerified'}:parameterCatalogContract(id,graph)),testScope:'see pruebas/formulas.cjs and domain tests'}];})));}
