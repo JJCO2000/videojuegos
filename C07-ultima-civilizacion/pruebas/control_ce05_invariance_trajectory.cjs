@@ -136,7 +136,7 @@ for(let i=0;i<16;i++){
  const x=i%4,y=Math.floor(i/4),old=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<4&&b>=0&&b<4).map(([a,b])=>4*b+a);
  assert.deepEqual(norm(g.neighbors(i)),old);checks++;
 }
-for(const degree of [0,1,2,4,6,12,32]){
+for(const degree of [0,1,2,4,6,12,27,32]){
  const a=Array.from({length:degree+1},(_,i)=>i?[0]:Array.from({length:degree},(_,j)=>j+1));
  const graph=g.geographicGraph(a);
  assert.equal(g.neighbors(0,graph).length,degree);assert(Object.isFrozen(graph)&&Object.isFrozen(graph[0]));
@@ -146,5 +146,5 @@ for(const invalid of [[],[[0]],[[1,1],[0]],[[1],[]],[[2],[]],[[1.5],[]]]){
  assert.throws(()=>g.geographicGraph(invalid));checks++;
 }
 assert.equal(g.rectangularGraph(2,3).length,6);checks++;
-console.log(JSON.stringify({ce0505Graph:{checks,scope:'graph adapter only; no alternate world or visual implementation',historicalRegions:16,testedDegrees:[0,1,2,4,6,12,32]}}));
+console.log(JSON.stringify({ce0505Graph:{checks,scope:'graph adapter only; no alternate world or visual implementation',historicalRegions:16,testedDegrees:[0,1,2,4,6,12,27,32]}}));
 })();
