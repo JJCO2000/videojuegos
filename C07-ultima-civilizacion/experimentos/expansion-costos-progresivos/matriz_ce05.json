@@ -897,6 +897,18 @@
         "next": "Auditar alertas críticas y opciones viables en CE05.03; presentación CE06.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "scopeReview": {
+        "stage": "CE05.03",
+        "basisCommit": "ae428367a9f39ef9a2dbb128c56100d2fcc152df",
+        "finding": "diagnose emits measured food/water/material deficits and suggestions, but suggestions are selected by deficit flags rather than validateOrder/funds/space/ownership. Some causes (civil conflict, sanitation) do not report a quantitative magnitude in text. This is a diagnostic coverage gap, not evidence that every recommendation is invalid.",
+        "anchors": [
+          "src/sistemas/diagnostico.js:1",
+          "src/sistemas/construccion.js:2"
+        ],
+        "decision": "Use existing validator and causal facts for minimal diagnostic coverage; no new visual artwork.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2364,6 +2376,18 @@
         "next": "Prueba mínima cuenca simple, sin exigir fusión multicuenca.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "scopeReview": {
+        "stage": "CE05.03",
+        "basisCommit": "ae428367a9f39ef9a2dbb128c56100d2fcc152df",
+        "finding": "lakeWaterBalance subtracts evaporation and overflow only; waterSupply adds up to lakeSupplyLimit from stored volume, with no matching debit to lakeVolume and waterBalance has no extraction term. Thus lake storage/evaporation/overflow are modeled, extraction of stored water is not. The original contract explicitly requires extraction; multibasin fusion is not required.",
+        "anchors": [
+          "src/formulas/ambiente.js:2-8",
+          "src/sistemas/hidrologia.js:3-5"
+        ],
+        "decision": "Do not silently add a new physical extraction parameter: define minimal source/sink semantics and test balance and historical impact before any modification. Keep partial.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3469,6 +3493,19 @@
         "status": "partial",
         "reason": "Explicit opportunity-cost warning not implemented by forecast alone, no full-game consequence comparison.",
         "next": "Aviso explícito de costo de oportunidad y consecuencia real; revisar corrección mínima.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      },
+      "scopeReview": {
+        "stage": "CE05.03",
+        "basisCommit": "ae428367a9f39ef9a2dbb128c56100d2fcc152df",
+        "finding": "The manual construction handler reserves a project and emits a build notice. Forecast is a read-only separate query with alternative results, not an explicit opportunity-cost warning on the accepted order. The existing test proves cost and output; warning requirement remains open.",
+        "anchors": [
+          "src/sistemas/construccion.js:3",
+          "src/sistemas/diagnostico.js:2",
+          "src/diseño/ui.js:4,11,13"
+        ],
+        "decision": "Keep partial; review a minimal warning using existing causal/financial data, without changing order eligibility.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       }
