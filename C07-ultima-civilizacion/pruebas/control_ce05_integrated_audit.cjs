@@ -10,7 +10,7 @@ const snapshotAudit=s=>({funds:accounts(s),cells:clone(s.cells),orders:s.orders.
 function wrap(name,original,set){
  set(function(...args){
   const s=args[0],before=snapshotAudit(s),nested=actionDepth>0,actor=s.actorId??s.controlledOwnerId,cap=['stepTrade','stepForeignTrade','militarySupply'].includes(name)?{...args[1]}:null,
-  ledger=name==='finishTick'?clone(args[6].incomeByOwner):name==='stepTrade'?clone(args[4]):name==='stepForeignTrade'?clone(args[3]):null,
+  ledger=name==='finishTick'?clone(args[7].incomeByOwner):name==='stepTrade'?clone(args[4]):name==='stepForeignTrade'?clone(args[3]):null,
   trStart=name==='stepTrade'||name==='stepForeignTrade'?args[2].length:0,
   research=name==='science'?{active:s.research,funds:s.funds,healthy:ownedCells(s).reduce((n,c)=>n+c.pop*c.support*(1-c.unrest),0)}:null,
   limits=name==='stepDemography'?s.cells.map(c=>techValue(s,'storage',DEMOGRAPHY.foodStockLimit,c.ownerId)):null;
