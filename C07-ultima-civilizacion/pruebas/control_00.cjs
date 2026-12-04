@@ -367,9 +367,13 @@ for(const owner of owners){
  const expected=Object.values(graph).filter(n=>n.source===owner).map(n=>n.id).sort();
  eq([...new Set(declared)].sort(),expected,owner+' exact inventory');
 }
+// Array prototypes differ across VM contexts; compare actual ordered IDs in the host realm.
+const foreignArray=vm.runInNewContext("['N','COUNT']");
+eq(Array.from(foreignArray),['N','COUNT'],'cross-realm dependency list preserves order and values');
+ck(!Array.from(foreignArray).every((id,i)=>id===['COUNT','N'][i]),'comparison distinguishes changed dependencies');
 const auxCards=r.formulaAuxiliaryContracts;
 ck(auxCards&&Object.keys(auxCards).length===46,'auxiliary cards separate from 84 calculations');
-for(const [id,node] of Object.entries(auxCards)){ck(node.id===id&&node.source===graph[id].source&&typeof node.kind==='string',id+' auxiliary classification');eq(node.dependencies,graph[id].dependencies,id+' auxiliary edges');ck(!Object.hasOwn(r.formulaContracts,id),id+' no duplicate formula contract');}
+for(const [id,node] of Object.entries(auxCards)){ck(node.id===id&&node.source===graph[id].source&&typeof node.kind==='string',id+' auxiliary classification');eq(Array.from(node.dependencies),Array.from(graph[id].dependencies),id+' auxiliary edges');ck(!Object.hasOwn(r.formulaContracts,id),id+' no duplicate formula contract');}
 const utility=vm.runInNewContext(compiled+'\n({N,COUNT,MAX,clone,key,rng,neighbors,uniform,toCycle,probClamp,migrationParameterIndex})',{module:{exports:{}}});
 eq(utility.COUNT,utility.N**2,'grid count');ck(Number.isInteger(utility.MAX)&&utility.MAX>0,'valid horizon');
 for(const seed of [0,1,42,4294967295]){const a=utility.rng(seed),b=utility.rng(seed);for(let i=0;i<32;i++){const x=a();ck(x>=0&&x<1,'sequential draw bounds');eq(x,b(),'sequential reproducibility');}}
