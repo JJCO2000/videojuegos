@@ -63,3 +63,7 @@ jobs:
       - name: Verify actual lake withdrawal
         if: always()
         run: node pruebas/control_ce05_hydrology.cjs
+
+      - name: Minimum strategic relationships
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_strategy.cjs
