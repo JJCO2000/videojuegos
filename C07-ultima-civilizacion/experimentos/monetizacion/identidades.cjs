@@ -9,5 +9,5 @@ const processCards=Object.freeze(Object.fromEntries([
  ['commercial.partial','commercial.delivery','storageCapacityInsufficient','commercial.remainderPreserved','commercial.wallet.pending'],
  ['commercial.continuation','commercial.history','verifiedEntitlementAndEligibleCheckpoint','commercial.stageOpened','commercial.history.continue'],
  ['commercial.revoke','commercial.purchase','providerRevoked','commercial.reconcile','commercial.purchase.revoke']
-].map(([id,eventId,conditionId,consequenceId,visualId])=>[id,Object.freeze({id,eventId,subeventId:id,conditionId,consequenceId,visualId,systemId:'commercial',status:id==='commercial.revoke'?'pending':'experimental'})])));
+].map(([id,eventId,conditionId,consequenceId,visualId])=>[id,Object.freeze({id,eventId,subeventId:id,conditionId,consequenceId,visualId,systemId:'commercial',status:'experimental'})])));
 module.exports={productCards,processCards};
