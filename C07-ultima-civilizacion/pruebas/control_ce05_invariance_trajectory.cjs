@@ -124,3 +124,27 @@ const result={scope:'observational diagnostic; hazard contributions not causal o
 fs.writeFileSync(path.join(__dirname,'../dist/ce05_t30_causes.json'),JSON.stringify(result,null,2));
 console.log(JSON.stringify({ce05T30Causes:result}));
 })();
+
+
+/* CE05.05 A/B: graph contract only; does not enable alternate world topology. */
+(function(){
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const core=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
+const g=vm.runInNewContext(core+'\n({geographicGraph,rectangularGraph,neighbors,HISTORICAL_GEOGRAPHY})',{module:{exports:{}}});
+const norm=x=>JSON.parse(JSON.stringify(x));let checks=0;
+for(let i=0;i<16;i++){
+ const x=i%4,y=Math.floor(i/4),old=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<4&&b>=0&&b<4).map(([a,b])=>4*b+a);
+ assert.deepEqual(norm(g.neighbors(i)),old);checks++;
+}
+for(const degree of [0,1,2,4,6,12,32]){
+ const a=Array.from({length:degree+1},(_,i)=>i?[0]:Array.from({length:degree},(_,j)=>j+1));
+ const graph=g.geographicGraph(a);
+ assert.equal(g.neighbors(0,graph).length,degree);assert(Object.isFrozen(graph)&&Object.isFrozen(graph[0]));
+ const list=g.neighbors(0,graph);list.push(999);assert.equal(g.neighbors(0,graph).length,degree);checks+=3;
+}
+for(const invalid of [[],[[0]],[[1,1],[0]],[[1],[]],[[2],[]],[[1.5],[]]]){
+ assert.throws(()=>g.geographicGraph(invalid));checks++;
+}
+assert.equal(g.rectangularGraph(2,3).length,6);checks++;
+console.log(JSON.stringify({ce0505Graph:{checks,scope:'graph adapter only; no alternate world or visual implementation',historicalRegions:16,testedDegrees:[0,1,2,4,6,12,32]}}));
+})();
