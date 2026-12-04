@@ -99,7 +99,7 @@ const FORMULA_DOMAINS=Object.freeze({
       "tradeScore",
       "tradeSurplus",
       "tradeTransfer",
-      "tradeIncome", "FOREIGN_TRADE", "foreignTradeQuote",
+      "tradeIncome", "TRADE_RULES", "FOREIGN_TRADE", "foreignTradeQuote",
       "market",
       "value"
     ]

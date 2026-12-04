@@ -654,7 +654,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "legacyProductionWork": {
     "dependencies": [
-      "productiveEnvironment"
+      "productiveEnvironment",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid region pop,initialPop>=0",
     "outputDomain": "factor in [0,1]"
@@ -701,7 +702,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "materialIndustryIncome": {
     "dependencies": [
-      "STRUCTURE_TYPES"
+      "STRUCTURE_TYPES",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid region,nonnegative throughput,coverage and factors",
     "outputDomain": "nonnegative funds/cycle"
@@ -717,7 +719,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   "staffedIndustryIncome": {
     "dependencies": [
       "STRUCTURE_TYPES",
-      "damagedLaborCoverage"
+      "damagedLaborCoverage",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid region,subsistence coverage and nonnegative ratio,other",
     "outputDomain": "nonnegative funds/cycle"
@@ -741,7 +744,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "legacyIndustryIncome": {
     "dependencies": [
-      "STRUCTURE_TYPES"
+      "STRUCTURE_TYPES",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid region,nonnegative ratio,work",
     "outputDomain": "nonnegative funds/cycle"
@@ -778,13 +782,16 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   "tradeScore": {
     "dependencies": [
       "market",
-      "demand"
+      "demand",
+      "TRADE_RULES"
     ],
     "inputDomain": "valid region,finite deficit; distance>=0 or unreachable Infinity; resource defaults food",
     "outputDomain": "nonnegative score,zero if unreachable or deficit<=0"
   },
   "tradeSurplus": {
-    "dependencies": [],
+    "dependencies": [
+      "TRADE_RULES"
+    ],
     "inputDomain": "finite stock,required>=0",
     "outputDomain": "surplus in [0,stock]"
   },
@@ -794,7 +801,9 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "outputDomain": "transfer>=0 and <=every bound"
   },
   "tradeIncome": {
-    "dependencies": [],
+    "dependencies": [
+      "TRADE_RULES"
+    ],
     "inputDomain": "finite amount>=0",
     "outputDomain": "nonnegative funds"
   },
@@ -809,7 +818,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "market": {
     "dependencies": [
-      "SETTLEMENTS"
+      "SETTLEMENTS",
+      "TRADE_RULES"
     ],
     "inputDomain": "valid region pop,value>=0 and optional settlement role",
     "outputDomain": "nonnegative market index"
@@ -817,7 +827,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   "value": {
     "dependencies": [
       "round",
-      "clamp"
+      "clamp",
+      "TRADE_RULES"
     ],
     "inputDomain": "valid region and world edges",
     "outputDomain": "index in [0,100]"
@@ -917,7 +928,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   "socialUnrest": {
     "dependencies": [
       "RULES",
-      "clamp"
+      "clamp",
+      "SOCIETY_RULES"
     ],
     "inputDomain": "integer pop>=0 and finite normalized unrest,scarcity,loss,contagion,crowd",
     "outputDomain": "unrest in [0,1],zero without population"
@@ -1528,13 +1540,25 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
   ],
   "PRODUCTION_FACTORS": [
     "stress conflict flood|fraction|unit|cycle",
-    "fertilityDivisor|fertilityIndex/food|positive|cycle"
+    "fertilityDivisor|fertilityIndex/food|positive|cycle",
+    "legacyWorkPopulationShare|fraction|unitPositive|cycle",
+    "subsistenceIncomeDivisor|residents/funds|positive|cycle"
   ],
   "MATERIAL_RULES": [
     "depositMultiplier|ore/mineralIndex|nonnegative|initialization",
     "stockLimit|ore|positive|cycle",
     "extractionPerWorker|ore/worker/cycle|nonnegative|cycle",
     "orePerCapacity|ore/capacityUnit/cycle|positive|cycle"
+  ],
+  "TRADE_RULES": [
+    "reserve|resourceUnit|nonnegative|transfer",
+    "domesticIncomePerUnit|funds/resourceUnit|nonnegative|transfer",
+    "distanceExponent|exponent|nonnegative|transfer",
+    "marketResidentsPerUnit|residents/marketIndex|positive|transfer",
+    "marketValueWeight|marketIndex/valueIndex|nonnegative|transfer",
+    "fertilityWeight mineralWeight accessWeight stabilityWeight connectionWeight|indexWeight|unit|cycle",
+    "connectionValue|valueIndex/route|nonnegative|cycle",
+    "baseRouteCapacity|resourceUnit/cycle|positive|cycle"
   ],
   "FOREIGN_TRADE": [
     "price|funds/resourceUnit|positive|transfer"
@@ -1604,7 +1628,12 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "flightRate|fraction|unit|departure",
     "reliefEffect|unrestReduction|unit|relief",
     "flightPopulationThreshold flightCollapsePressure flightUnrestTolerance flightScarcityTolerance|ratio|unit|departure",
-    "reliefFood|food|positive|relief"
+    "reliefFood|food|positive|relief",
+    "lossUnrestFactor contagionUnrestFactor crowdUnrestFactor stabilityRecoveryFactor|coefficient|unit|cycle",
+    "flightSlopeDivisor|terrainHeight|positive|departure",
+    "exitAfterCycle|cycles|nonnegativeInteger|departure",
+    "exitPressure|ratio|unit|departure",
+    "exitBudgetDivisor|divisor|positive|departure"
   ],
   "SCIENCE_RULES": [
     "scienceRate|multiplier|positive|cycle"

@@ -115,3 +115,39 @@ console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,proj
  ck(floor.waterSupply(c)>base,'condition floor');eq(floor.waterSupply({...c,condition:1}),now.waterSupply({...c,condition:1}),'healthy infrastructure unaffected by floor');
  console.log(JSON.stringify({ce02Water:{pairs,cycles,projections,qualityCases,supplyCases,isolatedParameters:8,scope:'exact A/B under existing coefficients; isolated sensitivity and bounded water; auxiliary/key audit remains'}}));
 }
+
+// CE02.06.01: production, trade and society coefficients. Preserve all legacy formulas.
+{
+ const reverse=[["const TRADE_RULES=Object.freeze({reserve:2,domesticIncomePerUnit:.35,distanceExponent:1.5,marketResidentsPerUnit:2,marketValueWeight:.4,fertilityWeight:.35,mineralWeight:.20,accessWeight:.20,stabilityWeight:.15,connectionWeight:.10,connectionValue:25,baseRouteCapacity:8});\nfunction demand(c,resource)","function demand(c,resource)",1],["TRADE_RULES.fertilityWeight*c.fertility+TRADE_RULES.mineralWeight*c.minerals+TRADE_RULES.accessWeight*c.access+TRADE_RULES.stabilityWeight*(100*(1-c.stress))+TRADE_RULES.connectionWeight*Math.min(100,connections*TRADE_RULES.connectionValue)",".35*c.fertility+.20*c.minerals+.20*c.access+.15*(100*(1-c.stress))+.10*Math.min(100,connections*25)",1],["Object.freeze({lossUnrestFactor:.10,contagionUnrestFactor:.08,crowdUnrestFactor:.12,stabilityRecoveryFactor:.05,flightSlopeDivisor:180,exitAfterCycle:20,exitPressure:.60,exitBudgetDivisor:2,unrestRate:.14","Object.freeze({unrestRate:.14",1],["+SOCIETY_RULES.lossUnrestFactor*loss+SOCIETY_RULES.contagionUnrestFactor*contagion+SOCIETY_RULES.crowdUnrestFactor*crowd-SOCIETY_RULES.stabilityRecoveryFactor*(1-scarcity)","+.10*loss+.08*contagion+.12*crowd-.05*(1-scarcity)",1],["Object.freeze({legacyWorkPopulationShare:.5,subsistenceIncomeDivisor:350,stress:.35,conflict:.45,flood:.65,fertilityDivisor:17});","Object.freeze({stress:.35,conflict:.45,flood:.65,fertilityDivisor:17});",1],["s.turn>SOCIETY_RULES.exitAfterCycle&&c.y===N-1&&pressure>SOCIETY_RULES.exitPressure","s.turn>20&&c.y===N-1&&pressure>.60",1],["Math.abs(c.h-s.cells[j].h)/SOCIETY_RULES.flightSlopeDivisor","Math.abs(c.h-s.cells[j].h)/180",1],["c.initialPop*PRODUCTION_FACTORS.legacyWorkPopulationShare","c.initialPop*.5",1],["techValue(s,'logistics',TRADE_RULES.baseRouteCapacity,id)","techValue(s,'logistics',8,id)",1],["c.pop/TRADE_RULES.marketResidentsPerUnit+(SETTLEMENTS","c.pop/2+(SETTLEMENTS",1],["Math.floor(budget/SOCIETY_RULES.exitBudgetDivisor)","Math.floor(budget/2)",1],["c.pop/PRODUCTION_FACTORS.subsistenceIncomeDivisor","c.pop/350",3],[" +TRADE_RULES.marketValueWeight*(c.value||0)","+.4*(c.value||0)",1],["Math.pow(1+d,TRADE_RULES.distanceExponent)","Math.pow(1+d,1.5)",1],["amount*TRADE_RULES.domesticIncomePerUnit","amount*.35",1],["stock-required-TRADE_RULES.reserve","stock-required-2",1]];
+ let previous=core;for(const [next,old,n] of reverse){eq(previous.split(next).length-1,n,'historical economic/social source '+next);previous=previous.replaceAll(next,old);}
+ const get=source=>vm.runInNewContext(source+'\n({newWorld,cycle,view,endingStatus,legacyProductionWork,legacyIndustryIncome,staffedIndustryIncome,materialIndustryIncome,tradeScore,tradeSurplus,tradeIncome,market,value,foreignTradeQuote,tradeRouteCapacity,socialUnrest,TRADE_RULES:typeof TRADE_RULES==="undefined"?null:TRADE_RULES,FOREIGN_TRADE,PRODUCTION_FACTORS,SOCIETY_RULES})',{module:{exports:{}}});
+ const now=get(core),old=get(previous);let pairs=0,cycles=0,projections=0,economicCases=0,socialCases=0;
+ for(const seed of [42,43,44])for(const args of [[seed,'legacy'],[seed,'probabilistic'],[seed,'labor'],[seed,'materials'],[seed,'settlement'],[seed,'settlement','balanced','standard','hell',true,true,true,true]]){
+  const a=now.newWorld(...args),b=old.newWorld(...args);eq(JSON.stringify(a),JSON.stringify(b),'economic initial parity');pairs++;
+  for(let t=0;t<24;t++){if(now.endingStatus(a).ended)break;now.cycle(a);old.cycle(b);eq(JSON.stringify(a),JSON.stringify(b),'economic exact state '+args.join('/')+' '+t);cycles++;if(t===0||t===23){eq(JSON.stringify(now.view(a)),JSON.stringify(old.view(b)),'economic projection parity');projections++;}}
+ }
+ for(const stock of [0,1,2,10,100])for(const need of [0,1,5,10]){eq(now.tradeSurplus(stock,need),old.tradeSurplus(stock,need),'reserve parity');economicCases++;}
+ for(const amount of [0,.1,1,10,100]){eq(now.tradeIncome(amount),old.tradeIncome(amount),'domestic income parity');economicCases++;}
+ for(const pop of [0,1,100,700])for(const scarcity of [0,.1,.5,1])for(const loss of [0,.5,1])for(const contagion of [0,.5,1])for(const crowd of [0,.5,1]){const args=[pop,.3,scarcity,loss,contagion,crowd];eq(now.socialUnrest(...args),old.socialUnrest(...args),'unrest parity');socialCases++;}
+ const variant=(a,b)=>get(replaceOne(core,a,b));
+ const T=now.TRADE_RULES,weights=['fertilityWeight','mineralWeight','accessWeight','stabilityWeight','connectionWeight'];
+ ck(Math.abs(weights.reduce((n,k)=>n+T[k],0)-1)<1e-12,'regional value weights sum to 1');
+ const domestic=variant('domesticIncomePerUnit:.35','domesticIncomePerUnit:.70');
+ eq(domestic.tradeIncome(10),7,'domestic multiplier effect');eq(JSON.stringify(domestic.foreignTradeQuote(100,5,0,10,10,100)),JSON.stringify(now.foreignTradeQuote(100,5,0,10,10,100)),'domestic income does not set foreign price');
+ const external=variant('FOREIGN_TRADE=Object.freeze({price:.35})','FOREIGN_TRADE=Object.freeze({price:.70})');
+ eq(external.tradeIncome(10),now.tradeIncome(10),'foreign price does not set domestic income');ck(external.foreignTradeQuote(100,5,0,10,10,100).payment>now.foreignTradeQuote(100,5,0,10,10,100).payment,'foreign price affects payment');
+ eq(variant('reserve:2,domesticIncome','reserve:4,domesticIncome').tradeSurplus(10,1),5,'reserve changes transferable stock');
+ const c={pop:350,initialPop:700,industry:0,condition:1,stress:0,conflict:false,flood:0,value:10,fertility:50,minerals:30,access:40};
+ const p=variant('subsistenceIncomeDivisor:350','subsistenceIncomeDivisor:700');
+ eq(p.legacyIndustryIncome(c,1,1),.5,'legacy subsistence income');eq(p.staffedIndustryIncome(c,{subsistence:1},1,1),.5,'staffed subsistence income');eq(p.materialIndustryIncome(c,0,{subsistence:1},1,1),.5,'material subsistence income');
+ ck(variant('legacyWorkPopulationShare:.5','legacyWorkPopulationShare:1').legacyProductionWork(c)<now.legacyProductionWork(c),'legacy labor sensitivity');
+ for(const [key,from,to,args,relation] of [
+ ['loss','lossUnrestFactor:.10','lossUnrestFactor:.20',[100,.3,0,1,0,0],1],
+ ['contagion','contagionUnrestFactor:.08','contagionUnrestFactor:.16',[100,.3,0,0,1,0],1],
+ ['crowd','crowdUnrestFactor:.12','crowdUnrestFactor:.24',[100,.3,0,0,0,1],1],
+ ['recovery','stabilityRecoveryFactor:.05','stabilityRecoveryFactor:.10',[100,.3,0,0,0,0],-1]
+ ])ck((variant(from,to).socialUnrest(...args)-now.socialUnrest(...args))*relation>0,key+' sensitivity');
+ const routeWorld=now.newWorld(42,'legacy'),routeVariant=variant('baseRouteCapacity:8','baseRouteCapacity:10'),variantWorld=routeVariant.newWorld(42,'legacy');
+ eq(now.tradeRouteCapacity(routeWorld,routeWorld.edges[0]),8,'base route capacity');eq(routeVariant.tradeRouteCapacity(variantWorld,variantWorld.edges[0]),10,'route capacity sensitivity');
+ console.log(JSON.stringify({ce02EconomySociety:{pairs,cycles,projections,economicCases,socialCases,isolatedParameterProbes:10,scope:'exact state/projection parity; directed reserve, income, foreign price isolation, work, unrest and route capacity; other key-level perturbations pending'}}));
+}
