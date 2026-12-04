@@ -541,5 +541,351 @@
       "decision": "mathematical shape of formula; not independently editable coefficient"
     }
   ],
-  "scope": "canonical compiled core; numerical rule metadata without a second editable value; presentation/identity catalogs remain CE03"
+  "scope": "canonical compiled core; numerical rule metadata without a second editable value; presentation/identity catalogs remain CE03",
+  "inlineClassification": [
+    {
+      "source": "datos/base.js",
+      "anchor": "Math.round(x*10)/10",
+      "reason": "accounting precision"
+    },
+    {
+      "source": "datos/base.js",
+      "anchor": "Math.imul(1664525,x)+1013904223",
+      "reason": "deterministic generator"
+    },
+    {
+      "source": "datos/base.js",
+      "anchor": "x/4294967296",
+      "reason": "32-bit normalization"
+    },
+    {
+      "source": "formulas/poblacion.js",
+      "anchor": "poison**2",
+      "reason": "formula shape"
+    },
+    {
+      "source": "formulas/poblacion.js",
+      "anchor": "Math.floor(expectedD+1e-9)",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "formulas/materiales.js",
+      "anchor": "c.minerals/100",
+      "reason": "index normalization"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "100*(1-c.stress)",
+      "reason": "index normalization"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "Math.min(100,connections*TRADE_RULES.connectionValue)",
+      "reason": "index upper bound"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": ",0,100))",
+      "reason": "index upper bound"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "+1e-9)*10)/10",
+      "reason": "settlement precision and tolerance"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "cash+1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "formulas/redes.js",
+      "anchor": "d[edge.b]-1e-8",
+      "reason": "network numerical tolerance"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(farmNeed+waterNeed)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(waterNeed+pollution)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(disconnected+farmNeed)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/geografia.js",
+      "anchor": "(x-hillX)**2+(y-hillY)**2",
+      "reason": "squared distance"
+    },
+    {
+      "source": "formulas/geografia.js",
+      "anchor": "(draw-.5)",
+      "reason": "centered draw"
+    },
+    {
+      "source": "formulas/expansion.js",
+      "anchor": "potentialExtraction+1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "const toCycle=(q,n=20)",
+      "reason": "local default reference horizon"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "let h=2166136261",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h^ch.charCodeAt(0),16777619)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "h^=h>>>16",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h,0x7feb352d)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "h^=h>>>15",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h,0x846ca68b)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "((h^(h>>>16))>>>0)/4294967296",
+      "reason": "32-bit normalization"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "(c.unrest+c.scarcity+1-c.condition)/3",
+      "reason": "equal mean of three observations"
+    },
+    {
+      "source": "ambientes/catalogo.js",
+      "anchor": "Math.imul(c.id+1,2654435761)",
+      "reason": "deterministic keyed seed"
+    },
+    {
+      "source": "sistemas/eventos.js",
+      "anchor": "Math.max(.25,floodIntensity",
+      "reason": "local minimum active flood"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "hillX=r()*3,hillY=r()*2",
+      "reason": "fixed map topology"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "cells[5]",
+      "reason": "fixed fallback region"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "port=12+Math.floor(r()*4)",
+      "reason": "fixed coast topology"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "c.health=100",
+      "reason": "full health index"
+    },
+    {
+      "source": "sistemas/economia.js",
+      "anchor": "cached.size>=128",
+      "reason": "bounded performance cache"
+    },
+    {
+      "source": "sistemas/hidrologia.js",
+      "anchor": "Math.imul(s.turn,2654435761)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/hidrologia.js",
+      "anchor": "Math.imul(c.id+1,1597334677)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/materiales.js",
+      "anchor": "c.minerals/100",
+      "reason": "index normalization"
+    },
+    {
+      "source": "sistemas/materiales.js",
+      "anchor": "extracted/rate-1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "sistemas/produccion.js",
+      "anchor": "c.poll>=2&&prev[c.down].poll<1",
+      "reason": "local upstream notice"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(poison*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(c.flood*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(c.work*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(condition(c)*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(100*(1-c.stress))",
+      "reason": "health index"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "deficit>.2",
+      "reason": "local deficit notice"
+    },
+    {
+      "source": "sistemas/migracion.js",
+      "anchor": "base[a.id]<2",
+      "reason": "must retain one resident in origin"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "N/2",
+      "reason": "two-way partition of fixed topology"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "nextId:2",
+      "reason": "two original civilization IDs"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "own.length<2",
+      "reason": "secession requires remaining territory"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "own.filter(x=>x.pop>0).length<2",
+      "reason": "secession validator"
+    },
+    {
+      "source": "sistemas/ciencia.js",
+      "anchor": "Math.imul(Object.keys(s.tech).length+1,2654435761)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/ciencia.js",
+      "anchor": ",1597334677)",
+      "reason": "deterministic owner seed"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "pollutionNotice=5",
+      "reason": "local diagnostic threshold"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "repairNotice=70",
+      "reason": "local diagnostic threshold"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "materialNoticeTolerance=1e-6",
+      "reason": "local display tolerance"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "Math.round(e.condition*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "const horizon=5",
+      "reason": "local forecast horizon"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(qualityLoss(c)*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "historia/cronologia.js",
+      "anchor": "innovationTarget=3",
+      "reason": "local milestone target"
+    },
+    {
+      "source": "historia/cronologia.js",
+      "anchor": "expansionMultiplier=1.5",
+      "reason": "local milestone multiplier"
+    },
+    {
+      "source": "datos/mantenimiento.js",
+      "anchor": "c.condition<.70",
+      "reason": "local maintenance marker"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.events.slice(0,12)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.eventLog.slice(-30)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.orders.slice(-100)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.history.slice(-100)",
+      "reason": "projection window"
+    }
+  ],
+  "reservedProbabilityKeys": [
+    "hungerWarFactor",
+    "diplomaticFocus",
+    "battleMilitary",
+    "battleOther",
+    "warHorizon",
+    "sanitationProtection",
+    "commerceAgreementFactor",
+    "successionShortFactor",
+    "secessionShortFactor"
+  ],
+  "censusExclusions": {
+    "sistemas/tinyqueue.js": "third-party algorithm, not balance configuration",
+    "datos/contratos_formulas.js": "schema/contract metadata",
+    "datos/formulas.js": "source index metadata",
+    "datos/registro.js": "registry and identity metadata",
+    "datos/identidades.js": "identity metadata",
+    "datos/migracion.js": "identity links"
+  }
 }

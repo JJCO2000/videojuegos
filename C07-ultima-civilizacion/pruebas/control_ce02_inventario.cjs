@@ -83,3 +83,55 @@ for(const x of indexed.filter(x=>x.numeric)){
 console.log(JSON.stringify({ce02AuxiliaryInventory:{mainCatalogs:main.length,mainLeaves,auxiliaryCatalogs:aux.length,auxLeaves,auxPatterns,namedDeclarations,classifiedAuxiliaryGraph:auxCatalogIds.length,compiledFiles:names.length,numericLeaves,localRules:spec.localRules.length,reviewedAnchors:anchors.length,scope:'complete schemas for named catalogs, static reference candidates; semantic/runtime scope separate'}}));
 console.log(JSON.stringify({ce02KeyCandidates:{numericLeaves,resolvedCandidates:keyReport.length-unresolved.length,unresolved,localPending:spec.localRules.filter(x=>x.decision.includes('pending')).map(x=>x.id),scope:'candidate census only; missing candidates must be resolved before CE02.06.03 closure'}}));
 ck(auxLeaves>0&&mainLeaves>0&&namedDeclarations>0,'nonempty audit');
+
+// CE02.06 gate: explicit source anchors for remaining nontrivial numeric
+// literals outside named declarations and text/templates. This lexical scope
+// is deliberate; it does not claim AST-level dependency or runtime coverage.
+const mask=s=>s.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\x60(?:\\.|[^\x60\\])*\x60/g,x=>x.replace(/[^\n]/g,' '));
+const numericPattern=/(?<![\w$.])(?:0x[\da-fA-F]+|\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\w$])/g;
+const classified=spec.inlineClassification.map(q=>{ck(sources[q.source]?.includes(q.anchor),q.source+' classification anchor '+q.anchor);return q;});
+let inlineCount=0,classifiedCount=0;const remaining=[],literalRows=[];
+for(const [file,source] of Object.entries(sources)){
+ if(Object.hasOwn(spec.censusExclusions,file))continue;
+ const clean=mask(source);let declaration=false;const rawLines=source.split('\n');
+ for(const [i,line] of clean.split('\n').entries()){
+  if(/^const\s+(?:[A-Z][A-Z0-9_]*|rows|relation20|war20)\s*=/.test(line))declaration=true;
+  if(declaration){if(/;\s*$/.test(line))declaration=false;continue;}
+  const raw=rawLines[i];
+  for(const m of line.matchAll(numericPattern)){
+   if(m[0]==='0'||m[0]==='1')continue;inlineCount++;
+   const matches=classified.filter(q=>q.source===file&&raw.includes(q.anchor)).filter(q=>{let at=raw.indexOf(q.anchor);while(at>=0){if(m.index>=at&&m.index+m[0].length<=at+q.anchor.length)return true;at=raw.indexOf(q.anchor,at+1);}return false;});
+   if(matches.length){classifiedCount++;literalRows.push({file,line:i+1,literal:m[0],ownerAnchors:matches.map(q=>q.anchor),classification:matches.map(q=>q.reason)});}
+   else remaining.push({file,line:i+1,literal:m[0],context:raw.slice(Math.max(0,m.index-32),m.index+m[0].length+32)});
+  }
+ }
+}
+const reserved=new Set(spec.reservedProbabilityKeys);
+const expansionIds=new Set(Object.values(values.EXPANSION_TYPES).map(e=>e.eventId));
+function keyStatus(c,key){
+ if(c==='relation20'||c==='war20')return 'historicalCalculatorNotIntegratedWar';
+ if(c==='COUNT')return 'derivedNotEditable';
+ if(c==='N')return 'fixedTopology';
+ if(c==='EVENT_RULES'&&reserved.has(key.split('.')[0]))return 'reservedCalculatorNotIntegrated';
+ if(c==='EVENT_RULES'&&key==='rainBase.jungle')return 'reservedBiome';
+ if(c==='EVENT_RULES'&&key==='hydraulicProtection')return 'calculatorBranchNoActiveTechnology';
+ if(c==='catalog'){
+  const id=key.split('.')[0];if(Object.hasOwn(runtime,id))return 'activeEvent';
+  if(expansionIds.has(id))return 'experimentalExpansion';
+  if(['warDeclaration','battle','successionCrisis','secession','scienceOffer'].includes(id))return 'historicalReferenceDistinctIntegratedResolver';
+  return 'reservedEventProbabilityNotRuntime';
+ }
+ if(c==='MORTALITY_PROFILES'&&values.MORTALITY_PROFILES[key.split('.')[0]]?.labOnly)return 'laboratoryOnly';
+ if(c==='LEGACY_RULES'||c==='LEGACY_TRIALS')return 'experimentalLegacyNotValidatedVictory';
+ return 'configured';
+}
+const numericIndex=keyReport.map(x=>({...x,status:keyStatus(x.catalog,x.key)}));
+const manifest={sourceScope:names,mainCatalogs:main.length,auxiliaryCatalogs:aux.length,fields:indexed.map(x=>({...x,status:x.numeric?keyStatus(x.catalog,x.key):'metadataOrCategorical',refs:x.numeric?numericIndex.find(k=>k.catalog===x.catalog&&k.key===x.key)?.refs:undefined})),inline:{count:inlineCount,classified:classifiedCount,remaining,rows:literalRows,exclusions:spec.censusExclusions},localRules:spec.localRules,limits:'Static source candidates plus prior directed and regression tests; not a proof of execution of every key, numerical universality, balance or browser.'};
+fs.writeFileSync(path.join(root,'dist','ce02_parameter_index.json'),JSON.stringify(manifest,null,2));
+const readback=JSON.parse(fs.readFileSync(path.join(root,'dist','ce02_parameter_index.json'),'utf8'));
+eq(readback.fields.length,indexed.length,'reproducible complete field index');
+const statusCounts={};for(const x of numericIndex)statusCounts[x.status]=(statusCounts[x.status]??0)+1;
+console.log(JSON.stringify({ce02Gate:{catalogs:contracts.length,fields:indexed.length,numericKeys:numericIndex.length,unresolved,localPending:spec.localRules.filter(x=>x.decision.includes('pending')).map(x=>x.id),inlineCount,classifiedCount,remaining,classifiedStatus:statusCounts,manifest:'dist/ce02_parameter_index.json',scope:'lexical source and explicit anchors; no claim of all-key runtime perturbation'}}));
+eq(unresolved,[],'all numeric keys have static reference candidates');
+eq(spec.localRules.filter(x=>x.decision.includes('pending')),[],'no unresolved listed local duplicate');
+eq(remaining,[],'all nontrivial numeric literal candidates classified');
