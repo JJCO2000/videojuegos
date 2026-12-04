@@ -185,3 +185,23 @@ console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,proj
  const workforce=variant('legacyWorkPopulationShare:.5','legacyWorkPopulationShare:1');eq(workforce.staffed({pop:50,initialPop:100}),.5,'shared historical staffing rule');
  console.log(JSON.stringify({ce02TerrainScience:{pairs,cycles,projections,formulaCases,initialWorlds,lakeCases,isolatedParameterProbes:13,scope:'exact regression and selected parameter perturbations; auxiliary/key audit pending'}}));
 }
+
+// CE02.06.01: reconcile shared climate, river, sanitation and notices.
+{
+ const reverse=[["Math.max(MIGRATION_RULES.sanitaryMinRemains,c.pop*MIGRATION_RULES.sanitaryRatio)","Math.max(10,c.pop*MIGRATION_RULES.sanitaryRatio)",1],["sanitaryRatio:{unit:\"ratio\",horizon:\"cycle\",kind:\"threshold\"},sanitaryMinRemains:{unit:\"residents\",horizon:\"cycle\",kind:\"threshold\"}","sanitaryRatio:{unit:\"ratio\",horizon:\"cycle\",kind:\"threshold\"}",1],["sanitaryRatio:2,sanitaryMinRemains:10,sanitaryWaterLoss","sanitaryRatio:2,sanitaryWaterLoss",1],["qualityLoss(c)>WATER_FORMULAS.pollutedMarkerThreshold","qualityLoss(c)>.25",1],["c.flow>=WATER_FORMULAS.riverFlowThreshold","c.flow>=6",1],["c.flood>WATER_FORMULAS.floodNoticeThreshold","c.flood>.15",1],["river:c.flow>=WATER_FORMULAS.riverFlowThreshold","river:c.flow>=6",1],["c.flood>WATER_FORMULAS.floodNoticeThreshold","c.flood>.15",1],["(CLIMATE_LEGACY.rainMinimumFactor+CLIMATE_LEGACY.rainVariation*rng(","(.72+.56*rng(",1],["RULES.floodEvery-CLIMATE_LEGACY.floodWarningLead","RULES.floodEvery-3",1],["next>CLIMATE_LEGACY.firstFloodAfter","next>20",2],["(seed>>>0)%CLIMATE_LEGACY.floodSeedSpan","(seed>>>0)%7",1],["seed%CLIMATE_LEGACY.droughtSeedSpan","seed%5",1],["warning:3,droughtSeedSpan:5,floodSeedSpan:7,firstFloodAfter:20,floodWarningLead:3,rainMinimumFactor:.72,rainVariation:.56});","warning:3});",1],["WATER_FORMULAS=Object.freeze({riverFlowThreshold:6,floodNoticeThreshold:.15,pollutedMarkerThreshold:.25,evaporation","WATER_FORMULAS=Object.freeze({evaporation",1]];let prior=core;
+ for(const [a,b,n] of reverse){eq(prior.split(a).length-1,n,'historical remaining parameter '+a);prior=prior.replaceAll(a,b);}
+ const get=s=>vm.runInNewContext(s+'\n({newWorld,cycle,view,endingStatus,droughtCalendar,floodCalendar,remainsHigh,regionProjection,eventContext})',{module:{exports:{}}});
+ const now=get(core),old=get(prior);let pairs=0,cycles=0,projections=0,calendarCases=0;
+ for(const seed of [42,43,44])for(const args of [[seed,'legacy'],[seed,'probabilistic'],[seed,'settlement','balanced','standard','normal',true,true,true,true]]){
+  const a=now.newWorld(...args),b=old.newWorld(...args);eq(JSON.stringify(a),JSON.stringify(b),'remaining initial parity');pairs++;
+  for(let t=0;t<48;t++){if(now.endingStatus(a).ended)break;now.cycle(a);old.cycle(b);eq(JSON.stringify(a),JSON.stringify(b),'remaining state '+args.join('/')+' '+t);cycles++;if(t===0||t===23||t===47){eq(JSON.stringify(now.view(a)),JSON.stringify(old.view(b)),'remaining projection');projections++;}}
+ }
+ for(const seed of [0,1,42,43,44,4294967295])for(let t=0;t<=100;t++){eq(JSON.stringify(now.droughtCalendar(seed,t)),JSON.stringify(old.droughtCalendar(seed,t)),'drought parity');eq(now.floodCalendar(seed,t),old.floodCalendar(seed,t),'flood parity');calendarCases+=2;}
+ for(const pop of [0,1,10,100])for(const remains of [0,5,9,10,20,100,200])eq(now.remainsHigh({pop,remains}),old.remainsHigh({pop,remains}),'sanitation threshold parity');
+ const variant=(a,b)=>get(replaceOne(core,a,b));
+ const sanitary=variant('sanitaryMinRemains:10','sanitaryMinRemains:20');ck(now.remainsHigh({pop:1,remains:15})&&!sanitary.remainsHigh({pop:1,remains:15}),'sanitary floor');
+ const river=variant('riverFlowThreshold:6','riverFlowThreshold:8'),a=now.newWorld(42,'probabilistic'),b=river.newWorld(42,'probabilistic');for(const s of [a,b]){s.cells[0].flow=7;s.cells[0].lake=false;}
+ ck(now.eventContext(a,a.cells[0],'flood',1).river&&!river.eventContext(b,b.cells[0],'flood',1).river,'river eligibility');ck(now.regionProjection(a.cells[0]).waterVisible&&!river.regionProjection(b.cells[0]).waterVisible,'river projection uses same threshold');
+ const notice=variant('floodNoticeThreshold:.15','floodNoticeThreshold:.30');const c={...a.cells[0],flood:.2};ck(now.regionProjection(c).isFlooded&&!notice.regionProjection(c).isFlooded,'flood notice');
+ console.log(JSON.stringify({ce02RemainingShared:{pairs,cycles,projections,calendarCases,sanitaryCases:28,isolatedProbes:3,scope:'exact regression and shared climate/river/sanitation thresholds'}}));
+}

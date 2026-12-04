@@ -911,14 +911,16 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "droughtCalendar": {
     "dependencies": [
-      "RULES"
+      "RULES",
+      "CLIMATE_LEGACY"
     ],
     "inputDomain": "nonnegative integer seed and cycle; valid cadence/duration parameters",
     "outputDomain": "phase -1 or valid cycle index; nonnegative wait and factor"
   },
   "floodCalendar": {
     "dependencies": [
-      "RULES"
+      "RULES",
+      "CLIMATE_LEGACY"
     ],
     "inputDomain": "nonnegative integer next cycle; integer seed; positive cadence",
     "outputDomain": "phase in [0,floodEvery)"
@@ -1552,7 +1554,9 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "qualityBuffer|pollutionDilutionUnits|positive|cycle",
     "maxQualityLoss conditionSupplyFloor|fraction|unit|cycle",
     "baseSupply lakeSupplyLimit|water|nonnegative|cycle",
-    "dischargeSupplyFactor|water/dischargeUnit|nonnegative|cycle"
+    "dischargeSupplyFactor|water/dischargeUnit|nonnegative|cycle",
+    "riverFlowThreshold|water/cycle|nonnegative|eligibility",
+    "floodNoticeThreshold pollutedMarkerThreshold|ratio|unit|observation"
   ],
   "POLLUTION_RULES": [
     "wasteLeak wasteRetention decayShare transportShare wasteFromEmissionShare|fraction|unit|cycle"
@@ -1618,6 +1622,7 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "roadProtection|multiplier|unit|arrival",
     "remainsDecay|fraction|unit|cycle",
     "sanitaryRatio|ratio|positive|cycle",
+    "sanitaryMinRemains|residents|nonnegativeInteger|cycle",
     "sanitaryWaterLoss|fraction|unit|cycle",
     "sanitaryHazard|riskIncrement|unit|cycle",
     "autoInterval|cycles|positiveInteger|expansion"
@@ -1635,7 +1640,10 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "floodThreshold|dischargeRatio|positive|cycle",
     "droughtStart|cycles|nonnegativeInteger|calendar",
     "droughtFactor|rainMultiplier|unit|cycle",
-    "warning|cycles|nonnegativeInteger|calendar"
+    "warning|cycles|nonnegativeInteger|calendar",
+    "droughtSeedSpan floodSeedSpan|cycles|positiveInteger|calendar",
+    "firstFloodAfter floodWarningLead|cycles|nonnegativeInteger|calendar",
+    "rainMinimumFactor rainVariation|multiplier|nonnegative|cycle"
   ],
   "INFRASTRUCTURE_RULES": [
     "wear conflictWear floodWear|conditionCoefficient/cycle|unit|cycle",
