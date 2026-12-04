@@ -49,10 +49,10 @@
  assert.deepEqual(newTree,oldTree,'no added or removed runtime files');
  const worker=prefix+'src/background/worker.js',changed=[];
  // Original CE04 gate is frozen at the approved CE04 commit, not retroactively weakened.
- const approvedCE04='b10f12ca0affcac1aa04ccaf0cc852fc9d047d77',approvedRepair='9c6f5ab96ad9fe135e9cf2e940906773c2709990';
+ const approvedCE04='b10f12ca0affcac1aa04ccaf0cc852fc9d047d77',approvedRepair='adbf9896158e9b70c1aaac35dc54929bc90f9a70';
  equal(git('rev-parse',approvedCE04+'^{commit}').trim(),approvedCE04);
  equal(git('rev-parse',approvedRepair+'^{commit}').trim(),approvedRepair);
- const repairFiles=[prefix+'src/sistemas/civilizaciones.js',prefix+'src/sistemas/diagnostico.js',prefix+'src/datos/acciones.js',prefix+'src/formulas/ambiente.js',prefix+'src/sistemas/ciclo.js',prefix+'src/datos/contratos_formulas.js'],currentRepairChanges=[];
+ const repairFiles=[prefix+'src/sistemas/civilizaciones.js',prefix+'src/sistemas/diagnostico.js',prefix+'src/datos/acciones.js',prefix+'src/formulas/ambiente.js',prefix+'src/sistemas/ciclo.js',prefix+'src/datos/contratos_formulas.js',prefix+'src/sistemas/eventos.js'],currentRepairChanges=[];
  for(const file of oldTree){const before=git('show',base+':'+file),approved=git('show',approvedCE04+':'+file),after=fs.readFileSync(path.join(repo,file),'utf8');if(before!==approved){changed.push(file);equal(file,worker,'only Worker change in historical CE04');}if(after!==approved){currentRepairChanges.push(file);assert(repairFiles.includes(file),'unexpected current runtime change '+file);equal(after,git('show',approvedRepair+':'+file),'exact authorized repair source '+file);}}
  assert.deepEqual(changed,[worker]);assert.deepEqual(currentRepairChanges.sort(),repairFiles.sort());
  const result={baselineCE03:base,candidateGit:git('rev-parse','HEAD').trim(),runtimeFiles:oldTree.length,unchangedRuntimeFiles:oldTree.length-1,changedRuntimeFiles:changed,historicalCE04Commit:approvedCE04,currentRepairChanges,currentUnchangedRuntimeFiles:oldTree.length-1-currentRepairChanges.length,approvedRepair,negativeAcceptanceTests:mutations.length,evidenceHashes:Object.fromEntries(files.map(n=>[n,hash(fs.readFileSync(path.join(dist,n+'.json')))])),naturalMineralShipments:data.ce04_physical_evidence.coverage.shipmentsOre,scope:'combined evidence and exact runtime source comparison to accepted CE03; sampled propagation, not all 51 links independently perturbed; Node only, no balance, art or browser acceptance'};
