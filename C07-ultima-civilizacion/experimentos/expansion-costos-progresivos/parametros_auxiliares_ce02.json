@@ -65,7 +65,9 @@
         "reserveFunds initialBudget|funds|nonnegative|order",
         "budgetOptions|funds[]|numericList|setting",
         "minCondition housingThreshold essentialSupport|ratio|unit|eligibleDraw",
-        "stockHorizon|cycles|positive|eligibleDraw"
+        "stockHorizon|cycles|positive|eligibleDraw",
+        "rivalDecisionInterval|cycles|positiveInteger|decision",
+        "rivalBudget|funds|nonnegative|decision"
       ]
     },
     "EXPANSION_POLICIES": {
@@ -130,7 +132,8 @@
       "kind": "active",
       "fields": [
         "regionFootprint|landSlots|positiveInteger|order",
-        "maxInstancesPerType|instances|positiveInteger|order"
+        "maxInstancesPerType|instances|positiveInteger|order",
+        "legacyMaxUnitsPerType|capacityUnits|positiveInteger|order"
       ]
     },
     "RULES.tech": {
@@ -408,46 +411,6 @@
       "decision": "single physical floor; keep local; distinct from observation threshold"
     },
     {
-      "id": "rivalEconomicCadence",
-      "source": "sistemas/civilizaciones.js",
-      "anchor": "s.turn%12!==0",
-      "unit": "cycles",
-      "range": ">0 integer",
-      "horizon": "decision",
-      "owner": "rivalDecision",
-      "decision": "single cadence distinct from military"
-    },
-    {
-      "id": "rivalEconomicBudget",
-      "source": "sistemas/civilizaciones.js",
-      "anchor": "EXPANSION_RULES.reserveFunds+20",
-      "unit": "funds",
-      "range": "authorized budget option",
-      "horizon": "decision",
-      "owner": "rivalDecision",
-      "decision": "duplicate literal in authorization and action; correction pending"
-    },
-    {
-      "id": "rivalRecruitmentShare",
-      "source": "sistemas/guerra.js",
-      "anchor": "c.pop*LABOR.participation/3",
-      "unit": "divisor",
-      "range": ">0",
-      "horizon": "decision",
-      "owner": "rivalMilitaryIntent",
-      "decision": "local AI policy distinct from recruitment maximum"
-    },
-    {
-      "id": "legacyUnitLimit",
-      "source": "sistemas/construccion.js",
-      "anchor": "c[type]>=2",
-      "unit": "capacity units",
-      "range": ">0 integer",
-      "horizon": "order",
-      "owner": "validateOrder",
-      "decision": "legacy aggregate limit distinct from entity instance limit"
-    },
-    {
       "id": "diagnosticForecast",
       "source": "sistemas/diagnostico.js",
       "anchor": "const horizon=5",
@@ -460,32 +423,32 @@
     {
       "id": "diagnosticPollution",
       "source": "sistemas/diagnostico.js",
-      "anchor": "d.poison>5",
+      "anchor": "pollutionNotice=5",
       "unit": "percentage points",
       "range": "[0,100]",
       "horizon": "observation",
       "owner": "diagnose",
-      "decision": "diagnostic threshold, duplicate condition in advice; correction pending"
+      "decision": "single named local threshold shared by cause and advice"
     },
     {
       "id": "diagnosticInfrastructure",
       "source": "sistemas/diagnostico.js",
-      "anchor": "d.condition<70",
+      "anchor": "repairNotice=70",
       "unit": "percentage points",
       "range": "[0,100]",
       "horizon": "observation",
       "owner": "diagnose",
-      "decision": "advice threshold, duplicate in advice; correction pending"
+      "decision": "single named local threshold in rounded diagnostic units; maintenance raw ratio remains distinct"
     },
     {
       "id": "materialShortTolerance",
       "source": "sistemas/diagnostico.js",
-      "anchor": "c.materials?.short>1e-6",
+      "anchor": "materialNoticeTolerance=1e-6",
       "unit": "ore",
       "range": ">=0",
       "horizon": "observation",
       "owner": "diagnose",
-      "decision": "numerical display tolerance, duplicate condition; correction pending"
+      "decision": "single named local numerical display tolerance for cause/advice"
     },
     {
       "id": "maintenanceNotice",
@@ -520,22 +483,22 @@
     {
       "id": "innovationMilestone",
       "source": "historia/cronologia.js",
-      "anchor": "target:3,done:Object.keys(s.tech).length===3",
+      "anchor": "innovationTarget=3",
       "unit": "technologies",
       "range": ">0 integer",
       "horizon": "milestone",
       "owner": "milestones",
-      "decision": "duplicate literal; correction pending"
+      "decision": "single named target for report and completion; historical exact-count achievement predicate preserved, CE05 review"
     },
     {
       "id": "expansionMilestone",
       "source": "historia/cronologia.js",
-      "anchor": "s.initialPop*1.5",
+      "anchor": "expansionMultiplier=1.5",
       "unit": "multiplier",
       "range": ">0",
       "horizon": "milestone",
       "owner": "milestones",
-      "decision": "duplicate literal; correction pending"
+      "decision": "single named multiplier for target and condition"
     },
     {
       "id": "routingCacheLimit",

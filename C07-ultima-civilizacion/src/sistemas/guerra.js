@@ -32,7 +32,7 @@ function rivalMilitaryIntent(s,id){
  if(inbound)return {type:'acceptPeace',arg:inbound.from};
  if(proposals.length){const {c,d}=proposals[0];return {type:'campaign',arg:{from:c.id,to:d.id}};}
  // Recruit only from current residents, fiscal reserve and real forecast surplus.
- const recruits=fronts.map(x=>{const c=x.c,n=Math.max(0,Math.floor(Math.min(recruitable(c),Math.floor((a.funds-EXPANSION_RULES.reserveFunds)/MILITARY_RULES.recruitCost),Math.floor(supply(c)/MILITARY_RULES.extraFoodPerSoldier-c.soldiers),Math.floor(c.pop*LABOR.participation/3)-c.soldiers)));return {...x,n};}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n||x.c.id-y.c.id||x.d.id-y.d.id);
+ const recruits=fronts.map(x=>{const c=x.c,n=Math.max(0,Math.floor(Math.min(recruitable(c),Math.floor((a.funds-EXPANSION_RULES.reserveFunds)/MILITARY_RULES.recruitCost),Math.floor(supply(c)/MILITARY_RULES.extraFoodPerSoldier-c.soldiers),Math.floor(c.pop*LABOR.participation/MILITARY_AI_RULES.recruitableShareDivisor)-c.soldiers)));return {...x,n};}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n||x.c.id-y.c.id||x.d.id-y.d.id);
  const threatened=recruits.find(x=>x.war);if(threatened)return {type:'recruit',arg:{regionId:threatened.c.id,count:threatened.n}};
  if(wars.length){const to=wars.find(k=>!s.military.peaceOffers.some(q=>q.from===id&&q.to===k));if(to)return {type:'offerPeace',arg:to};return null;}
  const peaceful=fronts.filter(x=>!x.war&&x.c.soldiers>0&&x.p>0).sort((x,y)=>y.p-x.p||x.c.id-y.c.id||x.d.id-y.d.id);

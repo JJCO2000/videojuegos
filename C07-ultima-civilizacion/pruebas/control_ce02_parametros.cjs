@@ -205,3 +205,23 @@ console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,proj
  const notice=variant('floodNoticeThreshold:.15','floodNoticeThreshold:.30');const c={...a.cells[0],flood:.2};ck(now.regionProjection(c).isFlooded&&!notice.regionProjection(c).isFlooded,'flood notice');
  console.log(JSON.stringify({ce02RemainingShared:{pairs,cycles,projections,calendarCases,sanitaryCases:28,isolatedProbes:3,scope:'exact regression and shared climate/river/sanitation thresholds'}}));
 }
+
+// CE02.06.04: named local policy and diagnostic duplicates; preserve exact current behavior.
+{
+ const reverse=[["function diagnose(s,c){const d=c.diagnostic,pollutionNotice=5,repairNotice=70,materialNoticeTolerance=1e-6;","function diagnose(s,c){const d=c.diagnostic;",1],["function milestones(s){const p=populationTotal(s),innovationTarget=3,expansionMultiplier=1.5;","function milestones(s){const p=populationTotal(s);",1],["target:innovationTarget,done:Object.keys(s.tech).length===innovationTarget","target:3,done:Object.keys(s.tech).length===3",1],["c.pop*LABOR.participation/MILITARY_AI_RULES.recruitableShareDivisor","c.pop*LABOR.participation/3",1],["stockHorizon:1,rivalDecisionInterval:12,rivalBudget:20});","stockHorizon:1});",1],["EXPANSION_RULES.reserveFunds+EXPANSION_RULES.rivalBudget","EXPANSION_RULES.reserveFunds+20",1],["'expansionBudget',EXPANSION_RULES.rivalBudget,'small',id","'expansionBudget',20,'small',id",1],["baselineOpportunity:.25,recruitableShareDivisor:3});","baselineOpportunity:.25});",1],["s.turn%EXPANSION_RULES.rivalDecisionInterval!==0","s.turn%12!==0",1],["maxInstancesPerType:2,legacyMaxUnitsPerType:2});","maxInstancesPerType:2});",1],["c[type]>=STRUCTURE_LIMITS.legacyMaxUnitsPerType","c[type]>=2",1],["c.materials?.short>materialNoticeTolerance","c.materials?.short>1e-6",2],["s.initialPop*expansionMultiplier","s.initialPop*1.5",2],["d.poison>pollutionNotice","d.poison>5",2],["d.condition<repairNotice","d.condition<70",2]];let previous=core;for(const [a,b,n] of reverse){eq(previous.split(a).length-1,n,'historical local policy '+a);previous=previous.replaceAll(a,b);}
+ const get=s=>vm.runInNewContext(s+'\n({newWorld,cycle,view,endingStatus,diagnose,milestones,EXPANSION_RULES,STRUCTURE_LIMITS,MILITARY_AI_RULES,action,rivalDecision})',{module:{exports:{}}});
+ const now=get(core),old=get(previous);let pairs=0,cycles=0,projections=0,diagnosticChecks=0;
+ for(const seed of [42,43,44])for(const args of [[seed,'legacy'],[seed,'materials'],[seed,'settlement','balanced','standard','normal',true,true,true,true]]){
+  const a=now.newWorld(...args),b=old.newWorld(...args);eq(JSON.stringify(a),JSON.stringify(b),'local policy initial parity');pairs++;
+  for(let t=0;t<36;t++){if(now.endingStatus(a).ended)break;now.cycle(a);old.cycle(b);eq(JSON.stringify(a),JSON.stringify(b),'local policy state '+args.join('/')+' '+t);cycles++;
+   if(t===0||t===11||t===23||t===35){eq(JSON.stringify(now.view(a)),JSON.stringify(old.view(b)),'local policy projection parity');projections++;
+    for(let i=0;i<a.cells.length;i++){eq(JSON.stringify(now.diagnose(a,a.cells[i])),JSON.stringify(old.diagnose(b,b.cells[i])),'diagnostic parity');diagnosticChecks++;}
+    if(!a.civilizations)eq(JSON.stringify(now.milestones(a)),JSON.stringify(old.milestones(b)),'milestone parity');
+   }
+  }
+ }
+ ck(now.EXPANSION_RULES.budgetOptions.includes(now.EXPANSION_RULES.rivalBudget),'rival budget allowed');ck(now.EXPANSION_RULES.rivalDecisionInterval>0,'rival decision cadence');ck(now.STRUCTURE_LIMITS.legacyMaxUnitsPerType>0&&now.MILITARY_AI_RULES.recruitableShareDivisor>0,'local policy ranges');
+ const variant=get(replaceOne(core,'rivalBudget:20','rivalBudget:40')),a=variant.newWorld(42,'settlement','balanced','standard','normal',false,true,false,false),id=Object.keys(a.civilizations).find(id=>id!==a.controlledOwnerId);a.civilizations[id].funds=70;a.civilizations[id].expansion.budget=0;a.turn=12;variant.rivalDecision(a,id);eq(a.civilizations[id].expansion.budget,40,'canonical rival budget drives authorization and action');
+ const insufficient=variant.newWorld(42,'settlement','balanced','standard','normal',false,true,false,false),other=Object.keys(insufficient.civilizations).find(id=>id!==insufficient.controlledOwnerId);insufficient.civilizations[other].funds=69;insufficient.civilizations[other].expansion.budget=0;insufficient.turn=12;variant.rivalDecision(insufficient,other);eq(insufficient.civilizations[other].expansion.budget,0,'canonical reserve prevents unauthorized budget');
+ console.log(JSON.stringify({ce02LocalPolicies:{pairs,cycles,projections,diagnosticChecks,rivalBudgetProbes:2,scope:'exact regression and shared authorization/command budget; named local threshold ownership'}}));
+}

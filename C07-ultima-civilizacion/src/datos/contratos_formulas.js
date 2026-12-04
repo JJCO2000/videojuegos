@@ -1701,7 +1701,8 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "interval|cycles|positiveInteger|decision",
     "campaignThreshold|probabilityThreshold|unit|decision",
     "maxInitiative|probability|unit|eligibleDecision",
-    "baselineOpportunity|ratio|unit|eligibleDecision"
+    "baselineOpportunity|ratio|unit|eligibleDecision",
+    "recruitableShareDivisor|divisor|positive|decision"
   ],
   "SUCCESSION_RULES": [
     "interval|cycles|positiveInteger|decision",
