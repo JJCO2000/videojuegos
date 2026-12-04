@@ -1501,7 +1501,9 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "criticalFactor|hazardCoefficient/cycle|nonnegative|cycle",
     "birthRate|birthRate/cycle|unit|cycle",
     "stressMemory stressDeficit stressPollution birthPollution|coefficient|unit|cycle",
-    "housingBirthFactor|housingMultiplier|positive|cycle"
+    "housingBirthFactor|housingMultiplier|positive|cycle",
+    "foodStockLimit|food|positive|afterConsumption",
+    "goodsStockLimit|goods|positive|afterConsumption"
   ],
   "WATER_FORMULAS": [
     "evaporation|water/sqrt(capacity)/cycle|nonnegative|cycle",
@@ -1586,7 +1588,8 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "unrestThreshold flightThreshold|ratio|unit|cycle",
     "flightRate|fraction|unit|departure",
     "reliefEffect|unrestReduction|unit|relief",
-    "flightPopulationThreshold flightCollapsePressure flightUnrestTolerance flightScarcityTolerance|ratio|unit|departure"
+    "flightPopulationThreshold flightCollapsePressure flightUnrestTolerance flightScarcityTolerance|ratio|unit|departure",
+    "reliefFood|food|positive|relief"
   ],
   "SCIENCE_RULES": [
     "scienceRate|multiplier|positive|cycle"

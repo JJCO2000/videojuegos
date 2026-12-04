@@ -28,3 +28,36 @@ const migrationRefs=['src/sistemas/sociedad.js','src/sistemas/migracion.js'];
 const commonKeys=['flightPopulationThreshold','flightCollapsePressure','flightUnrestTolerance','flightScarcityTolerance'];
 for(const filename of migrationRefs){const content=fs.readFileSync(path.join(__dirname,'..',filename),'utf8');for(const key of commonKeys)ck(content.includes('SOCIETY_RULES.'+key),filename+' uses '+key);}
 console.log(JSON.stringify({ce02SharedParameters:{worlds,cycles,projections,massChecks,isolatedParameterProbes:variants.length,sharedMigrationKeys:commonKeys.length,sourceFiles:migrationRefs.length,reference,observed,scope:'exact A/B under current coefficients, pollution perturbations and source migration links'}}));
+
+// CE02 advance 4: public action, storage technology and non-destructive aid.
+const reliefEngine=vm.runInNewContext(core+'\n({newWorld,action,civilizationAccount,DEMOGRAPHY,SOCIETY_RULES,RULES,TECH_EFFECTS,stepDemography})',{module:{exports:{}}});
+const D=reliefEngine.DEMOGRAPHY,S=reliefEngine.SOCIETY_RULES,C=reliefEngine.RULES.reliefCost;
+let reliefCases=0,compatibilityCases=0,ownerCases=0,atomicRejects=0,bugCounterexamples=0;
+function aidCase(mode,seed,storage,stock,unrest,actor){
+ const a=mode==='complete'?reliefEngine.newWorld(seed,'settlement','off','standard','normal',false,true,true,true):reliefEngine.newWorld(seed,mode);
+ const owner=a.civilizations?(actor==='rival'?Object.keys(a.civilizations).find(id=>id!==a.controlledOwnerId):a.controlledOwnerId):undefined;
+ const account=reliefEngine.civilizationAccount(a,owner),c=a.cells.find(x=>x.pop>0&&(!a.civilizations||x.ownerId===owner));ck(!!c,'populated relief region');
+ account.funds=100;account.tech.storage=storage;c.food=stock;c.unrest=unrest;
+ const otherFunds=a.civilizations?Object.fromEntries(Object.entries(a.civilizations).filter(([id])=>id!==owner).map(([id,v])=>[id,v.funds])):null;
+ const before=JSON.stringify(a.cells.filter(x=>x.id!==c.id)),n=a.orders.length;
+ reliefEngine.action(a,'relief',c.id,'small',owner);
+ const cap=storage?reliefEngine.TECH_EFFECTS.storage.value:D.foodStockLimit,grant=Math.min(S.reliefFood,Math.max(0,cap-stock));
+ eq(c.food,stock+grant,'aid increment and cap');ck(c.food>=stock,'aid never destroys stock');ck(c.food-stock<=S.reliefFood,'no excessive grant');
+ eq(c.unrest,Math.max(0,unrest-reliefEngine.RULES.reliefEffect),'unchanged unrest effect');eq(account.funds,100-C,'one charge');eq(a.orders.length,n+1,'one order');eq(a.orders.at(-1).cost,C,'order cost');eq(JSON.stringify(a.cells.filter(x=>x.id!==c.id)),before,'other regions unchanged');
+ if(a.civilizations){eq(a.orders.at(-1).ownerId,owner,'owner of aid');eq(Object.fromEntries(Object.entries(a.civilizations).filter(([id])=>id!==owner).map(([id,v])=>[id,v.funds])),otherFunds,'no cross-owner charge');ownerCases++;}
+ if(!storage&&stock<=D.foodStockLimit){eq(c.food,Math.min(80,stock+18),'compatibility with legacy valid stock');compatibilityCases++;}
+ if(stock>80){ck(Math.min(80,stock+18)<stock,'former expression reproduced destructive counterexample');bugCounterexamples++;}
+ reliefCases++;
+}
+for(const mode of ['legacy','probabilistic','materials','settlement','complete'])for(const storage of [false,true])for(const stock of [0,60,79,80,81,100,119,120,121,150])for(const unrest of [0,.2,.9])aidCase(mode,42,storage,stock,unrest,'player');
+for(const storage of [false,true])for(const stock of [79,80,100,120,150])aidCase('complete',43,storage,stock,.8,'rival');
+for(const kind of ['funds','empty','foreign']){
+ const a=reliefEngine.newWorld(42,'settlement','off','standard','normal',false,true,true,true),owner=a.controlledOwnerId,account=a.civilizations[owner];
+ const c=a.cells.find(x=>x.pop>0&&(kind==='foreign'?x.ownerId!==owner:x.ownerId===owner));ck(!!c,'rejection fixture');
+ if(kind==='funds')account.funds=C-1;else account.funds=100;
+ if(kind==='empty')c.pop=0;
+ const before=JSON.stringify(a);assert.throws(()=>reliefEngine.action(a,'relief',c.id));eq(JSON.stringify(a),before,'invalid aid atomic '+kind);atomicRejects++;
+}
+const changed=replaceOne(core,'foodStockLimit:80','foodStockLimit:90');
+const e=vm.runInNewContext(changed+'\n({newWorld,action})',{module:{exports:{}}});const a=e.newWorld(42,'legacy'),c=a.cells.find(x=>x.pop>0);c.food=80;a.funds=100;e.action(a,'relief',c.id);eq(c.food,90,'canonical baseline cap controls aid');
+console.log(JSON.stringify({ce02Relief:{reliefCases,compatibilityCases,ownerCases,atomicRejects,bugCounterexamples,isolatedCapProbes:1,scope:'public commands; baseline compatibility; preserves stocks already above post-consumption cap; no new grant mechanism'}}));
