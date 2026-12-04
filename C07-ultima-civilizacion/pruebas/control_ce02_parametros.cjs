@@ -61,3 +61,28 @@ for(const kind of ['funds','empty','foreign']){
 const changed=replaceOne(core,'foodStockLimit:80','foodStockLimit:90');
 const e=vm.runInNewContext(changed+'\n({newWorld,action})',{module:{exports:{}}});const a=e.newWorld(42,'legacy'),c=a.cells.find(x=>x.pop>0);c.food=80;a.funds=100;e.action(a,'relief',c.id);eq(c.food,90,'canonical baseline cap controls aid');
 console.log(JSON.stringify({ce02Relief:{reliefCases,compatibilityCases,ownerCases,atomicRejects,bugCounterexamples,isolatedCapProbes:1,scope:'public commands; baseline compatibility; preserves stocks already above post-consumption cap; no new grant mechanism'}}));
+
+// CE02.05 advance: demand/carrying capacity share the same resource conversion.
+const capacityReverse=[["c.water*DEMOGRAPHY.residentsPerEssentialUnit,c.fertility/PRODUCTION_FACTORS.fertilityDivisor*DEMOGRAPHY.residentsPerEssentialUnit","c.water*12,c.fertility/17*12",2],["DEMOGRAPHY.residentsPerEssentialUnit*b.water,DEMOGRAPHY.residentsPerEssentialUnit*b.fertility/PRODUCTION_FACTORS.fertilityDivisor","12*b.water,12*b.fertility/17",1],["DEMOGRAPHY.residentsPerEssentialUnit*c.water,DEMOGRAPHY.residentsPerEssentialUnit*Math.max(0,c.production","12*c.water,12*Math.max(0,c.production",1],["goodsStockLimit:40,residentsPerEssentialUnit:12,residentsPerGoodsUnit:45});","goodsStockLimit:40});",1],["Math.ceil(c.pop/DEMOGRAPHY.residentsPerEssentialUnit)","Math.ceil(c.pop/12)",1],["Math.ceil(c.pop/DEMOGRAPHY.residentsPerGoodsUnit)","Math.ceil(c.pop/45)",1],["c.fertility/PRODUCTION_FACTORS.fertilityDivisor","c.fertility/17",2],["flood:.65,fertilityDivisor:17});","flood:.65});",1]];
+let oldCapacityCore=core;
+for(const [a,b,n] of capacityReverse){eq(oldCapacityCore.split(a).length-1,n,'exact historical capacity source '+a);oldCapacityCore=oldCapacityCore.replaceAll(a,b);}
+const capEngine=source=>vm.runInNewContext(source+'\n({newWorld,cycle,view,endingStatus,need,demand,legacyFoodOutput,staffedFoodOutput,DEMOGRAPHY,PRODUCTION_FACTORS})',{module:{exports:{}}});
+const capNow=capEngine(core),capOld=capEngine(oldCapacityCore);
+let capWorlds=0,capCycles=0,capProjections=0,demandCases=0,capacityInitialCases=0;
+for(const seed of [42,43,44])for(const args of [[seed,'legacy'],[seed,'probabilistic'],[seed,'labor'],[seed,'materials'],[seed,'settlement'],[seed,'settlement','balanced','standard','hell',true,true,true,true]]){
+ const a=capNow.newWorld(...args),b=capOld.newWorld(...args);eq(JSON.stringify(a),JSON.stringify(b),'initial capacity regression');capWorlds++;
+ for(let t=0;t<24;t++){if(capNow.endingStatus(a).ended)break;capNow.cycle(a);capOld.cycle(b);eq(JSON.stringify(a),JSON.stringify(b),'capacity exact state '+args.join('/')+' '+t);capCycles++;if(t===0||t===23){eq(JSON.stringify(capNow.view(a)),JSON.stringify(capOld.view(b)),'capacity exact projection');capProjections++;}}
+}
+for(const pop of [0,1,11,12,13,24,44,45,46,120,1000]){eq(capNow.need({pop}),Math.ceil(pop/12),'essential demand');eq(capNow.demand({pop},'goods'),Math.ceil(pop/45),'goods demand');demandCases+=2;}
+const doubleSupport=capEngine(replaceOne(core,'residentsPerEssentialUnit:12','residentsPerEssentialUnit:24'));
+const doubleGoods=capEngine(replaceOne(core,'residentsPerGoodsUnit:45','residentsPerGoodsUnit:90'));
+const halfFertility=capEngine(replaceOne(core,'fertilityDivisor:17','fertilityDivisor:34'));
+eq(doubleSupport.need({pop:120}),5,'essential rate perturbation');eq(doubleSupport.demand({pop:120},'goods'),3,'essential rate does not affect goods');
+eq(doubleGoods.demand({pop:120},'goods'),2,'goods rate perturbation');eq(doubleGoods.need({pop:120}),10,'goods rate does not affect essentials');
+for(const engine of [capNow,doubleSupport,doubleGoods,halfFertility])for(const mode of ['legacy','probabilistic'])for(const seed of [42,43,44]){
+ const s=engine.newWorld(seed,mode),D=engine.DEMOGRAPHY,P=engine.PRODUCTION_FACTORS;
+ for(const c of s.cells){eq(c.capacity,Math.min(c.reserveHousing,c.water*D.residentsPerEssentialUnit,c.fertility/P.fertilityDivisor*D.residentsPerEssentialUnit),'initial support limits');capacityInitialCases++;}
+}
+const probe=(e)=>{const c={fertility:68,farm:0};return e.legacyFoodOutput(c,{tech:{}},1,1);};
+eq(probe(capNow),4,'base fertility output');eq(probe(halfFertility),2,'fertility parameter affects production');
+console.log(JSON.stringify({ce02Capacity:{worlds:capWorlds,cycles:capCycles,projections:capProjections,demandCases,capacityInitialCases,isolatedParameters:3,scope:'exact state regression and isolated demand/initial capacity/food production links; remaining per-key and coefficient review pending'}}));

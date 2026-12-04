@@ -586,7 +586,9 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "outputDomain": "nonnegative total people"
   },
   "need": {
-    "dependencies": [],
+    "dependencies": [
+      "DEMOGRAPHY"
+    ],
     "inputDomain": "region pop integer>=0",
     "outputDomain": "nonnegative integer food/water units"
   },
@@ -682,7 +684,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
       "techValue",
       "damagedLaborCoverage",
       "orientationFactor",
-      "eventCropFactor"
+      "eventCropFactor",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid world/region,subsistence coverage and nonnegative ratio,other",
     "outputDomain": "nonnegative food/cycle; subsistence independent of farm multiplier"
@@ -721,7 +724,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
     "dependencies": [
       "STRUCTURE_TYPES",
       "techValue",
-      "eventCropFactor"
+      "eventCropFactor",
+      "PRODUCTION_FACTORS"
     ],
     "inputDomain": "valid world,region,nonnegative ratio,work",
     "outputDomain": "nonnegative food/cycle"
@@ -763,7 +767,8 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   "demand": {
     "dependencies": [
       "materialDemand",
-      "need"
+      "need",
+      "DEMOGRAPHY"
     ],
     "inputDomain": "valid region; recognized resource food/ore/goods",
     "outputDomain": "nonnegative demand"
@@ -1503,7 +1508,9 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "stressMemory stressDeficit stressPollution birthPollution|coefficient|unit|cycle",
     "housingBirthFactor|housingMultiplier|positive|cycle",
     "foodStockLimit|food|positive|afterConsumption",
-    "goodsStockLimit|goods|positive|afterConsumption"
+    "goodsStockLimit|goods|positive|afterConsumption",
+    "residentsPerEssentialUnit|residents/essentialUnit|positive|cycle",
+    "residentsPerGoodsUnit|residents/goods|positive|cycle"
   ],
   "WATER_FORMULAS": [
     "evaporation|water/sqrt(capacity)/cycle|nonnegative|cycle",
@@ -1513,7 +1520,8 @@ const PARAMETER_CATALOG_SCHEMAS=Object.freeze({
     "wasteLeak wasteRetention decayShare transportShare wasteFromEmissionShare|fraction|unit|cycle"
   ],
   "PRODUCTION_FACTORS": [
-    "stress conflict flood|fraction|unit|cycle"
+    "stress conflict flood|fraction|unit|cycle",
+    "fertilityDivisor|fertilityIndex/food|positive|cycle"
   ],
   "MATERIAL_RULES": [
     "depositMultiplier|ore/mineralIndex|nonnegative|initialization",
