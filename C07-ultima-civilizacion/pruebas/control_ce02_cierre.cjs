@@ -20,7 +20,10 @@ function acceptInventory(r){
  assert.equal(r.sourceScope.length,64);assert.equal(new Set(r.sourceScope).size,64);
  for(const f of r.fields){assert(f.unit&&f.horizon&&f.status&&r.sourceScope.includes(f.source),'field owner/unit/horizon '+f.catalog+'.'+f.key);if(f.numeric)assert(f.refs?.length>0,'numeric reference '+f.catalog+'.'+f.key);}
  assert.equal(r.fields.filter(f=>f.numeric).length,435);
- assert.equal(r.inline.count,74);assert.equal(r.inline.classified,r.inline.count);assert.deepEqual(r.inline.remaining,[]);
+ // Historical CE02 contained 74 literals. CE05 adds exactly two display-only conversions.
+ const added=['round(c.unrest*100)','round(sanitaryRisk(c)*100)'];
+ for(const anchor of added)assert.equal(r.inline.rows.filter(x=>x.file==='sistemas/diagnostico.js'&&x.literal==='100'&&x.ownerAnchors.includes(anchor)).length,1,'explicit CE05 conversion '+anchor);
+ assert.equal(r.inline.count,74+added.length);assert.equal(r.inline.classified,r.inline.count);assert.deepEqual(r.inline.remaining,[]);
  assert.equal(r.localRules.length,14);assert(r.localRules.every(q=>!q.decision.includes('pending')));
 }
 acceptInventory(index);
