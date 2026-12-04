@@ -427,7 +427,7 @@
       "unit": "percentage points",
       "range": "[0,100]",
       "horizon": "observation",
-      "owner": "diagnose",
+      "owner": "diagnosticBaseline",
       "decision": "single named local threshold shared by cause and advice"
     },
     {
@@ -437,7 +437,7 @@
       "unit": "percentage points",
       "range": "[0,100]",
       "horizon": "observation",
-      "owner": "diagnose",
+      "owner": "diagnosticBaseline",
       "decision": "single named local threshold in rounded diagnostic units; maintenance raw ratio remains distinct"
     },
     {
@@ -447,7 +447,7 @@
       "unit": "ore",
       "range": ">=0",
       "horizon": "observation",
-      "owner": "diagnose",
+      "owner": "diagnosticBaseline",
       "decision": "single named local numerical display tolerance for cause/advice"
     },
     {
@@ -867,6 +867,16 @@
       "source": "background/motor.js",
       "anchor": "s.history.slice(-100)",
       "reason": "projection window"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(c.unrest*100)",
+      "reason": "percentage projection, CE05 diagnostic only; no physical coefficient change"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(sanitaryRisk(c)*100)",
+      "reason": "percentage projection, CE05 diagnostic only; no physical coefficient change"
     }
   ],
   "reservedProbabilityKeys": [
