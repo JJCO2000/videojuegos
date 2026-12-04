@@ -1,0 +1,3 @@
+# CE05 — Control de requisitos funcionales
+
+CIII — Preregistro CE05.01 en Drive antes de ejecutar. Contrato XXIV original y matriz XXV leídos, 30 T y 18 R exactos. Matriz inicial con fuente, evidencia candidata del CI 47295453442, brecha, ruta y decisión pendiente por fila. No equivale a 48 aceptaciones. Semilla/fixture por aserción y prueba directa pendientes de revisión CE05.02. No cambiar criterios originales ni incorporar mecánicas fuera de alcance. T02/T08/T13/R10/R11/R14 requieren decisión explícita, R12/R13 pruebas posteriores. Cerrar .01 tras verificar censo y referencias; .02 subplanes por brecha en Drive antes de ejecutar. Sin cambios al motor.

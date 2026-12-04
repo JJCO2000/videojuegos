@@ -1,0 +1,1521 @@
+{
+  "contractUrl": "https://drive.google.com/file/d/1dTmo0JPKfMqlNAD5t6YbkQdUX_TtzJo4/view",
+  "historicalUrl": "https://drive.google.com/file/d/1hpkImhpx7t6GIM50TiGYe5OEMxu-cPj2/view",
+  "baseline": "93a0cc873b9937f0447b879b1792596a3b7404f4",
+  "contractRows": [
+    [
+      "R01",
+      "SSOT: Drive autoridad documental; catálogo versionado de reglas por dominio en código; Worker autoridad única del estado de partida; HTML derivado del build",
+      "0 fórmulas duplicadas en interfaz, 0 mutaciones de estado por renderer"
+    ],
+    [
+      "R02",
+      "Identidad estable: IDs únicos, tipo, propietario, ubicación; bioma separado de asentamiento y uso",
+      "100% referencias válidas; conquista cambia propiedad, no bioma"
+    ],
+    [
+      "R03",
+      "Entidades tienen escala, capacidad y huella territorial",
+      "100% entidades de capacidad con unidad, límites y tamaño verificable"
+    ],
+    [
+      "R04",
+      "Producción limitada por trabajadores, insumos y condición",
+      "0 producción activa sin insumo o mano de obra obligatoria"
+    ],
+    [
+      "R05",
+      "Conservación de población, recursos y dinero; fuentes/sumideros explícitos; comercio y transferencias no crean recursos",
+      "0 diferencias no justificadas por ciclo; tolerancia numérica declarada"
+    ],
+    [
+      "R06",
+      "Construcción y expansión consumen recursos, espacio y tiempo; pagos y reservas atómicos",
+      "0 duplicaciones, fondos/stock negativos no autorizados ni producción antes de completar"
+    ],
+    [
+      "R07",
+      "Automatización condicionada a prioridad, demanda, viabilidad, capacidad y presupuesto; microgestión usa el mismo validador",
+      "0 órdenes inválidas aceptadas; orden manual puede ser mala pero factible"
+    ],
+    [
+      "R08",
+      "Azar reproducible por semilla y dominio; ofertas científicas persistentes hasta elegir; condiciones antes del sorteo",
+      "misma semilla+órdenes+versión = mismo estado; 0 expansión inelegible"
+    ],
+    [
+      "R09",
+      "Efectos con origen, destino, magnitud, unidad, ciclo y duración; impacto solo por redes pertinentes",
+      "100% eventos críticos trazables; ninguna consecuencia sin mecanismo"
+    ],
+    [
+      "R10",
+      "Estado visual derivado de entidad, tamaño, ocupación y condición; registro central de visualId",
+      "100% assets resueltos; cambiar solo asset no cambia hash físico"
+    ],
+    [
+      "R11",
+      "Diagnóstico por déficit real y causa, no por color solamente",
+      "100% alertas críticas incluyen causa, magnitud, acción viable o explicación de por qué no existe"
+    ],
+    [
+      "R12",
+      "General→particular: mundo→civilización→territorio→entidad→acción",
+      "interfaz muestra resumen y detalle contextual; prueba de 5 segundos con jugadores"
+    ],
+    [
+      "R13",
+      "Cálculo en Worker; interfaz solo proyecta estado y envía órdenes; render por cambios cuando se justifique",
+      "medir p95 de motor, mensaje y render por separado; 0 bloqueos críticos"
+    ],
+    [
+      "R14",
+      "Conocimiento, especialización y doctrina separados; efectos con contrapartidas y requerimientos",
+      "0 conocimientos perdidos por cambio doctrinal; 0 capacidades sin prerrequisito"
+    ],
+    [
+      "R15",
+      "Estado histórico versionado: log de órdenes, causas, consecuencias, semillas, reglas y resultados negativos",
+      "100% experimentos con versión y reproducción; no sobrescribir históricos"
+    ],
+    [
+      "R16",
+      "Puerta de control antes y después de cada cambio: objetivo, alcance, prueba de regresión, prueba nueva, resultado y decisión",
+      "100% cambios con evidencia; no aprobar diversión por pruebas de código"
+    ],
+    [
+      "R17",
+      "Gobierno y población independientes; cambio de gobernante y territorio preservan inventarios y habitantes salvo efectos explícitos",
+      "0 muertes o desaparición de recursos causadas solo por transferencia política"
+    ],
+    [
+      "R18",
+      "No añadir subsistemas sin decisión estratégica identificable; priorizar el núcleo y automatizar lo rutinario",
+      "cada sistema declara hipótesis, costo de complejidad y prueba de valor"
+    ],
+    [
+      "T01",
+      "Mucha industria, poca mano de obra",
+      "subutilización, menos producción, mantenimiento; edificios apagados/abandonados"
+    ],
+    [
+      "T02",
+      "Mucha población, pocas oportunidades y demanda no cubierta",
+      "desempleo, menor ingreso, descontento; aviso empleo; hambre solo si no se accede a alimento"
+    ],
+    [
+      "T03",
+      "Poca industria, agricultura/comercio suficientes",
+      "prosperidad posible; no castigo por carecer de fábricas"
+    ],
+    [
+      "T04",
+      "Mucha industria, poco alimento",
+      "déficit, importación si red y fondos, hambre si persiste"
+    ],
+    [
+      "T05",
+      "Mucha agricultura, poca agua",
+      "demanda hídrica y menor cosecha; cultivos secos"
+    ],
+    [
+      "T06",
+      "Excedente de comida, carretera cortada",
+      "stock acumulado local y escasez remota; ruta inactiva"
+    ],
+    [
+      "T07",
+      "Población excede vivienda",
+      "hacinamiento y presión migratoria; asentamiento saturado"
+    ],
+    [
+      "T08",
+      "Vivienda excedente, población baja",
+      "capacidad ociosa, mantenimiento; casas vacías"
+    ],
+    [
+      "T09",
+      "Ejército crece sin suministros",
+      "capacidad militar efectiva cae, abandono de campañas; unidades sin abastecimiento"
+    ],
+    [
+      "T10",
+      "Reclutamiento excesivo",
+      "menos trabajadores civiles y producción; no duplicar empleo"
+    ],
+    [
+      "T11",
+      "Industria aguas arriba",
+      "contaminación con retardo y efectos sanitarios aguas abajo; agua cambia de color"
+    ],
+    [
+      "T12",
+      "Tratamiento sin personal/insumos",
+      "tratamiento inactivo, residuos persisten; edificio apagado"
+    ],
+    [
+      "T13",
+      "Depresión sin salida",
+      "agua se acumula, evaporación/extracción y desborde si capacidad excedida; lago variable"
+    ],
+    [
+      "T14",
+      "Inundación",
+      "infraestructura y cultivos afectados, según exposición; área inundada visible"
+    ],
+    [
+      "T15",
+      "Descontento sostenido",
+      "migración o rebelión según condiciones, no siempre guerra; población y propietarios actualizados"
+    ],
+    [
+      "T16",
+      "Conquista de territorio",
+      "cambio ownerId, costos de administración; población e inventario conservados salvo pérdidas explícitas"
+    ],
+    [
+      "T17",
+      "Territorio conquistado aislado",
+      "suministro limitado y riesgo separatista; frontera y rutas visibles"
+    ],
+    [
+      "T18",
+      "Sucesión fuerte",
+      "cambio gobernante sin fragmentación automática; evento histórico"
+    ],
+    [
+      "T19",
+      "Sucesión disputada y baja cohesión",
+      "riesgo de escisión, nuevo ownerId por regiones afectadas; mapa se divide"
+    ],
+    [
+      "T20",
+      "Conocimiento sin recursos",
+      "capacidad desbloqueada pero obra/acción no ejecutable; requisito visible"
+    ],
+    [
+      "T21",
+      "Expansión agrícola elegible",
+      "orden autónoma, costo, plazo y nueva granja a escala correspondiente"
+    ],
+    [
+      "T22",
+      "Expansión sin terreno/agua",
+      "probabilidad efectiva 0, sin gasto ni construcción"
+    ],
+    [
+      "T23",
+      "Orden manual industrial en crisis",
+      "permitida si factible; advertencia de costo de oportunidad; impacto real"
+    ],
+    [
+      "T24",
+      "Orden manual y automática simultáneas",
+      "una sola reserva de fondos/espacio y prioridad manual"
+    ],
+    [
+      "T25",
+      "Cambio de textura de desierto",
+      "todos los desiertos cambian aspecto, ningún dato físico cambia"
+    ],
+    [
+      "T26",
+      "Capital/puerto sobre bioma",
+      "bioma se conserva; rol de asentamiento independiente"
+    ],
+    [
+      "T27",
+      "Emigración y llegada",
+      "identidad demográfica global conservada salvo salidas externas registradas"
+    ],
+    [
+      "T28",
+      "Cierre industrial",
+      "detiene producción/emisiones activas, no borra contaminación previa"
+    ],
+    [
+      "T29",
+      "Ciencia especializada",
+      "aumenta oportunidades de rama con costos, herramientas básicas siempre accesibles"
+    ],
+    [
+      "T30",
+      "Sin intervención",
+      "medir trayectoria por semillas y distinguir extinción, estancamiento y crecimiento; meta previa pérdida media 40–50% a 20 ciclos sigue en vigor hasta control"
+    ]
+  ],
+  "rows": [
+    {
+      "id": "R01",
+      "requirement": "SSOT: Drive autoridad documental; catálogo versionado de reglas por dominio en código; Worker autoridad única del estado de partida; HTML derivado del build",
+      "acceptance": "0 fórmulas duplicadas en interfaz, 0 mutaciones de estado por renderer",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/background/motor.js",
+        "src/background/worker.js",
+        "src/diseño/ui.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_worker.cjs",
+        "pruebas/control_00.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "129 mensajes y 84 contratos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "SSOT estructural; duplicaciones de fórmula UI revisar",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R02",
+      "requirement": "Identidad estable: IDs únicos, tipo, propietario, ubicación; bioma separado de asentamiento y uso",
+      "acceptance": "100% referencias válidas; conquista cambia propiedad, no bioma",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/geografia.js",
+        "src/sistemas/civilizaciones.js",
+        "src/ambientes/catalogo.js"
+      ],
+      "tests": [
+        "pruebas/propiedad.cjs",
+        "pruebas/transferencia_territorial.cjs",
+        "pruebas/control_ce03_inventario.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "195 tarjetas; 200 transferencias",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Revisar identidad de instancias, no solo tarjetas",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R03",
+      "requirement": "Entidades tienen escala, capacidad y huella territorial",
+      "acceptance": "100% entidades de capacidad con unidad, límites y tamaño verificable",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/entidades.js",
+        "src/sistemas/construccion.js"
+      ],
+      "tests": [
+        "pruebas/entidades.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "309062 comprobaciones de entidad",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Verificar todos los tipos de capacidad y límites aplicables",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R04",
+      "requirement": "Producción limitada por trabajadores, insumos y condición",
+      "acceptance": "0 producción activa sin insumo o mano de obra obligatoria",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/trabajadores.js",
+        "src/sistemas/materiales.js"
+      ],
+      "tests": [
+        "pruebas/trabajadores.cjs",
+        "pruebas/materiales.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "800 ciclos pareados materiales",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Cobertura por insumo obligatorio y condición",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R05",
+      "requirement": "Conservación de población, recursos y dinero; fuentes/sumideros explícitos; comercio y transferencias no crean recursos",
+      "acceptance": "0 diferencias no justificadas por ciclo; tolerancia numérica declarada",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/intercambio.js",
+        "src/sistemas/demografia.js",
+        "src/sistemas/finalizacion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_fisica.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "9864 balances y 24 liquidaciones",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Balance completo de fuentes/sumideros monetarios y stocks, no solo transferencias",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R06",
+      "requirement": "Construcción y expansión consumen recursos, espacio y tiempo; pagos y reservas atómicos",
+      "acceptance": "0 duplicaciones, fondos/stock negativos no autorizados ni producción antes de completar",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/construccion.js",
+        "src/sistemas/expansion.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_flujo.cjs",
+        "pruebas/entidades.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "15 reservas/39 rechazos; 2000 ciclos entidades",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Validación de negativos no autorizados en alcance",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R07",
+      "requirement": "Automatización condicionada a prioridad, demanda, viabilidad, capacidad y presupuesto; microgestión usa el mismo validador",
+      "acceptance": "0 órdenes inválidas aceptadas; orden manual puede ser mala pero factible",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/expansion.js",
+        "src/sistemas/construccion.js"
+      ],
+      "tests": [
+        "pruebas/expansion.cjs",
+        "pruebas/control_ce04_flujo.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "92 órdenes auto y 15 reservas dirigidas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Prioridad manual misma fase; T24",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R08",
+      "requirement": "Azar reproducible por semilla y dominio; ofertas científicas persistentes hasta elegir; condiciones antes del sorteo",
+      "acceptance": "misma semilla+órdenes+versión = mismo estado; 0 expansión inelegible",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/eventos.js",
+        "src/sistemas/ciencia.js",
+        "src/sistemas/expansion.js"
+      ],
+      "tests": [
+        "pruebas/probabilidades_dinamicas.cjs",
+        "pruebas/ciencia_contextual.cjs",
+        "pruebas/control_ce04_flujo.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "8839 probabilidades; 250 sorteos; 360 ciclos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Persistencia ofertas y reproducibilidad por dominio",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R09",
+      "requirement": "Efectos con origen, destino, magnitud, unidad, ciclo y duración; impacto solo por redes pertinentes",
+      "acceptance": "100% eventos críticos trazables; ninguna consecuencia sin mecanismo",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/eventos.js",
+        "src/sistemas/migracion.js",
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/control_ce03_causal.cjs",
+        "pruebas/control_ce03_referencias.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "269 anclas, 11 contextos, 60 transiciones",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Campos críticos completos según aplicabilidad, visual provisional",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R10",
+      "requirement": "Estado visual derivado de entidad, tamaño, ocupación y condición; registro central de visualId",
+      "acceptance": "100% assets resueltos; cambiar solo asset no cambia hash físico",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/diseño/ui.js",
+        "src/background/proyeccion.js",
+        "src/ambientes/catalogo.js"
+      ],
+      "tests": [
+        "pruebas/identidades_integradas.cjs",
+        "pruebas/control_ce03_inventario.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "183 visualIds; 109 tarjetas placeholder",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Arte resuelto 100% no cumplido; T25 invariancia física por asset",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R11",
+      "requirement": "Diagnóstico por déficit real y causa, no por color solamente",
+      "acceptance": "100% alertas críticas incluyen causa, magnitud, acción viable o explicación de por qué no existe",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/diagnostico.js",
+        "src/background/proyeccion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce02_parametros.cjs",
+        "pruebas/interfaz_integrada.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "576 diagnósticos; 29 controles DOM",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "No todas alertas críticas tienen causa/magnitud/acción viable",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R12",
+      "requirement": "General→particular: mundo→civilización→territorio→entidad→acción",
+      "acceptance": "interfaz muestra resumen y detalle contextual; prueba de 5 segundos con jugadores",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/diseño/ui.js",
+        "src/background/proyeccion.js"
+      ],
+      "tests": [
+        "pruebas/interfaz_integrada.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "29 controles DOM",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Prueba humana 5 segundos pendiente; CE06 no la reemplaza",
+      "route": "laterGate",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R13",
+      "requirement": "Cálculo en Worker; interfaz solo proyecta estado y envía órdenes; render por cambios cuando se justifique",
+      "acceptance": "medir p95 de motor, mensaje y render por separado; 0 bloqueos críticos",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/background/worker.js",
+        "src/diseño/ui.js",
+        "src/background/motor.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_worker.cjs",
+        "pruebas/control_ce04_flujo.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "129 mensajes; 360 ciclos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "p95 motor/mensaje/render en navegador pendiente CE06; no afirmar rendimiento",
+      "route": "laterGate",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R14",
+      "requirement": "Conocimiento, especialización y doctrina separados; efectos con contrapartidas y requerimientos",
+      "acceptance": "0 conocimientos perdidos por cambio doctrinal; 0 capacidades sin prerrequisito",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/ciencia.js",
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/ciencia_contextual.cjs",
+        "pruebas/orientaciones.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "250 sorteos y 11 ramas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Doctrina modificable con costo no implementada como tal; D03",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R15",
+      "requirement": "Estado histórico versionado: log de órdenes, causas, consecuencias, semillas, reglas y resultados negativos",
+      "acceptance": "100% experimentos con versión y reproducción; no sobrescribir históricos",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/historia/cronologia.js",
+        "src/background/motor.js",
+        "src/background/worker.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_worker.cjs",
+        "pruebas/control_ce02_cierre.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "3 exportaciones/reinicios; historial de regresión",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Revisar exportación de versión/reglas y negativos; conservar logs",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R16",
+      "requirement": "Puerta de control antes y después de cada cambio: objetivo, alcance, prueba de regresión, prueba nueva, resultado y decisión",
+      "acceptance": "100% cambios con evidencia; no aprobar diversión por pruebas de código",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/background/motor.js"
+      ],
+      "tests": [
+        "pruebas/control_ce02_cierre.cjs",
+        "pruebas/control_ce04_cierre.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "1440 ciclos y 9 negativos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Auditar registros metodológicos Drive y commits; no diversión por código",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R17",
+      "requirement": "Gobierno y población independientes; cambio de gobernante y territorio preservan inventarios y habitantes salvo efectos explícitos",
+      "acceptance": "0 muertes o desaparición de recursos causadas solo por transferencia política",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/sistemas/civilizaciones.js",
+        "src/historia/desenlaces.js"
+      ],
+      "tests": [
+        "pruebas/transferencia_territorial.cjs",
+        "pruebas/legados.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "200 transferencias; 20 continuidades; 3 reservas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Conservar inventarios y población ante transferencia",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "R18",
+      "requirement": "No añadir subsistemas sin decisión estratégica identificable; priorizar el núcleo y automatizar lo rutinario",
+      "acceptance": "cada sistema declara hipótesis, costo de complejidad y prueba de valor",
+      "originalHistorical": null,
+      "sourceFiles": [
+        "src/background/motor.js",
+        "src/sistemas/expansion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_sistemas.cjs",
+        "pruebas/control_ce04_cierre.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "31 sistemas; 70/71 fuentes intactas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Justificación de complejidad y valor por sistema; validación humana/comercial pendiente",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T01",
+      "requirement": "Mucha industria, poca mano de obra",
+      "acceptance": "subutilización, menos producción, mantenimiento; edificios apagados/abandonados",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "producción: asignación laboral explícita, utilización por instalación"
+      },
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/trabajadores.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/trabajadores.cjs",
+        "pruebas/entidades.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "309062 comprobaciones de entidades; asignación y capacidad",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Evaluar subutilización y mantenimiento en caso dirigido; abandono y señal visual pendientes",
+      "route": "physical",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T02",
+      "requirement": "Mucha población, pocas oportunidades y demanda no cubierta",
+      "acceptance": "desempleo, menor ingreso, descontento; aviso empleo; hambre solo si no se accede a alimento",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "economía/sociedad: empleo, ingreso, acceso a bienes"
+      },
+      "sourceFiles": [
+        "src/sistemas/sociedad.js",
+        "src/sistemas/demografia.js",
+        "src/sistemas/economia.js"
+      ],
+      "tests": [
+        "pruebas/trabajadores.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "Asignación laboral y 9 contrafactuales físicos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "No hay modelo completo de empleo, ingreso individual y acceso; no inferir hambre por desempleo",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T03",
+      "requirement": "Poca industria, agricultura/comercio suficientes",
+      "acceptance": "prosperidad posible; no castigo por carecer de fábricas",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "economía: probar prosperidad sin industria en semillas pareadas"
+      },
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/intercambio.js",
+        "src/sistemas/ciencia.js"
+      ],
+      "tests": [
+        "pruebas/rutas_minimas.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "20 rutas mínimas y 3 obras productivas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Prosperidad sostenida sin industria requiere criterio y trayectoria; no basta sobrevivir",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T04",
+      "requirement": "Mucha industria, poco alimento",
+      "acceptance": "déficit, importación si red y fondos, hambre si persiste",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "producción/intercambio/demografía: probar importación y acceso real"
+      },
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/intercambio.js",
+        "src/sistemas/demografia.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_fisica.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "216 ciclos; 12 escenarios extranjeros",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Contrastar industria y déficit con red abierta/cerrada y fondos; acceso individual pendiente",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T05",
+      "requirement": "Mucha agricultura, poca agua",
+      "acceptance": "demanda hídrica y menor cosecha; cultivos secos",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "hidrología/producción: cuantificar consumo por cultivo, no duplicar agua"
+      },
+      "sourceFiles": [
+        "src/sistemas/hidrologia.js",
+        "src/sistemas/produccion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_fisica.cjs",
+        "pruebas/contextos_funcionales.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "9 contrafactuales; 11 contextos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Cobertura hídrica y cosecha probadas; demanda hídrica específica por cultivo no modelada",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T06",
+      "requirement": "Excedente de comida, carretera cortada",
+      "acceptance": "stock acumulado local y escasez remota; ruta inactiva",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "intercambio: probar corte y conservación de stock"
+      },
+      "sourceFiles": [
+        "src/sistemas/intercambio.js",
+        "src/sistemas/eventos.js"
+      ],
+      "tests": [
+        "pruebas/eventos_runtime.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "8640 balances de capacidad; landslide cierra carretera",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Prueba dirigida de alimento con corte, acumulación local y déficit remoto",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T07",
+      "requirement": "Población excede vivienda",
+      "acceptance": "hacinamiento y presión migratoria; asentamiento saturado",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "demografía/sociedad: capacidad residencial y migración"
+      },
+      "sourceFiles": [
+        "src/sistemas/demografia.js",
+        "src/sistemas/migracion.js",
+        "src/sistemas/sociedad.js"
+      ],
+      "tests": [
+        "pruebas/migracion.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "800 ciclos migratorios; 3 casos de escasez",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Aislar hacinamiento de escasez, medir presión y viaje",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T08",
+      "requirement": "Vivienda excedente, población baja",
+      "acceptance": "capacidad ociosa, mantenimiento; casas vacías",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "infraestructura: mantenimiento por entidad vacía"
+      },
+      "sourceFiles": [
+        "src/sistemas/entidades.js",
+        "src/sistemas/infraestructura.js"
+      ],
+      "tests": [
+        "pruebas/entidades.cjs",
+        "pruebas/danos.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "309062 comprobaciones de entidades y 58 de daño",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Capacidad ociosa sí; mantenimiento individual de vivienda vacía no demostrado",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T09",
+      "requirement": "Ejército crece sin suministros",
+      "acceptance": "capacidad militar efectiva cae, abandono de campañas; unidades sin abastecimiento",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "guerra: suministro y capacidad efectiva"
+      },
+      "sourceFiles": [
+        "src/sistemas/guerra.js",
+        "src/sistemas/intercambio.js"
+      ],
+      "tests": [
+        "pruebas/guerra.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "50 casos de inanición militar; 144 balances de alimento",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Verificar alcance de cancelación de campañas; visual pendiente",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T10",
+      "requirement": "Reclutamiento excesivo",
+      "acceptance": "menos trabajadores civiles y producción; no duplicar empleo",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "población: reclutamiento y trabajo excluyentes"
+      },
+      "sourceFiles": [
+        "src/sistemas/guerra.js",
+        "src/sistemas/trabajadores.js",
+        "src/sistemas/produccion.js"
+      ],
+      "tests": [
+        "pruebas/guerra.cjs",
+        "pruebas/trabajadores.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "200 escenarios militares; asignación laboral",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Aislar pérdida de mano de obra y producción tras reclutar",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T11",
+      "requirement": "Industria aguas arriba",
+      "acceptance": "contaminación con retardo y efectos sanitarios aguas abajo; agua cambia de color",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "contaminación: cadena y diagnóstico causal"
+      },
+      "sourceFiles": [
+        "src/sistemas/contaminacion.js",
+        "src/sistemas/hidrologia.js",
+        "src/sistemas/produccion.js",
+        "src/sistemas/demografia.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_fisica.cjs",
+        "pruebas/control_ce02_parametros.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "216 balances de contaminación; 360 balances adicionales",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Aislar industria aguas arriba y retardo en región receptora",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T12",
+      "requirement": "Tratamiento sin personal/insumos",
+      "acceptance": "tratamiento inactivo, residuos persisten; edificio apagado",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "producción: industria/filtro vacío, falta de insumos no completa"
+      },
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/trabajadores.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/trabajadores.cjs",
+        "pruebas/entidades.cjs",
+        "pruebas/materiales.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "2000 ciclos de entidades; 800 ciclos pareados de materiales",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Verificar filtro sin trabajadores; no inventar insumo adicional de filtro",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T13",
+      "requirement": "Depresión sin salida",
+      "acceptance": "agua se acumula, evaporación/extracción y desborde si capacidad excedida; lago variable",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "hidrología: lago dinámico simple, fusión/endorreico pendiente"
+      },
+      "sourceFiles": [
+        "src/sistemas/hidrologia.js",
+        "src/sistemas/geografia.js"
+      ],
+      "tests": [
+        "pruebas/control_ce02_parametros.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "116 casos de lago; 216 balances",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Lago simple probado; fusión y varias cuencas no implementadas",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T14",
+      "requirement": "Inundación",
+      "acceptance": "infraestructura y cultivos afectados, según exposición; área inundada visible",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "clima/producción: daño por inundación, prueba anterior existe"
+      },
+      "sourceFiles": [
+        "src/sistemas/eventos.js",
+        "src/sistemas/produccion.js",
+        "src/sistemas/infraestructura.js"
+      ],
+      "tests": [
+        "pruebas/control_ce03_causal.cjs",
+        "pruebas/contextos_funcionales.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "11 contextos; 204 registros dirigidos/naturales",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Medidas reales según exposición; arte definitivo pendiente",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T15",
+      "requirement": "Descontento sostenido",
+      "acceptance": "migración o rebelión según condiciones, no siempre guerra; población y propietarios actualizados",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "sociedad: migración y conflicto; rebelión territorial no existe"
+      },
+      "sourceFiles": [
+        "src/sistemas/sociedad.js",
+        "src/sistemas/migracion.js",
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_economia.cjs",
+        "pruebas/integrado.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "3 migraciones; 20 escisiones controladas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Distinguir presión sostenida de detonante instantáneo, rebelión no equivale a guerra",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T16",
+      "requirement": "Conquista de territorio",
+      "acceptance": "cambio ownerId, costos de administración; población e inventario conservados salvo pérdidas explícitas",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "territorios: cambio de propietario y conservación"
+      },
+      "sourceFiles": [
+        "src/sistemas/civilizaciones.js",
+        "src/sistemas/guerra.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/transferencia_territorial.cjs",
+        "pruebas/control_ce04_economia.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "200 transferencias; 3 reservas transferidas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Costo administrativo específico no demostrado; conservar población y stock",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T17",
+      "requirement": "Territorio conquistado aislado",
+      "acceptance": "suministro limitado y riesgo separatista; frontera y rutas visibles",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "territorios/guerra: conectividad, suministro y riesgo separatista"
+      },
+      "sourceFiles": [
+        "src/sistemas/guerra.js",
+        "src/sistemas/civilizaciones.js",
+        "src/sistemas/intercambio.js"
+      ],
+      "tests": [
+        "pruebas/transferencia_territorial.cjs",
+        "pruebas/guerra.cjs",
+        "pruebas/integrado.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "50 escenarios de suministro; 20 escisiones",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Aislar conectividad y riesgo separatista en la misma región",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T18",
+      "requirement": "Sucesión fuerte",
+      "acceptance": "cambio gobernante sin fragmentación automática; evento histórico",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "política: sucesión con continuidad"
+      },
+      "sourceFiles": [
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/integrado.cjs",
+        "pruebas/legados.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "900 ciclos integrados; 500 de legados",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Caso dirigido de sucesión cohesionada sin fragmentación",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T19",
+      "requirement": "Sucesión disputada y baja cohesión",
+      "acceptance": "riesgo de escisión, nuevo ownerId por regiones afectadas; mapa se divide",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "política/territorios: secesión y nuevo propietario"
+      },
+      "sourceFiles": [
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/integrado.cjs",
+        "pruebas/control_ce03_causal.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "20 escisiones controladas; propietario histórico reconciliado",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Revisar condición disputada y baja cohesión; no atribuir toda escisión a sucesión",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T20",
+      "requirement": "Conocimiento sin recursos",
+      "acceptance": "capacidad desbloqueada pero obra/acción no ejecutable; requisito visible",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "ciencia/construcción: prerrequisitos de acciones por capacidad"
+      },
+      "sourceFiles": [
+        "src/sistemas/ciencia.js",
+        "src/sistemas/construccion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_economia.cjs",
+        "pruebas/control_ce04_flujo.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "3 investigaciones pagadas; 39 rechazos",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Probar tecnología adquirida con fondos insuficientes",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T21",
+      "requirement": "Expansión agrícola elegible",
+      "acceptance": "orden autónoma, costo, plazo y nueva granja a escala correspondiente",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "expansión: probabilidad elegible, recursos, trabajo, huella y plazo"
+      },
+      "sourceFiles": [
+        "src/sistemas/expansion.js",
+        "src/sistemas/construccion.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/expansion.cjs",
+        "pruebas/control_ce04_flujo.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "92 órdenes auto; 3 reservas dirigidas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Comprobar caso agrícola hasta completar capacidad; revisar huella",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T22",
+      "requirement": "Expansión sin terreno/agua",
+      "acceptance": "probabilidad efectiva 0, sin gasto ni construcción",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "expansión: probabilidad cero por restricción"
+      },
+      "sourceFiles": [
+        "src/sistemas/expansion.js",
+        "src/sistemas/construccion.js"
+      ],
+      "tests": [
+        "pruebas/expansion.cjs",
+        "pruebas/probabilidades_dinamicas.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "32790 comprobaciones; 8839 probabilidades",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Verificar terreno y agua por separado; conservar fondos y cola",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T23",
+      "requirement": "Orden manual industrial en crisis",
+      "acceptance": "permitida si factible; advertencia de costo de oportunidad; impacto real",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "construcción: orden manual factible, advertencia de costo de oportunidad"
+      },
+      "sourceFiles": [
+        "src/sistemas/construccion.js",
+        "src/sistemas/diagnostico.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_flujo.cjs",
+        "pruebas/interfaz_integrada.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "12 órdenes manuales; 29 controles DOM",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Orden industrial perjudicial factible; aviso explícito de oportunidad pendiente",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T24",
+      "requirement": "Orden manual y automática simultáneas",
+      "acceptance": "una sola reserva de fondos/espacio y prioridad manual",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "construcción/expansión: reserva atómica y prioridad manual/automática"
+      },
+      "sourceFiles": [
+        "src/sistemas/expansion.js",
+        "src/sistemas/construccion.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_flujo.cjs",
+        "pruebas/expansion_progresiva.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "15 validaciones; 7869 comprobaciones progresivas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Probar concurrencia secuencial en mismo ciclo y prioridad manual",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T25",
+      "requirement": "Cambio de textura de desierto",
+      "acceptance": "todos los desiertos cambian aspecto, ningún dato físico cambia",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "ambientes/diseño: integrar catálogo probado XXIII"
+      },
+      "sourceFiles": [
+        "src/ambientes/catalogo.js",
+        "src/diseño/ui.js"
+      ],
+      "tests": [
+        "pruebas/identidades_integradas.cjs",
+        "pruebas/portabilidad.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "195 tarjetas; Worker autónomo/multipart equivalente",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Cambio exclusivamente asset aún requiere contrafactual y arte real CE06/posterior",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T26",
+      "requirement": "Capital/puerto sobre bioma",
+      "acceptance": "bioma se conserva; rol de asentamiento independiente",
+      "originalHistorical": {
+        "state": "N",
+        "reason": "geografía: separar bioma y asentamiento"
+      },
+      "sourceFiles": [
+        "src/ambientes/catalogo.js",
+        "src/sistemas/geografia.js",
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/propiedad.cjs",
+        "pruebas/identidades_integradas.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "50 semillas de propiedad; 1212 comprobaciones identidad",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Revisar independencia bioma/rol/propietario",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T27",
+      "requirement": "Emigración y llegada",
+      "acceptance": "identidad demográfica global conservada salvo salidas externas registradas",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "demografía/sociedad: balance migratorio, prueba anterior existe"
+      },
+      "sourceFiles": [
+        "src/sistemas/migracion.js",
+        "src/sistemas/demografia.js"
+      ],
+      "tests": [
+        "pruebas/migracion.cjs",
+        "pruebas/control_ce03_causal.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "800 ciclos; 7 casos migración/sanidad; 216 balances población",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Verificar salidas externas y muertes contabilizadas, no equiparar tránsito a muerte",
+      "route": "review",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T28",
+      "requirement": "Cierre industrial",
+      "acceptance": "detiene producción/emisiones activas, no borra contaminación previa",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "contaminación/construcción: probar cierre y persistencia de masa"
+      },
+      "sourceFiles": [
+        "src/sistemas/produccion.js",
+        "src/sistemas/contaminacion.js",
+        "src/sistemas/entidades.js"
+      ],
+      "tests": [
+        "pruebas/danos.cjs",
+        "pruebas/materiales.cjs",
+        "pruebas/control_ce04_fisica.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "58 daños; 800 ciclos materiales; 216 balances",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Cierre efectivo y persistencia de contaminación previa requieren prueba dirigida",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T29",
+      "requirement": "Ciencia especializada",
+      "acceptance": "aumenta oportunidades de rama con costos, herramientas básicas siempre accesibles",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "ciencia: sorteo 6 tech actuales, 14 de XXII no integradas; contrapartidas pendientes"
+      },
+      "sourceFiles": [
+        "src/sistemas/ciencia.js",
+        "src/sistemas/civilizaciones.js"
+      ],
+      "tests": [
+        "pruebas/ciencia_contextual.cjs",
+        "pruebas/orientaciones.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "250 sorteos pareados; 11 ramas",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "Foco aumenta oportunidades; doctrina modificable y herramientas básicas verificar",
+      "route": "scopeDecision",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    },
+    {
+      "id": "T30",
+      "requirement": "Sin intervención",
+      "acceptance": "medir trayectoria por semillas y distinguir extinción, estancamiento y crecimiento; meta previa pérdida media 40–50% a 20 ciclos sigue en vigor hasta control",
+      "originalHistorical": {
+        "state": "P",
+        "reason": "balance: meta 40–50% a ciclo 20 no superada V0.12 (50.30%), no recalibrada"
+      },
+      "sourceFiles": [
+        "src/background/motor.js",
+        "src/sistemas/demografia.js",
+        "src/historia/desenlaces.js"
+      ],
+      "tests": [
+        "pruebas/control_ce04_fisica.cjs",
+        "pruebas/cierre_funcional.cjs"
+      ],
+      "evidence": {
+        "run": 47295453442,
+        "job": 144913777185,
+        "observedSummary": "216 ciclos naturales y 50 semillas cierre",
+        "fixture": "See exact linked test source and its logged seed/fixture; per-assertion review pending CE05.02"
+      },
+      "status": "evidenceCandidate",
+      "gap": "No demuestra meta histórica 40–50% pérdida a 20 ciclos; reproducir sin intervención y separar modos",
+      "route": "directed",
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+    }
+  ],
+  "scope": "Initial exact contract census and candidate evidence. Not 48 accepted requirements."
+}
