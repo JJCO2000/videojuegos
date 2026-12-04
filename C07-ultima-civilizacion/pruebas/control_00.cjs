@@ -177,6 +177,13 @@ const eps=1e-8,nearNonnegative=x=>Number.isFinite(x)&&x>=-eps,nearUnit=x=>nearNo
 const checksByFormula={},preconditionCounts={};let runtimeCalls=0,preconditionChecks=0;
 let auditContext='';
 function inputCheck(id,ok){preconditionChecks++;preconditionCounts[id]=(preconditionCounts[id]??0)+1;ck(ok,'runtime precondition '+id+' '+auditContext);}
+
+const plainObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const worldValid=s=>plainObject(s)&&Array.isArray(s.cells)&&Array.isArray(s.edges);
+const regionWater=c=>nearNonnegative(c.poll)&&nearNonnegative(c.discharge??c.flow)&&nearNonnegative(c.lakeVolume??0);
+const environmentValid=c=>nearUnit(c.stress)&&nearUnit(c.flood)&&nearUnit(c.condition??1);
+const knownEvent=id=>Object.hasOwn(m.catalog,id);
+function validPredecessor(p,to){if(!Array.isArray(p)||!Number.isInteger(to)||to<0||to>=p.length)return false;const seen=new Set();while(p[to]!=null){if(seen.has(to))return false;seen.add(to);const entry=p[to];if(!Array.isArray(entry)||!Number.isInteger(entry[0])||entry[0]<0||entry[0]>=p.length||typeof entry[1]!=='string')return false;to=entry[0];}return true;}
 function auditInput(id,a){
  switch(id){
  case 'conditionedLaborCoverage': inputCheck(id,a[1]>0&&Number.isFinite(a[1])&&a[0].every(e=>nearNonnegative(e.laborAssigned)&&nearUnit(e.condition??1))&&a[0].reduce((n,e)=>n+e.laborAssigned,0)<=a[1]+eps);break;
@@ -227,6 +234,37 @@ function auditInput(id,a){
  case 'difficultyExtraHazard':inputCheck(id,Object.values(a[0]).every(nearNonnegative)&&a[1].scarcity>=1);break;
  case 'infrastructureDamage':inputCheck(id,nearNonnegative(a[0])&&nearUnit(a[1]??0)&&nearUnit(a[3]??0)&&nearNonnegative(a[4]));break;
  case 'migrationTravelRisk':inputCheck(id,Number.isFinite(a[0].lakeExposure)&&Number.isFinite(a[0].flood));break;
+ // Shared structural predicates for runtime preconditions. Do not introduce new gameplay restrictions.
+ case 'waterSupply':inputCheck(id,regionWater(a[0])&&nearNonnegative(a[0].filter)&&nearUnit(a[0].condition??1));break;
+ case 'waterBalance':inputCheck(id,a.slice(0,4).every(nearNonnegative)&&Array.isArray(a[4])&&a[4].every(c=>nearNonnegative(c.lakeVolume)));break;
+ case 'pollutionFraction':inputCheck(id,!(a[1]??a[0].lake)||nearNonnegative(a[0].lakeVolume)&&nearNonnegative(a[0].discharge));break;
+ case 'pollutionBalance':inputCheck(id,a.slice(0,2).every(cs=>Array.isArray(cs)&&cs.every(c=>nearNonnegative(c.poll)))&&a.slice(2).every(nearNonnegative));break;
+ case 'productiveEnvironment':inputCheck(id,environmentValid(a[0])&&nearNonnegative(a[1]??1));break;
+ case 'legacyProductionWork':inputCheck(id,environmentValid(a[0])&&nearNonnegative(a[0].pop)&&nearNonnegative(a[0].initialPop));break;
+ case 'activeIndustryEmission':inputCheck(id,worldValid(a[1])&&nearNonnegative(a[0].industry)&&nearUnit(a[0].condition??1)&&(!a[1].materialMode||nearNonnegative(a[2])));break;
+ case 'filterRemoval':inputCheck(id,worldValid(a[1])&&nearNonnegative(a[0].filter)&&nearUnit(a[0].condition??1)&&nearNonnegative(a[2]));break;
+ case 'staffedFoodOutput':inputCheck(id,worldValid(a[1])&&nearNonnegative(a[0].fertility)&&nearNonnegative(a[0].farm)&&nearUnit(a[2].subsistence)&&nearUnit(a[3])&&nearNonnegative(a[4]));break;
+ case 'materialGoodsOutput':inputCheck(id,nearNonnegative(a[0].minerals)&&nearNonnegative(a[1]));break;
+ case 'materialIndustryIncome':inputCheck(id,nearNonnegative(a[0].pop)&&nearNonnegative(a[1])&&nearUnit(a[2].subsistence)&&nearUnit(a[3])&&nearNonnegative(a[4]));break;
+ case 'staffedGoodsOutput':case 'legacyGoodsOutput':inputCheck(id,nearNonnegative(a[0].industry)&&nearNonnegative(a[0].minerals)&&nearUnit(a[1])&&nearNonnegative(a[2]));break;
+ case 'staffedIndustryIncome':inputCheck(id,nearNonnegative(a[0].industry)&&nearNonnegative(a[0].pop)&&nearUnit(a[1].subsistence)&&nearUnit(a[2])&&nearNonnegative(a[3]));break;
+ case 'legacyFoodOutput':inputCheck(id,worldValid(a[1])&&nearNonnegative(a[0].fertility)&&nearNonnegative(a[0].farm)&&nearUnit(a[2])&&nearNonnegative(a[3]));break;
+ case 'legacyIndustryIncome':inputCheck(id,nearNonnegative(a[0].industry)&&nearNonnegative(a[0].pop)&&nearUnit(a[1])&&nearNonnegative(a[2]));break;
+ case 'extractionPotential':inputCheck(id,['oreDeposit','ore','minerals'].every(k=>nearNonnegative(a[0][k]))&&nearNonnegative(a[1])&&(a[2]===undefined?environmentValid(a[0]):nearNonnegative(a[2])));break;
+ case 'mineralBalance':inputCheck(id,a.slice(0,2).every(cs=>Array.isArray(cs)&&cs.every(c=>nearNonnegative(c.ore)&&nearNonnegative(c.oreDeposit)))&&a[1].every(c=>['extracted','consumed','imports','exports'].every(k=>nearNonnegative(c.materials?.[k]))));break;
+ case 'demand':inputCheck(id,Number.isInteger(a[0].pop)&&a[0].pop>=0&&['food','goods','ore'].includes(a[1])&&(a[1]!=='ore'||nearNonnegative(a[0].materials?.required??0)));break;
+ case 'market':inputCheck(id,nearNonnegative(a[0].pop)&&nearNonnegative(a[0].value??0));break;
+ case 'value':inputCheck(id,worldValid(a[1])&&['fertility','minerals','access'].every(k=>nearNonnegative(a[0][k]))&&nearUnit(a[0].stress));break;
+ case 'probability':inputCheck(id,knownEvent(a[0])&&plainObject(a[1]??{})&&(a[0]!=='warDeclaration'||['ally','friend','known','neutral','enemy'].includes(a[1]?.relation??'neutral')));break;
+ case 'eventPressure':inputCheck(id,knownEvent(a[0])&&plainObject(a[1]));break;
+ case 'droughtCalendar':case 'floodCalendar':inputCheck(id,Number.isInteger(a[0])&&a[0]>=0&&Number.isInteger(a[1])&&a[1]>=0);break;
+ case 'scienceOpportunityContext':inputCheck(id,worldValid(a[0])&&a[0].cells.every(c=>nearNonnegative(c.pop)&&(!c.pop||nearUnit(c.condition)&&regionWater(c)&&(!c.diagnostic||['foodShort','foodNeed','waterShort','waterNeed'].every(k=>nearNonnegative(c.diagnostic[k]))))));break;
+ case 'expansionDemand':inputCheck(id,['farm','industry','housing'].includes(a[1])&&nearNonnegative(a[0].pop)&&nearNonnegative(a[0].food)&&nearNonnegative(a[0].goods)&&nearNonnegative(a[2])&&a[3].housingThreshold>=0&&a[3].housingThreshold<1&&a[3].stockHorizon>0);break;
+ case 'expansionEligibility':inputCheck(id,worldValid(a[0])&&plainObject(a[0].expansion)&&nearNonnegative(a[0].funds)&&nearNonnegative(a[0].expansion.budget)&&['farm','industry','housing'].includes(a[2])&&(a[3]==null||nearNonnegative(a[3].cost))&&typeof a[4]==='boolean'&&(a[5]==null||typeof a[5]==='string'));break;
+ case 'regionalSameTypeCount':inputCheck(id,(a[0]==null||plainObject(a[0])&&Array.isArray(a[0].structures??[]))&&typeof a[1]==='string');break;
+ case 'orientationFactor':inputCheck(id,plainObject(a[0])&&typeof a[1]==='string'&&(!a[0].completeMode||Object.hasOwn(a[0].civilizations,a[2]??a[0].actorId??a[0].controlledOwnerId)));break;
+ case 'route':inputCheck(id,validPredecessor(a[0],a[1]));break;
+
  }
 }
 function auditCall(id,fn,args){auditInput(id,args);const out=fn(...args);runtimeCalls++;checksByFormula[id]=(checksByFormula[id]??0)+1;
@@ -310,5 +348,6 @@ for(const seed of [34002,34004,34006]){
  eq(directed.populationTotal(q),prevPop,'secession population conserved');eq(region.ownerId,split.to,'secession transferred territory');secessionCases++;
 }
 eq(Object.keys(checksByFormula).sort(),contracts.map(c=>c.id).sort(),'all indexed calculations reached through actual consumers');
+eq(Object.keys(preconditionCounts).sort(),contracts.map(c=>c.id).sort(),'every calculation has at least one runtime input check');
 for(const id of ['conditionedLaborCoverage','campaignFood','battleLosses','secessionFunds','warInitiativeChance'])ck((preconditionCounts[id]??0)>0,id+' real consumer precondition reached');
 console.log(JSON.stringify({ce01DirectedConsumers:{naturalCoverage:sampledBefore.coverage,combinedCoverage:Object.keys(checksByFormula).length,damagedCases,warCases,initiativeCases,secessionCases,localSupplyCases,additionalCalls:runtimeCalls-sampledBefore.calls,additionalPreconditions:preconditionChecks-sampledBefore.preconditions,preconditionFormulaCount:Object.keys(preconditionCounts).length,remainingPreconditionFormulas:contracts.map(c=>c.id).filter(id=>!preconditionCounts[id]),scope:'prepared valid states plus sampled actual consumers; not exhaustive domain proof'}}));
