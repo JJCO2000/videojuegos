@@ -34,4 +34,27 @@ jobs:
       - name: Accept integrated systems (CE04.04)
         run: |
           git fetch --no-tags --depth=1 origin be37c301ba6074b6ae7f927704725b2dc0f665b0
+          git fetch --no-tags --depth=1 origin b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
+          git fetch --no-tags --depth=1 origin aa92f5006f13dac1c8dbc583de78a2ce3d898c10
           node pruebas/control_ce04_cierre.cjs
+
+  fast-repairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Build exact source
+        id: build
+        run: npm run build
+      - name: Directed repair acceptance
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_repairs.cjs
+      - name: Integrated audit
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_integrated_audit.cjs
