@@ -48,9 +48,14 @@
  const newTree=git('ls-tree','-r','-z','--name-only','HEAD','--',prefix+'src').split('\0').filter(Boolean);
  assert.deepEqual(newTree,oldTree,'no added or removed runtime files');
  const worker=prefix+'src/background/worker.js',changed=[];
- for(const file of oldTree){const before=git('show',base+':'+file),after=fs.readFileSync(path.join(repo,file),'utf8');if(before!==after){changed.push(file);equal(file,worker,'only Worker protocol change allowed in CE04 runtime');}}
- assert.deepEqual(changed,[worker]);
- const result={baselineCE03:base,candidateGit:git('rev-parse','HEAD').trim(),runtimeFiles:oldTree.length,unchangedRuntimeFiles:oldTree.length-1,changedRuntimeFiles:changed,negativeAcceptanceTests:mutations.length,evidenceHashes:Object.fromEntries(files.map(n=>[n,hash(fs.readFileSync(path.join(dist,n+'.json')))])),naturalMineralShipments:data.ce04_physical_evidence.coverage.shipmentsOre,scope:'combined evidence and exact runtime source comparison to accepted CE03; sampled propagation, not all 51 links independently perturbed; Node only, no balance, art or browser acceptance'};
+ // Original CE04 gate is frozen at the approved CE04 commit, not retroactively weakened.
+ const approvedCE04='b10f12ca0affcac1aa04ccaf0cc852fc9d047d77',approvedRepair='73adc3cb96a70889922f8a552867f1ecf3c49a9e';
+ equal(git('rev-parse',approvedCE04+'^{commit}').trim(),approvedCE04);
+ equal(git('rev-parse',approvedRepair+'^{commit}').trim(),approvedRepair);
+ const repairFiles=[prefix+'src/sistemas/civilizaciones.js',prefix+'src/sistemas/diagnostico.js'],currentRepairChanges=[];
+ for(const file of oldTree){const before=git('show',base+':'+file),approved=git('show',approvedCE04+':'+file),after=fs.readFileSync(path.join(repo,file),'utf8');if(before!==approved){changed.push(file);equal(file,worker,'only Worker change in historical CE04');}if(after!==approved){currentRepairChanges.push(file);assert(repairFiles.includes(file),'unexpected current runtime change '+file);equal(after,git('show',approvedRepair+':'+file),'exact authorized repair source '+file);}}
+ assert.deepEqual(changed,[worker]);assert.deepEqual(currentRepairChanges.sort(),repairFiles.sort());
+ const result={baselineCE03:base,candidateGit:git('rev-parse','HEAD').trim(),runtimeFiles:oldTree.length,unchangedRuntimeFiles:oldTree.length-1,changedRuntimeFiles:changed,historicalCE04Commit:approvedCE04,currentRepairChanges,currentUnchangedRuntimeFiles:oldTree.length-1-currentRepairChanges.length,approvedRepair,negativeAcceptanceTests:mutations.length,evidenceHashes:Object.fromEntries(files.map(n=>[n,hash(fs.readFileSync(path.join(dist,n+'.json')))])),naturalMineralShipments:data.ce04_physical_evidence.coverage.shipmentsOre,scope:'combined evidence and exact runtime source comparison to accepted CE03; sampled propagation, not all 51 links independently perturbed; Node only, no balance, art or browser acceptance'};
  fs.writeFileSync(path.join(dist,'ce04_closure_evidence.json'),JSON.stringify(result,null,2));
  console.log(JSON.stringify({ce04Closure:result}));
 })();
