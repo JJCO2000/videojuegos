@@ -114,7 +114,7 @@ for(const seed of seeds){
   const net=checkRecords(e.records);near('funds',Object.values(a.civilizations).reduce((n,x)=>n+x.funds,0),start+net,'whole cycle funds');
   eq('population',m.populationTotal(a),a.initialPop+a.births-a.deaths-a.displaced,'global population');
   const w=a.waterBalance,p=a.mass,q=a.materialBalance;
-  near('water',w.before+w.rain,w.after+w.evap+w.sea,'implemented hydrology; extraction not modeled');
+  near('water',w.before+w.rain,w.after+w.evap+w.sea+(w.extraction??0),'water conservation including actual extraction');
   near('pollution',p.before+p.emitted,p.after+p.removed+p.decayed+p.exported,'pollution mass');
   near('mineral',q.before+q.extracted,q.after+q.consumed,'global ore');near('mineral',q.depositBefore,q.depositAfter+q.extracted,'deposit');near('mineral',q.imports,q.exports,'ore trade');
   referenceAudit(a);cycles++;
