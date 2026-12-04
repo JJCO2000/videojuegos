@@ -748,6 +748,20 @@
         },
         "limitation": "Integrated ledger on 360 sampled cycles; lake extraction remains absent, not a full universal conservation proof.",
         "contractAccepted": false
+      },
+      "hydrologyRepairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "598ff8c4ae1a5bf39b5fdf10bd2eeb58d9b26545",
+        "ciRun": 47376282366,
+        "ciJob": 145192119356,
+        "cases": 75,
+        "runs": 15,
+        "cycles": 360,
+        "checks": 495,
+        "nonzeroCycles": 264,
+        "totalGrossExtraction": 1021.942431526729,
+        "maxAbsolutePopulationDeltaAt24": 2,
+        "scope": "Simple local lake balance in complete mode; no new coefficient, detailed consumption or watershed model; actual CI passed. Historical counterfactual separately verified."
       }
     },
     {
@@ -2808,9 +2822,9 @@
       "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
       "disposition": {
         "stage": "CE05.03",
-        "status": "partial",
-        "reason": "Balance lago simple existe; verificar extracción, desborde y almacenamiento contra criterio exacto.",
-        "next": "Prueba mínima cuenca simple, sin exigir fusión multicuenca.",
+        "status": "demonstratedBounded",
+        "reason": "Simple storage, evaporation, overflow and actual withdrawal verified; no additional hydraulic detail required per user scope.",
+        "next": "Retain existing simple calculation and validate strategic water consequences; no further basin mechanics.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
       },
@@ -2825,6 +2839,20 @@
         "decision": "Do not silently add a new physical extraction parameter: define minimal source/sink semantics and test balance and historical impact before any modification. Keep partial.",
         "contractAccepted": false,
         "scopeDecisionAuthorized": false
+      },
+      "hydrologyRepairEvidence": {
+        "stage": "CE05.03",
+        "sourceCommit": "598ff8c4ae1a5bf39b5fdf10bd2eeb58d9b26545",
+        "ciRun": 47376282366,
+        "ciJob": 145192119356,
+        "cases": 75,
+        "runs": 15,
+        "cycles": 360,
+        "checks": 495,
+        "nonzeroCycles": 264,
+        "totalGrossExtraction": 1021.942431526729,
+        "maxAbsolutePopulationDeltaAt24": 2,
+        "scope": "Simple local lake balance in complete mode; no new coefficient, detailed consumption or watershed model; actual CI passed. Historical counterfactual separately verified."
       }
     },
     {
