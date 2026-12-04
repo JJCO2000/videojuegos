@@ -35,7 +35,7 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin be37c301ba6074b6ae7f927704725b2dc0f665b0
           git fetch --no-tags --depth=1 origin b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
-          git fetch --no-tags --depth=1 origin aa92f5006f13dac1c8dbc583de78a2ce3d898c10
+          git fetch --no-tags --depth=1 origin 580ef71a86a7129c6db6d75e69f9c8a478908bbf
           node pruebas/control_ce04_cierre.cjs
 
   fast-repairs:
