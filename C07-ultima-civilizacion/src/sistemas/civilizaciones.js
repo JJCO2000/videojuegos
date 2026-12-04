@@ -7,8 +7,8 @@ function ownedCells(s){return s.civilizations?s.cells.filter(c=>c.ownerId===(s.a
 function canGovernRegion(s,id){return !s.civilizations||s.cells[id]?.ownerId===(s.actorId??s.controlledOwnerId);}
 function canGovernEdge(s,e){return !s.civilizations||!!e&&(canGovernRegion(s,e.a)&&canGovernRegion(s,e.b)||s.completeMode&&(canGovernRegion(s,e.a)||canGovernRegion(s,e.b))&&foreignTradeAllowed(s,s.cells[e.a].ownerId,s.cells[e.b].ownerId));}
 function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations||s.orders.length)throw Error('Inicialización política no disponible');
- const ids=['civilization.0','civilization.1'],left=s.cells[s.capital].x<N/2,initial=s.funds;
- for(const c of s.cells)c.ownerId=ids[(c.x<N/2)===left?0:1];
+ const ids=['civilization.0','civilization.1'],split=s.geographyConfiguration?(Math.min(...s.cells.map(c=>c.x))+Math.max(...s.cells.map(c=>c.x)))/2:N/2,left=s.cells[s.capital].x<split,initial=s.funds;
+ for(const c of s.cells)c.ownerId=ids[(c.x<split)===left?0:1];if(s.geographyConfiguration&&!s.cells.some(c=>c.ownerId===ids[1]))s.cells.find(c=>c.id!==s.capital).ownerId=ids[1];
  const first=s.cells.filter(c=>c.ownerId===ids[0]).reduce((n,c)=>n+c.pop,0),share=round(initial*first/s.initialPop);
  s.controlledOwnerId=ids[0];s.civilizations={};
  for(const [i,id] of ids.entries()){const cells=s.cells.filter(c=>c.ownerId===id),seat=i===0?s.capital:[...cells].sort((a,b)=>b.pop-a.pop||a.id-b.id)[0].id;const a={id,capital:seat,human:i===0};for(const k of CIV_ACCOUNT_FIELDS)a[k]=k==='income'||k==='spent'?0:clone(s[k]);a.funds=i===0?share:round(initial-share);if(i===1)a.expansion.policy='balanced';s.civilizations[id]=a;}
