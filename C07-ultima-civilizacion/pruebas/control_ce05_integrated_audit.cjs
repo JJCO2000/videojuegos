@@ -121,6 +121,6 @@ for(const seed of seeds){
  }
  rows.push({seed,group:[42,43,44].includes(seed)?'historical':'frozenAdditional',cycles,endingPopulation:m.populationTotal(a),owners:Object.keys(a.civilizations).length});
 }
-const result={seeds,runs:rows.length,cycles:rows.reduce((n,x)=>n+x.cycles,0),counts,observed,rows,scope:'integrated normal controlled starting funds/commands, actual subsequent cycles; existing water model omits extraction; missing inline causal fields counted, no universal identity/capacity or art acceptance'};
+const result={seeds,runs:rows.length,cycles:rows.reduce((n,x)=>n+x.cycles,0),counts,observed,rows,scope:'integrated normal controlled starting funds/commands, actual subsequent cycles; current water balance includes recorded extraction; missing inline causal fields counted, no universal identity/capacity or art acceptance'};
 fs.writeFileSync(path.join(__dirname,'../dist/ce05_integrated_audit_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce05IntegratedAudit:result}));
 })();
