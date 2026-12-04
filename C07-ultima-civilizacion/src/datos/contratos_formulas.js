@@ -622,6 +622,7 @@ const FORMULA_CONTRACT_DETAILS=Object.freeze({
   },
   "waterSupply": {
     "dependencies": [
+      "lakeSupplyContribution",
       "round",
       "qualityLoss",
       "condition",
@@ -1359,6 +1360,13 @@ const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
       "conditionedLaborCoverage"
     ],
     "role": "effective labor coverage",
+    "kind": "supportingRead"
+  },
+  "lakeSupplyContribution": {
+    "id": "lakeSupplyContribution",
+    "source": "formulas/ambiente.js",
+    "dependencies": ["WATER_FORMULAS"],
+    "role": "gross local stored-water contribution; shared supply and withdrawal",
     "kind": "supportingRead"
   },
   "qualityLoss": {
