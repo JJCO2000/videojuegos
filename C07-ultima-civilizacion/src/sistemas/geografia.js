@@ -14,13 +14,13 @@ function hydrology(cells,graph=HISTORICAL_GEOGRAPHY,outlets=cells.filter(c=>c.y=
  for(const c of [...cells].sort((a,b)=>b.hydroRank-a.hydroRank))if(c.down>=0)cells[c.down].flow+=c.flow;
  return cells;
 }
-function makeWorld(seed,configuration=null){const r=rng(seed),hillX=r()*3,hillY=r()*2, cells=Array.from({length:COUNT},(_,i)=>{let y=Math.floor(i/N),x=i%N;const hill=terrainHill(x,y,hillX,hillY);const raw=terrainHeight(y,hill,r());return {id:i,x,y,h:Math.max(1,raw),rain:terrainRain(r()),down:null,flow:0}});
+function makeWorld(seed,configuration=null){const r=rng(seed),hillX=r()*3,hillY=r()*2;let cells=Array.from({length:COUNT},(_,i)=>{let y=Math.floor(i/N),x=i%N;const hill=terrainHill(x,y,hillX,hillY);const raw=terrainHeight(y,hill,r());return {id:i,x,y,h:Math.max(1,raw),rain:terrainRain(r()),down:null,flow:0}});
  if(configuration!==null){
   const graph=geographicGraph(configuration.adjacency),regions=configuration.regions;
   if(!Array.isArray(regions)||regions.length!==graph.length||regions.some(c=>!c||!Number.isFinite(c.x)||!Number.isFinite(c.y)||!Number.isFinite(c.h)||c.h<=0||!Number.isFinite(c.rain)||c.rain<0||!Object.hasOwn(BIOMES,c.biomeId)))throw Error('Invalid configured regions');
   const {capital,port,outlets}=configuration;
   if(!Number.isInteger(capital)||!regions[capital]||!Number.isInteger(port)||!regions[port]||capital===port||!Array.isArray(outlets)||!outlets.includes(port))throw Error('Invalid configured seats/outlets');
-  cells.splice(0,cells.length,...regions.map((c,id)=>({id,x:c.x,y:c.y,h:c.h,rain:c.rain,biomeId:c.biomeId,down:null,flow:0})));
+  cells=regions.map((c,id)=>({id,x:c.x,y:c.y,h:c.h,rain:c.rain,biomeId:c.biomeId,down:null,flow:0}));
   configuration={adjacency:graph,regions:regions.map(c=>({x:c.x,y:c.y,h:c.h,rain:c.rain,biomeId:c.biomeId})),capital,port,outlets:[...outlets]};
  }
  // Priority-Flood: preserve raw terrain; compute distinct spill surface and escape tree.
