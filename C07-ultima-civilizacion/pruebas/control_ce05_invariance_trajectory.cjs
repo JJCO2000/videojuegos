@@ -76,3 +76,51 @@ const result={scope:'development only; no acceptance; no tuning; Normal solo idl
 fs.writeFileSync(path.join(__dirname,'../dist/ce05_t30_development.json'),JSON.stringify(result,null,2));
 console.log(JSON.stringify({ce05T30Development:{...result,rows:rows.map(({trace,...r})=>r)}}));
 })();
+
+
+/* CXXX: diagnostic observation, same 50 development seeds. No engine edits.
+ * Hazard components are exposure scores (person-cycles times rate), not
+ * attributed integer deaths. Pair against uninstrumented execution each cycle.
+ */
+(function(){
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),m=require('./motor.cjs');
+const source=fs.readFileSync(path.join(__dirname,'motor.cjs'),'utf8');
+const observer=vm.runInNewContext(source+`
+const observations=[];
+const originalDemography=stepDemography;
+stepDemography=function(s,prev,ev,tr){
+ const before=s.cells.map(c=>({pop:c.pop,condition:condition(c)}));
+ originalDemography(s,prev,ev,tr);
+ for(const c of s.cells){
+  const b=before[c.id],d=c.diagnostic;
+  if(!b.pop)continue;
+  const parts=d.riskParts;
+  observations.push({turn:s.turn,pop:b.pop,condition:b.condition,foodCoverage:Math.min(1,d.foodAvailable/Math.max(1,d.foodNeed)),waterCoverage:Math.min(1,d.waterAvailable/Math.max(1,d.waterNeed)),stress:c.stress,actualHazard:c.risk,parts:{base:parts.base,scarcity:parts.scarcity,chronic:parts.chronic,pollution:parts.pollution,crowd:parts.crowd,critical:parts.critical},dead:d.dead,born:d.born});
+ }
+};
+({newWorld,cycle,populationTotal,observations})
+`,{module:{exports:{}}});
+const seeds=Array.from({length:50},(_,i)=>crypto.createHash('sha256').update('C07-T30-CXXVIII-v1:'+i).digest().readUInt32BE(0));
+const keys=['base','scarcity','chronic','pollution','crowd','critical'],blocks=Array.from({length:4},(_,i)=>({from:1+i*5,to:5+i*5,exposure:0,condition:0,foodCoverage:0,waterCoverage:0,stress:0,hazard:0,dead:0,born:0,components:Object.fromEntries(keys.map(k=>[k,0]))})),rows=[];
+let pairedCycles=0;
+for(const seed of seeds){
+ const a=observer.newWorld(seed,'settlement','off','standard','normal',true),b=m.newWorld(seed,'settlement','off','standard','normal',true);
+ observer.observations.length=0;const p0=m.populationTotal(b);
+ for(let i=0;i<20&&m.populationTotal(b)>0;i++){
+  observer.cycle(a);m.cycle(b);assert.equal(JSON.stringify(a),JSON.stringify(b),'observer parity '+seed+':'+i);pairedCycles++;
+ }
+ let dead=0,born=0;
+ for(const x of observer.observations){
+  const z=blocks[Math.floor((x.turn-1)/5)];z.exposure+=x.pop;z.dead+=x.dead;z.born+=x.born;dead+=x.dead;born+=x.born;
+  for(const k of ['condition','foodCoverage','waterCoverage','stress']){assert(Number.isFinite(x[k]));z[k]+=x[k]*x.pop;}
+  z.hazard+=x.actualHazard*x.pop;
+  for(const k of keys){assert(Number.isFinite(x.parts[k]));z.components[k]+=x.parts[k]*x.pop;}
+ }
+ assert.equal(m.populationTotal(b),b.initialPop+b.births-b.deaths-b.displaced);
+ rows.push({seed,p0,p20:m.populationTotal(b),localDeaths:dead,localBirths:born,globalDeaths:b.deaths,globalBirths:b.births,displaced:b.displaced});
+}
+const summary=blocks.map(z=>({...z,weightedMeans:Object.fromEntries(['condition','foodCoverage','waterCoverage','stress','hazard'].map(k=>[k,z[k]/z.exposure])),componentRates:Object.fromEntries(keys.map(k=>[k,z.components[k]/z.exposure]))}));
+const result={scope:'observational diagnostic; hazard contributions not causal or integer death attribution; coverage uses diagnostic rounding; no holdout',seeds,pairedCycles,blocks:summary,rows};
+fs.writeFileSync(path.join(__dirname,'../dist/ce05_t30_causes.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({ce05T30Causes:result}));
+})();
