@@ -281,6 +281,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Worker parity/direct isolation demonstrated; zero duplicated physical formulas across renderer not established by these assertions",
+        "next": "Revisar fórmulas y mutaciones en interfaz; CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -320,6 +328,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "References and ownership checks cover listed catalogs and structures, not every dynamic entity reference in every mode",
+        "next": "Censo de referencias dinámicas y propietarios.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -356,6 +372,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Four structure types and three tiers; not a census of capacity units/limits of all applicable entities; aggregate road differs",
+        "next": "Censo de capacidades/unidades y límites.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -413,6 +437,14 @@
         "observed": "12 pairs, 24 production phases and 72 balance checks in controlled fixtures.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "next": "Comprobar ramas de producción e insumos obligatorios.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -546,6 +578,14 @@
         "observed": "12 pairs, 24 production phases and 72 balance checks in controlled fixtures.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "next": "Balance integrado con órdenes/propietarios; no incluir asistencia comercial aún.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -622,6 +662,14 @@
         "observed": "96 opportunities including 81 noDraw, 30 completion phases and 1733 assertions; actual atomic reservation, no duplicate debit or early production in tested farm cases.",
         "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
+        "next": "Ampliar comprobación de fuentes/sumideros y reservas simultáneas aplicables.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -683,6 +731,14 @@
         },
         "observed": "45 groups, 60 rejected invalid orders without mutation, 572 assertions.",
         "limitations": "Bounded command coverage, not universal proof."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Bounded command coverage, not universal proof.",
+        "next": "Cobertura de validador y prioridades; conservar límites.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -722,6 +778,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Persisting offers and conditional draw confirmed; independence of every random domain not isolated; witness seed not logged individually",
+        "next": "Verificar dominios aleatorios y repetición exacta.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -760,6 +824,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Not all critical non-event transitions emit all applicable origin/target/unit/duration fields; no claim of every realized output loss",
+        "next": "Censo de transiciones críticas y campos causales.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -785,7 +857,15 @@
       "status": "evidenceCandidate",
       "gap": "Arte resuelto 100% no cumplido; T25 invariancia física por asset",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Referencias y sustitución sintética verificadas; recursos definitivos no completos.",
+        "next": "CE06: integración visual y activos cuando autorizados.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "R11",
@@ -809,7 +889,15 @@
       "status": "evidenceCandidate",
       "gap": "No todas alertas críticas tienen causa/magnitud/acción viable",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Diagnóstico de déficits y opciones existe; no cobertura exhaustiva ni viabilidad contextual.",
+        "next": "Auditar alertas críticas y opciones viables en CE05.03; presentación CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "R12",
@@ -832,7 +920,15 @@
       "status": "evidenceCandidate",
       "gap": "Prueba humana 5 segundos pendiente; CE06 no la reemplaza",
       "route": "laterGate",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "deferred",
+        "reason": "Falta prueba humana de comprensión en cinco segundos.",
+        "next": "Validación humana; CE06 no la sustituye.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "R13",
@@ -857,7 +953,15 @@
       "status": "evidenceCandidate",
       "gap": "p95 motor/mensaje/render en navegador pendiente CE06; no afirmar rendimiento",
       "route": "laterGate",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "deferred",
+        "reason": "Worker aislado; falta p95 separado de motor, mensaje y render.",
+        "next": "CE06 medición en navegador.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "R14",
@@ -881,7 +985,15 @@
       "status": "evidenceCandidate",
       "gap": "Doctrina modificable con costo no implementada como tal; D03",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Conocimiento y orientación separados; cambio doctrinal ordinario con costo no implementado.",
+        "next": "Decisión de alcance explícita antes de cambiar reglas.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "R15",
@@ -919,6 +1031,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Export contains version/revision and logs, but exact reproducibility of every historical experiment and failed run not verified",
+        "next": "Verificar manifiestos históricos, negativos y versiones.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -955,6 +1075,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Current gates documented, not all historical commits; no human enjoyment validated",
+        "next": "Control de trazabilidad de cambios vigentes; valor humano pendiente.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -993,6 +1121,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Transferencias políticas conservan población y recursos en pruebas reales del resolver.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1017,7 +1153,15 @@
       "status": "evidenceCandidate",
       "gap": "Justificación de complejidad y valor por sistema; validación humana/comercial pendiente",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Inventario funcional no prueba valor percibido ni costo de complejidad individual.",
+        "next": "Documentar hipótesis y valor por sistema; validación humana/comercial.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T01",
@@ -1064,6 +1208,14 @@
         "observed": "Industry goods 5→0, workers 20→0.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "next": "Comprobar mantenimiento/abandono; marcador y CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1092,7 +1244,15 @@
       "status": "evidenceCandidate",
       "gap": "No hay modelo completo de empleo, ingreso individual y acceso; no inferir hambre por desempleo",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Desempleo agregado existe; acceso e ingreso individual y nexo social específico no modelados.",
+        "next": "Decidir representación mínima agregada, no simular economía individual sin autorización.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T03",
@@ -1223,6 +1383,14 @@
         "observed": "All 15 fixtures grow in both connected regions and funds rise over 6 controlled economic phases; no industry, effective agricultural transfers, zero essential scarcity.",
         "limitations": "Directed fixed favorable inputs, no climate/social/wear phases; not full prosperity, long-run or goods sufficiency proof.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Directed fixed favorable inputs, no climate/social/wear phases; not full prosperity, long-run or goods sufficiency proof.",
+        "next": "Validar trayectoria completa y prosperidad sostenida.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1397,6 +1565,14 @@
             }
           }
         }
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "One demography phase, no sustained hunger trajectory or individual access. Actual geological mineral grade inherited from seed; ore stock fixed at 30. Goods/ore normalized after production to isolate food purchases. Ledger net-zero, not exhaustive finalizer accounting; other CE04 evidence complements.",
+        "next": "Comprobar déficit sostenido, no exigir acceso individual sin decisión.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1424,7 +1600,15 @@
       "status": "evidenceCandidate",
       "gap": "Cobertura hídrica y cosecha probadas; demanda hídrica específica por cultivo no modelada",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Producción sensible a agua; demanda específica agrícola y señal de cultivo seco no demostradas.",
+        "next": "Comprobar contrafactual agua/cosecha y decidir alcance de demanda y representación.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T06",
@@ -1567,6 +1751,14 @@
             }
           }
         }
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Corte vial real, retención local y déficit remoto verificados.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1737,6 +1929,14 @@
         "observed": "All 15 pairs: housing capacity 480 vs 24, hazard .003 vs .057, unrest .36 vs .472729, 0 vs 6 departures, population including transit reconciles.",
         "limitations": "Forced initial unrest .5 in both branches; tests effect conditional on this context, not universal autonomous migration or rendered saturation.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Forced initial unrest .5 in both branches; tests effect conditional on this context, not universal autonomous migration or rendered saturation.",
+        "next": "Representación de saturación en CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1764,7 +1964,15 @@
       "status": "evidenceCandidate",
       "gap": "Capacidad ociosa sí; mantenimiento individual de vivienda vacía no demostrado",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Capacidad ociosa y desgaste regional existen; mantenimiento individual de vivienda vacía no demostrado.",
+        "next": "Contrastar vivienda ociosa; no inventar mantenimiento individual sin decisión.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T09",
@@ -1804,6 +2012,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Functional abandonment demonstrated; actual visual representation not accepted",
+        "next": "Representación de suministro en CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -1851,6 +2067,14 @@
         "observed": "Recruit all available labor, goods 5→0.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Reclutamiento resta trabajo civil; producción cae y población se conserva.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2041,6 +2265,14 @@
             }
           }
         }
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Natural selected downstream link, imposed initial stocks/causal controls, two production phases; actual rendered water color awaits CE06/art.",
+        "next": "Representación de agua en CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2089,6 +2321,14 @@
         "observed": "Filter removal 22→0, local pollution 18→40.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
+        "next": "Representación de instalación inactiva en CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2116,7 +2356,15 @@
       "status": "evidenceCandidate",
       "gap": "Lago simple probado; fusión y varias cuencas no implementadas",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Balance lago simple existe; verificar extracción, desborde y almacenamiento contra criterio exacto.",
+        "next": "Prueba mínima cuenca simple, sin exigir fusión multicuenca.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T14",
@@ -2288,6 +2536,14 @@
             }
           }
         }
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Intensity explicitly set to .25–.65; not natural flood frequency or hydrological propagation; area rendering awaits CE06.",
+        "next": "Representación de exposición en CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2407,6 +2663,14 @@
         "observed": "15 pairs, sustained shortage yields 33 departures vs 0 and civil conflict vs none, ownership and living population reconcile.",
         "limitations": "Controlled social phases, no full natural trajectory; civil conflict is not political rebellion.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Controlled social phases, no full natural trajectory; civil conflict is not political rebellion.",
+        "next": "Distinguir conflicto y rebelión; decisión de alcance.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2435,7 +2699,15 @@
       "status": "evidenceCandidate",
       "gap": "Costo administrativo específico no demostrado; conservar población y stock",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Transferencia conserva inventario/población; costo administrativo específico no demostrado.",
+        "next": "Decidir costo administrativo mínimo; no complejizar guerra.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T17",
@@ -2582,6 +2854,14 @@
         "observed": "Conquered region loses supply potential and garrison coverage when sole route closes. At equal local pressure secession probability is unchanged; scarcity raises probability to 0.116667.",
         "limitations": "Conquest resolver directly invoked, not battle; supply isolation has no direct secession coefficient.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Conquest resolver directly invoked, not battle; supply isolation has no direct secession coefficient.",
+        "next": "Conservar aislamiento/suministro y decidir vínculo político, representación CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2654,6 +2934,14 @@
         "observed": "15 strong worlds: generation increases without territorial or physical mutation.",
         "limitations": "Generation/event, no named ruler or visual acceptance.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Generation/event, no named ruler or visual acceptance.",
+        "next": "Evento generacional existente; verificar historia/proyección.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2739,6 +3027,14 @@
         "observed": "14/15 crisis worlds split within ten succession opportunities; 41 draws, 27 without split. All actual outcomes agree with real draw; population, funds, physical state conserved.",
         "limitations": "Stopped at first split; not an estimated frequency, one no-split seed remains valid; map rendering pending.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Stopped at first split; not an estimated frequency, one no-split seed remains valid; map rendering pending.",
+        "next": "Representación del mapa dividido CE06.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2812,6 +3108,14 @@
         },
         "observed": "15 paid discoveries; knowledge retained in projection despite rejected construction for funds or space.",
         "limitations": "Irrigation modifies productivity, not a prerequisite of all basic buildings; rendered requirements pending."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Irrigation modifies productivity, not a prerequisite of all basic buildings; rendered requirements pending.",
+        "next": "Requisito visible en CE06; conocimiento no exime costo.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -2986,6 +3290,14 @@
         "observed": "15/15 farms reserved by actual expansionStep draws, one debit, actual completion in two phases, actual output increases by 16 only after completion.",
         "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Reserva automática, costo, plazo, finalización y capacidad efectiva verificados.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3065,6 +3377,14 @@
         "observed": "30/30 independent water/space gates: probability zero, no order/debit/capacity, state unchanged except diagnostic.",
         "limitations": "Controlled fixture, no full natural match; opportunity count stopped at first draw, not an estimated event probability; consecutive additional seeds are not random sample. R06 universal ledger and other orders remain bounded.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Puertas independientes de agua/espacio: cero probabilidad y débito.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3143,6 +3463,14 @@
         },
         "observed": "15 actual paid manual orders despite food shortage, goods 0→5, emissions 24, forecast available and read-only.",
         "limitations": "Explicit opportunity-cost warning not implemented by forecast alone, no full-game consequence comparison."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Explicit opportunity-cost warning not implemented by forecast alone, no full-game consequence comparison.",
+        "next": "Aviso explícito de costo de oportunidad y consecuencia real; revisar corrección mínima.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3212,6 +3540,14 @@
         },
         "observed": "15 manual-priority decisions, one reservation only, automatic budget remains 80.",
         "limitations": "Same cycle sequential resolver, not concurrent threads or all owner configurations."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Prioridad manual y una reserva, presupuesto automático intacto.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3277,6 +3613,14 @@
         },
         "observed": "15 resolver cases; 8 natural desert references plus 9 synthetic fallback references, 75 paired cycles exactly equal.",
         "limitations": "Synthetic asset path overrides in memory, actual art/pixel/browser acceptance pending."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Synthetic asset path overrides in memory, actual art/pixel/browser acceptance pending.",
+        "next": "Verificar representación real CE06; no arte definitivo aún.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3318,6 +3662,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Bioma y rol independientes del propietario en transferencias.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3359,6 +3711,14 @@
         "ciRun": 47296229616,
         "ciJob": 144916350687,
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Balance demográfico con grupos en tránsito y salidas registradas.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3407,6 +3767,14 @@
         "observed": "Active emission 24→0, residual emission 1.8 persists; pollution 65.8→41.8.",
         "limitations": "Identical imposed physical inputs for three historical seeds; not natural matches or full maintenance/abandonment/visual acceptance; R04/R05 remain partial.",
         "contractAccepted": false
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "demonstratedBounded",
+        "reason": "Cierre detiene producción y emisiones activas sin borrar contaminación residual.",
+        "next": "Conservar evidencia; aceptación independiente CE05.04.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     },
     {
@@ -3434,7 +3802,15 @@
       "status": "evidenceCandidate",
       "gap": "Foco aumenta oportunidades; doctrina modificable y herramientas básicas verificar",
       "route": "scopeDecision",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "partial",
+        "reason": "Ciencia contextual existente, no foco doctrinal explícito; acceso básico/contrapartidas pendientes.",
+        "next": "Contrastar reglas de ciencia y orientación; decisión explícita de alcance.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
+      }
     },
     {
       "id": "T30",
@@ -3730,6 +4106,14 @@
         },
         "observed": "60 natural solo idle trajectories, 3842 cycles, 3842 population balances; all extinct by 115, normal loss P20 mean 51.4698%, historical 46.3046%, random 52.7611%; historical 40–50% target not met by pooled/random panels.",
         "limitations": "No formal holdout, no human strategy, no rival, no difficulty tuning. Historical P20 criterion remains open; no statistical generalization or target reduction."
+      },
+      "disposition": {
+        "stage": "CE05.03",
+        "status": "targetDeviation",
+        "reason": "No formal holdout, no human strategy, no rival, no difficulty tuning. Historical P20 criterion remains open; no statistical generalization or target reduction.",
+        "next": "Meta P20 desviada: mantener 40–50%, decisión de equilibrio separada; no ajustar por inferencia.",
+        "contractAccepted": false,
+        "scopeDecisionAuthorized": false
       }
     }
   ],
