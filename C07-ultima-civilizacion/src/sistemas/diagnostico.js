@@ -2,6 +2,7 @@ function diagnosticBaseline(s,c,flags){const d=c.diagnostic,pollutionNotice=5,re
 function forecast(s,id,type,tier='small'){const horizon=5,base=clone({...s,history:[],eventLog:[]}),alt=clone({...s,history:[],eventLog:[]});try{action(alt,type,id,tier)}catch(e){return {error:e.message}}function run(x){for(let i=0;i<horizon&&x.turn<MAX&&populationTotal(x)>0;i++)cycle(x);let c=x.cells[id];return {pop:c.pop,total:populationTotal(x),funds:civilizationAccount(x).funds,food:c.food,water:c.water,poison:round(qualityLoss(c)*100)}}return {id,type,horizon,base:run(base),alternative:run(alt)}}
 // CE05: decision support only. The real command/validator remains the authority.
 function diagnose(s,c){
+ if(!s.materialMode)return diagnosticBaseline(s,c);
  const flags={},base=diagnosticBaseline(s,c,flags),d=c.diagnostic,options=[],causes=[...base.causes],actor=s.actorId??s.controlledOwnerId;
  const local=(type,id=c.id,tier='small')=>{
   try{
