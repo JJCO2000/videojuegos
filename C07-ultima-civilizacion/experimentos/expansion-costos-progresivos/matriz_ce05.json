@@ -268,7 +268,20 @@
       "status": "evidenceCandidate",
       "gap": "SSOT estructural; duplicaciones de fórmula UI revisar",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce04_worker.cjs:5–47; control_00.cjs:5–31; src/diseño/ui.js:3–4",
+        "fixture": "42,43,44; 12 ticks each; deterministic formula inventory",
+        "observed": "129 messages, 72 rejects, 81 nonmutating queries/rejections, 3 clone checks; 84 formula contracts",
+        "limitation": "Worker parity/direct isolation demonstrated; zero duplicated physical formulas across renderer not established by these assertions",
+        "next": "Review renderer dependencies and compare physical-state hash on presentation-only change in .02.04/CE06.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R02",
@@ -294,7 +307,20 @@
       "status": "evidenceCandidate",
       "gap": "Revisar identidad de instancias, no solo tarjetas",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "propiedad.cjs:3–10; transferencia_territorial.cjs:4–13; entidades.cjs:4–9; control_ce03_inventario.cjs:79–106; src/sistemas/civilizaciones.js:28–45",
+        "fixture": "32001–32050; 33001–33050 ×4; 9501–9550; static inventory",
+        "observed": "1050 ownership checks; 200 directed conquests, 195 cards; unique structure IDs sampled",
+        "limitation": "References and ownership checks cover listed catalogs and structures, not every dynamic entity reference in every mode",
+        "next": "Add cross-instance reference census in .03; keep scope explicitly sampled.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R03",
@@ -317,7 +343,20 @@
       "status": "evidenceCandidate",
       "gap": "Verificar todos los tipos de capacidad y límites aplicables",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "entidades.cjs:3–9; src/datos/entidades.js:2–5; src/sistemas/entidades.js:11",
+        "fixture": "42; 9501–9550 × up to 40 cycles",
+        "observed": "2000 cycles, 309062 checks; footprint, size, lifecycle and per-facility labor",
+        "limitation": "Four structure types and three tiers; not a census of capacity units/limits of all applicable entities; aggregate road differs",
+        "next": "In .03 audit units by capacity-bearing type; no new scale system.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R04",
@@ -342,7 +381,20 @@
       "status": "evidenceCandidate",
       "gap": "Cobertura por insumo obligatorio y condición",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "trabajadores.cjs:3–7; materiales.cjs:3–8; src/sistemas/materiales.js:3–17; src/sistemas/produccion.js:4",
+        "fixture": "42; 9001–9020; 9801–9820",
+        "observed": "193397 labor checks; 71655 materials checks; zero unstaffed industry, zero emissions without ore/prior water",
+        "limitation": "Specific mandatory gates proven; all active output branches and filter counterfactual not yet demonstrated",
+        "next": "T01/T12 and R05 in .02.02; distinguish residual waste from active industry.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R05",
@@ -392,7 +444,20 @@
       "status": "evidenceCandidate",
       "gap": "Validación de negativos no autorizados en alcance",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce04_flujo.cjs:44–79; entidades.cjs:3–9; control_ce04_economia.cjs:52–61; src/sistemas/construccion.js:2–3",
+        "fixture": "42,43,44; automatic witness search 1–512; 9501–9550",
+        "observed": "15 actual reservations, 39 atomic rejects; actual farm output increases only after finalization in 3 directed fixtures",
+        "limitation": "No exhaustive stock and funds census under all simultaneous actions",
+        "next": "R05 and T24 in .02.02/.02.03.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R07",
@@ -442,7 +507,20 @@
       "status": "evidenceCandidate",
       "gap": "Persistencia ofertas y reproducibilidad por dominio",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "probabilidades_dinamicas.cjs:3–7; ciencia_contextual.cjs:5–11; expansion.cjs:3–16; src/sistemas/eventos.js:6; src/sistemas/expansion.js:22–27",
+        "fixture": "28801 all four levels; 29001–29250; 40001 persistence; 10101–10120",
+        "observed": "8839 probability checks; 250 paired science draws, 92 eligible auto orders; replay equality",
+        "limitation": "Persisting offers and conditional draw confirmed; independence of every random domain not isolated; witness seed not logged individually",
+        "next": "Retain deterministic scope and audit domain separation in .03; no probability tuning.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R09",
@@ -467,7 +545,20 @@
       "status": "evidenceCandidate",
       "gap": "Campos críticos completos según aplicabilidad, visual provisional",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce03_causal.cjs:28–42,56–99; control_ce03_referencias.cjs; src/sistemas/eventos.js:5–12; src/sistemas/migracion.js:6–7",
+        "fixture": "40001–40020; 42; 11001; expansion witness 1–512",
+        "observed": "269 source anchors, 204 context records, 9 active events and 11 active effects; 25 pending classified",
+        "limitation": "Not all critical non-event transitions emit all applicable origin/target/unit/duration fields; no claim of every realized output loss",
+        "next": "Audit gaps per transition in .03; do not invent effects.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R10",
@@ -613,7 +704,20 @@
       "status": "evidenceCandidate",
       "gap": "Revisar exportación de versión/reglas y negativos; conservar logs",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce04_worker.cjs:33–47; control_ce02_cierre.cjs; src/background/worker.js:1; src/sistemas/demografia.js:1",
+        "fixture": "42,43,44; CE02 40 paired trajectories",
+        "observed": "Export seed/history and ratings; 1440 historical replay cycles, pinned historical source",
+        "limitation": "Export contains version/revision and logs, but exact reproducibility of every historical experiment and failed run not verified",
+        "next": "Audit historical manifest coverage in .03; preserve negative archives.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R16",
@@ -636,7 +740,20 @@
       "status": "evidenceCandidate",
       "gap": "Auditar registros metodológicos Drive y commits; no diversión por código",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce02_cierre.cjs; control_ce04_cierre.cjs:16–28; CE05 Drive tablero §32",
+        "fixture": "CE02 pinned 34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6; CE04 42,43,44",
+        "observed": "7 evidence hashes, 9 negative controls, 70/71 identical runtime files",
+        "limitation": "Current gates documented, not all historical commits; no human enjoyment validated",
+        "next": "Check current change chain and retain historical completeness gap in .03.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R17",
@@ -661,7 +778,20 @@
       "status": "evidenceCandidate",
       "gap": "Conservar inventarios y población ante transferencia",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "direct",
+        "assertions": "transferencia_territorial.cjs:3–15; legados.cjs:10–13; control_ce04_economia.cjs:44–51; src/sistemas/civilizaciones.js:28–45; src/historia/desenlaces.js:54",
+        "fixture": "33001–33050 ×4; 36001–36020; 42,43,44",
+        "observed": "200 directed conquest transfers, 200 political capital transfers, 20 government continuations; cell physical state and accounts equal, population conserved",
+        "limitation": "Direct evidence of political transfers and continuity in tested fixtures, not actual combat or all political combinations",
+        "next": "Carry direct evidence to .03 acceptance; assess secession ledger alongside T19.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "R18",
@@ -933,7 +1063,20 @@
       "status": "evidenceCandidate",
       "gap": "Verificar alcance de cancelación de campañas; visual pendiente",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "guerra.cjs:17–22,24–30; src/sistemas/guerra.js:11–13",
+        "fixture": "34201–34250",
+        "observed": "50 no-supply campaign blocks without deaths or owner changes; 50 shared-route cases; probability zero below 0.5 coverage",
+        "limitation": "Functional abandonment demonstrated; actual visual representation not accepted",
+        "next": "Carry functional evidence; visual verification CE06.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T10",
@@ -1074,7 +1217,20 @@
       "status": "evidenceCandidate",
       "gap": "Medidas reales según exposición; arte definitivo pendiente",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "control_ce03_causal.cjs:31–42,87–99; contextos_funcionales.cjs:6–12; src/sistemas/eventos.js:5–12",
+        "fixture": "40001–40020; 42 forced flood",
+        "observed": "Direct regional damage/route factor and context productivity exposure; 20 negative contexts and 400 ordinary cycles",
+        "limitation": "Context observes effective factor, not isolated actual crop output loss for each exposure; visual assets pending",
+        "next": "Extend physical evidence in .02.02 using T01/T11/T12 fixture harness if needed; CE06 visual.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T15",
@@ -1266,7 +1422,20 @@
       "status": "evidenceCandidate",
       "gap": "Comprobar caso agrícola hasta completar capacidad; revisar huella",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "expansion.cjs:2–17; control_ce03_causal.cjs:74–83; control_ce04_economia.cjs:52–61; src/sistemas/expansion.js:13–29",
+        "fixture": "10101–10120; 1–512 witness search; 42,43,44 manual construction",
+        "observed": "79 actual automatic farm reservations; correct cost/duration/no instant capacity; separate manual farm completion proof",
+        "limitation": "No linked per-ID auto reservation→completion→capacity assertion in reviewed source",
+        "next": "Add exact automatic farm lifecycle fixture in .02.02.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T22",
@@ -1293,7 +1462,20 @@
       "status": "evidenceCandidate",
       "gap": "Verificar terreno y agua por separado; conservar fondos y cola",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "partial",
+        "assertions": "expansion.cjs:2–7; src/sistemas/expansion.js:5–10,22–24",
+        "fixture": "42 isolated water=0 or full footprint=12",
+        "observed": "p=0 and matching gate IDs; candidate evaluation no mutation",
+        "limitation": "No paired actual expansionStep with only blocked candidates for each isolated gate; no per-gate no-debit assertion",
+        "next": "Add isolated negative fixtures in .02.02.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T23",
@@ -1402,7 +1584,20 @@
       "status": "evidenceCandidate",
       "gap": "Revisar independencia bioma/rol/propietario",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "direct",
+        "assertions": "propiedad.cjs:3–10; transferencia_territorial.cjs:3–15; src/ambientes/catalogo.js:11–18; src/sistemas/geografia.js:17",
+        "fixture": "32001–32050; 33001–33050 ×4",
+        "observed": "Separate settlementRole and biomeId in initialization; physical cell state excluding ownerId identical through transfer",
+        "limitation": "Direct structural evidence within tested worlds; role-dependent physical profile is intentional historical behavior, not a claim role has no physical effect",
+        "next": "Carry to .03; no redesign of settlement.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T27",
@@ -1430,7 +1625,20 @@
       "status": "evidenceCandidate",
       "gap": "Verificar salidas externas y muertes contabilizadas, no equiparar tránsito a muerte",
       "route": "review",
-      "decision": "Pending requirement-level review; no acceptance inferred from green suite."
+      "decision": "Pending requirement-level review; no acceptance inferred from green suite.",
+      "review": {
+        "stage": "CE05.02.01",
+        "classification": "direct",
+        "assertions": "migracion.cjs:1–9; control_ce03_causal.cjs:56–65; src/sistemas/migracion.js:6–8; src/sistemas/demografia.js:9–10",
+        "fixture": "11001,42; 11101–11110 ×2 mortality profiles",
+        "observed": "800 cycles, 172 departed, 2 travel deaths; population = initial+births−deaths−displaced; groups counted once",
+        "limitation": "Direct accounting evidence in tested internal journeys; no claim of a new external migration mechanic",
+        "next": "Carry to .03; preserve historical external displacement ledger.",
+        "reviewedHead": "e1b075901e977aebea42b21039a8dd0471ec418a",
+        "ciRun": 47296229616,
+        "ciJob": 144916350687,
+        "contractAccepted": false
+      }
     },
     {
       "id": "T28",
