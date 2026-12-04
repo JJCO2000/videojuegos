@@ -44,8 +44,8 @@
  ];
  for(const mutate of mutations){const d=JSON.parse(JSON.stringify(data));mutate(d);assert.throws(()=>accept(d),'incomplete evidence must reject closure');}
  equal(git('rev-parse',base+'^{commit}').trim(),base);
- const oldTree=git('ls-tree','-r','--name-only',base,'--',prefix+'src').trim().split('\n');
- const newTree=git('ls-tree','-r','--name-only','HEAD','--',prefix+'src').trim().split('\n');
+ const oldTree=git('ls-tree','-r','-z','--name-only',base,'--',prefix+'src').split('\0').filter(Boolean);
+ const newTree=git('ls-tree','-r','-z','--name-only','HEAD','--',prefix+'src').split('\0').filter(Boolean);
  assert.deepEqual(newTree,oldTree,'no added or removed runtime files');
  const worker=prefix+'src/background/worker.js',changed=[];
  for(const file of oldTree){const before=git('show',base+':'+file),after=fs.readFileSync(path.join(repo,file),'utf8');if(before!==after){changed.push(file);equal(file,worker,'only Worker protocol change allowed in CE04 runtime');}}
