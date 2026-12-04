@@ -183,7 +183,10 @@ const worldValid=s=>plainObject(s)&&Array.isArray(s.cells)&&Array.isArray(s.edge
 const regionWater=c=>nearNonnegative(c.poll)&&nearNonnegative(c.discharge??c.flow)&&nearNonnegative(c.lakeVolume??0);
 const environmentValid=c=>nearUnit(c.stress)&&nearUnit(c.flood)&&nearUnit(c.condition??1);
 const knownEvent=id=>Object.hasOwn(m.catalog,id);
-function validPredecessor(p,to){if(!Array.isArray(p)||!Number.isInteger(to)||to<0||to>=p.length)return false;const seen=new Set();while(p[to]!=null){if(seen.has(to))return false;seen.add(to);const entry=p[to];if(!Array.isArray(entry)||!Number.isInteger(entry[0])||entry[0]<0||entry[0]>=p.length||typeof entry[1]!=='string')return false;to=entry[0];}return true;}
+function validPredecessor(p,to){if(!Array.isArray(p)||!Number.isInteger(to)||to<0||to>=p.length)return false;const seen=new Set();while(p[to]!=null){if(seen.has(to))return false;seen.add(to);const entry=p[to];if(!plainObject(entry)||!Number.isInteger(entry.a)||entry.a<0||entry.a>=p.length||typeof entry.e!=='string')return false;to=entry.a;}return true;}
+ck(validPredecessor([null,{a:0,e:'0-1'}],1),'predecessor object contract');
+ck(!validPredecessor([{a:1,e:'0-1'},{a:0,e:'0-1'}],1),'reject predecessor cycle in auditor');
+ck(!validPredecessor([null,{a:2,e:'0-1'}],1),'reject out-of-range predecessor in auditor');
 function auditInput(id,a){
  switch(id){
  case 'conditionedLaborCoverage': inputCheck(id,a[1]>0&&Number.isFinite(a[1])&&a[0].every(e=>nearNonnegative(e.laborAssigned)&&nearUnit(e.condition??1))&&a[0].reduce((n,e)=>n+e.laborAssigned,0)<=a[1]+eps);break;
