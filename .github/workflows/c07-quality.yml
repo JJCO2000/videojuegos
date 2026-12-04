@@ -29,4 +29,5 @@ jobs:
       - name: Compare actual CE01 baseline (CE02.07)
         run: |
           git fetch --no-tags --depth=1 origin 34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6
+          git fetch --no-tags --depth=1 origin c09f5b00ebea885ad5d0bc7605b54f0cfcd0b411
           node pruebas/control_ce02_cierre.cjs

@@ -36,7 +36,13 @@ const duplicate=JSON.parse(json(index));duplicate.fields[1]=duplicate.fields[0];
 const pending=JSON.parse(json(index));pending.localRules[0].decision='pending';assert.throws(()=>acceptInventory(pending),'unresolved local rule must reject closure');
 assert.equal(Object.values(a.registrySnapshot().formulaContracts).filter(c=>c.kind==='calculation').length,84,'CE01 calculation inventory preserved');
 const changes=git('diff','--name-only',BASE,'HEAD','--',prefix).trim().split('\n');
-assert(!changes.some(p=>/\/src\/diseño\/|\/src\/background\/worker\.js$|\/android\/|\/ios\/|\/capacitor\.config/.test(p)),'no renderer, worker or native distribution changes in CE02 scope');
+// The CE02 acceptance restriction is frozen at its approved technical commit;
+// CE04 explicitly audits the Worker message boundary, not rendering/native distribution.
+const CE02_ACCEPTED='c09f5b00ebea885ad5d0bc7605b54f0cfcd0b411';
+assert.equal(git('rev-parse',CE02_ACCEPTED+'^{commit}').trim(),CE02_ACCEPTED);
+const ce02Paths=git('diff','--name-only',BASE,CE02_ACCEPTED,'--',prefix).trim().split('\n');
+assert(!ce02Paths.some(p=>/\/src\/diseño\/|\/src\/background\/worker\.js$|\/android\/|\/ios\/|\/capacitor\.config/.test(p)),'no renderer, worker or native distribution changes in CE02 scope');
+assert(!changes.some(p=>/\/src\/diseño\/|\/android\/|\/ios\/|\/capacitor\.config/.test(p)),'no renderer or native distribution changes during structural controls');
 const cases=[
  ['legacy',['legacy']],['probabilistic',['probabilistic']],['labor',['labor']],['entities',['entities']],['materials',['materials']],['expansion',['expansion','balanced']],['settlement',['settlement','balanced']],['rivals',['settlement','balanced','standard','normal',true,true,false,false]],['military',['settlement','balanced','standard','normal',true,true,true,false]],['integrated',['settlement','balanced','standard','hell',true,true,true,true]]
 ];
@@ -92,6 +98,6 @@ for(const [label,args] of cases.filter(([k])=>['legacy','probabilistic','materia
 }
 assert.equal(reliefCases,90);assert(deliberateDifferences>0&&destroyedCases>0&&compatibleCases>0);
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
-const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,rainOverrideCases,rainBiomePositiveProbe:1,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
+const result={baseline:BASE,historicalCoreSha256:digest(before),candidateGit:git('rev-parse','HEAD').trim(),candidateCompiledSha256:digest(after),inventoryFields:index.fields.length,numericKeys:435,negativeAcceptanceTests:3,rainOverrideCases,rainBiomePositiveProbe:1,pairs,cycles,projections,accepted,rejected,ends,commandCounts:tally,reliefCases,deliberateDifferences,destroyedCases,compatibleCases,changedPaths:changes.length,ce02ScopeCommit:CE02_ACCEPTED,ce02ScopeChangedPaths:ce02Paths.length,scope:'actual historical source, sampled trajectories and public commands; intentional aid difference isolated; no exhaustive per-key execution or balance claim'};
 fs.writeFileSync(path.join(root,'dist','ce02_closure_evidence.json'),JSON.stringify(result,null,2));
 console.log(JSON.stringify({ce02CumulativeClosure:result}));
