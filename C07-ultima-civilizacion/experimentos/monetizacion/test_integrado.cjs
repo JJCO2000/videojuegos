@@ -5,7 +5,12 @@ const core=fs.readFileSync(path.join(__dirname,'../../pruebas/motor.cjs'),'utf8'
 const canon=vm.runInNewContext(core+'\n({farmCost:B.farm.cost,foodDivisor:DEMOGRAPHY.residentsPerEssentialUnit,goodsDivisor:DEMOGRAPHY.residentsPerGoodsUnit,orePerCapacity:MATERIAL_RULES.orePerCapacity})',{module:{exports:{}}});
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mc03-'));let checks=0;
 function eq(a,b){assert.deepEqual(a,b);checks++}function reject(fn){assert.throws(fn);checks++}
-try{for(const seed of [42,43,44]){
+try{
+ const {productCards,processCards}=require('./identidades.cjs'),{CATALOG}=require('./catalogo_ledger.cjs');
+ eq(Object.keys(productCards).sort(),Object.keys(CATALOG).sort());
+ for(const [id,p] of Object.entries(productCards)){eq(p.visualId,CATALOG[id].visualId);eq(typeof p.conditionId,'string');eq(typeof p.consequenceId,'string');}
+ eq(processCards['commercial.revoke'].status,'pending');
+ for(const seed of [42,43,44]){
  const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true),account='alice',gameId='game-'+seed,owner=world.controlledOwnerId;
  const region=world.cells.find(c=>c.ownerId===owner&&c.pop>0),enemy=world.cells.find(c=>c.ownerId!==owner);
  const receipts=new Map(),verify=id=>receipts.get(id),file=path.join(dir,gameId),opts={clock:()=> '2026-12-04'};
