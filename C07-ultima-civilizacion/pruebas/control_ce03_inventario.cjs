@@ -44,8 +44,8 @@ const physicalCategories=new Set(['context','migration','maintenance','expansion
 const proposalEvents=new Set(['PROPOSED.faunaLoss']);
 function classify(c,d){
  if(c.category==='visual')return 'presentationOnly';
+ if(c.category==='event'&&d.experimentalRuntime&&c.status==='experimental')return 'separateExperimentalResolver';
  if(c.status==='pending'||c.status==='disabled')return 'pendingOrDisabled';
- if(c.category==='event'&&d.experimentalRuntime)return 'separateExperimentalResolver';
  if(c.status.startsWith('experimental')||c.status==='provisional')return 'experimental';
  if(c.category==='biome'||c.category==='settlement'||c.category==='entity'||c.category==='structure'||c.category==='resource'||c.category==='technology')return 'definition';
  return 'registeredRuntime';
@@ -60,9 +60,10 @@ function fields(c,d){
  const chain={eventId:c.eventId??null,subeventId:c.subeventId??null,conditionIds:c.conditionIds??[],entityType:c.entityType??null,consequenceId:c.consequenceId??null,effectIds:c.effectIds??[],visualId:c.visualId};
  // Presence is not proof of causal execution. CE03.02/.03 review these links.
  if(c.eventId&&!r.events[c.eventId]){
-  if(proposalEvents.has(c.eventId)&&isPending)issue(c,'eventId','proposedEventNotRegistered',c.eventId);
-  else if(c.category==='presentation')issue(c,'eventId','presentationEventRequiresResolverEvidence',c.eventId);
-  else issue(c,'eventId','unresolvedEvent',c.eventId);
+  const ref=r.identityEventReferences[c.eventId];
+  if(!ref)issue(c,'eventId','unresolvedEvent',c.eventId);
+  else if(ref.status==='pending'){assert(proposalEvents.has(c.eventId)&&isPending&&!ref.functionId,'proposal cannot activate '+c.id);}
+  else {assert.equal(ref.status,'experimental');assert.equal(ref.systemId,c.systemId);assert.equal(ref.consequenceId,c.consequenceId);assert.equal(json(ref.conditionIds),json(c.conditionIds));}
  }
  if(c.entityType&&!r.entities[c.entityType])issue(c,'entityType','unresolvedEntity',c.entityType);
  for(const id of chain.conditionIds)if(!r.conditions[id])issue(c,'conditionIds','unresolvedCondition',id);
@@ -94,8 +95,9 @@ assert.equal(Object.keys(sharedVisuals).length,183,'visual baseline');
 assert.equal(Object.values(r.events).filter(e=>e.status==='active').length,9);
 assert.equal(r.eventContexts.filter(e=>e.status==='pending').length,2);
 assert.equal(categoryCounts.orientation,6);assert.equal(categoryCounts.suborientation,11);
-const proposed=issues.filter(x=>x.reason==='proposedEventNotRegistered');
-assert.equal(proposed.length,1);assert.equal(proposed[0].target,'PROPOSED.faunaLoss');
+assert.equal(r.identityEventReferences['PROPOSED.faunaLoss'].status,'pending');
+assert.equal(r.events['PROPOSED.faunaLoss'],undefined,'proposal not inserted in probability catalog');
+assert.deepEqual(issues,[],'nine baseline identity issues resolved or explicitly classified');
 assert.equal(cards.filter(c=>c.inventoryStatus==='presentationOnly').length,expected.size-coreCount);
 assert.equal(Object.values(categoryCounts).reduce((a,b)=>a+b,0),195);
 const manifest={scope:'identity census and reference classification; no claim of causal execution or artwork readiness',coreCards:coreCount,buildOnlyCards:expected.size-coreCount,totalCards:expected.size,visualIds:Object.keys(sharedVisuals).length,categoryCounts,statusCounts,visualCounts,sharedVisualIds:Object.entries(sharedVisuals).filter(([,ids])=>ids.length>1).map(([id,ids])=>({id,cards:ids})),issues,cards};
