@@ -148,3 +148,46 @@ for(const invalid of [[],[[0]],[[1,1],[0]],[[1],[]],[[2],[]],[[1.5],[]]]){
 assert.equal(g.rectangularGraph(2,3).length,6);checks++;
 console.log(JSON.stringify({ce0505Graph:{checks,scope:'graph adapter only; no alternate world or visual implementation',historicalRegions:16,testedDegrees:[0,1,2,4,6,12,27,32]}}));
 })();
+
+
+/* CE05.05: configured worlds, mixed degree, deterministic physical cycles. */
+(function(){
+const assert=require('node:assert/strict'),m=require('./motor.cjs');
+const crypto=require('node:crypto');
+const degrees=[1,2,3,4,5,6,10,17,27,32],rows=[];
+function fixture(n,degree,seed){
+ const adjacency=Array.from({length:n},()=>[]);
+ const link=(a,b)=>{if(a!==b&&!adjacency[a].includes(b)){adjacency[a].push(b);adjacency[b].push(a);}};
+ for(let i=1;i<n;i++)link(i-1,i);
+ for(let i=2;i<=degree;i++)link(0,i);
+ const isolated=n-1;
+ for(const j of [...adjacency[isolated]])adjacency[j]=adjacency[j].filter(i=>i!==isolated);
+ adjacency[isolated]=[];
+ const regions=Array.from({length:n},(_,i)=>({x:i%7,y:Math.floor(i/7),h:30+((i*17+seed)%110),rain:3,biomeId:i===1?'coast':'plain'}));
+ return {adjacency,regions,capital:0,port:1,outlets:[1,isolated]};
+}
+for(const degree of degrees)for(const seed of [42,43,44]){
+ const configuration=fixture(degree+3,degree,seed);
+ const args=[seed,'settlement','off','standard','normal',true,true,true,true,configuration];
+ const a=m.newWorld(...args),b=m.newWorld(...args);
+ assert.equal(a.cells.length,configuration.regions.length);
+ assert.equal(a.geography[0].length,degree);
+ assert.equal(a.geography.at(-1).length,0);
+ assert.equal(a.edges.length,configuration.adjacency.reduce((n,x)=>n+x.length,0)/2);
+ for(const c of a.cells){assert(c.down===-1||configuration.adjacency[c.id].includes(c.down));if(c.down>=0)assert(c.hydroRank>a.cells[c.down].hydroRank);}
+ let cycles=0;
+ for(let i=0;i<5;i++){if(m.endingStatus(a).ended)break;m.cycle(a);m.cycle(b);assert.equal(JSON.stringify(a),JSON.stringify(b));assert.equal(m.populationTotal(a),a.initialPop+a.births-a.deaths-a.displaced);cycles++;}
+ const view=m.view(a);
+ assert.deepEqual(view.geographyConfiguration.adjacency,configuration.adjacency);
+ rows.push({degree,seed,regions:a.cells.length,edges:a.edges.length,cycles,hash:crypto.createHash('sha256').update(JSON.stringify(a)).digest('hex')});
+}
+for(const bad of ['missingOutlet','asymmetric','duplicate','unknownBiome']){
+ const c=fixture(8,4,42);
+ if(bad==='missingOutlet')c.outlets.pop();
+ if(bad==='asymmetric')c.adjacency[0].pop();
+ if(bad==='duplicate')c.adjacency[0].push(c.adjacency[0][0]);
+ if(bad==='unknownBiome')c.regions[0].biomeId='unknown';
+ assert.throws(()=>m.newWorld(42,'settlement','off','standard','normal',true,true,true,true,c));
+}
+console.log(JSON.stringify({ce0505ConfiguredWorld:{cases:rows.length,cycles:rows.reduce((n,r)=>n+r.cycles,0),negativeCases:4,rows,scope:'configured Node world, sampled five cycles, not alternate map rendering or exhaustive action coverage'}}));
+})();
