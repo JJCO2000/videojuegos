@@ -108,3 +108,54 @@ jobs:
           path: C07-ultima-civilizacion/dist/autonomo.html
           if-no-files-found: error
           retention-days: 14
+
+  android-permissions-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Generate disposable Android permission baseline
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          npm run build
+          npm install --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/cap add android
+          ./node_modules/.bin/cap sync android
+          cd android
+          bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$RUNNER_TEMP/mc04-gradle.log"
+          cd ..
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, json
+          ns='{http://schemas.android.com/apk/res/android}'
+          roots=list(pathlib.Path('android/app/build/intermediates').rglob('AndroidManifest.xml'))
+          manifests=[p for p in roots if 'merged_manifest' in str(p) and 'processDebugMainManifest' in str(p)]
+          assert len(manifests)==1, str(roots)
+          root=ET.parse(manifests[0]).getroot()
+          sdk=root.find('uses-sdk')
+          permissions=sorted({n.get(ns+'name') for n in root if n.tag.startswith('uses-permission')})
+          assert root.get('package')=='com.jjco2000.ultimacivilizacion'
+          assert sdk is not None and int(sdk.get(ns+'targetSdkVersion'))>=36
+          assert not any('BILLING' in p or 'AD_ID' in p for p in permissions), permissions
+          evidence={'scope':'generated Capacitor debug manifest, no commercial SDK or signed release', 'package':root.get('package'),'minSdk':sdk.get(ns+'minSdkVersion'),'targetSdk':sdk.get(ns+'targetSdkVersion'),'permissions':permissions,'manifestPath':str(manifests[0])}
+          pathlib.Path('mc04-evidence').mkdir(exist_ok=True)
+          pathlib.Path('mc04-evidence/manifest.json').write_text(json.dumps(evidence,indent=2))
+          pathlib.Path('mc04-evidence/AndroidManifest.xml').write_bytes(manifests[0].read_bytes())
+          print(json.dumps({'mc04AndroidBaseline':evidence}))
+          PY
+          cp "$RUNNER_TEMP/mc04-gradle.log" mc04-evidence/gradle-dependencies.txt
+          cp package-lock.json mc04-evidence/package-lock.json
+      - name: Archive baseline only (no APK or credentials)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-android-permissions-baseline
+          path: C07-ultima-civilizacion/mc04-evidence/
+          if-no-files-found: error
+          retention-days: 14
