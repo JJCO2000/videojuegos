@@ -24,7 +24,7 @@ for card in cards.values():
  key=card['visualId']; fallback=card['fallbackVisualId']
  if key not in keys and key not in aliases: aliases[key]={'alias':fallback if fallback in keys or fallback in aliases else 'visual.placeholder'}
 (dist/'registro.json').write_text(json.dumps(reg,ensure_ascii=False,indent=2))
-visual=visual.replace('const VISUALS=Object.freeze({','const VISUALS=Object.freeze({\n ...'+json.dumps(aliases)+',',1); identity='\nconst IDENTITY_CARDS='+json.dumps(cards,ensure_ascii=False)+';\n'; script=visual+identity+(ui/'ui.js').read_text(); style=(ui/'style.css').read_text(); template=(ui/'index.html').read_text(); template=template.replace('/*DIFFICULTIES*/',''.join('<option value="'+d['id']+'">'+d['name']+' (daño ×'+str(d['wear'])+', carencias ×'+str(d['scarcity'])+')</option>' for d in reg['difficulties'].values() if d['id']!='reference'))
+visual=visual.replace('const VISUALS=Object.freeze({','const VISUALS=Object.freeze({\n ...'+json.dumps(aliases)+',',1); identity='\nconst IDENTITY_CARDS='+json.dumps(cards,ensure_ascii=False)+';\n'; interface='\n'.join((ui/name).read_text() for name in ('ui.js','shell.js')); script=visual+identity+interface; style=(ui/'style.css').read_text(); template=(ui/'index.html').read_text(); template=template.replace('/*DIFFICULTIES*/',''.join('<option value="'+d['id']+'">'+d['name']+' (daño ×'+str(d['wear'])+', carencias ×'+str(d['scarcity'])+')</option>' for d in reg['difficulties'].values() if d['id']!='reference'))
 assets=ui/'assets'
 if assets.is_dir(): shutil.copytree(assets,dist/'assets',dirs_exist_ok=True)
 embedded={}
@@ -32,7 +32,7 @@ for path in re.findall(r"image\s*:\s*['\"](assets/[A-Za-z0-9_./-]+)['\"]",visual
  f=ui/path
  if not f.is_file() or not f.resolve().is_relative_to(assets.resolve()): raise ValueError('Missing or invalid visual asset: '+path)
  embedded[path]='data:'+str(mimetypes.guess_type(f.name)[0])+';base64,'+base64.b64encode(f.read_bytes()).decode()
-standaloneScript=visual+identity+'\nconst EMBEDDED_VISUALS='+json.dumps(embedded)+';\n'+(ui/'ui.js').read_text()
+standaloneScript=visual+identity+'\nconst EMBEDDED_VISUALS='+json.dumps(embedded)+';\n'+interface
 html=template.replace('/*STYLE*/',style).replace('/*WORKER*/',json.dumps(worker).replace('</script','<\\/script')).replace('/*UI*/',standaloneScript)
 (dist/'autonomo.html').write_text(html)
 old="new Worker(URL.createObjectURL(new Blob([WORKER_SOURCE],{type:'text/javascript'})))";assert script.count(old)==1
