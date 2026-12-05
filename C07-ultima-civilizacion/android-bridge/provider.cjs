@@ -9,6 +9,7 @@ const ADMOB_KEYS='https://www.gstatic.com/admob/reward/verifier-keys.json';
 const check=(ok,msg)=>{if(!ok)throw Error(msg)};
 const id=x=>typeof x==='string'&&x.length>0&&x.length<=256;
 const hash=x=>createHash('sha256').update(x,'utf8').digest('hex');
+const opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x);
 const tokenOk=x=>typeof x==='string'&&x.length>0&&x.length<=4096;
 async function playRequest(path,{getAccessToken,fetchImpl=fetch},method='GET'){
  check(typeof getAccessToken==='function','server OAuth required');
@@ -22,16 +23,16 @@ async function playRequest(path,{getAccessToken,fetchImpl=fetch},method='GET'){
 // The client must never choose its account, quantity, createdAt or expected offer.
 // Only one open checkout per account/product; retries use the same persisted token binding.
 async function verifyPlayPurchase(token,checkout,config){
- check(tokenOk(token)&&checkout&&id(checkout.quoteId)&&id(checkout.accountId)&&id(checkout.obfuscatedAccountId)&&id(checkout.sku),'invalid checkout');
+ check(tokenOk(token)&&checkout&&id(checkout.quoteId)&&id(checkout.accountId)&&opaque(checkout.obfuscatedAccountId)&&opaque(checkout.obfuscatedProfileId)&&id(checkout.sku),'invalid checkout');
  const p=CATALOG[checkout.sku];
  check(p&&p.kind!=='reward'&&tokenOk(checkout.offerToken)&&Number.isSafeInteger(checkout.createdAt),'invalid purchase binding');
  const data=await playRequest('/purchases/productsv2/tokens/'+encodeURIComponent(token),config);
  const lines=data.productLineItem;
  check(Array.isArray(lines)&&lines.length===1&&lines[0].productId===checkout.sku,'product mismatch');
- check(data.obfuscatedExternalAccountId===checkout.obfuscatedAccountId,'account mismatch');
+ check(data.obfuscatedExternalAccountId===checkout.obfuscatedAccountId&&data.obfuscatedExternalProfileId===checkout.obfuscatedProfileId,'account or quote mismatch');
  const offer=lines[0].productOfferDetails;
  check(offer&&offer.offerToken===checkout.offerToken&&offer.quantity===1&&!offer.rentOfferDetails&&!offer.preorderOfferDetails,'offer mismatch');
- check(typeof config.testOnly==='boolean'&&Boolean(data.testPurchaseContext)===config.testOnly,'purchase environment mismatch');
+ check(typeof config.testOnly==='boolean'&&(config.testOnly?data.testPurchaseContext?.fopType==='TEST':!data.testPurchaseContext),'purchase environment mismatch');
  const state=data.purchaseStateContext?.purchaseState;
  const base={provider:PROVIDERS.purchaseProvider,transactionId:hash(token),accountId:checkout.accountId,quoteId:checkout.quoteId,sku:checkout.sku};
  if(state==='PENDING')return {...base,status:'pending'};
@@ -75,7 +76,7 @@ function verifyAdmobCallback(rawQuery,session,keys){
  check(session&&id(session.quoteId)&&id(session.accountId)&&CATALOG[session.sku]?.kind==='reward','invalid reward session');
  check(params.get('custom_data')===session.quoteId&&params.get('ad_unit')===session.adUnit&&params.get('reward_item')===session.rewardItem&&params.get('reward_amount')===String(session.rewardAmount),'reward mismatch');
  const transactionId=params.get('transaction_id');
- check(id(transactionId),'missing transaction id');
+ check(typeof transactionId==='string'&&/^[a-fA-F0-9]{1,128}$/.test(transactionId),'missing transaction id');
  return {provider:PROVIDERS.rewardProvider,transactionId,status:'verified',quoteId:session.quoteId,accountId:session.accountId,sku:session.sku};
 }
 async function fetchAdmobKeys(fetchImpl=fetch){
