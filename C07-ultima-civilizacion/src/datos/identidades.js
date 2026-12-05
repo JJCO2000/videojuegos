@@ -1,10 +1,6 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 
 const PRESENTATION_IDENTITIES=Object.freeze({
- 'event.navalVoyage':{name:'Barco rival en camino',systemId:'military',eventId:'navalVoyage',scope:'region',entityType:'region',conditionIds:['departureSelected'],consequenceId:'coastThreatened'},
- 'event.navalLandingLost':{name:'Desembarco enemigo',systemId:'military',eventId:'navalLandingLost',scope:'region',entityType:'region',conditionIds:['landingWon'],consequenceId:'ownershipChanged'},
- 'event.navalLandingRepelled':{name:'Desembarco rechazado',systemId:'military',eventId:'navalLandingRepelled',scope:'region',entityType:'region',conditionIds:['landingRepelled'],consequenceId:'coastHeld'},
- 'state.enemyFog':{name:'Territorio rival bajo neblina',systemId:'civilizations',scope:'region',entityType:'region'},
  'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
  'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},
@@ -29,6 +25,7 @@ const PRESENTATION_IDENTITIES=Object.freeze({
 // Identity-only references. Do not extend the probability catalog or activate events.
 function identityEventReferences(){
  const refs=Object.fromEntries(Object.values(PRESENTATION_IDENTITIES).filter(d=>d.resolver).map(d=>[d.eventId,{id:d.eventId,status:'experimental',systemId:d.systemId,source:SYSTEMS[d.systemId],functionId:d.resolver,kind:'explicitResolver',scope:d.scope,conditionIds:d.conditionIds,consequenceId:d.consequenceId}]));
+ for(const d of Object.values(NAVAL_IDENTITIES).filter(d=>d.eventId))refs[d.eventId]={id:d.eventId,status:'experimental',systemId:'military',source:'sistemas/invasion-marina.js',functionId:d.resolver,kind:'explicitResolver',scope:d.scope,conditionIds:d.conditionIds,consequenceId:d.consequenceId};
  for(const d of EVENT_CONTEXTS.filter(x=>x.status==='pending'&&!Object.hasOwn(catalog,x.eventId)))refs[d.eventId]={id:d.eventId,status:'pending',systemId:'events',source:'datos/eventos.js',kind:'proposal',scope:'region',functionId:null};
  return refs;
 }
@@ -52,6 +49,7 @@ function identityCards(r){
  for(const [id,d] of Object.entries(r.endingModel.trials))add('legacy',id,d,{systemId:'endings',scope:'civilization'});
  for(const [id,d] of Object.entries(r.orientations)){const subs=Object.values(d.suborientations);add('orientation',id,d,{systemId:'civilizations',status:'experimental',scope:'civilization',rarity:d.rarity,suborientationIds:subs.map(b=>b.id),conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:subs.map(b=>b.effectId)});for(const b of subs)add('suborientation',b.id,b,{status:'experimental',scope:'civilization',parentOrientationId:id,conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:[b.effectId],factor:b.factor,description:b.description,fallbackVisualId:'orientation.'+id});}
  for(const [id,d] of Object.entries(PRESENTATION_IDENTITIES))add('presentation',id,{...d,visualId:id},{status:'experimental',layer:id.startsWith('state.')?'persistentState':'entityEffect'});
+ for(const [id,d] of Object.entries(NAVAL_IDENTITIES))add('presentation',id,{...d,visualId:id},{systemId:'military',layer:id===NAVAL_VISUAL_IDS.fog?'persistentState':'entityEffect',relatedVisualIds:d.relatedVisualIds,parentEventId:d.parentEventId??null,...(d.description?{description:d.description}:{})});
  for(const c of Object.values(cards))c.causalContract=identityCausalContract(c,r);
  return cards;
 }
@@ -86,6 +84,11 @@ function identityCausalContract(c,r){
  if(cat==='orientation'||cat==='suborientation'){
   const effects=({"construction.industry":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.road":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.filter":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.housing":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.*":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"industryEmission":["formulas/produccion.js","activeIndustryEmission","orientationFactor(s,'industryEmission'","pollution/cycle"],"routeCapacity":["sistemas/intercambio.js","tradeRouteCapacity","orientationFactor(","units/cycle"],"farmOutput":["formulas/produccion.js","staffedFoodOutput","orientationFactor(s,'farmOutput'","food/cycle"],"recruitCost":["sistemas/guerra.js","militaryRecruit","orientationFactor(s,'recruitCost'","funds"],"campaignFood":["sistemas/guerra.js","militarySupply","orientationFactor(s,\'campaignFood\'","food/cycle"],"voluntaryRisk":["sistemas/migracion.js","relocatePopulation","orientationFactor(s,'voluntaryRisk'","ratio"]}),consumers=c.effectIds.map(k=>{const x=effects[k];return {id:k,source:x[0],functionId:x[1],anchor:x[2],unit:x[3]};});
   return make(cat==='orientation'?'choiceGroup':'transition','sistemas/civilizaciones.js','chooseOrientation','a.orientation=','orientation','suborientationId','Only the selected branch applies; mutation requires unlock, not all parent effects simultaneously.',{consumers});
+ }
+ if(cat==='presentation'&&Object.hasOwn(NAVAL_IDENTITIES,id)){
+  const {resolver}=NAVAL_IDENTITIES[id];
+  const kind=id===NAVAL_VISUAL_IDS.ship||id===NAVAL_VISUAL_IDS.fog?'observation':'transition';
+  return make(kind,'sistemas/invasion-marina.js',resolver,'function '+resolver+'(',c.consequenceId,'record','Naval scenario transition or projection backed by the Worker.');
  }
  if(cat==='presentation'&&c.eventId){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');

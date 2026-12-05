@@ -298,12 +298,12 @@ async function main(){
   for(let turn=1;turn<=11;turn++){
    await advance();
    await page.waitForFunction(turn=>s.turn===turn&&!busy,turn);
-   if(turn>=8&&turn<=10)ck(await page.locator('[data-visual-id="event.navalVoyage"]').count()===1,'ship is visible on its way to shore');
+   if(turn>=8&&turn<=10)ck(await page.locator('[data-visual-id="event.navalVoyage"] [data-visual-id="entity.navalShip"]').count()===1,'visible ship has its own identity distinct from the voyage');
   }
   const landing=await page.evaluate(()=>s.naval.lastBattle);
   ck(landing.conquered,'seed 45 captures a coast tile after the visible journey');
   const fog=page.locator('#map [data-i="'+landing.target+'"][data-visual-id="state.enemyFog"]');
-  ck(await fog.count()===1&&await page.locator('[data-visual-id="event.navalLandingLost"]').count()===1,'the landing and fog are separate mapped identities');
+  ck(await fog.count()===1&&await page.locator('[data-visual-id="event.navalBattle"] [data-visual-id="event.navalLandingLost"]').count()===1,'the landing and fog are separate mapped identities');
   ck(await page.evaluate(id=>s.cells[id].hiddenByFog&&!('structures' in s.cells[id])&&!s.queue.some(q=>q.id===id),landing.target),'the worker omits rival construction data');
   await button('Construir').click();
   await page.locator('#tools [data-type="farm"]').click();

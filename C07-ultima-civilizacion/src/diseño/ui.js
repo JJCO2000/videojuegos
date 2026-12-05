@@ -114,9 +114,9 @@ function renderMap(){
  for(const cell of s.cells){
   const [cx,cy]=pos(cell.id),x=cx-tileWidth/2,y=cy-(tileHeight-1)/2;
   if(cell.hiddenByFog){
-   const fill=visualAsset('state.enemyFog').fill;
+   const fill=visualAsset(cell.fogVisualId).fill;
    const label='Región '+(cell.id+1)+' bajo neblina';
-   h+=`<g data-i="${cell.id}" data-visual-id="state.enemyFog" aria-label="${label}"><polygon class="terrain-tile" points="${hexMapPoints(cx,cy,tileWidth-2,tileHeight-2)}" fill="${fill}" stroke="#73838b"/><text class="map-label" text-anchor="middle" x="${cx}" y="${cy}">Rival</text></g>`;
+   h+=`<g data-i="${cell.id}" data-visual-id="${cell.fogVisualId}" aria-label="${label}"><polygon class="terrain-tile" points="${hexMapPoints(cx,cy,tileWidth-2,tileHeight-2)}" fill="${fill}" stroke="#73838b"/><text class="map-label" text-anchor="middle" x="${cx}" y="${cy}">Rival</text></g>`;
    continue;
   }
   const visual=regionVisual(cell);

@@ -20,6 +20,15 @@ function start(seed){
  return view;
 }
 
+const cards=require('./motor.cjs').registrySnapshot().identityCards;
+for(const id of ['entity.navalShip','event.navalVoyage','event.navalBattle','event.navalLandingLost','event.navalLandingRepelled','state.enemyFog']){
+ const card=cards['presentation.'+id];
+ assert.equal(card.visualId,id);
+ assert.equal(card.causalContract.source,'sistemas/invasion-marina.js');
+ for(const visualId of card.relatedVisualIds)assert(Object.values(cards).some(item=>item.visualId===visualId),visualId);
+}
+assert.equal(cards['presentation.event.navalBattle'].parentEventId,'battle');
+
 const first=start(57);
 assert.equal(first.civilizations[1].regions.length,0);
 const signature=evaluate('JSON.stringify(state.naval)');
@@ -31,11 +40,16 @@ for(let turn=1;turn<=11;turn++){
  assert.equal(frame.turn,turn);
  if(turn>=8&&turn<=10){
   assert(frame.naval.voyage);
+  assert.equal(frame.naval.voyage.shipVisualId,'entity.navalShip');
+  assert.equal(frame.naval.voyage.visualId,'event.navalVoyage');
   assert.equal(frame.cells[frame.naval.voyage.target].down,-1);
   assert(frame.cells.every(c=>c.ownerId===frame.controlledOwnerId));
  }
 }
 const captured=reply.view.naval.lastBattle.target;
+assert.equal(reply.view.naval.lastBattle.combatVisualId,'event.navalBattle');
+assert.equal(reply.view.cells[captured].fogVisualId,'state.enemyFog');
+assert(evaluate('state.military.log.at(-1).visualId==="event.navalBattle"'));
 assert.equal(reply.view.naval.lastBattle.conquered,true);
 assert.equal(reply.view.cells[captured].hiddenByFog,true);
 assert.equal(reply.view.cells[captured].structures,undefined);
@@ -74,4 +88,6 @@ const outcome=evaluate(`(()=>{
 assert.equal(outcome.conquered,false);
 assert.equal(outcome.owner,'civilization.0');
 assert.equal(outcome.next,16);
+assert.equal(evaluate('state.naval.lastBattle.visualId'),'event.navalLandingRepelled');
+assert.equal(evaluate('state.naval.lastBattle.combatVisualId'),'event.navalBattle');
 console.log('Invasión marítima: inicio propio, semilla reproducible, travesía, conquista, neblina, bloqueo, avance interior y rechazo.');

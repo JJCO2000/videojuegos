@@ -13,9 +13,9 @@ function bindNavigationPages(pages,push,selectRegion,currentPage){
    });
   }
   const voyage=s?.naval?.voyage;
-  if(voyage)rows.push({id:'navalVoyage',visualId:'event.navalVoyage',start:voyage.departure,cell:s.cells[voyage.target]});
+  if(voyage)rows.push({id:'navalVoyage',visualId:voyage.visualId,start:voyage.departure,cell:s.cells[voyage.target]});
   const battle=s?.naval?.lastBattle;
-  if(battle&&battle.turn===s.turn)rows.push({id:battle.visualId,visualId:battle.visualId,start:battle.turn,cell:s.cells[battle.target]});
+  if(battle&&battle.turn===s.turn)rows.push({id:'navalBattle',visualId:battle.combatVisualId,start:battle.turn,cell:s.cells[battle.target],outcome:battle.visualId});
   return rows;
  };
  const occurrence=entry=>JSON.stringify([entry.cell.id,entry.id,entry.entityId,entry.occurrenceId??entry.start??s.turn]);
@@ -46,6 +46,7 @@ function bindNavigationPages(pages,push,selectRegion,currentPage){
   $('incidentTitle').textContent=name(incident);
   $('incidentDescription').textContent=identity(incident)?.description??'';
   const details=[location(incident)];
+  if(incident.outcome)details.push(IDENTITY_CARDS[incident.outcome].name);
   if(incident.remaining!=null)details.push(incident.remaining+(incident.remaining===1?' ciclo restante':' ciclos restantes'));
   if(typeof incident.entityId==='string')details.push('Elemento '+incident.entityId);
   if(incident.vegetationLoss!=null)details.push('Vegetación perdida '+pct(incident.vegetationLoss));

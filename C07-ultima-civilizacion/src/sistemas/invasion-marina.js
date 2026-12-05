@@ -54,8 +54,9 @@ function stepIslandInvasion(s){
  const target=coast[Math.floor(uniform(s.seed,s.turn,'navalTarget',0)*coast.length)];
  const troops=Math.floor(sea.forces);
  sea.forces-=troops;
- sea.voyage={target:target.id,departure:s.turn,arrival:s.turn+NAVAL_RULES.travelCycles,troops};
- s.events.unshift({kind:'naval',eventId:'navalVoyage',visualId:'event.navalVoyage',id:target.id,text:'Un barco rival se acerca a la región '+(target.id+1)+'.'});
+ sea.voyage={target:target.id,departure:s.turn,arrival:s.turn+NAVAL_RULES.travelCycles,troops,
+  visualId:NAVAL_VISUAL_IDS.departure,shipVisualId:NAVAL_VISUAL_IDS.ship};
+ s.events.unshift({kind:'naval',eventId:'navalVoyage',visualId:NAVAL_VISUAL_IDS.departure,shipVisualId:NAVAL_VISUAL_IDS.ship,id:target.id,text:'Un barco rival se acerca a la región '+(target.id+1)+'.'});
 }
 
 function resolveIslandLanding(s){
@@ -79,15 +80,15 @@ function resolveIslandLanding(s){
   if(!s.military.wars.includes(key))s.military.wars.push(key);
  }else sea.forces+=Math.floor(ship.troops*(1-NAVAL_RULES.forceLossOnDefeat));
  sea.voyage=null;
- const visualId=won?'event.navalLandingLost':'event.navalLandingRepelled';
- sea.lastBattle={target:c.id,turn:s.turn,conquered:won,visualId};
- s.military.log.push({eventId:'battle',kind:'naval',turn:s.turn,to:c.id,ownerId:sea.rival,targetOwner:s.controlledOwnerId,conquered:won,defenseLoss,outcome:won?'victory':'defeat',probability:p});
- s.events.unshift({kind:'naval',eventId:won?'navalLandingLost':'navalLandingRepelled',visualId,id:c.id,text:won?'La región '+(c.id+1)+' cayó.':'Desembarco rechazado en la región '+(c.id+1)+'.'});
+ const visualId=won?NAVAL_VISUAL_IDS.occupation:NAVAL_VISUAL_IDS.repelled;
+ sea.lastBattle={target:c.id,turn:s.turn,conquered:won,visualId,combatVisualId:NAVAL_VISUAL_IDS.combat,shipVisualId:NAVAL_VISUAL_IDS.ship};
+ s.military.log.push({eventId:'battle',kind:'naval',visualId:NAVAL_VISUAL_IDS.combat,outcomeVisualId:visualId,shipVisualId:NAVAL_VISUAL_IDS.ship,turn:s.turn,to:c.id,ownerId:sea.rival,targetOwner:s.controlledOwnerId,conquered:won,defenseLoss,outcome:won?'victory':'defeat',probability:p});
+ s.events.unshift({kind:'naval',eventId:won?'navalLandingLost':'navalLandingRepelled',visualId,combatVisualId:NAVAL_VISUAL_IDS.combat,shipVisualId:NAVAL_VISUAL_IDS.ship,id:c.id,text:won?'La región '+(c.id+1)+' cayó.':'Desembarco rechazado en la región '+(c.id+1)+'.'});
 }
 
 function islandInvasionView(s){
  const {voyage,lastBattle}=s.naval;
- return {fog:NAVAL_RULES.fog,voyage:voyage?{target:voyage.target,departure:voyage.departure,arrival:voyage.arrival}:null,lastBattle};
+ return {fog:NAVAL_RULES.fog,voyage:voyage?{target:voyage.target,departure:voyage.departure,arrival:voyage.arrival,visualId:voyage.visualId,shipVisualId:voyage.shipVisualId}:null,lastBattle};
 }
 
 // All player-facing projections apply the same visibility rule.
@@ -103,7 +104,7 @@ function islandPlayerView(s,projection){
   [e.id,e.regionId,e.origin,e.target,e.from,e.to].filter(Number.isInteger).every(visible)&&
   (!e.ownerId||e.ownerId===s.controlledOwnerId);
  projection.cells=projection.cells.map(c=>foreign.has(c.id)?
-  {id:c.id,x:c.x,y:c.y,h:c.h,down:c.down,type:'Territorio rival',ownerId:c.ownerId,hiddenByFog:true}:c);
+  {id:c.id,x:c.x,y:c.y,h:c.h,down:c.down,type:'Territorio rival',ownerId:c.ownerId,hiddenByFog:true,fogVisualId:NAVAL_VISUAL_IDS.fog}:c);
  projection.edges=projection.edges.map(e=>visible(e.a)&&visible(e.b)?e:{id:e.id,a:e.a,b:e.b,active:false});
  projection.trades=projection.trades.filter(t=>visible(t.from)&&visible(t.to));
  projection.queue=projection.queue.filter(q=>q.ownerId===s.controlledOwnerId);
