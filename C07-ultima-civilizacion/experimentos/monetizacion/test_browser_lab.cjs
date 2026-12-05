@@ -19,29 +19,18 @@ const suffix=String.raw`
  const ready=read().then(d=>{if(d)check(d.gameId===fixture.gameId&&d.account===fixture.account,'checkpoint identity mismatch');restore(d);});
  function checkpoint(){return structuredClone({state,ratings,ledger:commercial.snapshot(),journal:[...journal],sessions,stages,gameId:fixture.gameId,account:fixture.account});}
  const access=()=>check(!stages.length||commercial.unlocked(fixture.account),'historical stage locked');
- const snapshot=()=>({gameId:fixture.gameId,ownerId:state.controlledOwnerId,active:!endingStatus(state).ended&&governmentStatus(state,state.controlledOwnerId).status==='active',materialMode:state.materialMode,regions:state.cells.map(c=>({id:c.id,ownerId:c.ownerId,pop:c.pop,industry:c.industry}))});
+ const operations=labOps.commercialOperations({motor:{...motor,populationTotal},canon,verify,CATALOG:labLedger.CATALOG,applyDelivery:labDelivery.applyDelivery,clock:()=>fixture.day,transaction:fn=>fn({world:state,account:fixture.account,gameId:fixture.gameId,adSessions:sessions,stages},commercial,journal)});
+ const commands=Object.freeze({labOffer:['purchaseOffer','sku','quoteId'],labSettle:['purchase','receiptId'],labAdOffer:['adOffer','sku','quoteId'],labAdStart:['startAd','quoteId'],labAdClose:['closeAd','quoteId'],labAdCancel:['cancelAd','quoteId'],labReward:['reward','receiptId'],labRevoke:['revoke','receiptId'],labHistory:['continueHistory'],labDeliver:['deliver','resource','quantity','deliveryId','regionId']});
  async function handle(msg){
   await ready;const before=checkpoint();
   try{
    check(msg&&typeof msg==='object'&&!Array.isArray(msg)&&typeof msg.type==='string','invalid message');
    let out;
    if(msg.type==='labResume'){check(state,'not initialized');out={type:'state',ack:msg.type,view:view(state)};}
-   else if(msg.type==='labOffer'){check(state&&Object.keys(msg).length===3,'invalid offer');check(labLedger.CATALOG[msg.sku]?.kind!=='reward','not purchase');if(msg.sku!=='full_game_unlock')access();out={type:'labOffer',data:commercial.offer(snapshot(),msg.sku,msg.quoteId,fixture.account,canon)};}
-   else if(msg.type==='labSettle'){check(state&&Object.keys(msg).length===2,'invalid receipt');check(verify(msg.receiptId)?.provider==='test-play','not play receipt');out={type:'labSettle',data:commercial.settle(msg.receiptId)};}
-   else if(msg.type==='labAdOffer'){check(state&&Object.keys(msg).length===3&&labLedger.CATALOG[msg.sku]?.kind==='reward','invalid ad offer');access();check(!sessions.some(x=>x.id===msg.quoteId),'duplicate session');check(sessions.filter(x=>x.day===fixture.day&&x.status!=='cancelled').length<3,'ad quota');const q=commercial.offer(snapshot(),msg.sku,msg.quoteId,fixture.account,canon);sessions.push({id:msg.quoteId,day:fixture.day,status:'offered'});out={type:msg.type,data:q};}
-   else if(['labAdStart','labAdClose','labAdCancel'].includes(msg.type)){check(Object.keys(msg).length===2,'invalid session command');const a=sessions.find(x=>x.id===msg.quoteId);const expected=msg.type==='labAdClose'?'started':'offered';check(a&&a.status===expected,'invalid session state');a.status=msg.type==='labAdStart'?'started':msg.type==='labAdClose'?'closedUnverified':'cancelled';out={type:msg.type};}
-   else if(msg.type==='labReward'){check(Object.keys(msg).length===2,'invalid reward');const v=verify(msg.receiptId),a=sessions.find(x=>x.id===v?.quoteId);check(v?.provider==='test-ad'&&v.status==='verified'&&a&&['started','closedUnverified','settled'].includes(a.status),'invalid reward');const result=commercial.settle(msg.receiptId);a.status='settled';out={type:msg.type,data:result};}
-   else if(msg.type==='labRevoke'){check(Object.keys(msg).length===2,'invalid revocation');out={type:msg.type,data:commercial.revoke(msg.receiptId)};}
-   else if(msg.type==='labHistory'){check(Object.keys(msg).length===1&&state,'invalid history command');check(commercial.unlocked(fixture.account),'entitlement required');const e=endingStatus(state);check(e.id==='legacyComplete'&&state.completedGame&&state.turn<MAX&&populationTotal(state)>0&&governmentStatus(state,state.controlledOwnerId).status==='active'&&!stages.length,'not eligible');const record={id:'historical.stage.2',originalEnding:structuredClone(state.completedGame),originalOutcome:e.outcome,turn:state.turn,visualId:'commercial.history.continue'};stages.push(record);delete state.completedGame;out={type:msg.type,data:record};}
+   else if(Object.hasOwn(commands,msg.type)){const [name,...fields]=commands[msg.type];check(state&&Object.keys(msg).length===fields.length+1&&fields.every(k=>Object.hasOwn(msg,k)),'invalid commercial command');out={type:msg.type,data:operations[name](...fields.map(k=>msg[k]))};}
    else if(msg.type==='labHistoryRecord'){check(Object.keys(msg).length===1,'invalid history query');out={type:msg.type,data:structuredClone(stages)};}
    else if(msg.type==='labDirectedFinish'){check(fixture.directedHistory===true&&Object.keys(msg).length===1&&state&&!endingStatus(state).ended,'fixture only');state.legacies[state.controlledOwnerId].achieved.agrarianTrial={turn:state.turn,evidence:{fixture:true}};action(state,'finishGame',state.controlledOwnerId);out={type:'state',view:view(state)};}
-   else if(msg.type==='labDeliver'){
-    check(state&&Object.keys(msg).length===5,'invalid delivery');
-    const old=journal.get(msg.deliveryId);
-    if(old){check(old.resource===msg.resource&&old.requested===msg.quantity&&old.regionId===msg.regionId,'delivery replay mismatch');out={type:'labDeliver',data:{...old,duplicate:true}};}
-    else{access();const r=commercial.reserve(fixture.account,msg.resource,msg.quantity,fixture.gameId,msg.deliveryId,state.controlledOwnerId,msg.regionId);
-     const e=labDelivery.applyDelivery(state,r,{account:fixture.account,gameId:fixture.gameId},motor,journal),confirmed=commercial.confirm(msg.deliveryId,e.applied);const record={...e,origins:confirmed.origins};journal.set(msg.deliveryId,record);out={type:'labDeliver',data:record};}
-   }else{
+   else{
     check(msg.type!=='init'||!state,'explicit reset not supported by lab checkpoint');if(msg.type==='action'||msg.type==='tick')access();
     self.postMessage=x=>{out=x;};try{native({data:msg});}finally{self.postMessage=send;}
     check(out&&out.type!=='error',out?.error??'no response');
@@ -61,7 +50,7 @@ module.exports=async function run(browser,origin){
  for(const seed of [42,43,44]){
   const fixture={gameId:'browser-'+seed,account:'alice',db:'mc03-test-'+seed,day:'2026-12-04',directedHistory:true,receipts:[{id:'p',value:{status:'verified',provider:'test-play',transactionId:'p',quoteId:'q',accountId:'alice',sku:'pack_food_large'}}]};
   for(const [id,provider,sku,status='verified',transactionId=id] of [['ad1','test-ad','reward_food'],['ad2','test-ad','reward_goods'],['ad3','test-ad','reward_ore'],['cancel','test-ad','reward_food'],['unlock','test-play','full_game_unlock'],['revoke','test-play','full_game_unlock','revoked','unlock'],['unlock2','test-play','full_game_unlock']])fixture.receipts.push({id,value:{status,provider,transactionId,quoteId:id,accountId:'alice',sku}});
-  const source=workerSource+'\n'+wrap('labLedger','catalogo_ledger.cjs')+wrap('labDelivery','entrega.cjs')+'const fixture='+JSON.stringify(fixture)+';\n'+suffix;
+  const source=workerSource+'\n'+wrap('labLedger','catalogo_ledger.cjs')+wrap('labDelivery','entrega.cjs')+wrap('labOps','operaciones.cjs')+'const fixture='+JSON.stringify(fixture)+';\n'+suffix;
   const start=()=>page.evaluate(s=>{window.mcWorker?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcWorker=new Worker(url);URL.revokeObjectURL(url);},source);
   const req=msg=>page.evaluate(msg=>new Promise((ok,no)=>{const w=window.mcWorker;const timer=setTimeout(()=>{cleanup();no(Error('worker timeout'));},15000);function cleanup(){clearTimeout(timer);w.removeEventListener('message',receive);w.removeEventListener('error',fail);}function receive(e){cleanup();ok(e.data);}function fail(e){cleanup();no(Error(e.message));}w.addEventListener('message',receive);w.addEventListener('error',fail);w.postMessage(msg);}),msg);
   await start();const init={type:'init',seed,settlementMode:true,completeMode:true,expansionPolicy:'off',mortalityProfile:'standard',difficulty:'normal'};
