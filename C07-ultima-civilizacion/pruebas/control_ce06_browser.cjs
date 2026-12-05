@@ -195,6 +195,56 @@ async function main(){
    ck(found(observed[0],'event.flood.lakeOverflow',String(region.id))===1,'lake overflow is a separate event context');
    ck(!observed[1].markers.some(([id])=>['event.flood.industry','event.flood.farm','event.flood.lakeOverflow'].includes(id)),'idle installations and zero lake discharge do not create context markers');
   }
+  const degrees=[0,1,2,6,10,27,32];
+  for(const degree of degrees){
+   const count=degree+4,isolated=count-1;
+   const adjacency=Array.from({length:count},()=>[]);
+   const link=(a,b)=>{adjacency[a].push(b);adjacency[b].push(a);};
+   for(let i=1;i<=degree;i++)link(0,i);
+   for(let i=1;i<isolated-1;i++)link(i,i+1);
+   const geographyConfiguration={
+    adjacency,capital:0,port:1,outlets:degree?[1,isolated]:[0,1,isolated],
+    regions:Array.from({length:count},(_,i)=>({
+     x:i===1?0:i%7,y:Math.floor(i/7),h:35+(i*17)%90,rain:3,biomeId:i===1?'coast':'plain'
+    }))
+   };
+   await command(()=>page.evaluate(config=>send({type:'init',seed:42,difficulty:'normal',
+    settlementMode:true,expansionMode:true,expansionPolicy:'off',mortalityProfile:'standard',completeMode:true,geographyConfiguration:config}),geographyConfiguration));
+   const expected=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true,geographyConfiguration);
+   ck(await snapshot()===JSON.stringify(m.view(expected)),'configured Worker equals canonical world, degree '+degree);
+   ck(await page.locator('#map [data-i]').count()===count,'all regions present including isolated nodes');
+   for(const id of [0,isolated]){
+    await page.locator('#map [data-i="'+id+'"]').press('Enter');
+    ck((await page.locator('#regionTitle').textContent()).endsWith(' '+(id+1)),'keyboard selects region '+id);
+   }
+   const roads=await page.evaluate(()=>{
+    const live=s;
+    s=structuredClone(s);
+    s.edges.forEach(edge=>{edge.active=true;});
+    const before=JSON.stringify(s);
+    try{
+     renderMap();
+     const point=id=>{
+      const tile=document.querySelector(`#map [data-i="${id}"] > rect`);
+      return [Number(tile.getAttribute('x'))+79,Number(tile.getAttribute('y'))+53].join(' ');
+     };
+     return {
+      rendered:[...document.querySelectorAll('#map path[stroke-width="5"]')].map(path=>path.getAttribute('d')).sort(),
+      expected:s.edges.map(e=>`M${point(e.a)} L${point(e.b)}`).sort(),
+      placed:new Set(s.cells.map(c=>point(c.id))).size,
+      preserved:JSON.stringify(s)===before
+     };
+    }finally{s=live;renderMap();}
+   });
+   ck(roads.placed===count,'overlapping coordinates resolve visually without merging regions');
+   ck(roads.expected.length>0&&JSON.stringify(roads.rendered)===JSON.stringify(roads.expected),'every drawn road uses the configured endpoints only');
+   ck(roads.preserved,'map does not modify graph projection');
+   await click('step');
+   m.cycle(expected);
+   ck(await snapshot()===JSON.stringify(m.view(expected)),'browser tick equals canonical world after geometry render');
+  }
+  rows.at(-1).graphDegrees=degrees;
+  rows.at(-1).graphWorkerMessages=degrees.length*2;
   ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
