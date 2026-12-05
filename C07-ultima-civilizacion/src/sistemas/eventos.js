@@ -32,6 +32,7 @@ function eventProjection(s,c){
  // Preserve base phenomena and independently expose confirmed contextual effects.
  const active=s.eventState.active.filter(e=>e.target===c.id&&e.start<=s.turn&&e.end>=s.turn);
  const out=markers.map((marker,i)=>({...marker,visualId:active[i].visualId,start:active[i].start,end:active[i].end}));
+ out.push(...civicEventMarkers(s,c.id));
  const seen=new Set();
  function add(record,remaining,start,end){
   const def=EVENT_CONTEXTS.find(x=>x.id===record.contextId&&x.status==='experimental');
@@ -43,6 +44,43 @@ function eventProjection(s,c){
  for(const e of active)for(const change of e.changes)if(change.contextId)add(change,e.end-s.turn+1,e.start,e.end);
  for(const record of s.eventState.currentContexts??[])if(record.regionId===c.id&&record.turn===s.turn)add(record,1,s.turn,s.turn);
  return out;
+}
+
+
+// Confirmed records remain distinct even when their payloads match.
+function civicEventMarkers(s,regionId){
+ const markers=[];
+ const records=[
+  ['military',s.military?.log],
+  ['territory',s.territoryLog],
+  ['politics',s.politics?.log]
+ ];
+ for(const [source,log] of records){
+  for(let index=(log?.length??0)-1;index>=0;index--){
+   const event=log[index];
+   if(event.turn!==s.turn)break;
+   const {eventId}=event;
+   let target,visualId,name;
+   if(eventId==='battle'){
+    if(!['victory','defeat'].includes(event.outcome))continue;
+    target=event.to;visualId=catalog.battle.visualId;name='Batalla';
+   }else if(eventId==='territoryTransfer'){
+    target=event.id;visualId='event.territoryTransfer';
+   }else if(eventId==='secession'){
+    target=event.regionId;visualId=catalog.secession.visualId;name='Escisión';
+   }else if(eventId==='successionCrisis'){
+    target=s.civilizations[event.ownerId]?.capital;visualId=catalog.successionCrisis.visualId;name='Crisis de sucesión';
+   }else if(['warDeclaration','peaceOffer','warEnded'].includes(eventId)){
+    // Bilateral announcements appear at one government seat.
+    target=s.civilizations[event.from]?.capital??s.civilizations[event.to]?.capital;
+    visualId=eventId==='warDeclaration'?catalog.warDeclaration.visualId:'event.'+eventId;
+    if(eventId==='warDeclaration')name='Declaración de guerra';
+   }
+   if(target!==regionId||!visualId)continue;
+   markers.push({id:eventId,occurrenceId:source+':'+index,definitionId:eventId,visualId,name:name??PRESENTATION_IDENTITIES[visualId].name,remaining:1,start:s.turn,end:s.turn});
+  }
+ }
+ return markers;
 }
 
 // Read actual parent effects, not another disaster simulator. Record capacity limits, not invented lost output.
