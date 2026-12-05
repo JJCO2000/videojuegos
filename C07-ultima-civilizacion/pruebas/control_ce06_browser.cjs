@@ -195,6 +195,44 @@ async function main(){
    ck(found(observed[0],'event.flood.lakeOverflow',String(region.id))===1,'lake overflow is a separate event context');
    ck(!observed[1].markers.some(([id])=>['event.flood.industry','event.flood.farm','event.flood.lakeOverflow'].includes(id)),'idle installations and zero lake discharge do not create context markers');
   }
+  for(const seed of [45001,45002,45003,45004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const region=world.cells.find(c=>c.ownerId===world.controlledOwnerId&&c.pop>0);
+   region.condition=.20;
+   world.civilizations[world.controlledOwnerId].funds=500;
+   region.structures=[{id:'fixture.repair',typeId:'farm',sizeTier:'small',status:'operational',condition:.40,laborAssigned:1}];
+   const damaged=m.view(world);
+   m.action(world,'repair',region.id);
+   const partial=m.view(world);
+   m.action(world,'repair',region.id);
+   m.action(world,'repairStructure','fixture.repair');
+   const repaired=m.view(world);
+   const beforeReject=JSON.stringify(world);
+   assert.throws(()=>m.action(world,'repair',region.id));
+   ck(JSON.stringify(world)===beforeReject,'invalid repeat repair preserves state');
+   world.turn+=2;
+   const expired=m.view(world);
+   const observed=await page.evaluate(({views,id})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const marks=[...document.querySelectorAll(`#map [data-region-id="${id}"]`)];
+      return {wear:marks.filter(el=>el.dataset.visualId==='state.infrastructure.damaged').length,
+       repairs:marks.filter(el=>el.dataset.occurrenceId).map(el=>[el.dataset.visualId,el.dataset.occurrenceId]),
+       preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[damaged,partial,repaired,repaired,expired],id:region.id});
+   ck(observed[0].wear===1&&observed[0].repairs.length===0,'damage appears before any repair');
+   ck(observed[1].wear===1&&observed[1].repairs.length===1,'partial repair does not remove existing damage');
+   ck(observed[2].wear===0&&observed[2].repairs.length===3,'confirmed restoration clears damage and preserves all repairs');
+   ck(new Set(observed[2].repairs.map(([,id])=>id)).size===3&&observed[2].repairs.filter(([visual])=>visual==='action.repair.region').length===2,'same-cycle regional repairs and individual repair retain distinct IDs');
+   ck(JSON.stringify(observed[2])===JSON.stringify(observed[3]),'repeated render does not duplicate markers');
+   ck(observed[4].wear===0&&observed[4].repairs.length===0&&observed.every(row=>row.preserved),'repair markers expire without mutation');
+  }
   const degrees=[0,1,2,6,10,27,32];
   for(const degree of degrees){
    const count=degree+4,isolated=count-1;

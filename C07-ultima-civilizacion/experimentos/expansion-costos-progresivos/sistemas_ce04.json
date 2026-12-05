@@ -1236,7 +1236,7 @@
       "field": "region projection",
       "latency": "projection",
       "producerAnchor": "function regionProjection(",
-      "consumerAnchor": "regionProjection(c,s.turn,!!eventActive(s,'wildfire',c.id,s.turn))"
+      "consumerAnchor": "regionProjection(c,s.turn,!!eventActive(s,'wildfire',c.id,s.turn),"
     },
     {
       "from": "diagnostics",
