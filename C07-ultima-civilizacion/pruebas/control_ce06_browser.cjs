@@ -147,6 +147,54 @@ async function main(){
    ck(!observed[4].war&&!observed[4].closed&&!observed[4].declaration&&!observed[4].offer&&!observed[4].peace,'reopening and event expiration leave the territorial border');
    ck(observed.every(o=>o.preserved&&o.borders===observed[0].borders),'diplomacy rendering preserves state and territorial boundaries');
   }
+  for(const seed of [40001,40002,40003,40004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const region=world.cells.find(c=>c.ownerId===world.controlledOwnerId&&c.pop>0);
+   world.turn=1;
+   Object.assign(region,{lake:true,lakeVolume:20,lakeCapacity:20,discharge:3,flood:.6});
+   region.structures=['farm','industry'].map(typeId=>({
+    id:'fixture.'+typeId,typeId,sizeTier:'small',status:'operational',condition:1,laborAssigned:1
+   }));
+   region.farm=1;
+   region.industry=1;
+   const road=world.edges.find(e=>(e.a===region.id||e.b===region.id)&&world.cells[e.a].ownerId===world.cells[e.b].ownerId);
+   ck(road,'fixture has a local road adjacent to the flooded region');
+   road.active=true;
+   for(const id of ['rain','flood']){
+    const conditions=Object.fromEntries(m.catalog[id].requires.map(k=>[k,true]));
+    ck(m.eventStart(world,region,id,world.turn,conditions,true),'directed event '+id);
+   }
+   const capacity=Object.fromEntries(world.edges.map(e=>[e.id,m.tradeRouteCapacity(world,e)*m.eventRouteFactor(world,e)]));
+   const project=()=>{
+    world.eventState.currentContexts=m.collectEventConsequences(world,capacity);
+    return m.view(world);
+   };
+   const exposed=project();
+   region.structures.forEach(e=>e.laborAssigned=0);
+   region.discharge=0;
+   const idle=project();
+   const observed=await page.evaluate(({views,regionId})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const markers=[...document.querySelectorAll(`#map [data-region-id="${regionId}"]`)];
+      return {markers:markers.map(el=>[el.dataset.visualId,el.dataset.entityId??null]),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[exposed,idle],regionId:region.id});
+   const found=(state,id,entity=null)=>state.markers.filter(([visual,target])=>id===visual&&entity===target).length;
+   for(const state of observed){
+    ck(found(state,'event.rain')===1&&found(state,'event.flood')===1,'rain and flood coexist without duplication');
+    ck(found(state,'event.flood.road',String(road.id))===1,'affected route marker retains the exact road ID');
+    ck(state.preserved,'render preserves the flood snapshot');
+   }
+   ck(found(observed[0],'event.flood.industry','fixture.industry')===1&&found(observed[0],'event.flood.farm','fixture.farm')===1,'confirmed contexts retain exact installation IDs');
+   ck(found(observed[0],'event.flood.lakeOverflow',String(region.id))===1,'lake overflow is a separate event context');
+   ck(!observed[1].markers.some(([id])=>['event.flood.industry','event.flood.farm','event.flood.lakeOverflow'].includes(id)),'idle installations and zero lake discharge do not create context markers');
+  }
   ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
