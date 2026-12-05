@@ -53,9 +53,32 @@ async function main(){
   ck(await noOverflow(),'game fits initial viewport');
   ck(await page.locator('#map').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'full map visible on opening viewport');
   ck(await page.locator('#stats .stat:visible').count()===2,'compact HUD leaves the map visible');
+  ck(await page.locator('[data-card-id]').evaluateAll(buttons=>buttons.length===new Set(buttons.map(b=>b.dataset.cardId)).size&&buttons.every(b=>document.getElementById(b.getAttribute('aria-controls')))),'all navigation cards have distinct IDs and a live destination');
+  const settings=page.locator('[data-card-id="game.settings"]');
+  const shop=page.locator('[data-card-id="game.shop"]');
+  ck((await settings.boundingBox()).x>(await shop.boundingBox()).x,'settings access defaults to the right');
+  await page.locator('html').evaluate(el=>el.style.setProperty('--navigation-settings-order','-1'));
+  ck((await settings.boundingBox()).x<(await shop.boundingBox()).x,'one navigation parameter moves the settings access');
+  await page.locator('html').evaluate(el=>el.style.removeProperty('--navigation-settings-order'));
+  await settings.click();
+  ck(await front('settings').isVisible(),'game settings access opens shared settings page');
+  await button('Volver').click();
+  ck(await settings.evaluate(el=>el===document.activeElement),'return restores focus to game settings access');
+  await button('Ciencia').click();
   await button('Datos').click();
-  ck(await page.locator('#stats .stat:visible').count()>2,'additional metrics can be opened');
-  await button('Datos').click();
+  ck(await front('data').isVisible()&&await page.locator('#gameScreen').isHidden(),'data opens a separate directory of pages');
+  await button('Indicadores del mundo').click();
+  ck(await page.locator('#worldIndicators .stat:visible').count()>2,'world indicators are visible on their own page');
+  ck(await page.locator('#worldIndicators').textContent()===await page.locator('#stats').textContent(),'detailed indicators match the worker-backed HUD');
+  await button('Volver').click();
+  await button('Evolución de la población').click();
+  ck(await page.locator('#populationChart polyline').getAttribute('points')===await page.locator('#trend polyline').getAttribute('points'),'population chart reflects real history');
+  await button('Volver').click();
+  await button('Volver').click();
+  ck(await page.locator('[data-game-panel="science"]').isVisible(),'nested back restores the prior inspector tab');
+  await button('Desastres').click();
+  ck((await page.locator('#disasterList').textContent()).includes('Sin desastres'),'empty disaster page reports no active events');
+  await button('Volver').click();
 
   for(const [name,id] of [['Construir','build'],['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
    await button(name).click();
@@ -74,6 +97,50 @@ async function main(){
   await button('Menú').click();
   await button('Progreso').click();
   ck((await page.locator('#campaignProgress').textContent()).includes('Ciclo 1'),'progress shows actual cycle');
+  await button('Volver').click();
+  await button('Jugar').click();
+  await button('Continuar partida').click();
+  for(let turn=2;turn<14&&!(await page.evaluate(()=>s.cells.some(c=>c.eventMarkers?.length)));turn++){
+   await page.locator('#step').click();
+   await page.waitForFunction(turn=>s.turn===turn&&!busy,turn);
+  }
+  await button('Desastres').click();
+  const disasterRows=page.locator('#disasterList button');
+  ck(await disasterRows.count()>0,'real worker events appear in disaster directory');
+  ck(await disasterRows.evaluateAll(buttons=>buttons.length===new Set(buttons.map(b=>b.dataset.occurrenceId)).size&&buttons.every(b=>IDENTITY_CARDS[b.dataset.visualId]&&[...document.querySelectorAll('#map [data-visual-id]')].some(mark=>mark.dataset.visualId===b.dataset.visualId&&(mark.dataset.regionId===b.dataset.regionId||mark.dataset.regionId===undefined)))),'active events retain distinct occurrences and identity links shared with the map');
+  const first=disasterRows.first();
+  const label=await first.textContent();
+  const region=Number(await first.getAttribute('data-region-id'));
+  await first.click();
+  ck(await front('incident').isVisible()&&label.startsWith(await page.locator('#incidentTitle').textContent()),'event row opens its own detail');
+  await button('Volver').click();
+  ck(await disasterRows.first().evaluate(el=>el===document.activeElement),'return restores the event row');
+  await disasterRows.first().click();
+  await button('Ver región en el mapa').click();
+  ck(await page.locator('#map').isVisible()&&await page.evaluate(id=>selected===id,region),'event detail navigates to the exact region');
+  const hazardWorld=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true);
+  const forestCell=hazardWorld.cells.find(c=>c.biomeId==='forest');
+  const fire=m.eventStart(hazardWorld,forestCell,'wildfire',1,{vegetation:true,dryRecent:true},true);
+  hazardWorld.turn=fire.start;
+  const hazardView=m.view(hazardWorld);
+  await page.evaluate(view=>{window.__liveNavigationState=s;s=view;render();},hazardView);
+  try{
+   await button('Desastres').click();
+   const fireRow=page.locator('#disasterList [data-visual-id="event.fire"]');
+   const combinedRow=page.locator('#disasterList [data-visual-id="context.wildfire.vegetationLoss"]');
+   ck(await fireRow.count()===1&&await combinedRow.count()===1,'base disaster and simultaneous vegetation effect have distinct cards');
+   await fireRow.click();
+   const related=page.locator('#incidentConsequences button');
+   ck(await related.getAttribute('data-occurrence-id')===await combinedRow.getAttribute('data-occurrence-id'),'related consequence links to the same occurrence as the main list');
+   await related.click();
+   ck(await front('incident').getAttribute('data-visual-id')==='context.wildfire.vegetationLoss'&&(await page.locator('#incidentSummary').textContent()).includes('Vegetación perdida'),'combined detail reports actual vegetation loss');
+   await button('Volver').click();
+   ck(await front('incident').getAttribute('data-visual-id')==='event.fire','closing a consequence returns to its parent incident');
+   await button('Volver').click();
+   await button('Volver').click();
+  }finally{
+   await page.evaluate(()=>{s=window.__liveNavigationState;delete window.__liveNavigationState;render();});
+  }
   const shellChecks=checks-openingChecks;
   await page.setViewportSize({width:1280,height:900});
   const lab=new URL(url);

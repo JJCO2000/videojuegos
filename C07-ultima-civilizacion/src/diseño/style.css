@@ -13,7 +13,6 @@
 #frontDoor button{min-height:44px}
 #frontDoor [data-front-back]{justify-self:start}
 .front-actions{display:grid;gap:9px;width:min(100%,320px);margin:10px auto}
-.front-utilities{display:flex;gap:10px;justify-content:center}
 .primary-action{background:#d4bd83;color:#18231d;font-weight:750;border-color:#e7d39d}
 .difficulty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 #campaignSetup{display:grid;gap:10px;max-width:320px}
@@ -30,7 +29,7 @@
 @media(max-width:720px){
  #frontDoor>section{padding:12px}
  #gameNavigation{position:sticky;top:0;padding:6px 0;background:#202c29;z-index:1}
- #gameNavigation button,.game-header button{min-height:44px}
+ #gameNavigation button{min-height:44px}
 }
 .inspector,.inspector [data-game-panel]{min-width:0}
 .inspector .detail{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -38,12 +37,6 @@
 #gameHud .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 #gameHud .stat{overflow-wrap:anywhere}
 @media(max-width:720px){#gameHud .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#gameScreen .layout{align-items:start}
-body:not([data-lab]) #stats:not([data-expanded=true]){grid-template-columns:repeat(2,minmax(0,1fr))}
-body:not([data-lab]) #stats:not([data-expanded=true]) .stat:nth-child(n+3){display:none}
-body:not([data-lab]) #gameHud .stats{margin:6px 0}
-body:not([data-lab]) #gameHud .stat b{font-size:19px}
-body[data-lab] #gameStatsToggle{display:none}
 @media (orientation:landscape) and (max-height:550px){
  body:not([data-lab]) #gameScreen .mapwrap svg{height:clamp(112px,calc(100svh - 270px),280px)}
  body:not([data-lab]) #gameScreen .inspector{max-height:calc(100svh - 200px);overflow:auto}

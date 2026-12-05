@@ -1,0 +1,31 @@
+// Cada fila identifica un acceso, su destino y el grupo donde se muestra.
+const GAME_NAVIGATION = Object.freeze({
+ home: [
+  {id:'home.play', label:'Jugar', page:'play', primary:true},
+  {id:'home.guide', label:'Cómo jugar', page:'guide'},
+  {id:'home.progress', label:'Progreso', page:'progress'}
+ ],
+ homeUtilities: [
+  {id:'home.shop', label:'Tienda', page:'shop'},
+  {id:'home.settings', label:'Ajustes', page:'settings'}
+ ],
+ play: [{id:'play.new', label:'Nueva partida', page:'difficulty', primary:true}],
+ game: [
+  {id:'game.disasters', label:'Desastres', page:'disasters'},
+  {id:'game.data', label:'Datos', page:'data'},
+  {id:'game.shop', label:'Tienda', page:'shop'},
+  {id:'game.settings', label:'Ajustes', page:'settings'}
+ ],
+ data: [
+  {id:'data.indicators', label:'Indicadores del mundo', page:'indicators'},
+  {id:'data.population', label:'Evolución de la población', page:'population'}
+ ],
+ inspector: [
+  {id:'game.region', label:'Región', panel:'region'},
+  {id:'game.build', label:'Construir', panel:'build'},
+  {id:'game.science', label:'Ciencia', panel:'science'},
+  {id:'game.government', label:'Gobierno', panel:'government'},
+  {id:'game.trade', label:'Comercio', panel:'trade'},
+  {id:'game.history', label:'Historia', panel:'history'}
+ ]
+});
