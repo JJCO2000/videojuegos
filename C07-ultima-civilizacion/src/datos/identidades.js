@@ -6,6 +6,8 @@ const PRESENTATION_IDENTITIES=Object.freeze({
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},
  'event.warEnded':{name:'Fin de hostilidades',systemId:'military',eventId:'warEnded',subeventId:'hostilitiesTerminated',scope:'pair',entityType:'civilization',conditionIds:['hostilitiesActive'],consequenceId:'hostilitiesEnded',resolver:'endWar'},
  'event.territoryTransfer':{name:'Cambio de propietario',systemId:'civilizations',eventId:'territoryTransfer',subeventId:'ownerChanged',scope:'region',entityType:'region',conditionIds:['territoryTransferValid'],consequenceId:'ownershipChanged',resolver:'transferTerritory'},
+ 'state.vegetation.loss':{name:'Pérdida persistente de vegetación',systemId:'environment',scope:'region',entityType:'region',fallbackVisualId:'terrain.forest',effectIds:['vegetationLost']},
+ 'context.wildfire.vegetationLoss':{name:'Incendio activo con pérdida de vegetación',systemId:'environment',scope:'region',entityType:'region',fallbackVisualId:'event.fire',effectIds:['vegetationLost']},
  'water.lake.polluted':{name:'Lago contaminado',systemId:'pollution',scope:'region',entityType:'lake',fallbackVisualId:'water.polluted'},
  'state.warActive':{name:'Guerra activa',systemId:'military',entityType:'civilization',scope:'pair'},
  'state.soldiers':{name:'Guarnición',systemId:'military',entityType:'region',scope:'region'},
@@ -85,6 +87,7 @@ function identityCausalContract(c,r){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
  }
+ if(cat==='presentation'&&(id==='state.vegetation.loss'||id==='context.wildfire.vegetationLoss'))return make('observation','background/proyeccion.js','vegetationProjection','function vegetationProjection(','deforestation','ratio','Forest with recorded vegetation loss. The combined identity additionally requires an active wildfire in the same region.');
  if(cat==='presentation')return make('observation',r.systems[c.systemId],null,null,null,null,'State, route or dialogue reference; not a standalone causal event.');
  if(cat==='action'){
   const fn=id==='finishGame'||id==='continueGovernment'?id:ACTION_HANDLERS[id]?.name??'order';
