@@ -42,6 +42,44 @@ async function main(){
   await page.locator('details.panel > summary').click();const dl=page.waitForEvent('download');await click('export','export');const file=await (await dl).path(),exported=JSON.parse(fs.readFileSync(file,'utf8'));ck(exported.completeMode&&exported.seed===42&&exported.history.at(-1).turn===5,'export JSON');ck(JSON.stringify(exported.orders)===JSON.stringify(w.orders),'export orders exact');
   const trace=await page.evaluate(()=>window.__trace);ck(trace.requests.length===trace.responses.length,'all requests responded');ck(faults.length===0,'browser errors '+JSON.stringify(faults));
   const state=await snapshot();rows.push({mode,checks,requests:trace.requests.length,responses:trace.responses.length,workerRttP95Ms:p95(trace.responses.filter(x=>x.requestType==='tick').map(x=>x.rtt)),renderJsP95Ms:p95(trace.renders),tickSamples:trace.responses.filter(x=>x.requestType==='tick').length,renderSamples:trace.renders.length,finalStateHash:require('node:crypto').createHash('sha256').update(state).digest('hex'),errors:faults});
+  // Feed canonical directed snapshots to the real renderer, independently of the live Worker journey.
+  for(const seed of [42,99,2026,7001]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const forest=world.cells.find(c=>c.biomeId==='forest')??world.cells[0];
+   forest.biomeId='forest';
+   const healthy=m.view(world);
+   const wildfire=m.eventStart(world,forest,'wildfire',1,{vegetation:true,dryRecent:true},true);
+   ck(wildfire,'directed wildfire starts');
+   world.turn=wildfire.start;
+   const active=m.view(world);
+   world.turn=wildfire.end+1;
+   const expired=m.view(world);
+   const observed=await page.evaluate(({views,id})=>{
+    const live=s, observed=[];
+    try{
+     for(const view of views){
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const region=document.querySelector(`#map [data-i="${id}"]`);
+      const state=region.querySelector('[data-visual-id="state.vegetation.loss"]');
+      observed.push({
+       label:state?.getAttribute('aria-label')??null,
+       contextual:!!region.querySelector('[data-visual-id="context.wildfire.vegetationLoss"]'),
+       stateCount:document.querySelectorAll('#map [data-visual-id="state.vegetation.loss"]').length,
+       preserved:JSON.stringify(s)===before
+      });
+     }
+    }finally{s=live;renderMap();}
+    return observed;
+   },{views:[healthy,active,expired],id:forest.id});
+   const label='Vegetación restante: '+Math.round(expired.cells[forest.id].vegetation.remainingRatio*100)+'%';
+   ck(observed[0].label===null&&observed[0].stateCount===0&&!observed[0].contextual,'healthy forest has no loss or wildfire marker');
+   ck(observed[1].label===label&&observed[1].stateCount===1&&observed[1].contextual,'active wildfire and persistent loss coexist only in affected region');
+   ck(observed[2].label===label&&observed[2].stateCount===1&&!observed[2].contextual,'expired wildfire leaves only persistent loss');
+   ck(observed.every(o=>o.preserved),'each directed render preserves its snapshot');
+  }
+  ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
  assert.equal(rows[0].finalStateHash,rows[1].finalStateHash,'same physical projection in both generated builds');
