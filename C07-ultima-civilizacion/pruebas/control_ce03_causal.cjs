@@ -19,8 +19,10 @@ for(const c of Object.values(cards)){
  if(c.consequenceId)assert(r.consequences[c.consequenceId],c.id+' consequence');
  if(c.category==='context')assert(q.measure&&q.unit&&q.functionId,c.id+' context measure');
 }
-assert.equal(Object.values(kindCounts).reduce((a,b)=>a+b,0),179);
-assert.equal(manifest.cards.length,195);assert.equal(manifest.issues.length,0);
+const coreCount=Object.keys(cards).length;
+assert.equal(Object.values(kindCounts).reduce((a,b)=>a+b,0),coreCount);
+assert.equal(manifest.coreCards,coreCount);
+assert.equal(manifest.cards.length,coreCount+16);assert.equal(manifest.issues.length,0);
 const shared=r.conditions.waterEnough.uses.filter(x=>x.status!=='pending');
 assert(shared.some(x=>x.functionId==='eventContext')&&shared.some(x=>x.functionId==='expansionEligibility'),'shared predicate separate evaluator');
 const pending=r.eventContexts.filter(x=>x.status==='pending');assert.equal(pending.length,2);
@@ -106,7 +108,10 @@ assert.equal(activeEventCases,9);assert.equal(activeEffectCases,11);
 const alternate=cards['event.breakdown'].causalContract.effects.find(x=>x.activation==='entityModeReplacement');assert.equal(alternate.entityType,'structure');assert.equal(alternate.consequenceId,'entityBreakdownDamage');assert.equal(breakdownCases,3);
 // Acceptance independent of the implementation that generated the inventory.
 function acceptInventory(inv){
- assert.equal(inv.cards.length,195);assert.equal(new Set(inv.cards.map(c=>c.cardId)).size,195);assert.equal(inv.visualIds,183);assert.equal(inv.issues.length,0);
+ assert.equal(inv.cards.length,coreCount+16);
+ assert.equal(new Set(inv.cards.map(c=>c.cardId)).size,coreCount+16);
+ assert.equal(new Set(inv.cards.map(c=>c.chain.visualId)).size,inv.visualIds);
+ assert.equal(inv.issues.length,0);
  for(const row of inv.cards){
   const c=cards[row.cardId];if(!c){assert.equal(row.origin,'buildOnlyReference');assert.equal(row.inventoryStatus,'presentationOnly');assert.equal(row.causalContract,null);continue;}
   const q=row.causalContract;assert(q&&q.kind);eq(q,c.causalContract,'inventory contract exact '+row.cardId);assert.equal(row.chain.visualId,c.visualId);assert(row.visual.chain.includes(c.visualId));
@@ -122,5 +127,5 @@ let closureNegative=0;for(const mutate of [
  x=>{const row=x.cards.find(c=>c.causalContract?.kind==='event');row.causalContract.effects[0].unit='invalidUnit';}
 ]){const copy=JSON.parse(JSON.stringify(manifest));mutate(copy);assert.throws(()=>acceptInventory(copy));closureNegative++;}
 assert(ownerChanges>0,'historical owner case actually exercised');
-const result={cards:179,buildOnly:16,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,ownerChanges,pendingChecks,orientationCases,terminalCases,migrationCases,maintenanceCases,expansionCases,activeEventCases,activeEffectCases,closureNegative,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
+const result={cards:coreCount,buildOnly:manifest.buildOnlyCards,kindCounts,conditionUses,uniqueUsedConditions:bindings.size,sourceAnchors:anchors,contextualKinds:[...contexts].sort(),contextualRecords:checks,breakdownCases,nonMutation,negativeContexts,cycles,ownerChanges,pendingChecks,orientationCases,terminalCases,migrationCases,maintenanceCases,expansionCases,activeEventCases,activeEffectCases,closureNegative,scope:'source/evaluator bindings; directed contexts and existing subsystem tests; not individual output loss, art readiness or validated victory'};
 fs.writeFileSync(path.join(dist,'ce03_causal_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce03CausalEvidence:result}));

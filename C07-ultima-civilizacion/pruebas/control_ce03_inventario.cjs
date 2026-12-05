@@ -37,7 +37,14 @@ const covered=new Set(Object.values(r.identityCards).map(c=>c.visualId));
 for(const id of Object.keys(sourceVisuals))if(!covered.has(id))add('visual',id,{visualId:id},'diseño/visuales.js','buildOnlyReference');
 exactKeys(Object.keys(published.identityCards),expected.keys(),'exact built identity inventory');
 exactKeys(Object.keys(renderer.IDENTITY_CARDS),expected.keys(),'exact renderer identity inventory');
-assert.equal(expected.size,195,'CE03 baseline count (explicitly version if inventory changes)');
+// EX01.01 adds four presentation cards to the frozen CE03 census.
+const addedPresentationIds=['state.warActive','water.lake.polluted','state.vegetation.loss','context.wildfire.vegetationLoss'];
+for(const id of addedPresentationIds){
+ const key='presentation.'+id;
+ assert.equal(expected.get(key)?.category,'presentation',key);
+ assert.equal(published.identityCards[key].visualId,id,key);
+}
+assert.equal(expected.size,195+addedPresentationIds.length,'versioned identity census');
 const json=x=>JSON.stringify(x);
 const cards=[],categoryCounts={},statusCounts={},visualCounts={},issues=[],sharedVisuals={};
 const physicalCategories=new Set(['context','migration','maintenance','expansion','ending','orientation','suborientation','event','presentation']);
@@ -91,7 +98,7 @@ for(const [key,e] of expected){
  cards.push({cardId:key,sourceId:e.id,category:c.category,source:e.source,origin:e.origin,systemId:c.systemId,declaredStatus:c.status,inventoryStatus:status,scope:c.scope??null,chain,visual,causalContract:c.causalContract??null});
 }
 exactKeys(Object.keys(renderer.VISUALS),Object.keys(sharedVisuals),'every generated visual reference accounted for');
-assert.equal(Object.keys(sharedVisuals).length,183,'visual baseline');
+assert.equal(Object.keys(sharedVisuals).length,183+addedPresentationIds.length,'versioned visual census');
 assert.equal(Object.values(r.events).filter(e=>e.status==='active').length,9);
 assert.equal(r.eventContexts.filter(e=>e.status==='pending').length,2);
 assert.equal(categoryCounts.orientation,6);assert.equal(categoryCounts.suborientation,11);
@@ -99,7 +106,7 @@ assert.equal(r.identityEventReferences['PROPOSED.faunaLoss'].status,'pending');
 assert.equal(r.events['PROPOSED.faunaLoss'],undefined,'proposal not inserted in probability catalog');
 assert.deepEqual(issues,[],'nine baseline identity issues resolved or explicitly classified');
 assert.equal(cards.filter(c=>c.inventoryStatus==='presentationOnly').length,expected.size-coreCount);
-assert.equal(Object.values(categoryCounts).reduce((a,b)=>a+b,0),195);
+assert.equal(Object.values(categoryCounts).reduce((a,b)=>a+b,0),expected.size);
 const manifest={scope:'identity census and reference classification; no claim of causal execution or artwork readiness',coreCards:coreCount,buildOnlyCards:expected.size-coreCount,totalCards:expected.size,visualIds:Object.keys(sharedVisuals).length,categoryCounts,statusCounts,visualCounts,sharedVisualIds:Object.entries(sharedVisuals).filter(([,ids])=>ids.length>1).map(([id,ids])=>({id,cards:ids})),issues,cards};
 fs.writeFileSync(path.join(dist,'ce03_identity_inventory.json'),JSON.stringify(manifest,null,2));
 const readback=JSON.parse(fs.readFileSync(path.join(dist,'ce03_identity_inventory.json'),'utf8'));assert.equal(readback.cards.length,expected.size);

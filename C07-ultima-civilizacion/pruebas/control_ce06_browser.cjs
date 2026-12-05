@@ -79,6 +79,33 @@ async function main(){
    ck(observed[2].label===label&&observed[2].stateCount===1&&!observed[2].contextual,'expired wildfire leaves only persistent loss');
    ck(observed.every(o=>o.preserved),'each directed render preserves its snapshot');
   }
+  for(const seed of [42,99,2026,7001]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const lake=world.cells.find(c=>c.lake), other=world.cells.find(c=>!c.lake);
+   ck(lake&&other,'fixture has a lake and a region without a lake');
+   const initial=m.view(world);
+   other.poll=lake.poll=10000;
+   const polluted=m.view(world);
+   lake.poll=0;
+   const cleared=m.view(world);
+   const observed=await page.evaluate(({views,lakeId,otherId})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const mark=document.querySelector(`#map [data-i="${lakeId}"] [data-visual-id^="water.lake"]`);
+      return {id:mark.dataset.visualId,label:mark.getAttribute('aria-label'),fill:mark.querySelector('ellipse')?.getAttribute('fill'),
+       falseLake:!!document.querySelector(`#map [data-i="${otherId}"] [data-visual-id^="water.lake"]`),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[initial,polluted,cleared],lakeId:lake.id,otherId:other.id});
+   ck(observed[0].id==='water.lake'&&observed[0].label==='Lago limpio','clean water identity and accessible label');
+   ck(observed[1].id==='water.lake.polluted'&&observed[1].label==='Lago contaminado'&&observed[1].fill!==observed[0].fill,'polluted lake has distinct identity, accessible label and color');
+   ck(JSON.stringify(observed[2])===JSON.stringify(observed[0]),'recovered lake restores the clean identity, label and color');
+   ck(observed.every(o=>!o.falseLake&&o.preserved),'river-only exposure never creates a lake and rendering preserves projection');
+  }
   ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
