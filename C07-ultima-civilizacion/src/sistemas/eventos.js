@@ -25,7 +25,25 @@ function afterWaterEvents(s){const t=s.turn;for(const c of s.cells){const severe
 function eventCropFactor(s,c){return (eventActive(s,'wildfire',c.id,s.turn)?eventParameter('wildfire','foodProduction'):1)*(eventActive(s,'goodHarvest',c.id,s.turn)?eventParameter('goodHarvest','foodProduction'):1)*(eventActive(s,'cropFailure',c.id,s.turn)?eventParameter('cropFailure','foodProduction'):1);}
 function eventRouteFactor(s,e){return Math.min(...[e.a,e.b].map(i=>eventActive(s,'flood',i,s.turn)?eventParameter('flood','adjacentRouteCapacity'):eventActive(s,'storm',i,s.turn)?eventParameter('storm','adjacentRouteCapacity'):1));}
 function publishEvents(s){const t=s.turn;if(s.completeMode)for(const e of s.eventState.currentContexts??[])s.events.unshift({kind:'event',id:e.regionId,...e,text:label(s.cells[e.regionId])+': '+e.subeventId+' · '+e.measure+' '+round(e.before)+' → '+round(e.after)});for(const e of s.eventState.current){const c=s.cells[e.target];s.events.unshift({kind:'event',id:e.target,eventId:e.id,visualId:e.visualId,text:`${label(c)}: ${EVENT_RUNTIME[e.id].name}${e.id==='landslide'?' · carretera '+e.changes[0].target+' cerrada':e.changes[0]?.effectId==='entityBreakdownDamage'?' · '+B[e.changes[0].entityType].name+' '+e.changes[0].target+' ('+Math.round(e.changes[0].before*100)+'% → '+Math.round(e.changes[0].after*100)+'%)':''}.`,duration:e.end-e.start+1,changes:e.changes});}s.alerts=s.eventState.active.filter(e=>e.id!=='rain').map(e=>({kind:'warning',id:e.target,text:label(s.cells[e.target])+': '+EVENT_RUNTIME[e.id].name,remaining:e.end-t+1}));}
-function eventProjection(s,c){return s.eventState?s.eventState.active.filter(e=>e.target===c.id&&e.start<=s.turn&&e.end>=s.turn).map(e=>({id:e.id,visualId:e.visualId,name:EVENT_RUNTIME[e.id].name,remaining:e.end-s.turn+1,definitionId:e.id,effectIds:e.changes.some(x=>x.effectId==='entityBreakdownDamage')?['entityBreakdownDamage']:EVENT_RUNTIME[e.id].effects,...(e.changes[0]?.effectId==='entityBreakdownDamage'?{entityId:e.changes[0].target,visualId:e.changes[0].visualId}:{})})):[];}
+function baseEventProjection(s,c){return s.eventState?s.eventState.active.filter(e=>e.target===c.id&&e.start<=s.turn&&e.end>=s.turn).map(e=>({id:e.id,visualId:e.visualId,name:EVENT_RUNTIME[e.id].name,remaining:e.end-s.turn+1,definitionId:e.id,effectIds:e.changes.some(x=>x.effectId==='entityBreakdownDamage')?['entityBreakdownDamage']:EVENT_RUNTIME[e.id].effects,...(e.changes[0]?.effectId==='entityBreakdownDamage'?{entityId:e.changes[0].target,visualId:e.changes[0].visualId}:{})})):[];}
+function eventProjection(s,c){
+ const markers=baseEventProjection(s,c);
+ if(!s.completeMode||!s.eventState)return markers;
+ // Preserve base phenomena and independently expose confirmed contextual effects.
+ const active=s.eventState.active.filter(e=>e.target===c.id&&e.start<=s.turn&&e.end>=s.turn);
+ const out=markers.map((marker,i)=>({...marker,visualId:active[i].visualId,start:active[i].start,end:active[i].end}));
+ const seen=new Set();
+ function add(record,remaining,start,end){
+  const def=EVENT_CONTEXTS.find(x=>x.id===record.contextId&&x.status==='experimental');
+  if(!def)return;
+  const target=record.target??c.id,key=JSON.stringify([def.id,target,start]);
+  if(seen.has(key))return;seen.add(key);
+  out.push({id:'context.'+def.id,definitionId:def.eventId,contextId:def.id,visualId:def.visualId,name:def.subeventId,entityId:target,remaining,start,end,effectIds:def.effectIds,consequenceId:def.consequenceId});
+ }
+ for(const e of active)for(const change of e.changes)if(change.contextId)add(change,e.end-s.turn+1,e.start,e.end);
+ for(const record of s.eventState.currentContexts??[])if(record.regionId===c.id&&record.turn===s.turn)add(record,1,s.turn,s.turn);
+ return out;
+}
 
 // Read actual parent effects, not another disaster simulator. Record capacity limits, not invented lost output.
 function collectEventConsequences(s,cap){
