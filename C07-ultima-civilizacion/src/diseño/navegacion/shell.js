@@ -117,6 +117,7 @@ function bindGameShell(){
   }
   if(screen==='settings')$('campaignSpeed').value=$('speed').value;
   refreshNavigationPage();
+  if(screen==='game'&&s&&mapCamera)renderMap();
   const heading=screen==='game'?$('hudMore').querySelector('summary'):screens.find(section=>!section.hidden)?.querySelector('h1, h2');
   heading?.focus();
   window.scrollTo(0,0);
@@ -147,6 +148,7 @@ function bindGameShell(){
   $('completeMode').checked=true;
   difficultySelect.value=difficulty;
   reset(seed);
+  mapCamera.fit();
   started=true;
   screenStack.length=0;
   closePanel();
@@ -220,6 +222,7 @@ function bindGameShell(){
  }else{
   $('regionQuick').after($('regionalMaintenance'));
   $('navigationLegend').append($('mapLegend'));
+  mapCamera=bindMapCamera($('map'));
   const resize=new ResizeObserver(()=>{
    if(current==='game'&&s)renderMap();
   });

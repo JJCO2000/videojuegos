@@ -1,0 +1,75 @@
+.map-camera {display:none;}
+body[data-screen="game"] .map-camera {
+ position:absolute;
+ z-index:3;
+ display:flex;
+ gap:3px;
+ left:50%;
+ bottom:var(--hud-bottom);
+ translate:-50% 0;
+}
+body[data-screen="game"] .map-camera button {
+ touch-action:manipulation;
+ min-height:44px;
+ min-width:36px;
+ padding:3px 6px;
+ font-size:12px;
+ background:#283d34;
+ border:1px solid #819487;
+ border-radius:7px;
+}
+body[data-screen="game"] .map-camera button:disabled {opacity:.65;}
+body[data-screen="game"] .mapwrap {
+ overflow:hidden;
+ background:radial-gradient(ellipse at center,#315759,#1e353d);
+}
+body[data-screen="game"] #map {touch-action:none;}
+body[data-screen="game"] .region:focus-visible .terrain-tile:first-child {
+ stroke:#fff2bd;
+ stroke-width:4;
+}
+body[data-screen="game"] .inspector:not([data-panel="region"]) {
+ border-radius:11px;
+ padding:10px;
+}
+body[data-screen="game"] .inspector:not([data-panel="region"]) .inspector-head {
+ height:0;
+ margin:0;
+ position:sticky;
+ top:0;
+ z-index:1;
+}
+body[data-screen="game"] .inspector:not([data-panel="region"]) #closeInspector {
+ align-self:start;
+ min-height:36px;
+ width:36px;
+ font-size:19px;
+ padding:0;
+}
+body[data-screen="game"] .inspector:not([data-panel="region"]) :is(#gameNavigation,[data-game-panel]>h2) {
+ margin-inline-end:43px;
+}
+body[data-screen="game"] [data-game-panel="build"] #tools {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(86px,1fr));
+ gap:4px;
+}
+body[data-screen="game"] [data-game-panel="build"] .tool {
+ padding:5px 7px;
+ min-height:36px;
+ font-size:12px;
+}
+@media(max-width:390px) {
+ body[data-screen="game"] .map-camera {gap:2px;}
+ body[data-screen="game"] .map-camera button {min-width:30px;padding-inline:3px;font-size:10px;}
+ body[data-screen="game"] #mapFit {max-width:52px;}
+}
+@media(max-width:425px) {
+ body[data-screen="game"] .map-camera {
+  left:auto;
+  right:var(--hud-right);
+  bottom:calc(var(--hud-bottom) + 51px);
+  translate:none;
+ }
+ body[data-screen="game"] #gameScreen:has(.inspector:not([hidden])) .map-camera {display:none;}
+}

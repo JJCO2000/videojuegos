@@ -54,12 +54,25 @@ async function main(){
   ck(await page.locator('#map').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'full map visible on opening viewport');
   const mapBox=await page.locator('#map').boundingBox();
   ck(mapBox.width>=(await page.evaluate(()=>innerWidth))*.99&&mapBox.height>=(await page.evaluate(()=>innerHeight))*.99,'map surface fills the viewport behind controls');
-  ck(await page.locator('#map [data-i]>rect:first-child').evaluateAll(tiles=>{
-   const boxes=tiles.map(tile=>tile.getBoundingClientRect());
-   const width=Math.max(...boxes.map(r=>r.right))-Math.min(...boxes.map(r=>r.left));
-   const height=Math.max(...boxes.map(r=>r.bottom))-Math.min(...boxes.map(r=>r.top));
-   return width>innerWidth*.65&&height>document.getElementById('map').clientHeight*.65;
-  }),'the territory tiles fill most of the available map on both axes');
+  const fitBox=await page.locator('#map').getAttribute('viewBox');
+  ck(await page.locator('#map [data-i]>polygon:first-child').evaluateAll(tiles=>{
+   const hud=[...document.querySelectorAll('.hud-tools,.hud-resources')].map(el=>el.getBoundingClientRect());
+   const clear=tile=>hud.every(box=>tile.top>=box.bottom||tile.right<=box.left||tile.left>=box.right);
+   return tiles.length===s.cells.length&&tiles.every(tile=>tile.points.numberOfItems===6&&clear(tile.getBoundingClientRect()));
+  }),'all cells have six sides and fit clear of the unchanged HUD');
+  const hudBox=await page.locator('.hud-tools').boundingBox();
+  await button('Acercar mapa').click();
+  const zoomBox=await page.locator('#map').getAttribute('viewBox');
+  ck(zoomBox!==fitBox,'zoom changes the camera view');
+  const mapCenter={x:mapBox.x+mapBox.width/2,y:mapBox.y+mapBox.height/2};
+  await page.mouse.move(mapCenter.x,mapCenter.y);
+  await page.mouse.down();
+  await page.mouse.move(mapCenter.x+45,mapCenter.y+20,{steps:4});
+  await page.mouse.up();
+  ck(await page.locator('#map').getAttribute('viewBox')!==zoomBox&&await page.locator('#gameInspector').isHidden(),'drag pans without selecting a territory');
+  ck(JSON.stringify(await page.locator('.hud-tools').boundingBox())===JSON.stringify(hudBox),'camera leaves the upper HUD anchored');
+  await button('Encuadrar').click();
+  ck(await page.locator('#map').getAttribute('viewBox')===fitBox,'fit restores the original framing');
   ck(await page.locator('#gameInspector').isHidden()&&await page.locator('.game-dock').isVisible(),'map starts with dock and no inspector');
   ck(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),'the match fits without document scrolling');
   ck(await page.locator('#gameHud').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),'HUD has no full-width background');
@@ -117,6 +130,8 @@ async function main(){
 
   await button('Construir').click();
   ck(await page.locator('[data-game-panel="build"]').isVisible(),'construction opens directly from the dock');
+  ck(await page.locator('#gameInspector').evaluate(el=>el.querySelector('[data-game-panel="build"] h2').getBoundingClientRect().top-el.getBoundingClientRect().top<=16),'construction opens with the title at the top');
+
   ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
   const tool=page.locator('#tools [data-type="farm"]');
   const ordersBeforeTool=await page.evaluate(()=>window.__trace.requests.length);
@@ -137,7 +152,7 @@ async function main(){
   await regionDetails.locator('summary').click();
   ck(await page.locator('#detail').isVisible(),'region details are accessible on demand');
   await button('Cerrar panel').click();
-  await page.locator('#map [data-i="5"] > rect').first().click();
+  await page.locator('#map [data-i="5"] > polygon').first().click();
   ck(await page.evaluate(()=>selected===5)&&await page.locator('#detail').isHidden(),'map click passes through overlay and opens a fresh short summary');
   await button('Cerrar panel').click();
   ck(await page.locator('#gameInspector').isHidden(),'closing the inspector exposes the full map');

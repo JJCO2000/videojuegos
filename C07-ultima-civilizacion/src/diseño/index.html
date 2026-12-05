@@ -118,6 +118,11 @@
     <section data-game-panel="history" hidden><div id="voice" class="voice"></div><h2>Historial de esta comunidad</h2><div id="repairHistory" aria-label="Reparaciones confirmadas"></div><div id="regionalLog" class="history"></div><h2>Historia del mundo</h2><svg id="trend" viewBox="0 0 300 95"></svg><div id="events"></div><h2>Hitos opcionales</h2><div id="milestones" class="row"></div></section>
    </aside>
   </div>
+  <nav class="map-camera" aria-label="Cámara del mapa">
+   <button id="mapZoomOut" type="button" aria-label="Alejar mapa">−</button>
+   <button id="mapFit" type="button">Encuadrar</button>
+   <button id="mapZoomIn" type="button" aria-label="Acercar mapa">+</button>
+  </nav>
   <nav class="game-dock" aria-label="Controles del mapa" data-navigation="dock"></nav>
   <section id="gameDiagnostics" hidden><details id="identityPanel"><summary>Tarjetas de identidad y referencias visuales</summary><label>Identidad <select id="identitySelect"></select></label><div id="identityCard" class="event"></div></details><details class="panel"><summary>Registrar experiencia y exportar</summary><div id="ratings" class="rating"></div><textarea id="comment" placeholder="Qué te hizo continuar o abandonar"></textarea><button id="rate">Guardar evaluación</button> <button id="export">Exportar JSON</button></details></section>
  </section>
