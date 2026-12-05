@@ -233,3 +233,43 @@ jobs:
           path: C07-ultima-civilizacion/mc04-sdk-delta/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Compile real native commerce debug bridge
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 android-bridge/prepare.py
+          cd android
+          mkdir -p ../mc04-native-bridge
+          for attempt in 1 2 3; do
+            log="../mc04-native-bridge/compile-${attempt}.log"
+            if bash gradlew :app:compileDebugJavaWithJavac --no-daemon > "$log" 2>&1; then
+              tail -n 30 "$log"
+              break
+            fi
+            tail -n 100 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          cd ..
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('android/app/src/main/java/com/jjco2000/ultimacivilizacion')
+          assert 'registerPlugin(UltimaCommercePlugin.class)' in (p/'MainActivity.java').read_text()
+          assert 'return false;' in (p/'UltimaCommercePlugin.java').read_text()
+          assert 'full_game_unlock' in (p/'CommercialCatalog.java').read_text()
+          assert 'commercial.js' in pathlib.Path('android/app/src/main/assets/public/index.html').read_text()
+          info={'scope':'native Java compile, debug-only, no checkout or ad execution','billing':'9.1.0','ads':'25.5.0','ump':'4.0.0','checkoutEnabled':False}
+          pathlib.Path('mc04-native-bridge/result.json').write_text(json.dumps(info,indent=2))
+          print(json.dumps({'mc04NativeBridge':info}))
+          PY
+      - name: Archive native compile evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-native-bridge
+          path: C07-ultima-civilizacion/mc04-native-bridge/
+          if-no-files-found: warn
+          retention-days: 14
