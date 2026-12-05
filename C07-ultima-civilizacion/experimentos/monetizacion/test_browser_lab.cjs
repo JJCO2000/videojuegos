@@ -13,16 +13,16 @@ const suffix=String.raw`
  const open=()=>new Promise((ok,no)=>{const q=indexedDB.open(fixture.db,1);q.onupgradeneeded=()=>q.result.createObjectStore('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});
  const database=open();
  async function read(){const db=await database;return new Promise((ok,no)=>{const q=db.transaction('state').objectStore('state').get('checkpoint');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});}
- async function save(d){const db=await database;await new Promise((ok,no)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(d,'checkpoint');tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error);});}
- let commercial=null,journal=new Map(),sessions=[],stages=[],queue=Promise.resolve();
- function restore(d){state=d?.state??null;ratings=d?.ratings??[];commercial=labLedger.ledger(verify,d?.ledger??null);journal=new Map(d?.journal??[]);sessions=d?.sessions??[];stages=d?.stages??[];}
+ async function save(d,expected){const db=await database;await new Promise((ok,no)=>{const tx=db.transaction('state','readwrite'),store=tx.objectStore('state');let failure=null;const q=store.get('checkpoint');q.onsuccess=()=>{const actual=q.result?.revision??0;if(actual!==expected){failure=Error('checkpoint conflict');tx.abort();return;}store.put({...d,revision:expected+1},'checkpoint');};tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(failure??tx.error??Error('transaction aborted'));});}
+ let commercial=null,journal=new Map(),sessions=[],stages=[],revision=0,queue=Promise.resolve();
+ function restore(d){revision=d?.revision??0;state=d?.state??null;ratings=d?.ratings??[];commercial=labLedger.ledger(verify,d?.ledger??null);journal=new Map(d?.journal??[]);sessions=d?.sessions??[];stages=d?.stages??[];}
  const ready=read().then(d=>{if(d)check(d.gameId===fixture.gameId&&d.account===fixture.account,'checkpoint identity mismatch');restore(d);});
- function checkpoint(){return structuredClone({state,ratings,ledger:commercial.snapshot(),journal:[...journal],sessions,stages,gameId:fixture.gameId,account:fixture.account});}
+ function checkpoint(){return structuredClone({state,ratings,ledger:commercial.snapshot(),journal:[...journal],sessions,stages,revision,gameId:fixture.gameId,account:fixture.account});}
  const access=()=>check(!stages.length||commercial.unlocked(fixture.account),'historical stage locked');
  const operations=labOps.commercialOperations({motor:{...motor,populationTotal},canon,verify,CATALOG:labLedger.CATALOG,applyDelivery:labDelivery.applyDelivery,clock:()=>fixture.day,transaction:fn=>fn({world:state,account:fixture.account,gameId:fixture.gameId,adSessions:sessions,stages},commercial,journal)});
  const commands=Object.freeze({labOffer:['purchaseOffer','sku','quoteId'],labSettle:['purchase','receiptId'],labAdOffer:['adOffer','sku','quoteId'],labAdStart:['startAd','quoteId'],labAdClose:['closeAd','quoteId'],labAdCancel:['cancelAd','quoteId'],labReward:['reward','receiptId'],labRevoke:['revoke','receiptId'],labHistory:['continueHistory'],labDeliver:['deliver','resource','quantity','deliveryId','regionId']});
  async function handle(msg){
-  await ready;const before=checkpoint();
+  await ready;const latest=await read();if(latest)check(latest.gameId===fixture.gameId&&latest.account===fixture.account,'checkpoint identity mismatch');restore(latest);const before=checkpoint();
   try{
    check(msg&&typeof msg==='object'&&!Array.isArray(msg)&&typeof msg.type==='string','invalid message');
    let out;
@@ -35,7 +35,7 @@ const suffix=String.raw`
     self.postMessage=x=>{out=x;};try{native({data:msg});}finally{self.postMessage=send;}
     check(out&&out.type!=='error',out?.error??'no response');
    }
-   await save(checkpoint());send(out);
+   if(!['labResume','labHistoryRecord','forecast','export'].includes(msg.type)){await save(checkpoint(),revision);revision++;}send(out);
   }catch(e){restore(before);send({type:'error',error:String(e.message)});}
  }
  self.onmessage=({data})=>{queue=queue.then(()=>handle(data)).catch(e=>send({type:'error',error:String(e.message)}));};
@@ -52,7 +52,7 @@ module.exports=async function run(browser,origin){
   for(const [id,provider,sku,status='verified',transactionId=id] of [['ad1','test-ad','reward_food'],['ad2','test-ad','reward_goods'],['ad3','test-ad','reward_ore'],['cancel','test-ad','reward_food'],['unlock','test-play','full_game_unlock'],['revoke','test-play','full_game_unlock','revoked','unlock'],['unlock2','test-play','full_game_unlock']])fixture.receipts.push({id,value:{status,provider,transactionId,quoteId:id,accountId:'alice',sku}});
   const source=workerSource+'\n'+wrap('labLedger','catalogo_ledger.cjs')+wrap('labDelivery','entrega.cjs')+wrap('labOps','operaciones.cjs')+'const fixture='+JSON.stringify(fixture)+';\n'+suffix;
   const start=()=>page.evaluate(s=>{window.mcWorker?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcWorker=new Worker(url);URL.revokeObjectURL(url);},source);
-  const req=msg=>page.evaluate(msg=>new Promise((ok,no)=>{const w=window.mcWorker;const timer=setTimeout(()=>{cleanup();no(Error('worker timeout'));},15000);function cleanup(){clearTimeout(timer);w.removeEventListener('message',receive);w.removeEventListener('error',fail);}function receive(e){cleanup();ok(e.data);}function fail(e){cleanup();no(Error(e.message));}w.addEventListener('message',receive);w.addEventListener('error',fail);w.postMessage(msg);}),msg);
+  const req=(msg,secondary=false)=>page.evaluate(({msg,secondary})=>new Promise((ok,no)=>{const w=secondary?window.mcOther:window.mcWorker;const timer=setTimeout(()=>{cleanup();no(Error('worker timeout'));},15000);function cleanup(){clearTimeout(timer);w.removeEventListener('message',receive);w.removeEventListener('error',fail);}function receive(e){cleanup();ok(e.data);}function fail(e){cleanup();no(Error(e.message));}w.addEventListener('message',receive);w.addEventListener('error',fail);w.postMessage(msg);}),{msg,secondary});
   await start();const init={type:'init',seed,settlementMode:true,completeMode:true,expansionPolicy:'off',mortalityProfile:'standard',difficulty:'normal'};
   const direct=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
   const first=await req(init);eq(first.type,'state');eq(first.view,m.view(direct),'exact browser initial state');
@@ -109,9 +109,22 @@ module.exports=async function run(browser,origin){
   eq((await req({type:'labSettle',receiptId:'unlock2'})).type,'labSettle');
   m.cycle(direct);eq((await req({type:'tick'})).view,m.view(direct),'post-repurchase cycle parity');
   eq((await req({type:'labHistoryRecord'})).data,[hist.data]);
-  await page.evaluate(()=>window.mcWorker.terminate());results.push({seed,applied:e.data.applied,adSessions:3,history:'directed'});
+  // Two independently loaded workers sharing one IndexedDB checkpoint. A stale write must never overwrite a committed state.
+  await page.evaluate(s=>{const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcOther=new Worker(url);URL.revokeObjectURL(url);},source);
+  eq((await req({type:'labResume'},true)).view,m.view(direct));
+  const concurrent=[await Promise.all([req({type:'tick'}),req({type:'tick'},true)])].flat();
+  const accepted=concurrent.filter(x=>x.type==='state').length;
+  assert(accepted>=1&&accepted<=2);checks++;
+  for(const rejected of concurrent.filter(x=>x.type==='error'))eq(rejected.error,'checkpoint conflict');
+  for(let i=0;i<accepted;i++)m.cycle(direct);
+  eq((await req({type:'labResume'})).view,m.view(direct),'concurrent commits must not lose cycles');
+  eq((await req({type:'labResume'},true)).view,m.view(direct),'second worker reloads latest');
+  const replay=await Promise.all([req(command),req(command,true)]);
+  for(const x of replay){if(x.type==='error')eq(x.error,'checkpoint conflict');else eq(x.data.duplicate,true);}
+  eq((await req({type:'labResume'})).view,m.view(direct),'concurrent replay cannot deliver twice');
+  await page.evaluate(()=>{window.mcOther.terminate();window.mcWorker.terminate();});results.push({seed,applied:e.data.applied,adSessions:3,history:'directed',concurrentTicksAccepted:accepted});
  }
- const result={checks,seeds:3,results,scope:'actual Chromium Web Worker with exact generated core and test-only commercial suffix, atomic IndexedDB checkpoint, test ads, directed historical continuation and simulated revocation; no live provider, production bridge or UI monetization'};
+ const result={checks,seeds:3,results,scope:'actual Chromium Web Worker with exact generated core and test-only commercial suffix, atomic IndexedDB checkpoint with revision conflict rejection, concurrent workers, test ads, directed historical continuation and simulated revocation; no live provider, production bridge or UI monetization'};
  fs.writeFileSync(path.join(root,'dist/mc03_browser_lab_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({mc03BrowserLab:result}));return result;
  }finally{await ctx.close();}
 };
