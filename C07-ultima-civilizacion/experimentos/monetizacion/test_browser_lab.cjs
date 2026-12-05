@@ -61,8 +61,10 @@ module.exports=async function run(browser,origin){
   eq((await req({type:'labOffer',sku:'pack_food_large',quoteId:'q',quantity:999})).type,'error');
   eq((await req({type:'labSettle',receiptId:'fake'})).type,'error');
   eq((await req({type:'labResume'})).view,first.view);
+  const openOther=()=>page.evaluate(s=>{window.mcOther?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcOther=new Worker(url);URL.revokeObjectURL(url);},source);
+  async function concurrentReceipt(msg){await openOther();await req({type:'labResume'},true);const answers=await Promise.all([req(msg),req(msg,true)]);eq(answers.filter(x=>x.type===msg.type&&x.data.duplicate===false).length,1,'exactly one new credit');for(const x of answers){assert(x.type===msg.type||x.error==='checkpoint conflict');checks++;}eq((await req(msg,true)).data.duplicate,true,'retry after competing callback');await page.evaluate(()=>window.mcOther.terminate());}
   const q=await req({type:'labOffer',sku:'pack_food_large',quoteId:'q'});eq(q.type,'labOffer');
-  eq((await req({type:'labSettle',receiptId:'p'})).data.duplicate,false);
+  await concurrentReceipt({type:'labSettle',receiptId:'p'});
   eq((await req({type:'labDeliver',resource:'food',quantity:1,deliveryId:'bad',regionId:enemy.id})).type,'error');
   eq((await req({type:'labResume'})).view,first.view);
   const command={type:'labDeliver',resource:'food',quantity:q.data.quantity,deliveryId:'d',regionId:region.id};
@@ -86,7 +88,7 @@ module.exports=async function run(browser,origin){
    eq((await req({type:'labAdStart',quoteId:id})).type,'labAdStart');
    eq((await req({type:'labAdClose',quoteId:id})).type,'labAdClose');
    await start();
-   eq((await req({type:'labReward',receiptId:id})).data.duplicate,false);
+   await concurrentReceipt({type:'labReward',receiptId:id});
    eq((await req({type:'labReward',receiptId:id})).data.duplicate,true);
   }
   eq((await req({type:'labAdOffer',sku:'reward_funds',quoteId:'ad4'})).type,'error');
@@ -110,7 +112,7 @@ module.exports=async function run(browser,origin){
   m.cycle(direct);eq((await req({type:'tick'})).view,m.view(direct),'post-repurchase cycle parity');
   eq((await req({type:'labHistoryRecord'})).data,[hist.data]);
   // Two independently loaded workers sharing one IndexedDB checkpoint. A stale write must never overwrite a committed state.
-  await page.evaluate(s=>{const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcOther=new Worker(url);URL.revokeObjectURL(url);},source);
+  await openOther();
   eq((await req({type:'labResume'},true)).view,m.view(direct));
   const concurrent=[await Promise.all([req({type:'tick'}),req({type:'tick'},true)])].flat();
   const accepted=concurrent.filter(x=>x.type==='state').length;
