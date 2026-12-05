@@ -9,7 +9,7 @@ async function main(){
  const browser=await chromium.launch({headless:true});
  try{
  for(const [mode,url] of [['standalone',pathToFileURL(path.join(dist,'autonomo.html')).href],['http','http://127.0.0.1:'+server.address().port+'/']]){
-  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});
+  const context=await browser.newContext({acceptDownloads:true,hasTouch:mode==='http',viewport:{width:1280,height:900}});
   const page=await context.newPage(),faults=[];let checks=0;
   const ck=(v,msg)=>{assert(v,mode+': '+msg);checks++;};
   page.on('pageerror',e=>faults.push(e.message));page.on('requestfailed',r=>faults.push(r.url()+' '+r.failure()?.errorText));page.on('console',c=>{if(c.type()==='error')faults.push(c.text());});
@@ -283,6 +283,49 @@ async function main(){
   }
   rows.at(-1).graphDegrees=degrees;
   rows.at(-1).graphWorkerMessages=degrees.length*2;
+  // A normal match develops regional wear before the player acts through the UI.
+  if(mode==='http')await page.setViewportSize({width:390,height:844});
+  const repairChecksStart=checks;
+  await click('reset');
+  const repairWorld=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true);
+  for(let i=0;i<25;i++){
+   await click('step');
+   m.cycle(repairWorld);
+  }
+  const regionId=9, tile=page.locator('#map [data-i="'+regionId+'"]');
+  const wear=page.locator('#map [data-region-id="'+regionId+'"][data-visual-id="state.infrastructure.damaged"]');
+  const repairMark=page.locator('#map [data-region-id="'+regionId+'"][data-visual-id="action.repair.region"]');
+  const condition=page.locator('#maintenanceCondition'), repairHistory=page.locator('#repairHistory .event');
+  const funds=m.view(repairWorld).funds, cost=m.view(repairWorld).repairCost;
+  ck(await snapshot()===JSON.stringify(m.view(repairWorld)),'repair before: exact unmodified match');
+  ck(await wear.count()===1,'wear visible in selected territory before repair');
+  ck((await tile.getAttribute('aria-label')).includes('infraestructura deteriorada'),'accessible damage');
+  if(mode==='http')await tile.locator('rect').first().tap();else await tile.press('Enter');
+  ck((await page.locator('#regionTitle').textContent()).endsWith(' 10'),'map selects region 10');
+  ck(await condition.textContent()==='Condición actual: 66%','actual pre-repair condition in region');
+  ck(await page.locator('.mapwrap + #regionalMaintenance').count()===1,'repair card is adjacent to the map');
+  ck(await page.locator('#repairRegion').textContent()==='Reparar región · '+cost+' fondos','worker repair cost in action');
+  const requestCount=()=>page.evaluate(()=>window.__trace.requests.filter(r=>r.action==='repair').length);
+  const beforeCount=await requestCount();
+  if(mode==='http')await command(()=>page.locator('#repairRegion').tap());
+  else await command(()=>page.locator('#repairRegion').evaluate(el=>{el.click();el.click();}));
+  m.action(repairWorld,'repair',regionId);
+  ck(await requestCount()===beforeCount+1,'exactly one submitted repair');
+  ck(await snapshot()===JSON.stringify(m.view(repairWorld)),'repair after: browser matches canonical action');
+  const after=JSON.parse(await snapshot());
+  ck(after.funds===funds-cost&&after.cells[regionId].condition===1,'debit and restored condition');
+  ck(await condition.textContent()==='Condición actual: 100%','actual restored condition in region');
+  ck(await wear.count()===0&&await repairMark.count()===1,'wear replaced by confirmed repair marker');
+  ck(await repairHistory.count()===1&&await repairHistory.first().getAttribute('data-visual-id')==='action.repair.region','one confirmed history entry with identity');
+  ck((await repairHistory.first().textContent()).includes('66% → 100%'),'immediate before and after in history');
+  ck(await page.locator('#repairRegion').isHidden(),'repair action removed after recovery');
+  const afterRepair=await snapshot();
+  await command(()=>page.evaluate(id=>send({type:'action',action:'repair',id}),regionId),'error');
+  ck(await snapshot()===afterRepair&&await repairHistory.count()===1,'worker rejects second repair without debit or history');
+  for(let i=0;i<2;i++){await click('step');m.cycle(repairWorld);}
+  ck(await repairMark.count()===0&&await repairHistory.count()===1,'confirmation expires from map but stays in history');
+  ck(await snapshot()===JSON.stringify(m.view(repairWorld)),'follow-up cycles match canonical model');
+  rows.at(-1).regionalRepair={seed:42,region:regionId+1,cycle:25,beforeFunds:funds,afterFunds:after.funds,cost,checks:checks-repairChecksStart};
   ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
