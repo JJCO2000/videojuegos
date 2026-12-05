@@ -1,0 +1,8 @@
+# Android commerce candidate
+Source: existing game Core, Capacitor 8.6.0, MC03 catalog/ledger. The Android project is generated reproducibly; this folder is the source for the native adapter, not a second engine.
+
+Run from C07-ultima-civilizacion: npm run build; npm install; npx cap add android (only when absent); npx cap sync android; python3 android-bridge/prepare.py; cd android; bash gradlew :app:assembleDebug.
+
+Billing uses official 9.1.0 API for product details and localized prices, purchases query, callback and checkout flow. Checkout is hard-disabled until authenticated server verification and durable fulfilment are connected. No acknowledgment or consumption from JS. Never expose purchase tokens in logs or use them as direct grants. AdMob Legacy 25.5.0 + UMP 4.0.0 use Google's sample IDs, debug-only, consent gate and SSV custom session context; local reward callback is informational, not a grant. Release variants disabled by preparation script. No production credentials or SDK execution in CI.
+
+Remaining: account/authentication and verified fulfilment service, actual provider receipt verification and acknowledgement/consumption, worker delivery + checkpoint, UI integration at EX01, signed test build and Play Console product registration/license testers, consent and SSV with real configuration, device tests, release permissions and privacy. Do not enable checkout before completing these. Official references: https://developer.android.com/google/play/billing/integrate ; https://developer.android.com/google/play/billing/security ; https://developers.google.com/admob/android/rewarded ; https://developers.google.com/admob/android/privacy ; https://developers.google.com/admob/android/ssv ; https://capacitorjs.com/docs/v8/android/custom-code .

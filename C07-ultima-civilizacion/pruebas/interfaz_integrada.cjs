@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const dist=path.join(__dirname,'../dist');
 function smoke(ui,workerSource,html,makeContext){
  let checks=0;const ck=(v,msg)=>{assert(v,msg);checks++},nodes={},inbox=[],responses=[],requests=[],downloads=[];
- const el=()=>({value:'',checked:false,disabled:false,hidden:false,textContent:'',style:{},options:[],children:[],click(){if(this.onclick)this.onclick();else if(this.download)downloads.push(this.download);},set innerHTML(v){this._html=v;this.options=[...v.matchAll(/<option value="([^"]*)"/g)].map(x=>({value:x[1]}));this.children=v?[{}]:[];if(this.options.length)this.value=this.options[0].value;},get innerHTML(){return this._html??'';}});
+ const el=()=>({value:'',checked:false,disabled:false,hidden:false,textContent:'',style:{},options:[],children:[],attributes:{},setAttribute(name,value){this.attributes[name]=String(value);},click(){if(this.onclick)this.onclick();else if(this.download)downloads.push(this.download);},set innerHTML(v){this._html=v;this.options=[...v.matchAll(/<option value="([^"]*)"/g)].map(x=>({value:x[1]}));this.children=v?[{}]:[];if(this.options.length)this.value=this.options[0].value;},get innerHTML(){return this._html??'';}});
  for(const x of html.matchAll(/\bid="([^"]+)"/g))nodes[x[1]]=el();
  for(const [k,v] of Object.entries({seed:'42',sizeTier:'small',balanceDifficulty:'',mortalityProfile:'standard',expansionPolicy:'balanced',speed:'4000',soldierCount:'2'}))nodes[k].value=v;
  const document={getElementById:id=>nodes[id]??null,querySelectorAll:()=>[],createElement:el,hidden:false};
@@ -15,10 +15,10 @@ function smoke(ui,workerSource,html,makeContext){
  const flush=()=>{while(inbox.length){const data=inbox.shift();responses.push(data);worker.onmessage({data});}return responses.at(-1);};
  const click=id=>{nodes[id].click();return flush();};
  const chooseRegion=id=>nodes.map.onkeydown({key:'Enter',target:{dataset:{i:String(id)}},preventDefault(){}});
- let z=flush();ck(z.type==='state'&&!z.view.completeMode,'historical startup');ck(nodes.integratedPanel.hidden,'hidden in old mode');
+ let z=flush();ck(z.type==='state'&&!z.view.completeMode,'historical startup');ck(nodes.integratedPanel.hidden,'hidden in old mode');ck(/^0 0 [1-9]\d* [1-9]\d*$/.test(nodes.map.attributes.viewBox),'map viewBox is set');
  nodes.completeMode.checked=true;nodes.balanceDifficulty.value='normal';nodes.expansionPolicy.value='off';z=click('reset');ck(z.type==='state'&&z.view.completeMode,'integrated startup');ck(!nodes.integratedPanel.hidden);ck(nodes.governmentList.textContent.includes('civilization.0'));ck(nodes.identitySelect.options.length>100);ck(nodes.identityCard.textContent.length>0);
  ck(nodes.finishGame.disabled,'no premature finish');z=click('finishGame');ck(z.type==='error','validator rejects premature finish');ck(nodes.notice.textContent.includes('legado'));z=responses.filter(x=>x.type==='state').at(-1);
- const own=z.view.controlledOwnerId,c=z.view.cells.find(c=>c.ownerId===own&&c.pop>0&&z.view.cells.some(d=>d.ownerId!==own&&Math.abs(c.x-d.x)+Math.abs(c.y-d.y)===1));ck(!!c);chooseRegion(c.id);ck(!nodes.recruit.disabled);
+ const own=z.view.controlledOwnerId,c=z.view.cells.find(c=>c.ownerId===own&&c.pop>0&&z.view.edges.some(e=>e.a===c.id&&z.view.cells[e.b].ownerId!==own||e.b===c.id&&z.view.cells[e.a].ownerId!==own));ck(!!c);chooseRegion(c.id);ck(!nodes.recruit.disabled);
  z=click('recruit');ck(z.type==='state'&&z.view.cells[c.id].soldiers===2,'paid recruit');z=click('demobilize');ck(z.type==='state'&&z.view.cells[c.id].soldiers===0);z=click('recruit');ck(z.type==='state');
  z=click('declareWar');ck(z.type==='state'&&z.view.military.wars.length>0);z=click('campaign');ck(z.type==='state'&&z.view.military.pending.length===1);
  z=click('step');ck(z.type==='state'&&z.view.turn===1&&z.view.military.log.some(x=>x.eventId==='battle'));z=click('offerPeace');ck(z.type==='state'&&z.view.military.peaceOffers.length>0);

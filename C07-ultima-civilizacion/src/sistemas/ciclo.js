@@ -11,5 +11,6 @@ function baseTick(s){if(s.turn>=MAX||populationTotal(s)===0)throw Error('Partida
  if(s.military)militarySupply(s,cap);
  if(s.legacies)s.legacyEconomic=legacyEconomicObservation(s,tr,true);
  stepDemography(s,prev,ev,tr);
+ if(s.completeMode){const extractions=[];for(const c of s.cells){if(!c.lake||!prev[c.id].pop)continue;const before=c.lakeVolume,amount=lakeSupplyContribution(c);c.lakeVolume-=amount;extractions.push({regionId:c.id,turn:s.turn,before,after:c.lakeVolume,amount,unit:'water/cycle'});}const h=s.waterBalance;s.waterBalance={...waterBalance(h.before,h.rain,h.evap,h.sea,s.cells),extraction:extractions.reduce((n,x)=>n+x.amount,0),extractions};}
  return finishTick(s,prev,ev,tr,income,oldFunds,transport,production);
 }

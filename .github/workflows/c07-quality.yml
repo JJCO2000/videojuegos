@@ -26,3 +26,257 @@ jobs:
           node-version: '22'
       - run: python3 --version
       - run: npm test
+      - name: Compare actual CE01 baseline (CE02.07)
+        run: |
+          git fetch --no-tags --depth=1 origin 34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6
+          git fetch --no-tags --depth=1 origin c09f5b00ebea885ad5d0bc7605b54f0cfcd0b411
+          node pruebas/control_ce02_cierre.cjs
+      - name: Accept integrated systems (CE04.04)
+        run: |
+          git fetch --no-tags --depth=1 origin be37c301ba6074b6ae7f927704725b2dc0f665b0
+          git fetch --no-tags --depth=1 origin b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
+          git fetch --no-tags --depth=1 origin 580ef71a86a7129c6db6d75e69f9c8a478908bbf
+          git fetch --no-tags --depth=1 origin 9c6f5ab96ad9fe135e9cf2e940906773c2709990
+          git fetch --no-tags --depth=1 origin adbf9896158e9b70c1aaac35dc54929bc90f9a70
+          git fetch --no-tags --depth=1 origin 16e852ea6ae3bc91885426148b451eb2ea5d4df4
+          node pruebas/control_ce04_cierre.cjs
+
+  fast-repairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Build exact source
+        id: build
+        run: npm run build
+      - name: Directed repair acceptance
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_repairs.cjs
+      - name: Integrated audit
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_integrated_audit.cjs
+      - name: Verify actual lake withdrawal
+        if: always()
+        run: node pruebas/control_ce05_hydrology.cjs
+
+      - name: Minimum strategic relationships
+        if: always() && steps.build.outcome == 'success'
+        run: node pruebas/control_ce05_strategy.cjs
+
+  browser-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Build exact game source
+        run: npm run build
+      - name: Install isolated browser test tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/c07-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/c07-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Real Chromium diagnostic
+        run: NODE_PATH="$RUNNER_TEMP/c07-browser/node_modules" node pruebas/control_ce06_browser.cjs
+
+  playable-html:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Deliver standalone game
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ultima-civilizacion-html
+          path: C07-ultima-civilizacion/dist/autonomo.html
+          if-no-files-found: error
+          retention-days: 14
+
+  android-permissions-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: C07-ultima-civilizacion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Generate disposable Android permission baseline
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          npm run build
+          npm install --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/cap add android
+          ./node_modules/.bin/cap sync android
+          cd android
+          mkdir -p ../mc04-evidence
+          cp ../package-lock.json ../mc04-evidence/package-lock.json
+          # Retry only the transient HTTP rate-limit condition. Preserve every attempt.
+          for attempt in 1 2 3; do
+            log="../mc04-evidence/gradle-attempt-${attempt}.log"
+            if bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$log" 2>&1; then
+              cp "$log" "$RUNNER_TEMP/mc04-gradle.log"
+              break
+            fi
+            tail -n 60 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          cd ..
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, json
+          ns='{http://schemas.android.com/apk/res/android}'
+          roots=list(pathlib.Path('android/app/build/intermediates').rglob('AndroidManifest.xml'))
+          manifests=[p for p in roots if 'merged_manifest' in str(p) and 'processDebugMainManifest' in str(p)]
+          assert len(manifests)==1, str(roots)
+          root=ET.parse(manifests[0]).getroot()
+          sdk=root.find('uses-sdk')
+          permissions=sorted({n.get(ns+'name') for n in root if n.tag.startswith('uses-permission')})
+          assert root.get('package')=='com.jjco2000.ultimacivilizacion'
+          assert sdk is not None and int(sdk.get(ns+'targetSdkVersion'))>=36
+          assert not any('BILLING' in p or 'AD_ID' in p for p in permissions), permissions
+          evidence={'scope':'generated Capacitor debug manifest, no commercial SDK or signed release', 'package':root.get('package'),'minSdk':sdk.get(ns+'minSdkVersion'),'targetSdk':sdk.get(ns+'targetSdkVersion'),'permissions':permissions,'manifestPath':str(manifests[0])}
+          pathlib.Path('mc04-evidence').mkdir(exist_ok=True)
+          pathlib.Path('mc04-evidence/manifest.json').write_text(json.dumps(evidence,indent=2))
+          pathlib.Path('mc04-evidence/AndroidManifest.xml').write_bytes(manifests[0].read_bytes())
+          print(json.dumps({'mc04AndroidBaseline':evidence}))
+          PY
+          cp "$RUNNER_TEMP/mc04-gradle.log" mc04-evidence/gradle-dependencies.txt
+          cp package-lock.json mc04-evidence/package-lock.json
+      - name: Archive baseline only (no APK or credentials)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-android-permissions-baseline
+          path: C07-ultima-civilizacion/mc04-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Inspect candidate SDK manifest delta only (disposable, no SDK execution)
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mkdir -p mc04-sdk-delta
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('android/app/build.gradle')
+          s=p.read_text()
+          anchor='dependencies {'
+          assert s.count(anchor)==1
+          # Diagnostic dependency resolution only; never committed to the product.
+          s=s.replace(anchor,anchor+'\n    implementation "com.android.billingclient:billing:9.1.0"\n    implementation "com.google.android.gms:play-services-ads:25.5.0"\n    implementation "com.google.android.ump:user-messaging-platform:4.0.0"\n',1)
+          p.write_text(s)
+          PY
+          cd android
+          for attempt in 1 2 3; do
+            log="../mc04-sdk-delta/gradle-attempt-${attempt}.log"
+            if bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$log" 2>&1; then
+              cp "$log" ../mc04-sdk-delta/gradle-dependencies.txt
+              break
+            fi
+            tail -n 60 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          cd ..
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, json
+          ns='{http://schemas.android.com/apk/res/android}'
+          def report(p):
+              r=ET.parse(p).getroot()
+              a=r.find('application')
+              sdk=r.find('uses-sdk')
+              return {'package':r.get('package'),'minSdk':sdk.get(ns+'minSdkVersion'),'targetSdk':sdk.get(ns+'targetSdkVersion'),'permissions':sorted({x.get(ns+'name') for x in r if x.tag.startswith('uses-permission')}),'components':sorted([{'type':x.tag,'name':x.get(ns+'name'),'exported':x.get(ns+'exported'),'permission':x.get(ns+'permission')} for x in a if x.tag in ('activity','activity-alias','service','receiver','provider')],key=lambda x:(x['type'],x['name'] or '')),'metadata':sorted({x.get(ns+'name') for x in a.findall('meta-data')})}
+          base=report('mc04-evidence/AndroidManifest.xml')
+          paths=[p for p in pathlib.Path('android/app/build/intermediates').rglob('AndroidManifest.xml') if 'merged_manifest' in str(p) and 'processDebugMainManifest' in str(p)]
+          assert len(paths)==1,paths
+          candidate=report(paths[0])
+          assert candidate['package']==base['package'] and int(candidate['targetSdk'])>=36
+          assert 'com.android.vending.BILLING' in candidate['permissions']
+          dependencies=pathlib.Path('mc04-sdk-delta/gradle-dependencies.txt').read_text()
+          assert 'FAILED' not in dependencies
+          result={'scope':'diagnostic manifest resolution only; no APK, runtime, provider account, app ID or ad requests','candidateVersions':{'billing':'9.1.0','adsLegacy':'25.5.0','ump':'4.0.0'},'base':base,'candidate':candidate,'addedPermissions':sorted(set(candidate['permissions'])-set(base['permissions'])),'removedPermissions':sorted(set(base['permissions'])-set(candidate['permissions']))}
+          pathlib.Path('mc04-sdk-delta/manifest-delta.json').write_text(json.dumps(result,indent=2))
+          pathlib.Path('mc04-sdk-delta/AndroidManifest.xml').write_bytes(paths[0].read_bytes())
+          print(json.dumps({'mc04SdkDelta':result}))
+          PY
+      - name: Archive candidate SDK manifest evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-sdk-manifest-delta
+          path: C07-ultima-civilizacion/mc04-sdk-delta/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Assemble native commerce debug APK
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 android-bridge/prepare.py
+          cd android
+          mkdir -p ../mc04-native-bridge
+          for attempt in 1 2 3; do
+            log="../mc04-native-bridge/compile-${attempt}.log"
+            if bash gradlew :app:assembleDebug --no-daemon > "$log" 2>&1; then
+              tail -n 30 "$log"
+              break
+            fi
+            tail -n 100 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          cd ..
+          python3 - <<'PY'
+          import pathlib,json,hashlib,zipfile,shutil
+          p=pathlib.Path('android/app/src/main/java/com/jjco2000/ultimacivilizacion')
+          assert 'registerPlugin(UltimaCommercePlugin.class)' in (p/'MainActivity.java').read_text()
+          assert 'return false;' in (p/'UltimaCommercePlugin.java').read_text()
+          assert 'full_game_unlock' in (p/'CommercialCatalog.java').read_text()
+          assert 'commercial.js' in pathlib.Path('android/app/src/main/assets/public/index.html').read_text()
+          apk=pathlib.Path('android/app/build/outputs/apk/debug/app-debug.apk')
+          assert apk.is_file()
+          with zipfile.ZipFile(apk) as z:
+              assert 'assets/public/commercial.js' in z.namelist()
+              assert 'AndroidManifest.xml' in z.namelist()
+              assert any(n.startswith('classes') and n.endswith('.dex') for n in z.namelist())
+          shutil.copyfile(apk,'mc04-native-bridge/ultima-civilizacion-commerce-debug.apk')
+          info={'scope':'debug APK assembled, no checkout or ad execution','billing':'9.1.0','ads':'25.5.0','ump':'4.0.0','checkoutEnabled':False,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'size':apk.stat().st_size}
+          pathlib.Path('mc04-native-bridge/result.json').write_text(json.dumps(info,indent=2))
+          print(json.dumps({'mc04NativeBridge':info}))
+          PY
+      - name: Archive native compile evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-native-bridge
+          path: C07-ultima-civilizacion/mc04-native-bridge/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,295 @@
+'use strict';
+// Real Chromium, exact generated builds, existing UI; no runtime source modifications.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright'),m=require('./motor.cjs');
+const dist=path.join(__dirname,'../dist'),rows=[],errors=[];
+const server=http.createServer((req,res)=>{const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html',file=path.resolve(dist,name);if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}const types={'.js':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream'});fs.createReadStream(file).pipe(res);});
+const p95=a=>a.length?[...a].sort((x,y)=>x-y)[Math.ceil(.95*a.length)-1]:null;
+async function main(){
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const [mode,url] of [['standalone',pathToFileURL(path.join(dist,'autonomo.html')).href],['http','http://127.0.0.1:'+server.address().port+'/']]){
+  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});
+  const page=await context.newPage(),faults=[];let checks=0;
+  const ck=(v,msg)=>{assert(v,mode+': '+msg);checks++;};
+  page.on('pageerror',e=>faults.push(e.message));page.on('requestfailed',r=>faults.push(r.url()+' '+r.failure()?.errorText));page.on('console',c=>{if(c.type()==='error')faults.push(c.text());});
+  await page.addInitScript(()=>{const Native=window.Worker;window.__trace={requests:[],responses:[],renders:[]};window.Worker=class extends Native{constructor(...args){super(...args);this.addEventListener('message',e=>{const r=window.__trace.requests[window.__trace.responses.length];window.__trace.responses.push({type:e.data.type,ack:e.data.ack??null,error:e.data.error??null,action:r?.action??null,requestType:r?.type??null,rtt:r?performance.now()-r.start:null});});}postMessage(message,...rest){window.__trace.requests.push({type:message.type,action:message.action??null,start:performance.now()});return super.postMessage(message,...rest);}};});
+  const ready=()=>page.waitForFunction(()=>typeof s!=='undefined'&&s!==null&&!busy&&document.querySelectorAll('#map [data-i]').length>0);
+  await page.goto(url);await ready();
+  ck(await page.locator('#cycle').textContent()==='Ciclo 0','historical startup');
+  ck(await page.locator('#integratedPanel').isHidden(),'historical panel hidden');
+  await page.evaluate(()=>{const actual=render;window.render=function(...args){const t=performance.now();try{return actual(...args)}finally{window.__trace.renders.push(performance.now()-t);}};});
+  const snapshot=()=>page.evaluate(()=>JSON.stringify(s));
+  const command=async(fn,type='state')=>{const n=await page.evaluate(()=>window.__trace.responses.length);await fn();await page.waitForFunction(n=>window.__trace.responses.length>n&&!busy,n);const r=await page.evaluate(()=>window.__trace.responses.at(-1));ck(r.type===type,'response '+JSON.stringify(r));return r;};
+  const click=(id,type)=>command(()=>page.locator('#'+id).click(),type);
+  await page.locator('#completeMode').check();await page.locator('#balanceDifficulty').selectOption('normal');await page.locator('#expansionPolicy').selectOption('off');await click('reset');
+  const w=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true);
+  const same=async(label)=>ck(await snapshot()===JSON.stringify(m.view(w)),label+' exact Worker projection vs Node motor');
+  await same('integrated startup');ck(await page.locator('#integratedPanel').isVisible(),'integrated panel visible');
+  const own=w.controlledOwnerId,id=w.civilizations[own].capital;
+  const select=async()=>{await page.locator('#map [data-i="'+id+'"]').press('Enter');ck((await page.locator('#governmentSelection').textContent()).includes(own),'own capital selected');};
+  await select();
+  await page.locator('#orientationChoice').selectOption('agricultural.intensive');await click('chooseOrientation');m.action(w,'chooseOrientation','agricultural.intensive');await same('orientation');
+  const research=await page.locator('#science button:not([disabled])').first().getAttribute('data-research');await command(()=>page.locator('#science button[data-research="'+research+'"]').click());m.action(w,'research',research);await same('research');
+  await page.locator('#soldierCount').fill('2');await click('recruit');m.action(w,'recruit',{regionId:id,count:2});await same('recruit');
+  await page.locator('#soldierCount').fill('999999');const before=await snapshot();await click('recruit','error');ck(await snapshot()===before,'rejected command does not change projection');ck((await page.locator('#notice').textContent()).length>0,'error displayed');
+  await page.locator('#soldierCount').fill('2');await click('demobilize');m.action(w,'demobilize',{regionId:id,count:2});await same('demobilize');
+  await page.locator('#tools [data-type="farm"]').press('Enter');await command(()=>page.locator('#map [data-i="'+id+'"]').press('Enter'));m.action(w,'farm',id,'small');await same('construction reservation');
+  const preForecast=await snapshot();await page.locator('#forecastAction').selectOption('housing');await click('forecast','forecast');ck(await snapshot()===preForecast,'forecast nonmutating');ck((await page.locator('#forecastResult').textContent()).length>0,'forecast response visible');
+  await click('setBorder');m.action(w,'setBorder',false);await same('border closed');await click('setBorder');m.action(w,'setBorder',true);await same('border open');
+  for(let i=0;i<5;i++){await click('step');m.cycle(w);await same('cycle '+(i+1));}
+  ck(w.cells[id].structures.some(e=>e.typeId==='farm'&&e.status==='operational'),'construction completed');ck((await page.locator('#cycle').textContent()).startsWith('Ciclo 5'),'cycle displayed');
+  await page.locator('details.panel > summary').click();const dl=page.waitForEvent('download');await click('export','export');const file=await (await dl).path(),exported=JSON.parse(fs.readFileSync(file,'utf8'));ck(exported.completeMode&&exported.seed===42&&exported.history.at(-1).turn===5,'export JSON');ck(JSON.stringify(exported.orders)===JSON.stringify(w.orders),'export orders exact');
+  const trace=await page.evaluate(()=>window.__trace);ck(trace.requests.length===trace.responses.length,'all requests responded');ck(faults.length===0,'browser errors '+JSON.stringify(faults));
+  const state=await snapshot();rows.push({mode,checks,requests:trace.requests.length,responses:trace.responses.length,workerRttP95Ms:p95(trace.responses.filter(x=>x.requestType==='tick').map(x=>x.rtt)),renderJsP95Ms:p95(trace.renders),tickSamples:trace.responses.filter(x=>x.requestType==='tick').length,renderSamples:trace.renders.length,finalStateHash:require('node:crypto').createHash('sha256').update(state).digest('hex'),errors:faults});
+  // Feed canonical directed snapshots to the real renderer, independently of the live Worker journey.
+  for(const seed of [42,99,2026,7001]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const forest=world.cells.find(c=>c.biomeId==='forest')??world.cells[0];
+   forest.biomeId='forest';
+   const healthy=m.view(world);
+   const wildfire=m.eventStart(world,forest,'wildfire',1,{vegetation:true,dryRecent:true},true);
+   ck(wildfire,'directed wildfire starts');
+   world.turn=wildfire.start;
+   const active=m.view(world);
+   world.turn=wildfire.end+1;
+   const expired=m.view(world);
+   const observed=await page.evaluate(({views,id})=>{
+    const live=s, observed=[];
+    try{
+     for(const view of views){
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const region=document.querySelector(`#map [data-i="${id}"]`);
+      const state=region.querySelector('[data-visual-id="state.vegetation.loss"]');
+      observed.push({
+       label:state?.getAttribute('aria-label')??null,
+       contextual:!!region.querySelector('[data-visual-id="context.wildfire.vegetationLoss"]'),
+       stateCount:document.querySelectorAll('#map [data-visual-id="state.vegetation.loss"]').length,
+       preserved:JSON.stringify(s)===before
+      });
+     }
+    }finally{s=live;renderMap();}
+    return observed;
+   },{views:[healthy,active,expired],id:forest.id});
+   const label='Vegetación restante: '+Math.round(expired.cells[forest.id].vegetation.remainingRatio*100)+'%';
+   ck(observed[0].label===null&&observed[0].stateCount===0&&!observed[0].contextual,'healthy forest has no loss or wildfire marker');
+   ck(observed[1].label===label&&observed[1].stateCount===1&&observed[1].contextual,'active wildfire and persistent loss coexist only in affected region');
+   ck(observed[2].label===label&&observed[2].stateCount===1&&!observed[2].contextual,'expired wildfire leaves only persistent loss');
+   ck(observed.every(o=>o.preserved),'each directed render preserves its snapshot');
+  }
+  for(const seed of [42,99,2026,7001]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const lake=world.cells.find(c=>c.lake), other=world.cells.find(c=>!c.lake);
+   ck(lake&&other,'fixture has a lake and a region without a lake');
+   const initial=m.view(world);
+   other.poll=lake.poll=10000;
+   const polluted=m.view(world);
+   lake.poll=0;
+   const cleared=m.view(world);
+   const observed=await page.evaluate(({views,lakeId,otherId})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const mark=document.querySelector(`#map [data-i="${lakeId}"] [data-visual-id^="water.lake"]`);
+      return {id:mark.dataset.visualId,label:mark.getAttribute('aria-label'),fill:mark.querySelector('ellipse')?.getAttribute('fill'),
+       falseLake:!!document.querySelector(`#map [data-i="${otherId}"] [data-visual-id^="water.lake"]`),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[initial,polluted,cleared],lakeId:lake.id,otherId:other.id});
+   ck(observed[0].id==='water.lake'&&observed[0].label==='Lago limpio','clean water identity and accessible label');
+   ck(observed[1].id==='water.lake.polluted'&&observed[1].label==='Lago contaminado'&&observed[1].fill!==observed[0].fill,'polluted lake has distinct identity, accessible label and color');
+   ck(JSON.stringify(observed[2])===JSON.stringify(observed[0]),'recovered lake restores the clean identity, label and color');
+   ck(observed.every(o=>!o.falseLake&&o.preserved),'river-only exposure never creates a lake and rendering preserves projection');
+  }
+  for(const seed of [35001,35002,35003,35004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const [owner,rival]=Object.keys(world.civilizations);
+   const border=world.edges.find(e=>{
+    const a=world.cells[e.a],b=world.cells[e.b];
+    return (a.ownerId===owner&&a.pop>0&&b.ownerId===rival)||(b.ownerId===owner&&b.pop>0&&a.ownerId===rival);
+   });
+   ck(border,'directed diplomacy has an inhabited border');
+   const region=world.cells[border.a].ownerId===owner?border.a:border.b;
+   const opened=m.view(world);
+   m.action(world,'recruit',{regionId:region,count:12});
+   m.action(world,'declareWar',rival);
+   const declared=m.view(world);
+   m.action(world,'setBorder',false);
+   m.action(world,'offerPeace',rival);
+   const offered=m.view(world);
+   m.action(world,'acceptPeace',owner,'small',rival);
+   const agreed=m.view(world);
+   m.action(world,'setBorder',true);
+   world.turn++;
+   const reopened=m.view(world);
+   const observed=await page.evaluate(views=>{
+    const live=s;
+    const count=id=>document.querySelectorAll(`#map [data-visual-id="${id}"]`).length;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      return {borders:count('route.border'),war:count('state.warActive'),closed:count('state.borderClosed'),
+       declaration:count('event.war'),offer:count('event.peaceOffer'),peace:count('event.warEnded'),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },[opened,declared,offered,agreed,reopened]);
+   ck(observed[0].borders>0&&!observed[0].war&&!observed[0].closed,'open territorial border has no hostile or closed state');
+   ck(observed[1].war>0&&observed[1].declaration===1&&!observed[1].closed,'war declaration and active war are separate');
+   ck(observed[2].war===observed[1].war&&observed[2].closed>0&&observed[2].offer===1,'peace offer does not end war or reopen the border');
+   ck(!observed[3].war&&observed[3].peace===1&&observed[3].closed===observed[2].closed,'confirmed peace ends only active war');
+   ck(!observed[4].war&&!observed[4].closed&&!observed[4].declaration&&!observed[4].offer&&!observed[4].peace,'reopening and event expiration leave the territorial border');
+   ck(observed.every(o=>o.preserved&&o.borders===observed[0].borders),'diplomacy rendering preserves state and territorial boundaries');
+  }
+  for(const seed of [40001,40002,40003,40004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const region=world.cells.find(c=>c.ownerId===world.controlledOwnerId&&c.pop>0);
+   world.turn=1;
+   Object.assign(region,{lake:true,lakeVolume:20,lakeCapacity:20,discharge:3,flood:.6});
+   region.structures=['farm','industry'].map(typeId=>({
+    id:'fixture.'+typeId,typeId,sizeTier:'small',status:'operational',condition:1,laborAssigned:1
+   }));
+   region.farm=1;
+   region.industry=1;
+   const road=world.edges.find(e=>(e.a===region.id||e.b===region.id)&&world.cells[e.a].ownerId===world.cells[e.b].ownerId);
+   ck(road,'fixture has a local road adjacent to the flooded region');
+   road.active=true;
+   for(const id of ['rain','flood']){
+    const conditions=Object.fromEntries(m.catalog[id].requires.map(k=>[k,true]));
+    ck(m.eventStart(world,region,id,world.turn,conditions,true),'directed event '+id);
+   }
+   const capacity=Object.fromEntries(world.edges.map(e=>[e.id,m.tradeRouteCapacity(world,e)*m.eventRouteFactor(world,e)]));
+   const project=()=>{
+    world.eventState.currentContexts=m.collectEventConsequences(world,capacity);
+    return m.view(world);
+   };
+   const exposed=project();
+   region.structures.forEach(e=>e.laborAssigned=0);
+   region.discharge=0;
+   const idle=project();
+   const observed=await page.evaluate(({views,regionId})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const markers=[...document.querySelectorAll(`#map [data-region-id="${regionId}"]`)];
+      return {markers:markers.map(el=>[el.dataset.visualId,el.dataset.entityId??null]),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[exposed,idle],regionId:region.id});
+   const found=(state,id,entity=null)=>state.markers.filter(([visual,target])=>id===visual&&entity===target).length;
+   for(const state of observed){
+    ck(found(state,'event.rain')===1&&found(state,'event.flood')===1,'rain and flood coexist without duplication');
+    ck(found(state,'event.flood.road',String(road.id))===1,'affected route marker retains the exact road ID');
+    ck(state.preserved,'render preserves the flood snapshot');
+   }
+   ck(found(observed[0],'event.flood.industry','fixture.industry')===1&&found(observed[0],'event.flood.farm','fixture.farm')===1,'confirmed contexts retain exact installation IDs');
+   ck(found(observed[0],'event.flood.lakeOverflow',String(region.id))===1,'lake overflow is a separate event context');
+   ck(!observed[1].markers.some(([id])=>['event.flood.industry','event.flood.farm','event.flood.lakeOverflow'].includes(id)),'idle installations and zero lake discharge do not create context markers');
+  }
+  for(const seed of [45001,45002,45003,45004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const region=world.cells.find(c=>c.ownerId===world.controlledOwnerId&&c.pop>0);
+   region.condition=.20;
+   world.civilizations[world.controlledOwnerId].funds=500;
+   region.structures=[{id:'fixture.repair',typeId:'farm',sizeTier:'small',status:'operational',condition:.40,laborAssigned:1}];
+   const damaged=m.view(world);
+   m.action(world,'repair',region.id);
+   const partial=m.view(world);
+   m.action(world,'repair',region.id);
+   m.action(world,'repairStructure','fixture.repair');
+   const repaired=m.view(world);
+   const beforeReject=JSON.stringify(world);
+   assert.throws(()=>m.action(world,'repair',region.id));
+   ck(JSON.stringify(world)===beforeReject,'invalid repeat repair preserves state');
+   world.turn+=2;
+   const expired=m.view(world);
+   const observed=await page.evaluate(({views,id})=>{
+    const live=s;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      const marks=[...document.querySelectorAll(`#map [data-region-id="${id}"]`)];
+      return {wear:marks.filter(el=>el.dataset.visualId==='state.infrastructure.damaged').length,
+       repairs:marks.filter(el=>el.dataset.occurrenceId).map(el=>[el.dataset.visualId,el.dataset.occurrenceId]),
+       preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },{views:[damaged,partial,repaired,repaired,expired],id:region.id});
+   ck(observed[0].wear===1&&observed[0].repairs.length===0,'damage appears before any repair');
+   ck(observed[1].wear===1&&observed[1].repairs.length===1,'partial repair does not remove existing damage');
+   ck(observed[2].wear===0&&observed[2].repairs.length===3,'confirmed restoration clears damage and preserves all repairs');
+   ck(new Set(observed[2].repairs.map(([,id])=>id)).size===3&&observed[2].repairs.filter(([visual])=>visual==='action.repair.region').length===2,'same-cycle regional repairs and individual repair retain distinct IDs');
+   ck(JSON.stringify(observed[2])===JSON.stringify(observed[3]),'repeated render does not duplicate markers');
+   ck(observed[4].wear===0&&observed[4].repairs.length===0&&observed.every(row=>row.preserved),'repair markers expire without mutation');
+  }
+  const degrees=[0,1,2,6,10,27,32];
+  for(const degree of degrees){
+   const count=degree+4,isolated=count-1;
+   const adjacency=Array.from({length:count},()=>[]);
+   const link=(a,b)=>{adjacency[a].push(b);adjacency[b].push(a);};
+   for(let i=1;i<=degree;i++)link(0,i);
+   for(let i=1;i<isolated-1;i++)link(i,i+1);
+   const geographyConfiguration={
+    adjacency,capital:0,port:1,outlets:degree?[1,isolated]:[0,1,isolated],
+    regions:Array.from({length:count},(_,i)=>({
+     x:i===1?0:i%7,y:Math.floor(i/7),h:35+(i*17)%90,rain:3,biomeId:i===1?'coast':'plain'
+    }))
+   };
+   await command(()=>page.evaluate(config=>send({type:'init',seed:42,difficulty:'normal',
+    settlementMode:true,expansionMode:true,expansionPolicy:'off',mortalityProfile:'standard',completeMode:true,geographyConfiguration:config}),geographyConfiguration));
+   const expected=m.newWorld(42,'settlement','off','standard','normal',true,true,true,true,geographyConfiguration);
+   ck(await snapshot()===JSON.stringify(m.view(expected)),'configured Worker equals canonical world, degree '+degree);
+   ck(await page.locator('#map [data-i]').count()===count,'all regions present including isolated nodes');
+   for(const id of [0,isolated]){
+    await page.locator('#map [data-i="'+id+'"]').press('Enter');
+    ck((await page.locator('#regionTitle').textContent()).endsWith(' '+(id+1)),'keyboard selects region '+id);
+   }
+   const roads=await page.evaluate(()=>{
+    const live=s;
+    s=structuredClone(s);
+    s.edges.forEach(edge=>{edge.active=true;});
+    const before=JSON.stringify(s);
+    try{
+     renderMap();
+     const point=id=>{
+      const tile=document.querySelector(`#map [data-i="${id}"] > rect`);
+      return [Number(tile.getAttribute('x'))+79,Number(tile.getAttribute('y'))+53].join(' ');
+     };
+     return {
+      rendered:[...document.querySelectorAll('#map path[stroke-width="5"]')].map(path=>path.getAttribute('d')).sort(),
+      expected:s.edges.map(e=>`M${point(e.a)} L${point(e.b)}`).sort(),
+      placed:new Set(s.cells.map(c=>point(c.id))).size,
+      preserved:JSON.stringify(s)===before
+     };
+    }finally{s=live;renderMap();}
+   });
+   ck(roads.placed===count,'overlapping coordinates resolve visually without merging regions');
+   ck(roads.expected.length>0&&JSON.stringify(roads.rendered)===JSON.stringify(roads.expected),'every drawn road uses the configured endpoints only');
+   ck(roads.preserved,'map does not modify graph projection');
+   await click('step');
+   m.cycle(expected);
+   ck(await snapshot()===JSON.stringify(m.view(expected)),'browser tick equals canonical world after geometry render');
+  }
+  rows.at(-1).graphDegrees=degrees;
+  rows.at(-1).graphWorkerMessages=degrees.length*2;
+  ck(faults.length===0,'no errors in directed visual fixtures');
+  await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
+ }
+ assert.equal(rows[0].finalStateHash,rows[1].finalStateHash,'same physical projection in both generated builds');
+ const result={browser:browser.version(),builds:rows,scope:'actual Chromium and authentic generated workers, one deterministic UI journey per build; RTT includes worker calculation and transfer, render JS excludes paint; not isolated motor p95 or human usability'};
+ fs.writeFileSync(path.join(dist,'ce06_browser_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce06Browser:result}));
+ await require('../experimentos/monetizacion/test_browser_lab.cjs')(browser,'http://127.0.0.1:'+server.address().port);
+ }finally{await browser.close();server.close();}
+}
+main().catch(e=>{console.error(e);server.close();process.exitCode=1;});

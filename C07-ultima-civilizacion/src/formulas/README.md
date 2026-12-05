@@ -32,3 +32,6 @@ XLVII: `dificultad.js` es fuente única de multiplicadores deterministas de bala
 
 ## LII — Dificultad
 `dificultad.js` contiene exclusivamente `wear` y `scarcity` por ID, y las dos funciones de multiplicación existentes. Los nombres y etiquetas se derivan en `datos/registro.js`; no son parámetros físicos. `reference` es control de laboratorio, no una dificultad adicional en la interfaz. El registro visual de mantenimiento es independiente: el Worker lo activa para asentamientos; las simulaciones lo omiten por defecto. Las reglas comunes de ciencia, reparación y expansión no dependen del ID de dificultad. La calibración LI sigue como evidencia experimental; no se activa una campaña de mantenimiento sin su autorización explícita.
+
+## LXXIV — Control de propiedad y contratos
+Las probabilidades integradas de guerra, escisión y Mutación se localizan en `probabilidades/catalogo.js`; `formulas/civilizaciones.js` contiene factor de orientación y reparto de fondos; catálogo de orientación en `datos/orientaciones.js`; cotización exterior en `formulas/comercio.js`. `datos/contratos_formulas.js` registra firma y unidades de símbolos indexados. Dependencias aún a nivel de dominio; no afirmar grafo individual exhaustivo. El build y pruebas verifican propietario único. Sin cambiar valores o representación.
