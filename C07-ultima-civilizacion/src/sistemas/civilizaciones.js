@@ -5,13 +5,13 @@ function civilizationAccount(s,id){if(!s.civilizations)return s;const a=s.civili
 function civilizationScope(s,id){if(!s.civilizations)return s;const actor=id??s.actorId??s.controlledOwnerId,a=civilizationAccount(s,actor);return new Proxy(s,{get(target,k){if(k==='actorId')return actor;return CIV_ACCOUNT_FIELDS.includes(k)?a[k]:Reflect.get(target,k);},set(target,k,v){if(CIV_ACCOUNT_FIELDS.includes(k)){a[k]=v;return true;}return Reflect.set(target,k,v);}});}
 function ownedCells(s){return s.civilizations?s.cells.filter(c=>c.ownerId===(s.actorId??s.controlledOwnerId)):s.cells;}
 function canGovernRegion(s,id){return !s.civilizations||s.cells[id]?.ownerId===(s.actorId??s.controlledOwnerId);}
-function canGovernEdge(s,e){return !s.civilizations||!!e&&(canGovernRegion(s,e.a)&&canGovernRegion(s,e.b)||s.completeMode&&(canGovernRegion(s,e.a)||canGovernRegion(s,e.b))&&foreignTradeAllowed(s,s.cells[e.a].ownerId,s.cells[e.b].ownerId));}
+function canGovernEdge(s,e){return !s.civilizations||!!e&&(canGovernRegion(s,e.a)&&canGovernRegion(s,e.b)||s.completeMode&&(!s.naval||NAVAL_RULES.allowBorderRoads)&&(canGovernRegion(s,e.a)||canGovernRegion(s,e.b))&&foreignTradeAllowed(s,s.cells[e.a].ownerId,s.cells[e.b].ownerId));}
 function initializeCivilizations(s){if(!s.migration||s.turn!==0||s.civilizations||s.orders.length)throw Error('Inicialización política no disponible');
  const ids=['civilization.0','civilization.1'],split=s.geographyConfiguration?(Math.min(...s.cells.map(c=>c.x))+Math.max(...s.cells.map(c=>c.x)))/2:N/2,left=s.cells[s.capital].x<split,initial=s.funds;
- for(const c of s.cells)c.ownerId=ids[(c.x<split)===left?0:1];if(s.geographyConfiguration&&!s.cells.some(c=>c.ownerId===ids[1]))s.cells.find(c=>c.id!==s.capital).ownerId=ids[1];
+ for(const c of s.cells)c.ownerId=ids[s.naval||(c.x<split)===left?0:1];if(!s.naval&&s.geographyConfiguration&&!s.cells.some(c=>c.ownerId===ids[1]))s.cells.find(c=>c.id!==s.capital).ownerId=ids[1];
  const first=s.cells.filter(c=>c.ownerId===ids[0]).reduce((n,c)=>n+c.pop,0),share=round(initial*first/s.initialPop);
  s.controlledOwnerId=ids[0];s.civilizations={};
- for(const [i,id] of ids.entries()){const cells=s.cells.filter(c=>c.ownerId===id),seat=i===0?s.capital:[...cells].sort((a,b)=>b.pop-a.pop||a.id-b.id)[0].id;const a={id,capital:seat,human:i===0};for(const k of CIV_ACCOUNT_FIELDS)a[k]=k==='income'||k==='spent'?0:clone(s[k]);a.funds=i===0?share:round(initial-share);if(i===1)a.expansion.policy='balanced';s.civilizations[id]=a;}
+ for(const [i,id] of ids.entries()){const cells=s.cells.filter(c=>c.ownerId===id),seat=i===0?s.capital:[...cells].sort((a,b)=>b.pop-a.pop||a.id-b.id)[0]?.id??null;const a={id,capital:seat,human:i===0};for(const k of CIV_ACCOUNT_FIELDS)a[k]=k==='income'||k==='spent'?0:clone(s[k]);a.funds=i===0?share:round(initial-share);if(i===1)a.expansion.policy='balanced';s.civilizations[id]=a;}
  for(const k of CIV_ACCOUNT_FIELDS)delete s[k];
  return s;
 }
@@ -26,11 +26,13 @@ function rivalDecision(s,id){const a=civilizationScope(s,id);if(!ownedCells(a).s
 // LXIV: internal resolver only; a future validated conquest or political event calls this.
 // No player action grants ownership. Region, inhabitants, stock, biomes and structures are authoritative.
 function transferTerritory(s,regionId,to,reason){
- if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','politicalTransfer','secession'].includes(reason))throw Error('Transferencia territorial inválida');
+ if(!s.civilizations||!Number.isInteger(regionId)||!s.cells[regionId]||!Object.hasOwn(s.civilizations,to)||!['conquest','navalLanding','politicalTransfer','secession'].includes(reason))throw Error('Transferencia territorial inválida');
  const c=s.cells[regionId],from=c.ownerId;if(from===to||!Object.hasOwn(s.civilizations,from))throw Error('Propietario inválido');
  const source=s.civilizations[from],target=s.civilizations[to];
  if(reason==='conquest'&&!neighbors(regionId,s.geography).some(j=>s.cells[j].ownerId===to))throw Error('Conquista no adyacente');
- if(!(reason==='secession'&&s.completeMode&&c.pop>0&&!s.cells.some(x=>x.ownerId===to))&&!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
+ const landing=reason==='navalLanding';
+ if(landing&&(!s.naval||s.naval.rival!==to||s.naval.voyage?.target!==regionId||s.naval.voyage.arrival>s.turn||c.down!==-1||from!==s.controlledOwnerId))throw Error('Desembarco no válido');
+ if(!landing&&!(reason==='secession'&&s.completeMode&&c.pop>0&&!s.cells.some(x=>x.ownerId===to))&&!s.cells.some(x=>x.ownerId===to&&x.pop>0))throw Error('Receptor sin habitantes');
  // Precompute all ownership and queue changes before committing any mutation.
  const owner=id=>id===regionId?to:s.cells[id].ownerId,retained=[],transferred=[],cancelled=[];
  for(const q of s.queue){

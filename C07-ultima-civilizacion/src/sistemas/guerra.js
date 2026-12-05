@@ -38,6 +38,6 @@ function rivalMilitaryIntent(s,id){
  const peaceful=fronts.filter(x=>!x.war&&x.c.soldiers>0&&x.p>0).sort((x,y)=>y.p-x.p||x.c.id-y.c.id||x.d.id-y.d.id);
  const candidate=peaceful[0]??recruits[0];if(!candidate)return null;
  const {c,d}=candidate,readiness=c.soldiers?candidate.coverage:clamp(supply(c)/Math.max(1,campaignFood(candidate.n)),0,1),pressure=d.soldiers/Math.max(1,d.soldiers+c.soldiers+recruitable(c)),p=warInitiativeChance(readiness,c.scarcity,pressure);
- if(uniform(s.seed,s.turn,'rivalWarInitiative',id)>=p)return null;
+ if(uniform(s.seed,s.turn,'rivalWarInitiative',id)>=clamp(p*(s.naval?.rival===id ? .5+s.naval.aggression:1),0,1))return null;
  return c.soldiers?{type:'declareWar',arg:d.ownerId}:{type:'recruit',arg:{regionId:c.id,count:candidate.n}};
 }

@@ -180,13 +180,21 @@ function bindGameShell(){
  });
  const selectMapRegion=()=>{if(!laboratory&&!active&&(inspector.hidden||inspector.dataset.panel!=='build'))openPanel('region');};
  $('map').addEventListener('click',event=>{
-  if(event.target.closest('[data-i]'))selectMapRegion();
+  const tile=event.target.closest('[data-i]');
+  if(tile&&!s?.cells[+tile.dataset.i]?.hiddenByFog)selectMapRegion();
  });
  $('map').addEventListener('keydown',event=>{
   if(['Enter',' '].includes(event.key)&&event.target.dataset.i!==undefined)selectMapRegion();
  });
  const refreshPage=bindNavigationPages(pages,push,regionId=>{
   if(!s?.cells[regionId])return;
+  if(s.cells[regionId].hiddenByFog){
+   screenStack.length=0;
+   closePanel();
+   show('game');
+   mapCamera?.focusRegion(regionId);
+   return;
+  }
   selected=regionId;
   render();
   screenStack.length=0;

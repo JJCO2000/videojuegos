@@ -12,6 +12,10 @@ function bindNavigationPages(pages,push,selectRegion,currentPage){
     vegetationLoss:cell.vegetation.lossRatio,cell
    });
   }
+  const voyage=s?.naval?.voyage;
+  if(voyage)rows.push({id:'navalVoyage',visualId:'event.navalVoyage',start:voyage.departure,cell:s.cells[voyage.target]});
+  const battle=s?.naval?.lastBattle;
+  if(battle&&battle.turn===s.turn)rows.push({id:battle.visualId,visualId:battle.visualId,start:battle.turn,cell:s.cells[battle.target]});
   return rows;
  };
  const occurrence=entry=>JSON.stringify([entry.cell.id,entry.id,entry.entityId,entry.occurrenceId??entry.start??s.turn]);

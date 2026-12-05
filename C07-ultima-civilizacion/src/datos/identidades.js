@@ -1,6 +1,10 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 
 const PRESENTATION_IDENTITIES=Object.freeze({
+ 'event.navalVoyage':{name:'Barco rival en camino',systemId:'military',eventId:'navalVoyage',scope:'region',entityType:'region',conditionIds:['departureSelected'],consequenceId:'coastThreatened'},
+ 'event.navalLandingLost':{name:'Desembarco enemigo',systemId:'military',eventId:'navalLandingLost',scope:'region',entityType:'region',conditionIds:['landingWon'],consequenceId:'ownershipChanged'},
+ 'event.navalLandingRepelled':{name:'Desembarco rechazado',systemId:'military',eventId:'navalLandingRepelled',scope:'region',entityType:'region',conditionIds:['landingRepelled'],consequenceId:'coastHeld'},
+ 'state.enemyFog':{name:'Territorio rival bajo neblina',systemId:'civilizations',scope:'region',entityType:'region'},
  'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
  'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},

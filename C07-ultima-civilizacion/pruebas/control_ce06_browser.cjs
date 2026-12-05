@@ -286,6 +286,30 @@ async function main(){
    ck(seed===99?JSON.stringify(layout)===JSON.stringify(initialLayout):layout.lake!==initialLayout.lake,
     'the same seed reproduces the island and a different seed moves the lake');
   }
+  await more.click();
+  await button('Menú').click();
+  await button('Jugar').click();
+  await button('Nueva partida').click();
+  await button('Normal').click();
+  await page.getByLabel('Semilla del mapa').fill('45');
+  await button('Empezar partida').click();
+  await page.waitForFunction(()=>s.seed===45&&!busy);
+  ck(await page.evaluate(()=>s.cells.every(c=>c.ownerId===s.controlledOwnerId)), 'the island opens without foreign territory');
+  for(let turn=1;turn<=11;turn++){
+   await advance();
+   await page.waitForFunction(turn=>s.turn===turn&&!busy,turn);
+   if(turn>=8&&turn<=10)ck(await page.locator('[data-visual-id="event.navalVoyage"]').count()===1,'ship is visible on its way to shore');
+  }
+  const landing=await page.evaluate(()=>s.naval.lastBattle);
+  ck(landing.conquered,'seed 45 captures a coast tile after the visible journey');
+  const fog=page.locator('#map [data-i="'+landing.target+'"][data-visual-id="state.enemyFog"]');
+  ck(await fog.count()===1&&await page.locator('[data-visual-id="event.navalLandingLost"]').count()===1,'the landing and fog are separate mapped identities');
+  ck(await page.evaluate(id=>s.cells[id].hiddenByFog&&!('structures' in s.cells[id])&&!s.queue.some(q=>q.id===id),landing.target),'the worker omits rival construction data');
+  await button('Construir').click();
+  await page.locator('#tools [data-type="farm"]').click();
+  await fog.locator('polygon').click();
+  ck(await page.locator('#notice').textContent()==='No puedes construir en territorio rival.','the build interface denies enemy territory');
+
   const shellChecks=checks-openingChecks;
   await page.setViewportSize({width:1280,height:900});
   const lab=new URL(url);
