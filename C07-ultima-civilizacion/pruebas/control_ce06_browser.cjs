@@ -47,20 +47,27 @@ async function main(){
   await page.waitForFunction(()=>s?.seed===99&&!busy);
   const started=await page.evaluate(()=>({seed:s.seed,integrated:s.completeMode,level:s.difficulty?.id,turn:s.turn}));
   ck(started.seed===99&&started.integrated&&started.level==='normal'&&started.turn===0,'start reaches actual worker with selected options');
+  const islandLayout=()=>page.evaluate(()=>({
+   lake:s.cells.find(c=>c.lake)?.id,
+   terrain:s.cells.map(c=>[c.h,c.biomeId,c.down]),
+  }));
+  const initialLayout=await islandLayout();
   ck(await page.evaluate(()=>{
    const coast=s.cells.filter(c=>c.x===0||c.x===5||c.y===0||c.y===5);
    const land=s.cells.filter(c=>!coast.includes(c));
-   const lake=s.cells[14];
-   return s.mapType==='island-1'&&coast.length===20&&land.length===16&&
+   const lakes=land.filter(c=>c.lake);
+   const lake=lakes[0];
+   return s.mapType==='island-1'&&coast.length===20&&land.length===16&&lakes.length===1&&
     coast.every(c=>c.down===-1&&c.biomeId==='coast')&&
     Math.max(...coast.map(c=>c.h))<Math.min(...land.map(c=>c.h))&&
-    lake.lake&&lake.down===20&&s.cells[15].down===14&&s.cells[21].down===22&&s.cells[22].down===23;
+    land.some(c=>c.down===lake.id)&&land.some(c=>c.id===lake.down)&&
+    land.some(c=>!c.lake&&land.some(next=>!next.lake&&next.id===c.down&&coast.some(outlet=>outlet.id===next.down)));
   }),'island has a basin with a spillway, a direct river and lower coastal outlets');
   ck(await page.locator('[data-visual-id="map.sea"]').count()===1,'sea has a visual identity');
-  ck(await page.locator('[data-river-from="15"][data-river-to="14"]').count()===1&&
-   await page.locator('[data-river-from="14"]').count()===0&&
-   await page.locator('[data-river-from="23"][data-river-to="-1"]').count()===1,
-   'incoming stream and direct outlet are visible before the lake spills');
+  ck(await page.locator('[data-river-to="'+initialLayout.lake+'"]').count()>0&&
+   await page.locator('[data-river-from="'+initialLayout.lake+'"]').count()===0&&
+   await page.locator('[data-river-to="-1"]').count()>0,
+   'incoming stream and direct outlets are visible before the lake spills');
   ck(await page.locator('#map').isVisible()&&await front('home').isHidden(),'map is the game surface');
   ck(await page.locator('#labControls').isHidden()&&await page.locator('#gameDiagnostics').isHidden(),'technical controls off the game surface');
   ck(await page.locator('#speed').inputValue()==='7000','settings apply to actual game clock');
@@ -221,7 +228,7 @@ async function main(){
   await more.click();
   await button('Menú').click();
   await button('Progreso').click();
-  ck((await page.locator('#campaignProgress').textContent()).includes('Ciclo 1'),'progress shows actual cycle');
+  ck((await page.locator('#campaignProgress').textContent()).includes('Ciclo 1 · Semilla 99'),'progress shows actual cycle and applied seed');
   await button('Volver').click();
   await button('Jugar').click();
   await button('Continuar partida').click();
@@ -265,6 +272,19 @@ async function main(){
    await button('Volver').click();
   }finally{
    await page.evaluate(()=>{s=window.__liveNavigationState;delete window.__liveNavigationState;render();});
+  }
+  for(const seed of [100,99]){
+   await more.click();
+   await button('Menú').click();
+   await button('Jugar').click();
+   await button('Nueva partida').click();
+   await button('Normal').click();
+   await page.getByLabel('Semilla del mapa').fill(String(seed));
+   await button('Empezar partida').click();
+   await page.waitForFunction(seed=>s?.seed===seed&&!busy,seed);
+   const layout=await islandLayout();
+   ck(seed===99?JSON.stringify(layout)===JSON.stringify(initialLayout):layout.lake!==initialLayout.lake,
+    'the same seed reproduces the island and a different seed moves the lake');
   }
   const shellChecks=checks-openingChecks;
   await page.setViewportSize({width:1280,height:900});

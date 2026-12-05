@@ -110,7 +110,7 @@ function bindGameShell(){
   $('continueCampaign').disabled=!started;
   if(screen==='progress'){
    $('campaignProgress').textContent=started&&s
-    ? $('cycle').textContent+' · Consulta el historial desde la partida.'
+    ? $('cycle').textContent+' · Semilla '+s.seed+' · Consulta el historial desde la partida.'
     : 'Tu progreso aparecerá al iniciar una partida.';
   }
   if(screen==='setup'){

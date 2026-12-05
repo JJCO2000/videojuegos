@@ -545,6 +545,11 @@
   "inlineClassification": [
     {
       "source": "sistemas/geografia.js",
+      "anchor": "flipEast=Boolean(seed&1),flipSouth=Boolean(seed&2),transpose=Boolean(seed&4)",
+      "reason": "Bits de la semilla que orientan el relieve del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
       "anchor": "size=6",
       "reason": "Dimensión fija de la isla del mapa tipo 1."
     },
@@ -565,7 +570,7 @@
     },
     {
       "source": "sistemas/geografia.js",
-      "anchor": "basin=x===2&&y===2",
+      "anchor": "basin=u===2&&v===2",
       "reason": "Coordenadas de la depresión central del mapa tipo 1."
     },
     {

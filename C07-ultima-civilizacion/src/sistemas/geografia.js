@@ -33,6 +33,8 @@ function makeWorld(seed,configuration=null){const r=rng(seed),hillX=r()*3,hillY=
 function islandGeography(seed){
  const random=rng(seed),size=6;
  const outlets=[],interior=[];
+ // Orient the authored basin and ridge together, so all their drainage connections survive.
+ const flipEast=Boolean(seed&1),flipSouth=Boolean(seed&2),transpose=Boolean(seed&4);
  const relief=new Map([
   ['2:2',55],['2:3',111],['2:4',85],
   ['1:2',155],['2:1',153],['3:2',178],['3:1',145],
@@ -41,10 +43,12 @@ function islandGeography(seed){
  const regions=Array.from({length:size*size},(_,id)=>{
   const x=id%size,y=Math.floor(id/size);
   const inland=Math.min(x,y,size-1-x,size-1-y);
-  const coast=inland===0,basin=x===2&&y===2;
+  const east=flipEast?size-1-x:x,north=flipSouth?size-1-y:y;
+  const u=transpose?north:east,v=transpose?east:north;
+  const coast=inland===0,basin=u===2&&v===2;
   if(coast)outlets.push(id);else if(!basin)interior.push(id);
   const base=coast?20:inland===1?82:156;
-  const h=relief.get(x+':'+y)??base+Math.floor(random()*24);
+  const h=relief.get(u+':'+v)??base+Math.floor(random()*24);
   return {x,y,h,rain:terrainRain(random()),
    biomeId:coast?'coast':basin?'valley':h>=148?'mountain':'forest'};
  });
