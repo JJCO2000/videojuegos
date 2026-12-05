@@ -544,6 +544,46 @@
   "scope": "canonical compiled core; numerical rule metadata without a second editable value; presentation/identity catalogs remain CE03",
   "inlineClassification": [
     {
+      "source": "sistemas/geografia.js",
+      "anchor": "size=6",
+      "reason": "Dimensión fija de la isla del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['2:2',55],['2:3',111],['2:4',85]",
+      "reason": "Perfil local del lago, rebosadero y región aguas abajo."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['1:2',155],['2:1',153],['3:2',178],['3:1',145]",
+      "reason": "Cotas locales del perímetro de la cuenca y su afluente."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['3:3',163],['4:2',151],['4:3',68]",
+      "reason": "Cotas locales de la divisoria y la vertiente directa."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "basin=x===2&&y===2",
+      "reason": "Coordenadas de la depresión central del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "coast?20:inland===1?82:156",
+      "reason": "Cotas base de costa, ladera e interior del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "Math.floor(random()*24)",
+      "reason": "Amplitud del relieve generado del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "h>=148?'mountain':'forest'",
+      "reason": "Umbral local para asignar biomas del mapa tipo 1."
+    },
+    {
       "source": "datos/base.js",
       "anchor": "Math.round(x*10)/10",
       "reason": "accounting precision"
