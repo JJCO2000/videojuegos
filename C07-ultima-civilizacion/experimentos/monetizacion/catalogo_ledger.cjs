@@ -28,8 +28,9 @@ function quote(snapshot,sku,quoteId,accountId,canon){
 }
 // Trusted single-process laboratory ledger. Production needs provider verification and transactional storage.
 // Each verified receipt is a lot; the wallet is a derived sum, not a second authority.
-function ledger(verify,initial=null){
+function ledger(verify,initial=null,{purchaseProvider='test-play',rewardProvider='test-ad'}={}){
  check(typeof verify==='function','trusted verifier required');
+ check(identifier(purchaseProvider)&&identifier(rewardProvider)&&purchaseProvider!==rewardProvider,'invalid provider configuration');
  check(!initial||initial.version===2,'ledger schema unsupported');
  const quotes=new Map(initial?.quotes??[]),receipts=new Map(initial?.receipts??[]),lots=new Map(initial?.lots??[]),revoked=new Set(initial?.revoked??[]),deliveries=new Map(initial?.deliveries??[]);
  const key=(...x)=>JSON.stringify(x);
@@ -42,7 +43,7 @@ function ledger(verify,initial=null){
   settle(receipt){
    const v=verify(receipt);check(v&&v.status==='verified'&&identifier(v.transactionId)&&identifier(v.provider),'unverified transaction');
    const tx=key(v.provider,v.transactionId),q=quotes.get(v.quoteId);check(q&&q.accountId===v.accountId&&q.sku===v.sku,'receipt mismatch');
-   check((q.kind==='reward'&&v.provider==='test-ad')||(q.kind!=='reward'&&v.provider==='test-play'),'provider mismatch');
+   check((q.kind==='reward'&&v.provider===rewardProvider)||(q.kind!=='reward'&&v.provider===purchaseProvider),'provider mismatch');
    if(receipts.has(tx)){check(receipts.get(tx)===q.quoteId,'transaction replay');return {duplicate:true,revoked:revoked.has(tx)};}
    check(![...receipts.values()].includes(q.quoteId),'quote already settled');
    if(q.kind!=='entitlement'){check(positive(balance(q.accountId,q.resource)+q.quantity),'wallet overflow');lots.set(tx,{account:q.accountId,resource:q.resource,source:q.kind==='reward'?'ad':'purchase',quantity:q.quantity,available:q.quantity,reserved:0,applied:0,withdrawn:0});}
@@ -66,7 +67,7 @@ function ledger(verify,initial=null){
    check(remaining===0,'applied mismatch');const done={...d,status:'confirmed',applied,origins};deliveries.set(deliveryId,done);return structuredClone(done);
   },
   revoke(receipt){
-   const v=verify(receipt);check(v?.status==='revoked'&&v.provider==='test-play'&&identifier(v.transactionId),'unverified revocation');
+   const v=verify(receipt);check(v?.status==='revoked'&&v.provider===purchaseProvider&&identifier(v.transactionId),'unverified revocation');
    const tx=key(v.provider,v.transactionId),qid=receipts.get(tx),q=quotes.get(qid);check(q&&q.accountId===v.accountId&&q.sku===v.sku,'revocation mismatch');
    const l=lots.get(tx);if(revoked.has(tx))return {duplicate:true,withdrawn:l?.withdrawn??0,alreadyApplied:l?.applied??0};
    check(!l||l.reserved===0,'reconcile reserved delivery first');
