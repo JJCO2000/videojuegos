@@ -53,7 +53,7 @@ async function main(){
   ck(await noOverflow(),'game fits initial viewport');
   ck(await page.locator('#map').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'full map visible on opening viewport');
   const mapBox=await page.locator('#map').boundingBox();
-  ck(mapBox.width>=(await page.evaluate(()=>innerWidth))*.99&&mapBox.height>=(await page.evaluate(()=>innerHeight))*.50,'map surface takes full width and at least half the initial viewport');
+  ck(mapBox.width>=(await page.evaluate(()=>innerWidth))*.99&&mapBox.height>=(await page.evaluate(()=>innerHeight))*.99,'map surface fills the viewport behind controls');
   ck(await page.locator('#map [data-i]>rect:first-child').evaluateAll(tiles=>{
    const boxes=tiles.map(tile=>tile.getBoundingClientRect());
    const width=Math.max(...boxes.map(r=>r.right))-Math.min(...boxes.map(r=>r.left));
@@ -62,6 +62,12 @@ async function main(){
   }),'the territory tiles fill most of the available map on both axes');
   ck(await page.locator('#gameInspector').isHidden()&&await page.locator('.game-dock').isVisible(),'map starts with dock and no inspector');
   ck(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),'the match fits without document scrolling');
+  ck(await page.locator('#gameHud').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),'HUD has no full-width background');
+  const buildButton=button('Construir');
+  const originalBuild=await buildButton.boundingBox();
+  await page.locator('#gameScreen').evaluate(el=>el.style.setProperty('--hud-build-right','28px'));
+  ck((await buildButton.boundingBox()).x<originalBuild.x&&JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'one anchor moves a tile without resizing the map');
+  await page.locator('#gameScreen').evaluate(el=>el.style.removeProperty('--hud-build-right'));
   const more=page.locator('#hudMore > summary');
   const clock=page.locator('#hudClock > summary');
   const step=page.locator('#step');
@@ -83,7 +89,7 @@ async function main(){
   await more.click();
   const settings=page.locator('[data-card-id="game.settings"]');
   const shop=page.locator('[data-card-id="game.shop"]');
-  ck((await settings.boundingBox()).y>(await shop.boundingBox()).y,'settings are grouped with the secondary controls');
+  ck((await settings.boundingBox()).y===(await shop.boundingBox()).y&&await more.locator('..').locator('.hud-menu').evaluate(el=>el.getBoundingClientRect().height<115),'secondary controls form a short two-column palette');
   await settings.click();
   ck(await front('settings').isVisible(),'game settings access opens shared settings page');
   await button('Volver').click();
@@ -125,6 +131,14 @@ async function main(){
    await button(name).click();
    ck(await page.locator('[data-game-panel="'+id+'"]').isVisible()&&await page.locator('#map').isVisible(),'distinct panel keeps territory: '+name);
   }
+  const regionDetails=page.locator('#regionExtended');
+  ck(await page.locator('#regionQuick dd:visible').count()===3&&await page.locator('#detail').isHidden(),'region opens as three values with technical detail collapsed');
+  ck((await page.locator('#gameInspector').boundingBox()).height<=160,'region summary stays short');
+  await regionDetails.locator('summary').click();
+  ck(await page.locator('#detail').isVisible(),'region details are accessible on demand');
+  await button('Cerrar panel').click();
+  await page.locator('#map [data-i="5"] > rect').first().click();
+  ck(await page.evaluate(()=>selected===5)&&await page.locator('#detail').isHidden(),'map click passes through overlay and opens a fresh short summary');
   await button('Cerrar panel').click();
   ck(await page.locator('#gameInspector').isHidden(),'closing the inspector exposes the full map');
   await more.click();

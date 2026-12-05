@@ -58,6 +58,8 @@ function bindGameShell(){
   inspector.hidden=false;
   const grouped=!['region','build'].includes(id);
   groupNav.hidden=!grouped;
+  inspector.dataset.panel=id;
+  if(id==='region')$('regionExtended').open=false;
   for(const [panel,section] of panels)section.hidden=panel!==id;
   for(const button of panelButtons){
    const active=button.dataset.group?grouped:button.dataset.openPanel===id;
@@ -194,11 +196,18 @@ function bindGameShell(){
    $('hudPopulation').textContent=fmt(s.pop);
    $('hudFunds').textContent=fmt(s.funds);
    $('hudAlertCount').textContent=s.alerts.length?fmt(s.alerts.length):'';
+   const cell=s.cells[selected];
+   if(cell){
+    $('quickPopulation').textContent=fmt(cell.pop);
+    $('quickWater').textContent=fmt(cell.water)+' / '+cell.need;
+    $('quickCondition').textContent=pct(cell.condition);
+   }
   }
   refreshPage();
  };
  if(laboratory){
   shortcuts.forEach(shortcut=>{shortcut.open=true;});
+  $('regionExtended').open=true;
   inspector.hidden=false;
   front.hidden=true;
   game.hidden=false;
@@ -209,7 +218,7 @@ function bindGameShell(){
   for(const panel of game.querySelectorAll('[data-game-panel]'))panel.hidden=false;
   document.body.dataset.lab='true';
  }else{
-  panels.get('region').querySelector('#regionTitle').after($('regionalMaintenance'));
+  $('regionQuick').after($('regionalMaintenance'));
   $('navigationLegend').append($('mapLegend'));
   const resize=new ResizeObserver(()=>{
    if(current==='game'&&s)renderMap();

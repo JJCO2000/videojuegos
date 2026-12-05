@@ -1,0 +1,132 @@
+/* Apariencia de controles e indicadores. Las anclas están en posiciones.css. */
+.hud-tools {display:flex;align-items:center;gap:4px;}
+.hud-popover {position:relative;margin:0;}
+body[data-screen="game"] .hud-tools :is(summary,#play,[data-card-id="game.disasters"]) {
+ display:grid;
+ grid-auto-flow:column;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ inline-size:var(--battle-control);
+ min-block-size:var(--battle-control);
+ padding:3px;
+ margin:0;
+ border:1px solid #7e9991;
+ box-shadow:inset 0 1px #c0e4d140,0 2px 4px #09181580;
+ border-radius:8px;
+ background:linear-gradient(155deg,#395252,#243737 62%);
+ color:#eff5ea;
+ font-size:14px;
+ cursor:pointer;
+}
+.hud-popover summary::-webkit-details-marker {display:none;}
+body[data-screen="game"] .hud-tools summary:focus-visible {outline:2px solid #d3c389;}
+body[data-screen="game"] .hud-tools summary span {font-size:19px;}
+body[data-screen="game"] .hud-tools #play {font-size:0;}
+body[data-screen="game"] .hud-tools #play::before {
+ content:"";
+ inline-size:0;
+ block-size:0;
+ border-block:6px solid transparent;
+ border-inline-start:9px solid currentColor;
+}
+body[data-screen="game"] .hud-tools #play[data-playing="true"]::before {
+ inline-size:9px;
+ block-size:11px;
+ border-block:0;
+ border-inline:3px solid currentColor;
+}
+body[data-screen="game"] .hud-menu {
+ position:absolute;
+ inset-block-start:calc(100% + 4px);
+ inset-inline-start:0;
+ display:grid;
+ gap:4px;
+ min-width:110px;
+ max-width:72vw;
+ padding:6px;
+ background:var(--battle-surface);
+ border:1px solid #697975;
+ border-radius:9px;
+ box-shadow:0 5px 18px #0006;
+}
+body[data-screen="game"] #hudMore .hud-menu {grid-template-columns:repeat(2,minmax(64px,1fr));}
+body[data-screen="game"] #hudMore .hud-menu [data-navigation] {display:contents;}
+body[data-screen="game"] .hud-menu button {font-size:12px;padding:3px 7px;}
+body[data-screen="game"] #hudClock .hud-menu {inset-inline-start:auto;inset-inline-end:0;}
+body[data-screen="game"] #hudTurn {max-inline-size:3.4ch;overflow:hidden;text-overflow:ellipsis;font-size:12px;}
+body[data-screen="game"] #hudClock summary span {font-size:12px;}
+body[data-screen="game"] .hud-menu :is(button,select) {min-height:var(--battle-control);}
+body[data-screen="game"] .hud-menu label {display:grid;gap:3px;font-size:12px;}
+body[data-screen="game"] [data-card-id="game.disasters"] {position:relative;font-weight:800;}
+#hudAlertCount:not(:empty) {
+ position:absolute;
+ inset:0 0 auto auto;
+ min-width:16px;
+ padding:1px 3px;
+ border-radius:8px;
+ background:#e9b96a;
+ color:#21231b;
+ font-size:10px;
+}
+body[data-screen="game"] .hud-resources {
+ display:grid;
+ gap:2px;
+ min-inline-size:106px;
+}
+body[data-screen="game"] .hud-resources button {
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:7px;
+ min-inline-size:0;
+ min-block-size:25px;
+ padding:2px 7px 2px 19px;
+ border:1px solid #68817b;
+ border-radius:5px;
+ background:#243d38;
+ color:#ebf6ef;
+ font-size:11px;
+ text-align:left;
+}
+body[data-screen="game"] .hud-resources button::before {
+ content:"";
+ position:absolute;
+ inset-inline-start:7px;
+ inset-block-start:50%;
+ translate:0 -50%;
+ inline-size:6px;
+ block-size:6px;
+ border-radius:50%;
+ background:#9cdbd1;
+}
+body[data-screen="game"] .hud-resources [data-card-id="game.fundsValue"]::before {background:#efca84;}
+body[data-screen="game"] .hud-resources button b {font-size:14px;font-variant-numeric:tabular-nums;}
+body[data-screen="game"] .hud-resources [data-card-id="game.fundsValue"] {background:#3b3526;border-color:#a68b54;}
+body[data-screen="game"] .hud-resources [data-card-id="game.fundsValue"] b {color:#ffe2a1;}
+body[data-screen="game"] #stats {display:none;}
+body[data-screen="game"] #alert {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+body:not([data-screen="game"]) :is(.hud-resources,[data-navigation="alerts"]) {display:none;}
+body[data-lab] .hud-tools {align-items:start;}
+
+body[data-screen="game"] .game-dock button {
+ min-inline-size:52px;
+ min-block-size:var(--battle-control);
+ padding:4px 8px;
+ border:1px solid #839a8a;
+ border-radius:8px;
+ box-shadow:inset 0 1px #cee6d14d,0 2px 5px #101b1799;
+ background:linear-gradient(155deg,#43584e,#283d34 62%);
+ color:#f4f5e3;
+ font-size:12px;
+}
+body[data-screen="game"] .game-dock button[aria-pressed="true"] {
+ border-color:#e8e1a6;
+ background:linear-gradient(155deg,#696647,#3a4333 70%);
+}
+body[data-screen="game"] .game-dock [data-card-id="game.build"] {
+ border-color:#d2b575;
+ background:linear-gradient(155deg,#77643d,#493d2c 68%);
+ color:#fff0bf;
+}
