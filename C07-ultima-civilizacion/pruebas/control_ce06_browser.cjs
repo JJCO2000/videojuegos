@@ -47,6 +47,7 @@ async function main(){
  assert.equal(rows[0].finalStateHash,rows[1].finalStateHash,'same physical projection in both generated builds');
  const result={browser:browser.version(),builds:rows,scope:'actual Chromium and authentic generated workers, one deterministic UI journey per build; RTT includes worker calculation and transfer, render JS excludes paint; not isolated motor p95 or human usability'};
  fs.writeFileSync(path.join(dist,'ce06_browser_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({ce06Browser:result}));
+ await require('../experimentos/monetizacion/test_browser_lab.cjs')(browser,'http://127.0.0.1:'+server.address().port);
  }finally{await browser.close();server.close();}
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1;});
