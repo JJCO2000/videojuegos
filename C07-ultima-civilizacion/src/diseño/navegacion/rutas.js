@@ -11,10 +11,14 @@ const GAME_NAVIGATION = Object.freeze({
  ],
  play: [{id:'play.new', label:'Nueva partida', page:'difficulty', primary:true}],
  game: [
-  {id:'game.disasters', label:'Desastres', page:'disasters'},
   {id:'game.data', label:'Datos', page:'data'},
   {id:'game.shop', label:'Tienda', page:'shop'},
   {id:'game.settings', label:'Ajustes', page:'settings'}
+ ],
+ alerts: [{id:'game.disasters', label:'Desastres', page:'disasters', icon:'!', badge:'hudAlertCount'}],
+ resources: [
+  {id:'game.populationValue', label:'Población', page:'indicators', value:'hudPopulation'},
+  {id:'game.fundsValue', label:'Fondos', page:'indicators', value:'hudFunds'}
  ],
  data: [
   {id:'data.indicators', label:'Indicadores del mundo', page:'indicators'},

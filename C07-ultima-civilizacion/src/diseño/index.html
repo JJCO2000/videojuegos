@@ -76,13 +76,23 @@
   </section>
  </section>
  <section id="gameScreen" hidden aria-label="Partida">
-  <header class="game-header">
-   <nav class="game-accesses" aria-label="Accesos de partida">
-    <button id="gameMenu">Menú</button><div class="navigation-accesses" data-navigation="game"></div>
-   </nav>
-  </header>
   <details id="labControls" hidden><summary>Controles de laboratorio</summary><div class="row"><input id="seed" type="number" value="42" aria-label="Semilla"><button id="random">Mundo al azar</button><label><input id="laborMode" type="checkbox"> Trabajadores B (al reiniciar)</label><label><input id="entityMode" type="checkbox"> Entidades (experimental)</label><label><input id="materialMode" type="checkbox"> Insumos (experimental)</label><label><input id="expansionMode" type="checkbox"> Expansión autónoma (experimental)</label><label><input id="settlementMode" type="checkbox"> Migración lenta (experimental)</label><label><input id="completeMode" type="checkbox"> Partida integrada (al reiniciar)</label><label>Balance <select id="balanceDifficulty"><option value="">Sin ajuste (laboratorio)</option>/*DIFFICULTIES*/</select></label><label>Perfil de mortalidad histórico <select id="mortalityProfile"><option value="standard">Normal</option><option value="initialCrisis">Catástrofe inicial (experimental)</option></select></label><label>Prioridad <select id="expansionPolicy"><option value="balanced">Equilibrada</option><option value="agriculture">Agrícola</option><option value="industry">Industrial</option><option value="off">Pausada</option></select></label><label id="autoBudgetLabel" hidden>Autorizar <select id="autoBudget" aria-label="Presupuesto de expansión"></select></label><button id="autoBudgetGrant" hidden>Autorizar fondos</button><label>Tamaño <select id="sizeTier"><option value="small">Pequeña</option><option value="medium">Mediana</option><option value="large">Grande</option></select></label><button id="reset">Reiniciar semilla</button></div></details>
-  <div id="gameHud" aria-label="Tiempo y recursos"><div class="row game-clock"><b id="cycle">Ciclo 0</b><div class="row"><button id="play">Iniciar</button><select id="speed" aria-label="Velocidad"><option value="7000">7 s</option><option value="4000" selected>4 s</option><option value="1800">1.8 s</option></select><button id="step">+1 ciclo</button></div></div><section id="stats" class="stats"></section><div id="alert" aria-live="polite"></div></div>
+  <header id="gameHud" class="game-hud" aria-label="Tiempo y recursos">
+   <div class="hud-tools">
+    <details id="hudMore" class="hud-popover">
+     <summary aria-label="Más opciones" title="Más opciones"><span aria-hidden="true">⋯</span></summary>
+     <nav class="hud-menu" aria-label="Más opciones"><button id="gameMenu" type="button">Menú</button><div data-navigation="game"></div></nav>
+    </details>
+    <button id="play" type="button">Iniciar</button>
+    <details id="hudClock" class="hud-popover">
+     <summary aria-label="Controles del tiempo" title="Controles del tiempo"><span aria-hidden="true">◷</span><b id="hudTurn">0</b></summary>
+     <div class="hud-menu"><b id="cycle">Ciclo 0</b><label>Velocidad <select id="speed"><option value="7000">7 s</option><option value="4000" selected>4 s</option><option value="1800">1.8 s</option></select></label><button id="step" type="button">+1 ciclo</button></div>
+    </details>
+    <div data-navigation="alerts"></div>
+   </div>
+   <div class="hud-resources" data-navigation="resources" aria-label="Resumen de recursos"></div>
+   <section id="stats" class="stats"></section><div id="alert" aria-live="polite"></div>
+  </header>
   <div class="layout">
    <section class="panel territory"><h2>Territorio</h2><div class="map-status"><div id="notice" role="status"></div><button id="cancelTarget" type="button" hidden>Cancelar selección</button></div><div class="mapwrap"><svg id="map" viewBox="0 0 640 455" aria-label="Mapa de territorios"></svg></div><section id="regionalMaintenance" class="diagnosis" aria-label="Mantenimiento regional" hidden><h2 id="maintenanceTitle"></h2><p id="maintenanceCondition"></p><button id="repairRegion" data-visual-id="action.repair.region"></button></section><div id="mapLegend" class="legend"><span>Verde: crecimiento · rojo: pérdida · negro: vacío</span><span>Azul: agua · marrón: carretera · líneas verdes: comercio · violeta: conflicto</span><span id="structureLegend"></span></div></section>
    <aside id="gameInspector" class="panel inspector" aria-label="Paneles de la partida" hidden>

@@ -62,20 +62,35 @@ async function main(){
   }),'the territory tiles fill most of the available map on both axes');
   ck(await page.locator('#gameInspector').isHidden()&&await page.locator('.game-dock').isVisible(),'map starts with dock and no inspector');
   ck(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),'the match fits without document scrolling');
-  ck(await page.locator('#stats .stat:visible').count()===2,'compact HUD leaves the map visible');
+  const more=page.locator('#hudMore > summary');
+  const clock=page.locator('#hudClock > summary');
+  const step=page.locator('#step');
+  const advance=async()=>{
+   if(!await step.isVisible())await clock.click();
+   await step.click();
+  };
+  ck(await step.isHidden()&&await button('Datos').isHidden(),'secondary controls are hidden until expanded');
+  ck(await page.locator('.hud-resources button:visible').count()===2,'HUD only shows two resource meters');
+  ck(await page.evaluate(()=>[$('hudPopulation').textContent,$('hudFunds').textContent].join('/')===[fmt(s.pop),fmt(s.funds)].join('/')),'meters show canonical population and funds');
+  await page.locator('[data-card-id="game.populationValue"]').click();
+  ck(await front('indicators').isVisible(),'tapping a value opens the detailed indicators');
+  await button('Volver').click();
+  await clock.click();
+  ck(await step.isVisible()&&JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'the clock opens its controls without resizing the map');
+  await page.keyboard.press('Escape');
+  ck(await step.isHidden(),'Escape closes the clock controls');
   ck(await page.locator('[data-card-id]').evaluateAll(buttons=>buttons.length===new Set(buttons.map(b=>b.dataset.cardId)).size&&buttons.every(b=>document.getElementById(b.getAttribute('aria-controls')))),'all navigation cards have distinct IDs and a live destination');
+  await more.click();
   const settings=page.locator('[data-card-id="game.settings"]');
   const shop=page.locator('[data-card-id="game.shop"]');
-  ck((await settings.boundingBox()).x>(await shop.boundingBox()).x,'settings access defaults to the right');
-  await page.locator('html').evaluate(el=>el.style.setProperty('--navigation-settings-order','-1'));
-  ck((await settings.boundingBox()).x<(await shop.boundingBox()).x,'one navigation parameter moves the settings access');
-  await page.locator('html').evaluate(el=>el.style.removeProperty('--navigation-settings-order'));
+  ck((await settings.boundingBox()).y>(await shop.boundingBox()).y,'settings are grouped with the secondary controls');
   await settings.click();
   ck(await front('settings').isVisible(),'game settings access opens shared settings page');
   await button('Volver').click();
-  ck(await settings.evaluate(el=>el===document.activeElement),'return restores focus to game settings access');
+  ck(await more.evaluate(el=>el===document.activeElement)&&await settings.isHidden(),'return restores focus to the collapsed shortcuts');
   await button('Civilización').click();
   await button('Ciencia').click();
+  await more.click();
   await button('Datos').click();
   ck(await front('data').isVisible()&&await page.locator('#gameScreen').isHidden(),'data opens a separate directory of pages');
   await button('Indicadores del mundo').click();
@@ -112,16 +127,19 @@ async function main(){
   }
   await button('Cerrar panel').click();
   ck(await page.locator('#gameInspector').isHidden(),'closing the inspector exposes the full map');
+  await more.click();
   await button('Tienda').click();
   ck(await front('shop').isVisible(),'store has its own screen');
   await button('Volver').click();
   ck(await page.locator('#map').isVisible(),'store returns to play');
-  await page.locator('#step').click();
+  await advance();
   await page.waitForFunction(()=>s?.turn===1&&!busy);
+  await more.click();
   await button('Menú').click();
   await button('Jugar').click();
   await button('Continuar partida').click();
   ck(await page.evaluate(()=>s.seed===99&&s.turn===1),'continue preserves living world');
+  await more.click();
   await button('Menú').click();
   await button('Progreso').click();
   ck((await page.locator('#campaignProgress').textContent()).includes('Ciclo 1'),'progress shows actual cycle');
@@ -129,7 +147,7 @@ async function main(){
   await button('Jugar').click();
   await button('Continuar partida').click();
   for(let turn=2;turn<14&&!(await page.evaluate(()=>s.cells.some(c=>c.eventMarkers?.length)));turn++){
-   await page.locator('#step').click();
+   await advance();
    await page.waitForFunction(turn=>s.turn===turn&&!busy,turn);
   }
   await button('Desastres').click();

@@ -17,6 +17,17 @@ function bindGameShell(){
    button.type='button';
    button.dataset.cardId=card.id;
    button.textContent=card.label;
+   if(card.icon){
+    button.textContent=card.icon;
+    button.setAttribute('aria-label',card.label);
+    button.title=card.label;
+   }
+   if(card.badge||card.value){
+    const number=document.createElement('b');
+    number.id=card.badge??card.value;
+    if(card.badge)number.setAttribute('aria-hidden','true');
+    button.append(number);
+   }
    button.setAttribute('aria-controls',destination.id);
    if(card.page)button.dataset.screenTo=card.page;
    else {
@@ -35,6 +46,7 @@ function bindGameShell(){
  const inspector=$('gameInspector');
  const groupNav=$('gameNavigation');
  let panelTrigger=null;
+ const shortcuts=[$('hudMore'),$('hudClock')];
  const panelButtons=[...game.querySelectorAll('[data-open-panel]')];
  const closePanel=(restoreFocus=false)=>{
   inspector.hidden=true;
@@ -69,11 +81,24 @@ function bindGameShell(){
  $('cancelTarget').onclick=cancelTarget;
  document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||laboratory||current!=='game')return;
+  const expanded=shortcuts.find(shortcut=>shortcut.open);
+  if(expanded){
+   expanded.open=false;
+   expanded.querySelector('summary').focus();
+   return;
+  }
   cancelTarget();
   if(!inspector.hidden)closePanel(true);
  });
+ const closeShortcuts=keep=>{
+  for(const shortcut of shortcuts)if(shortcut!==keep)shortcut.open=false;
+ };
+ game.addEventListener('click',event=>{
+  if(!laboratory)closeShortcuts(event.target.closest('.hud-popover'));
+ });
  const show=screen=>{
   current=screen;
+  closeShortcuts();
   document.body.dataset.screen=screen;
   front.hidden=screen==='game';
   game.hidden=screen!=='game';
@@ -90,7 +115,7 @@ function bindGameShell(){
   }
   if(screen==='settings')$('campaignSpeed').value=$('speed').value;
   refreshNavigationPage();
-  const heading=screen==='game'?$('gameMenu'):screens.find(section=>!section.hidden)?.querySelector('h1, h2');
+  const heading=screen==='game'?$('hudMore').querySelector('summary'):screens.find(section=>!section.hidden)?.querySelector('h1, h2');
   heading?.focus();
   window.scrollTo(0,0);
  };
@@ -135,7 +160,8 @@ function bindGameShell(){
    show(from?.screen??'home');
    if(from){
     const trigger=from.occurrence?[...pages.get(from.screen).querySelectorAll('[data-occurrence-id]')].find(row=>row.dataset.occurrenceId===from.occurrence):from.trigger;
-    trigger?.focus({preventScroll:true});
+    const parent=trigger?.closest('.hud-popover');
+    (parent&&!parent.open?parent.querySelector('summary'):trigger)?.focus({preventScroll:true});
     window.scrollTo(0,from.scroll);
    }
   }
@@ -153,7 +179,7 @@ function bindGameShell(){
  $('map').addEventListener('keydown',event=>{
   if(['Enter',' '].includes(event.key)&&event.target.dataset.i!==undefined)selectMapRegion();
  });
- refreshNavigationPage=bindNavigationPages(pages,push,regionId=>{
+ const refreshPage=bindNavigationPages(pages,push,regionId=>{
   if(!s?.cells[regionId])return;
   selected=regionId;
   render();
@@ -162,7 +188,17 @@ function bindGameShell(){
   show('game');
   $('map').querySelector('[data-i="'+selected+'"]')?.focus({preventScroll:true});
  },()=>current);
+ refreshNavigationPage=()=>{
+  if(s){
+   $('hudTurn').textContent=fmt(s.turn);
+   $('hudPopulation').textContent=fmt(s.pop);
+   $('hudFunds').textContent=fmt(s.funds);
+   $('hudAlertCount').textContent=s.alerts.length?fmt(s.alerts.length):'';
+  }
+  refreshPage();
+ };
  if(laboratory){
+  shortcuts.forEach(shortcut=>{shortcut.open=true;});
   inspector.hidden=false;
   front.hidden=true;
   game.hidden=false;
