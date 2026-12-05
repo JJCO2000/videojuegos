@@ -7,7 +7,7 @@
   status:()=>call('status'),
   listProducts:()=>call('listProducts'),
   restorePurchases:()=>call('restorePurchases'),
-  launchPurchase:(sku,offerToken)=>call('launchPurchase',{sku,offerToken}),
+  launchPurchase:(sku,offerToken,obfuscatedAccountId,obfuscatedProfileId)=>call('launchPurchase',{sku,offerToken,obfuscatedAccountId,obfuscatedProfileId}),
   prepareTestAds:()=>call('prepareTestAds'),
   privacyOptions:()=>call('privacyOptions'),
   showRewardedTest:sessionId=>call('showRewardedTest',{sessionId}),
