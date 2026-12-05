@@ -133,8 +133,9 @@ public class UltimaCommercePlugin extends Plugin {
     }
     @PluginMethod public void launchPurchase(PluginCall call) {
         String id = call.getString("sku"), selected = call.getString("offerToken");
+        String account = call.getString("obfuscatedAccountId"), profile = call.getString("obfuscatedProfileId");
         if (!checkoutEnabled()) { call.reject("Checkout blocked: verified fulfilment not configured"); return; }
-        if (!Arrays.asList(CommercialCatalog.PURCHASE_IDS).contains(id) || selected == null) {
+        if (!Arrays.asList(CommercialCatalog.PURCHASE_IDS).contains(id) || selected == null || account == null || profile == null || !account.matches("[A-Za-z0-9_-]{1,64}") || !profile.matches("[A-Za-z0-9_-]{1,64}")) {
             call.reject("Invalid product or offer"); return;
         }
         connect(call, () -> billing.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder()
@@ -148,7 +149,7 @@ public class UltimaCommercePlugin extends Plugin {
                         getActivity().runOnUiThread(() -> {
                             BillingResult launched = billing.launchBillingFlow(getActivity(), BillingFlowParams.newBuilder()
                                 .setProductDetailsParamsList(Arrays.asList(BillingFlowParams.ProductDetailsParams.newBuilder()
-                                .setProductDetails(p).setOfferToken(selected).build())).build());
+                                .setProductDetails(p).setOfferToken(selected).build())).setObfuscatedAccountId(account).setObfuscatedProfileId(profile).build());
                             if (launched.getResponseCode() == BillingClient.BillingResponseCode.OK)
                                 call.resolve(result(launched));
                             else call.reject("Checkout failed: " + launched.getResponseCode());
