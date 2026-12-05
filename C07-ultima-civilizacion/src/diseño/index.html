@@ -24,6 +24,8 @@
    <h2 tabindex="-1">Preparar mundo</h2>
    <p id="campaignDifficulty"></p>
    <form id="campaignSetup"><label for="campaignSeed">Semilla del mapa</label>
+    <label for="campaignMap">Tipo de mapa</label>
+    <select id="campaignMap"><option value="island-1">Tipo 1 · Isla</option><option value="">Mapa anterior</option></select>
     <div class="row"><input id="campaignSeed" type="number" min="1" max="4294967295" step="1" required><button type="button" id="shuffleCampaign">Al azar</button></div>
     <p id="campaignWarning" hidden>Iniciar sustituirá la partida abierta en esta sesión.</p>
     <button class="primary-action" type="submit">Empezar partida</button>

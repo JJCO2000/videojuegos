@@ -67,12 +67,14 @@ function bindGameShell(){
   }
   if(id==='government')$('governmentUnavailable').hidden=Boolean(s?.completeMode);
   inspector.scrollTop=0;
+  if(id==='region')mapCamera?.focusRegion(selected);
  };
- $('closeInspector').onclick=()=>closePanel(true);
+ $('closeInspector').onclick=()=>{cancelTarget();closePanel(true);};
  reflectTargetSelection=()=>{
   if(laboratory)return;
   $('cancelTarget').hidden=!active;
-  if(active)closePanel();
+  for(const tool of $('tools').querySelectorAll('[data-type]'))tool.setAttribute('aria-pressed',String(tool.dataset.type===active));
+  if(active&&inspector.dataset.panel!=='build')closePanel();
  };
  const cancelTarget=()=>{
   if(!active)return;
@@ -89,7 +91,7 @@ function bindGameShell(){
    expanded.querySelector('summary').focus();
    return;
   }
-  cancelTarget();
+  if(active){cancelTarget();return;}
   if(!inspector.hidden)closePanel(true);
  });
  const closeShortcuts=keep=>{
@@ -147,7 +149,7 @@ function bindGameShell(){
   const seed=Number($('campaignSeed').value);
   $('completeMode').checked=true;
   difficultySelect.value=difficulty;
-  reset(seed);
+  reset(seed,$('campaignMap').value);
   mapCamera.fit();
   started=true;
   screenStack.length=0;
@@ -172,11 +174,11 @@ function bindGameShell(){
   else if(button.dataset.difficulty){difficulty=button.dataset.difficulty;push('setup',button);}
   else if(button.dataset.openPanel){
    const trigger=button.closest('.game-dock');
-   if(trigger&&button.getAttribute('aria-pressed')==='true')closePanel();
-   else openPanel(button.dataset.openPanel,trigger?button:panelTrigger);
+   if(trigger&&button.getAttribute('aria-pressed')==='true'){cancelTarget();closePanel();}
+   else{if(button.dataset.openPanel!=='build')cancelTarget();openPanel(button.dataset.openPanel,trigger?button:panelTrigger);}
   }
  });
- const selectMapRegion=()=>{if(!laboratory&&!active)openPanel('region');};
+ const selectMapRegion=()=>{if(!laboratory&&!active&&(inspector.hidden||inspector.dataset.panel!=='build'))openPanel('region');};
  $('map').addEventListener('click',event=>{
   if(event.target.closest('[data-i]'))selectMapRegion();
  });
@@ -190,6 +192,7 @@ function bindGameShell(){
   screenStack.length=0;
   openPanel('region');
   show('game');
+  mapCamera?.focusRegion(selected);
   $('map').querySelector('[data-i="'+selected+'"]')?.focus({preventScroll:true});
  },()=>current);
  refreshNavigationPage=()=>{

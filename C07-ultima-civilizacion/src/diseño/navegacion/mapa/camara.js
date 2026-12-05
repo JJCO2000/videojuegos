@@ -4,7 +4,7 @@ function bindMapCamera(map){
  const controls=['mapZoomOut','mapZoomIn','mapFit'].map(id=>$(id));
  const maxZoom=3;
  const hud=[...document.querySelectorAll('.hud-tools,.hud-resources')];
- let bounds,centerX,centerY,zoom=1,view,moved=false,suppressUntil=0;
+ let bounds,regions,centerX,centerY,zoom=1,view,moved=false,suppressUntil=0;
  const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
  const point=event=>({x:event.clientX,y:event.clientY});
  const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
@@ -130,7 +130,15 @@ function bindMapCamera(map){
  return {
   fit,
   draw,
-  setBounds(width,height){
+  focusRegion(id){
+   const center=regions?.get(id);
+   if(!center)return;
+   [centerX,centerY]=center;
+   zoom=Math.max(zoom,1.15);
+   draw();
+  },
+  setBounds(width,height,positions){
+   regions=positions;
    const changed=!bounds||width!==bounds.width||height!==bounds.height;
    bounds={width,height};
    if(changed)fit();else draw();

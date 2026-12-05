@@ -23,3 +23,13 @@ function hexMapPoints(x,y,width,height){
  return [[x,y-dy],[x+dx,y-dy/2],[x+dx,y+dy/2],[x,y+dy],[x-dx,y+dy/2],[x-dx,y-dy/2]]
   .map(point=>point.join(',')).join(' ');
 }
+
+// La salida cruza el borde marino más cercano, no el sur de la pantalla.
+function seaOutlet(x,y,width,height){
+ const distances=[x,width-x,y,height-y];
+ const edge=distances.indexOf(Math.min(...distances));
+ if(edge===0)return [x-99,y];
+ if(edge===1)return [x+99,y];
+ if(edge===2)return [x,y-76];
+ return [x,y+76];
+}

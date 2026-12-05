@@ -47,6 +47,17 @@ async function main(){
   await page.waitForFunction(()=>s?.seed===99&&!busy);
   const started=await page.evaluate(()=>({seed:s.seed,integrated:s.completeMode,level:s.difficulty?.id,turn:s.turn}));
   ck(started.seed===99&&started.integrated&&started.level==='normal'&&started.turn===0,'start reaches actual worker with selected options');
+  ck(await page.evaluate(()=>{
+   const coast=s.cells.filter(c=>c.x===0||c.x===3||c.y===0||c.y===3);
+   const land=s.cells.filter(c=>!coast.includes(c));
+   return s.mapType==='island-1'&&coast.length===12&&coast.every(c=>c.down===-1&&c.biomeId==='coast')&&
+    Math.max(...coast.map(c=>c.h))<Math.min(...land.map(c=>c.h))&&land.every(c=>c.down>=0&&s.cells[c.down].h<c.h);
+  }),'island has low coastal outlets and real downhill drainage');
+  ck(await page.locator('[data-visual-id="map.sea"]').count()===1,'sea has a visual identity');
+  ck(await page.evaluate(()=>s.cells.filter(c=>c.down>=0).every(c=>
+   document.querySelector('[data-river-from="'+c.id+'"][data-river-to="'+c.down+'"]')&&
+   document.querySelector('[data-river-from="'+c.down+'"][data-river-to="-1"]')
+  )),'interior streams visibly connect to outlets at sea');
   ck(await page.locator('#map').isVisible()&&await front('home').isHidden(),'map is the game surface');
   ck(await page.locator('#labControls').isHidden()&&await page.locator('#gameDiagnostics').isHidden(),'technical controls off the game surface');
   ck(await page.locator('#speed').inputValue()==='7000','settings apply to actual game clock');
@@ -136,11 +147,29 @@ async function main(){
   const tool=page.locator('#tools [data-type="farm"]');
   const ordersBeforeTool=await page.evaluate(()=>window.__trace.requests.length);
   if(mode==='http')await tool.tap();else await tool.press('Enter');
-  await page.waitForFunction(()=>active==='farm'&&document.getElementById('gameInspector').hidden);
+  await page.waitForFunction(()=>active==='farm'&&!document.getElementById('gameInspector').hidden);
   ck(await page.evaluate(()=>window.__trace.requests.length)===ordersBeforeTool,'selecting a tool sends no order before choosing a region');
-  ck(await page.locator('#gameInspector').isHidden()&&await page.evaluate(()=>active)==='farm','selecting a tool releases the full map to target a region');
+  ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active)==='farm','selecting a tool keeps construction open');
   if(mode==='http')await button('Cancelar selección').tap();else await page.keyboard.press('Escape');
   ck(await page.evaluate(()=>active)===null&&await button('Cancelar selección').isHidden(),'target selection can be cancelled with touch or Escape');
+  const target=await page.evaluate(()=>{
+   return s.cells.filter(c=>c.ownerId===s.controlledOwnerId).map(c=>{
+    const tile=$('map').querySelector('[data-i="'+c.id+'"] polygon').getBoundingClientRect();
+    return {id:c.id,x:tile.x+tile.width/2,y:tile.y+tile.height/2};
+   }).find(p=>Number(document.elementFromPoint(p.x,p.y)?.closest('[data-i]')?.dataset.i)===p.id);
+  });
+  ck(Boolean(target),'the palette leaves a valid owned region available for placement');
+  {
+   const from=await tool.boundingBox();
+   await page.mouse.move(from.x+from.width/2,from.y+from.height/2);
+   await page.mouse.down();
+   await page.mouse.move(target.x,target.y,{steps:6});
+   await page.mouse.up();
+   await page.waitForFunction(()=>!busy&&window.__trace.requests.some(m=>m.action==='farm'));
+   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(id=>s.queue.some(q=>q.id===id&&q.type==='farm'),target.id),'dropping a tool queues construction and keeps the palette open');
+  }
+  await button('Construir').click();
+  ck(await page.locator('#gameInspector').isHidden(),'construction button toggles the palette closed');
   await button('Civilización').click();
   for(const [name,id] of [['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
    await button(name).click();
@@ -149,6 +178,10 @@ async function main(){
   const regionDetails=page.locator('#regionExtended');
   ck(await page.locator('#regionQuick dd:visible').count()===3&&await page.locator('#detail').isHidden(),'region opens as three values with technical detail collapsed');
   ck((await page.locator('#gameInspector').boundingBox()).height<=160,'region summary stays short');
+  ck(await page.evaluate(()=>{
+   const box=document.querySelector('#map [data-i="'+selected+'"]>polygon').getBoundingClientRect();
+   return Math.abs(box.x+box.width/2-innerWidth/2)<2;
+  }),'opening region details centers the selected region');
   await regionDetails.locator('summary').click();
   ck(await page.locator('#detail').isVisible(),'region details are accessible on demand');
   await button('Cerrar panel').click();

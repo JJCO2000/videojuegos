@@ -28,3 +28,18 @@ function makeWorld(seed,configuration=null){const r=rng(seed),hillX=r()*3,hillY=
  const edges=[];for(const c of cells)for(const j of neighbors(c.id,configuration?.adjacency))if(j>c.id){const e={a:c.id,b:j,id:key(c.id,j),cost:roadTerrainCost(c.h,cells[j].h),active:r()<EVENT_RULES.initialRoadChance};edges.push(e)}// capital and port each get a road, while one remote non-market is deliberately isolated
  for(const i of [capital,port]){const e=edges.find(e=>e.a===i||e.b===i);if(e)e.active=true}const isolated=cells.find(c=>c.y===0&&c.id!==capital&&c.id!==port)?.id;for(const e of edges)if(e.a===isolated||e.b===isolated)e.active=false;
  const s={...(configuration?{geography:configuration.adjacency,geographyConfiguration:configuration}:{}),seed,turn:0,funds:WORLD_RULES.initialFunds,deaths:0,cells,edges,queue:[],events:[],trades:[],initialPop:cells.reduce((a,c)=>a+c.pop,0),history:[],orders:[],spent:0,capital,port,births:0,collapseStreak:0};for(const c of cells){c.water=water(c);c.need=need(c);c.capacity=Math.min(c.reserveHousing,c.water*DEMOGRAPHY.residentsPerEssentialUnit,c.fertility/PRODUCTION_FACTORS.fertilityDivisor*DEMOGRAPHY.residentsPerEssentialUnit);c.value=value(c,s)}s.history=[snapshot(s)];return s}
+
+// Tipo 1: un macizo corto rodeado de salidas marinas; rangos de juego, no geodatos.
+function islandGeography(seed){
+ const random=rng(seed);
+ const outlets=[],interior=[];
+ const regions=Array.from({length:COUNT},(_,id)=>{
+  const x=id%N,y=Math.floor(id/N);
+  const coast=x===0||x===N-1||y===0||y===N-1;
+  (coast?outlets:interior).push(id);
+  return {x,y,h:coast?20+Math.floor(random()*25):115+Math.floor(random()*75),
+   rain:terrainRain(random()),biomeId:coast?'coast':random()<.5?'mountain':'forest'};
+ });
+ return {adjacency:HISTORICAL_GEOGRAPHY,regions,outlets,
+  capital:interior[Math.floor(random()*interior.length)],port:outlets[Math.floor(random()*outlets.length)]};
+}
