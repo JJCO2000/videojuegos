@@ -48,16 +48,19 @@ async function main(){
   const started=await page.evaluate(()=>({seed:s.seed,integrated:s.completeMode,level:s.difficulty?.id,turn:s.turn}));
   ck(started.seed===99&&started.integrated&&started.level==='normal'&&started.turn===0,'start reaches actual worker with selected options');
   ck(await page.evaluate(()=>{
-   const coast=s.cells.filter(c=>c.x===0||c.x===3||c.y===0||c.y===3);
+   const coast=s.cells.filter(c=>c.x===0||c.x===5||c.y===0||c.y===5);
    const land=s.cells.filter(c=>!coast.includes(c));
-   return s.mapType==='island-1'&&coast.length===12&&coast.every(c=>c.down===-1&&c.biomeId==='coast')&&
-    Math.max(...coast.map(c=>c.h))<Math.min(...land.map(c=>c.h))&&land.every(c=>c.down>=0&&s.cells[c.down].h<c.h);
-  }),'island has low coastal outlets and real downhill drainage');
+   const lake=s.cells[14];
+   return s.mapType==='island-1'&&coast.length===20&&land.length===16&&
+    coast.every(c=>c.down===-1&&c.biomeId==='coast')&&
+    Math.max(...coast.map(c=>c.h))<Math.min(...land.map(c=>c.h))&&
+    lake.lake&&lake.down===20&&s.cells[15].down===14&&s.cells[21].down===22&&s.cells[22].down===23;
+  }),'island has a basin with a spillway, a direct river and lower coastal outlets');
   ck(await page.locator('[data-visual-id="map.sea"]').count()===1,'sea has a visual identity');
-  ck(await page.evaluate(()=>s.cells.filter(c=>c.down>=0).every(c=>
-   document.querySelector('[data-river-from="'+c.id+'"][data-river-to="'+c.down+'"]')&&
-   document.querySelector('[data-river-from="'+c.down+'"][data-river-to="-1"]')
-  )),'interior streams visibly connect to outlets at sea');
+  ck(await page.locator('[data-river-from="15"][data-river-to="14"]').count()===1&&
+   await page.locator('[data-river-from="14"]').count()===0&&
+   await page.locator('[data-river-from="23"][data-river-to="-1"]').count()===1,
+   'incoming stream and direct outlet are visible before the lake spills');
   ck(await page.locator('#map').isVisible()&&await front('home').isHidden(),'map is the game surface');
   ck(await page.locator('#labControls').isHidden()&&await page.locator('#gameDiagnostics').isHidden(),'technical controls off the game surface');
   ck(await page.locator('#speed').inputValue()==='7000','settings apply to actual game clock');
@@ -141,7 +144,9 @@ async function main(){
 
   await button('Construir').click();
   ck(await page.locator('[data-game-panel="build"]').isVisible(),'construction opens directly from the dock');
-  ck(await page.locator('#gameInspector').evaluate(el=>el.querySelector('[data-game-panel="build"] h2').getBoundingClientRect().top-el.getBoundingClientRect().top<=16),'construction opens with the title at the top');
+  ck(await page.locator('[data-game-panel="build"] h2').isHidden()&&await page.locator('#tools .tool-icon:visible').count()===8&&
+   await page.locator('#gameInspector').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),
+   'construction presents eight symbols without a covering panel');
 
   ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
   const tool=page.locator('#tools [data-type="farm"]');
@@ -152,13 +157,14 @@ async function main(){
   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active)==='farm','selecting a tool keeps construction open');
   if(mode==='http')await button('Cancelar selección').tap();else await page.keyboard.press('Escape');
   ck(await page.evaluate(()=>active)===null&&await button('Cancelar selección').isHidden(),'target selection can be cancelled with touch or Escape');
-  const target=await page.evaluate(()=>{
+  const targets=await page.evaluate(()=>{
    return s.cells.filter(c=>c.ownerId===s.controlledOwnerId).map(c=>{
     const tile=$('map').querySelector('[data-i="'+c.id+'"] polygon').getBoundingClientRect();
     return {id:c.id,x:tile.x+tile.width/2,y:tile.y+tile.height/2};
-   }).find(p=>Number(document.elementFromPoint(p.x,p.y)?.closest('[data-i]')?.dataset.i)===p.id);
+   }).filter(p=>Number(document.elementFromPoint(p.x,p.y)?.closest('[data-i]')?.dataset.i)===p.id);
   });
-  ck(Boolean(target),'the palette leaves a valid owned region available for placement');
+  ck(targets.length>=2,'the palette leaves multiple owned regions available for placement');
+  const [target,next]=targets;
   {
    const from=await tool.boundingBox();
    await page.mouse.move(from.x+from.width/2,from.y+from.height/2);
@@ -168,6 +174,11 @@ async function main(){
    await page.waitForFunction(()=>!busy&&window.__trace.requests.some(m=>m.action==='farm'));
    ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(id=>s.queue.some(q=>q.id===id&&q.type==='farm'),target.id),'dropping a tool queues construction and keeps the palette open');
   }
+  await tool.click();
+  const regionTarget=page.locator('#map [data-i="'+next.id+'"] > polygon').first();
+  if(mode==='http')await regionTarget.tap();else await regionTarget.click();
+  await page.waitForFunction(id=>!busy&&s.queue.some(q=>q.id===id&&q.type==='farm'),next.id);
+  ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active===null),'tapping a symbol and then a region queues a second build with the palette still open');
   await button('Construir').click();
   ck(await page.locator('#gameInspector').isHidden(),'construction button toggles the palette closed');
   await button('Civilización').click();
@@ -185,8 +196,14 @@ async function main(){
   await regionDetails.locator('summary').click();
   ck(await page.locator('#detail').isVisible(),'region details are accessible on demand');
   await button('Cerrar panel').click();
-  await page.locator('#map [data-i="5"] > polygon').first().click();
-  ck(await page.evaluate(()=>selected===5)&&await page.locator('#detail').isHidden(),'map click passes through overlay and opens a fresh short summary');
+  await button('Encuadrar').click();
+  const visibleRegion=await page.locator('#map .region').evaluateAll(regions=>regions.find(region=>{
+   const box=region.querySelector('polygon').getBoundingClientRect();
+   return document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)?.closest('.region')===region;
+  })?.dataset.i);
+  assert.notEqual(visibleRegion,undefined);
+  await page.locator('#map [data-i="'+visibleRegion+'"] > polygon').first().click();
+  ck(await page.evaluate(id=>selected===Number(id),visibleRegion)&&await page.locator('#detail').isHidden(),'map click passes through overlay and opens a fresh short summary');
   await button('Cerrar panel').click();
   ck(await page.locator('#gameInspector').isHidden(),'closing the inspector exposes the full map');
   await more.click();

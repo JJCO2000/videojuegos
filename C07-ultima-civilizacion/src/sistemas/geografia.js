@@ -29,17 +29,25 @@ function makeWorld(seed,configuration=null){const r=rng(seed),hillX=r()*3,hillY=
  for(const i of [capital,port]){const e=edges.find(e=>e.a===i||e.b===i);if(e)e.active=true}const isolated=cells.find(c=>c.y===0&&c.id!==capital&&c.id!==port)?.id;for(const e of edges)if(e.a===isolated||e.b===isolated)e.active=false;
  const s={...(configuration?{geography:configuration.adjacency,geographyConfiguration:configuration}:{}),seed,turn:0,funds:WORLD_RULES.initialFunds,deaths:0,cells,edges,queue:[],events:[],trades:[],initialPop:cells.reduce((a,c)=>a+c.pop,0),history:[],orders:[],spent:0,capital,port,births:0,collapseStreak:0};for(const c of cells){c.water=water(c);c.need=need(c);c.capacity=Math.min(c.reserveHousing,c.water*DEMOGRAPHY.residentsPerEssentialUnit,c.fertility/PRODUCTION_FACTORS.fertilityDivisor*DEMOGRAPHY.residentsPerEssentialUnit);c.value=value(c,s)}s.history=[snapshot(s)];return s}
 
-// Tipo 1: un macizo corto rodeado de salidas marinas; rangos de juego, no geodatos.
+// Tipo 1: una cuenca con rebosadero y una vertiente directa al mar.
 function islandGeography(seed){
- const random=rng(seed);
+ const random=rng(seed),size=6;
  const outlets=[],interior=[];
- const regions=Array.from({length:COUNT},(_,id)=>{
-  const x=id%N,y=Math.floor(id/N);
-  const coast=x===0||x===N-1||y===0||y===N-1;
-  (coast?outlets:interior).push(id);
-  return {x,y,h:coast?20+Math.floor(random()*25):115+Math.floor(random()*75),
-   rain:terrainRain(random()),biomeId:coast?'coast':random()<.5?'mountain':'forest'};
+ const relief=new Map([
+  ['2:2',55],['2:3',111],['2:4',85],
+  ['1:2',155],['2:1',153],['3:2',178],['3:1',145],
+  ['3:3',163],['4:2',151],['4:3',68]
+ ]);
+ const regions=Array.from({length:size*size},(_,id)=>{
+  const x=id%size,y=Math.floor(id/size);
+  const inland=Math.min(x,y,size-1-x,size-1-y);
+  const coast=inland===0,basin=x===2&&y===2;
+  if(coast)outlets.push(id);else if(!basin)interior.push(id);
+  const base=coast?20:inland===1?82:156;
+  const h=relief.get(x+':'+y)??base+Math.floor(random()*24);
+  return {x,y,h,rain:terrainRain(random()),
+   biomeId:coast?'coast':basin?'valley':h>=148?'mountain':'forest'};
  });
- return {adjacency:HISTORICAL_GEOGRAPHY,regions,outlets,
+ return {adjacency:rectangularGraph(size,size),regions,outlets,
   capital:interior[Math.floor(random()*interior.length)],port:outlets[Math.floor(random()*outlets.length)]};
 }

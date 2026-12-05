@@ -97,10 +97,58 @@ body[data-screen="game"] [data-game-panel="build"] .tool-icon svg {width:100%;he
 body[data-screen="game"] [data-game-panel="build"] .tool small {display:block;}
 body[data-screen="game"] [data-game-panel="build"] #tools {grid-template-columns:repeat(auto-fit,minmax(104px,1fr));}
 body[data-screen="game"] .map-status {z-index:3;}
+body[data-screen="game"] #cancelTarget {
+ inline-size:var(--battle-control);
+ padding:0;
+ font-size:20px;
+}
 @media(orientation:portrait) {
  body[data-screen="game"] .inspector[data-panel="build"] {
   inset: auto var(--hud-right) calc(var(--hud-bottom) + 50px) auto;
   width:min(310px,calc(100% - 16px));
   max-block-size:min(40%,240px);
  }
+}
+
+/* Palette controls float over the map without a covering panel. */
+body[data-screen="game"] .inspector[data-panel="build"] {
+ inset-block:calc(var(--hud-top) + 57px) auto;
+ inset-inline:auto var(--hud-right);
+ inline-size:max-content;
+ max-block-size:calc(100% - var(--hud-top) - var(--hud-bottom) - 107px);
+ padding:3px;
+ border:0;
+ background:transparent;
+ border-radius:0;
+ scrollbar-width:thin;
+}
+body[data-screen="game"] .inspector[data-panel="build"] .inspector-head,
+body[data-screen="game"] [data-game-panel="build"] > :is(h2,details),
+body[data-screen="game"] [data-game-panel="build"] .tool > :not(.tool-icon) {display:none;}
+body[data-screen="game"] [data-game-panel="build"] #tools {
+ grid-template-columns:repeat(2,44px);
+ margin:0;
+ gap:4px;
+}
+body[data-screen="game"] [data-game-panel="build"] .tool {
+ display:grid;
+ grid-template-columns:1fr;
+ place-items:center;
+ width:44px;
+ height:44px;
+ padding:0;
+ background:#283e39;
+ border:1px solid #8da79a;
+}
+body[data-screen="game"] [data-game-panel="build"] .tool[aria-pressed="true"] {
+ background:#695e39;
+ outline:2px solid #fff0b2;
+ outline-offset:-3px;
+}
+body[data-screen="game"] [data-game-panel="build"] .tool-icon {background:transparent;}
+@media(min-height:490px) {
+ body[data-screen="game"] [data-game-panel="build"] #tools {grid-template-columns:44px;}
+}
+@media(max-height:330px) and (orientation:landscape) {
+ body[data-screen="game"] [data-game-panel="build"] #tools {grid-template-columns:repeat(3,44px);}
 }
