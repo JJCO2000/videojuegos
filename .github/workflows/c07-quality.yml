@@ -174,3 +174,62 @@ jobs:
           path: C07-ultima-civilizacion/mc04-evidence/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Inspect candidate SDK manifest delta only (disposable, no SDK execution)
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mkdir -p mc04-sdk-delta
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('android/app/build.gradle')
+          s=p.read_text()
+          anchor='dependencies {'
+          assert s.count(anchor)==1
+          # Diagnostic dependency resolution only; never committed to the product.
+          s=s.replace(anchor,anchor+'\n    implementation "com.android.billingclient:billing:9.1.0"\n    implementation "com.google.android.gms:play-services-ads:25.5.0"\n    implementation "com.google.android.ump:user-messaging-platform:4.0.0"\n',1)
+          p.write_text(s)
+          PY
+          cd android
+          for attempt in 1 2 3; do
+            log="../mc04-sdk-delta/gradle-attempt-${attempt}.log"
+            if bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$log" 2>&1; then
+              cp "$log" ../mc04-sdk-delta/gradle-dependencies.txt
+              break
+            fi
+            tail -n 60 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          cd ..
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, json
+          ns='{http://schemas.android.com/apk/res/android}'
+          def report(p):
+              r=ET.parse(p).getroot()
+              a=r.find('application')
+              sdk=r.find('uses-sdk')
+              return {'package':r.get('package'),'minSdk':sdk.get(ns+'minSdkVersion'),'targetSdk':sdk.get(ns+'targetSdkVersion'),'permissions':sorted({x.get(ns+'name') for x in r if x.tag.startswith('uses-permission')}),'components':sorted([{'type':x.tag,'name':x.get(ns+'name'),'exported':x.get(ns+'exported'),'permission':x.get(ns+'permission')} for x in a if x.tag in ('activity','activity-alias','service','receiver','provider')],key=lambda x:(x['type'],x['name'] or '')),'metadata':sorted({x.get(ns+'name') for x in a.findall('meta-data')})}
+          base=report('mc04-evidence/AndroidManifest.xml')
+          paths=[p for p in pathlib.Path('android/app/build/intermediates').rglob('AndroidManifest.xml') if 'merged_manifest' in str(p) and 'processDebugMainManifest' in str(p)]
+          assert len(paths)==1,paths
+          candidate=report(paths[0])
+          assert candidate['package']==base['package'] and int(candidate['targetSdk'])>=36
+          assert 'com.android.vending.BILLING' in candidate['permissions']
+          dependencies=pathlib.Path('mc04-sdk-delta/gradle-dependencies.txt').read_text()
+          assert 'FAILED' not in dependencies
+          result={'scope':'diagnostic manifest resolution only; no APK, runtime, provider account, app ID or ad requests','candidateVersions':{'billing':'9.1.0','adsLegacy':'25.5.0','ump':'4.0.0'},'base':base,'candidate':candidate,'addedPermissions':sorted(set(candidate['permissions'])-set(base['permissions'])),'removedPermissions':sorted(set(base['permissions'])-set(candidate['permissions']))}
+          pathlib.Path('mc04-sdk-delta/manifest-delta.json').write_text(json.dumps(result,indent=2))
+          pathlib.Path('mc04-sdk-delta/AndroidManifest.xml').write_bytes(paths[0].read_bytes())
+          print(json.dumps({'mc04SdkDelta':result}))
+          PY
+      - name: Archive candidate SDK manifest evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mc04-sdk-manifest-delta
+          path: C07-ultima-civilizacion/mc04-sdk-delta/
+          if-no-files-found: warn
+          retention-days: 14
