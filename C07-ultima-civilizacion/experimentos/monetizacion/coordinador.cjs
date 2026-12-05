@@ -24,4 +24,19 @@ function coordinator(file,motor,canon,verify,initial=null,{dailyLimit=3,clock=()
  function transaction(fn){const d=load(file),l=ledger(verify,d.ledger),j=new Map(d.journal);const out=fn(d,l,j);d.ledger=l.snapshot();d.journal=[...j];saveAtomic(file,d);return clone(out);}
  return {read:()=>clone(load(file)),...commercialOperations({motor,canon,verify,transaction,CATALOG,applyDelivery,dailyLimit,clock,clone})};
 }
-module.exports={coordinator};
+// Account-level lab envelope: one wallet, quota and receipt index across distinct games.
+function accountCoordinator(file,motor,canon,verify,account,{dailyLimit=3,clock=()=>new Date().toISOString().slice(0,10)}={}){
+ check(typeof account==='string'&&account.length>0,'invalid account');
+ if(!fs.existsSync(file))saveAtomic(file,{version:1,scope:'account',account,games:[],ledger:null,journal:[],adSessions:[]});
+ function read(){const d=load(file);check(d.scope==='account'&&d.account===account,'account mismatch');return d;}
+ function createGame(gameId,world){const d=read();check(typeof gameId==='string'&&gameId.length>0&&world?.civilizations&&!d.games.some(x=>x.gameId===gameId),'invalid game');d.games.push({gameId,world:clone(world),stages:[]});saveAtomic(file,d);}
+ function game(gameId){
+  const transaction=fn=>{const d=read(),g=d.games.find(x=>x.gameId===gameId);check(g,'unknown game');const l=ledger(verify,d.ledger),all=new Map(d.journal),j=new Map([...all].filter(([,x])=>x.gameId===gameId));const out=fn({world:g.world,account,gameId,stages:g.stages,adSessions:d.adSessions},l,j);
+   for(const [id,x] of j){check(!all.has(id)||all.get(id).gameId===gameId,'cross-game delivery replay');all.set(id,x);}
+   d.ledger=l.snapshot();d.journal=[...all];saveAtomic(file,d);return clone(out);};
+  const operations=commercialOperations({motor,canon,verify,transaction,CATALOG,applyDelivery,dailyLimit,clock,clone});
+  return {read(){const d=read(),g=d.games.find(x=>x.gameId===gameId);check(g,'unknown game');const entries=d.journal.map(([,v])=>v).filter(x=>x.gameId===gameId&&x.applied>0);return clone({...g,assistance:{purchase:entries.some(x=>x.origins.purchase>0),ad:entries.some(x=>x.origins.ad>0)},ledger:d.ledger});},...operations};
+ }
+ return {createGame,game,read:()=>clone(read())};
+}
+module.exports={coordinator,accountCoordinator};
