@@ -14,20 +14,21 @@ const suffix=String.raw`
  const database=open();
  async function read(){const db=await database;return new Promise((ok,no)=>{const q=db.transaction('state').objectStore('state').get('checkpoint');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});}
  async function save(d,expected){const db=await database;await new Promise((ok,no)=>{const tx=db.transaction('state','readwrite'),store=tx.objectStore('state');let failure=null;const q=store.get('checkpoint');q.onsuccess=()=>{const actual=q.result?.revision??0;if(actual!==expected){failure=Error('checkpoint conflict');tx.abort();return;}store.put({...d,revision:expected+1},'checkpoint');};tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(failure??tx.error??Error('transaction aborted'));});}
- let commercial=null,journal=new Map(),sessions=[],stages=[],revision=0,queue=Promise.resolve();
- function restore(d){revision=d?.revision??0;state=d?.state??null;ratings=d?.ratings??[];commercial=labLedger.ledger(verify,d?.ledger??null);journal=new Map(d?.journal??[]);sessions=d?.sessions??[];stages=d?.stages??[];}
- const ready=read().then(d=>{if(d)check(d.gameId===fixture.gameId&&d.account===fixture.account,'checkpoint identity mismatch');restore(d);});
- function checkpoint(){return structuredClone({state,ratings,ledger:commercial.snapshot(),journal:[...journal],sessions,stages,revision,gameId:fixture.gameId,account:fixture.account});}
+ let commercial=null,journal=new Map(),allJournal=new Map(),games=[],sessions=[],stages=[],revision=0,queue=Promise.resolve();
+ function restore(d){if(d)check(d.scope==='account'&&d.account===fixture.account,'checkpoint identity mismatch');revision=d?.revision??0;games=d?.games??[];const g=games.find(x=>x.gameId===fixture.gameId);state=g?.state??null;ratings=g?.ratings??[];commercial=labLedger.ledger(verify,d?.ledger??null);allJournal=new Map(d?.journal??[]);journal=new Map([...allJournal].filter(([,x])=>x.gameId===fixture.gameId));sessions=d?.sessions??[];stages=g?.stages??[];}
+ const ready=read().then(restore);
+ function checkpoint(){const all=new Map(allJournal);for(const [id,x] of journal){check(!all.has(id)||all.get(id).gameId===fixture.gameId,'cross-game delivery replay');all.set(id,x);}const next=games.filter(x=>x.gameId!==fixture.gameId);if(state)next.push({gameId:fixture.gameId,state,ratings,stages});return structuredClone({scope:'account',games:next,ledger:commercial.snapshot(),journal:[...all],sessions,revision,account:fixture.account});}
  const access=()=>check(!stages.length||commercial.unlocked(fixture.account),'historical stage locked');
  const operations=labOps.commercialOperations({motor:{...motor,populationTotal},canon,verify,CATALOG:labLedger.CATALOG,applyDelivery:labDelivery.applyDelivery,clock:()=>fixture.day,transaction:fn=>fn({world:state,account:fixture.account,gameId:fixture.gameId,adSessions:sessions,stages},commercial,journal)});
  const commands=Object.freeze({labOffer:['purchaseOffer','sku','quoteId'],labSettle:['purchase','receiptId'],labAdOffer:['adOffer','sku','quoteId'],labAdStart:['startAd','quoteId'],labAdClose:['closeAd','quoteId'],labAdCancel:['cancelAd','quoteId'],labReward:['reward','receiptId'],labRevoke:['revoke','receiptId'],labHistory:['continueHistory'],labDeliver:['deliver','resource','quantity','deliveryId','regionId']});
  async function handle(msg){
-  await ready;const latest=await read();if(latest)check(latest.gameId===fixture.gameId&&latest.account===fixture.account,'checkpoint identity mismatch');restore(latest);const before=checkpoint();
+  await ready;restore(await read());const before=checkpoint();
   try{
    check(msg&&typeof msg==='object'&&!Array.isArray(msg)&&typeof msg.type==='string','invalid message');
    let out;
    if(msg.type==='labResume'){check(state,'not initialized');out={type:'state',ack:msg.type,view:view(state)};}
    else if(Object.hasOwn(commands,msg.type)){const [name,...fields]=commands[msg.type];check(state&&Object.keys(msg).length===fields.length+1&&fields.every(k=>Object.hasOwn(msg,k)),'invalid commercial command');out={type:msg.type,data:operations[name](...fields.map(k=>msg[k]))};}
+   else if(msg.type==='labAccount'){check(Object.keys(msg).length===1,'invalid account query');const applied=[...journal.values()].filter(x=>x.applied>0);out={type:msg.type,data:{ledger:commercial.snapshot(),assistance:{purchase:applied.some(x=>x.origins.purchase>0),ad:applied.some(x=>x.origins.ad>0)}}};}
    else if(msg.type==='labHistoryRecord'){check(Object.keys(msg).length===1,'invalid history query');out={type:msg.type,data:structuredClone(stages)};}
    else if(msg.type==='labDirectedFinish'){check(fixture.directedHistory===true&&Object.keys(msg).length===1&&state&&!endingStatus(state).ended,'fixture only');state.legacies[state.controlledOwnerId].achieved.agrarianTrial={turn:state.turn,evidence:{fixture:true}};action(state,'finishGame',state.controlledOwnerId);out={type:'state',view:view(state)};}
    else{
@@ -35,7 +36,7 @@ const suffix=String.raw`
     self.postMessage=x=>{out=x;};try{native({data:msg});}finally{self.postMessage=send;}
     check(out&&out.type!=='error',out?.error??'no response');
    }
-   if(!['labResume','labHistoryRecord','forecast','export'].includes(msg.type)){await save(checkpoint(),revision);revision++;}send(out);
+   if(!['labResume','labAccount','labHistoryRecord','forecast','export'].includes(msg.type)){await save(checkpoint(),revision);revision++;}send(out);
   }catch(e){restore(before);send({type:'error',error:String(e.message)});}
  }
  self.onmessage=({data})=>{queue=queue.then(()=>handle(data)).catch(e=>send({type:'error',error:String(e.message)}));};
@@ -50,7 +51,8 @@ module.exports=async function run(browser,origin){
  for(const seed of [42,43,44]){
   const fixture={gameId:'browser-'+seed,account:'alice',db:'mc03-test-'+seed,day:'2026-12-04',directedHistory:true,receipts:[{id:'p',value:{status:'verified',provider:'test-play',transactionId:'p',quoteId:'q',accountId:'alice',sku:'pack_food_large'}}]};
   for(const [id,provider,sku,status='verified',transactionId=id] of [['ad1','test-ad','reward_food'],['ad2','test-ad','reward_goods'],['ad3','test-ad','reward_ore'],['cancel','test-ad','reward_food'],['unlock','test-play','full_game_unlock'],['revoke','test-play','full_game_unlock','revoked','unlock'],['unlock2','test-play','full_game_unlock']])fixture.receipts.push({id,value:{status,provider,transactionId,quoteId:id,accountId:'alice',sku}});
-  const source=workerSource+'\n'+wrap('labLedger','catalogo_ledger.cjs')+wrap('labDelivery','entrega.cjs')+wrap('labOps','operaciones.cjs')+'const fixture='+JSON.stringify(fixture)+';\n'+suffix;
+  const makeSource=f=>workerSource+'\n'+wrap('labLedger','catalogo_ledger.cjs')+wrap('labDelivery','entrega.cjs')+wrap('labOps','operaciones.cjs')+'const fixture='+JSON.stringify(f)+';\n'+suffix;
+  const source=makeSource(fixture);
   const start=()=>page.evaluate(s=>{window.mcWorker?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcWorker=new Worker(url);URL.revokeObjectURL(url);},source);
   const req=(msg,secondary=false)=>page.evaluate(({msg,secondary})=>new Promise((ok,no)=>{const w=secondary?window.mcOther:window.mcWorker;const timer=setTimeout(()=>{cleanup();no(Error('worker timeout'));},15000);function cleanup(){clearTimeout(timer);w.removeEventListener('message',receive);w.removeEventListener('error',fail);}function receive(e){cleanup();ok(e.data);}function fail(e){cleanup();no(Error(e.message));}w.addEventListener('message',receive);w.addEventListener('error',fail);w.postMessage(msg);}),{msg,secondary});
   await start();const init={type:'init',seed,settlementMode:true,completeMode:true,expansionPolicy:'off',mortalityProfile:'standard',difficulty:'normal'};
@@ -61,7 +63,7 @@ module.exports=async function run(browser,origin){
   eq((await req({type:'labOffer',sku:'pack_food_large',quoteId:'q',quantity:999})).type,'error');
   eq((await req({type:'labSettle',receiptId:'fake'})).type,'error');
   eq((await req({type:'labResume'})).view,first.view);
-  const openOther=()=>page.evaluate(s=>{window.mcOther?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcOther=new Worker(url);URL.revokeObjectURL(url);},source);
+  const openOther=(otherSource=source)=>page.evaluate(s=>{window.mcOther?.terminate();const url=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));window.mcOther=new Worker(url);URL.revokeObjectURL(url);},otherSource);
   async function concurrentReceipt(msg){await openOther();await req({type:'labResume'},true);const answers=await Promise.all([req(msg),req(msg,true)]);eq(answers.filter(x=>x.type===msg.type&&x.data.duplicate===false).length,1,'exactly one new credit');for(const x of answers){assert(x.type===msg.type||x.error==='checkpoint conflict');checks++;}eq((await req(msg,true)).data.duplicate,true,'retry after competing callback');await page.evaluate(()=>window.mcOther.terminate());}
   const q=await req({type:'labOffer',sku:'pack_food_large',quoteId:'q'});eq(q.type,'labOffer');
   await concurrentReceipt({type:'labSettle',receiptId:'p'});
@@ -124,9 +126,28 @@ module.exports=async function run(browser,origin){
   const replay=await Promise.all([req(command),req(command,true)]);
   for(const x of replay){if(x.type==='error')eq(x.error,'checkpoint conflict');else eq(x.data.duplicate,true);}
   eq((await req({type:'labResume'})).view,m.view(direct),'concurrent replay cannot deliver twice');
-  await page.evaluate(()=>{window.mcOther.terminate();window.mcWorker.terminate();});results.push({seed,applied:e.data.applied,adSessions:3,history:'directed',concurrentTicksAccepted:accepted});
+  // Same account, a distinct civilization checkpoint, quota and license shared.
+  await openOther(makeSource({...fixture,gameId:fixture.gameId+'-second'}));
+  const second=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+  eq((await req(init,true)).view,m.view(second),'independent second world');
+  const firstAccount=(await req({type:'labAccount'})).data,secondAccount=(await req({type:'labAccount'},true)).data;
+  eq(secondAccount.ledger,firstAccount.ledger);eq(secondAccount.ledger.entitlements,[fixture.account]);
+  eq(secondAccount.assistance,{purchase:false,ad:false});eq(firstAccount.assistance,{purchase:true,ad:false});
+  eq((await req({type:'labAdOffer',sku:'reward_funds',quoteId:'new-game-ad'},true)).type,'error');
+  eq((await req({type:'labSettle',receiptId:'p'},true)).data.duplicate,true);
+  eq((await req(command,true)).type,'error','delivery id cannot cross games');
+  const transfer={type:'labDeliver',resource:'food',quantity:1,deliveryId:'second-food',regionId:region.id};
+  const transferResult=await req(transfer,true);eq(transferResult.type,'labDeliver');eq(transferResult.data.applied,1);
+  second.cells[region.id].food+=1;
+  eq((await req({type:'labResume'},true)).view,m.view(second));eq((await req({type:'labResume'})).view,m.view(direct));
+  eq((await req({type:'labAccount'},true)).data.assistance,{purchase:true,ad:false});
+  eq((await req({type:'labHistoryRecord'},true)).data,[]);
+  eq((await req({type:'labHistoryRecord'})).data,[hist.data]);
+  await openOther(makeSource({...fixture,gameId:fixture.gameId+'-second'}));eq((await req({type:'labResume'},true)).view,m.view(second));
+  eq((await req({type:'labAccount'},true)).data.ledger,(await req({type:'labAccount'})).data.ledger);
+  await page.evaluate(()=>{window.mcOther.terminate();window.mcWorker.terminate();});results.push({seed,applied:e.data.applied,adSessions:3,history:'directed',concurrentTicksAccepted:accepted,accountGames:2});
  }
- const result={checks,seeds:3,results,scope:'actual Chromium Web Worker with exact generated core and test-only commercial suffix, atomic IndexedDB checkpoint with revision conflict rejection, concurrent workers, test ads, directed historical continuation and simulated revocation; no live provider, production bridge or UI monetization'};
+ const result={checks,seeds:3,results,scope:'actual Chromium Web Worker with exact generated core and test-only commercial suffix, atomic IndexedDB checkpoint with revision conflict rejection, concurrent workers, account-scoped wallet/quota/license and independent game checkpoints, test ads, directed historical continuation and simulated revocation; no live provider, production bridge or UI monetization'};
  fs.writeFileSync(path.join(root,'dist/mc03_browser_lab_evidence.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({mc03BrowserLab:result}));return result;
  }finally{await ctx.close();}
 };
