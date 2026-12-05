@@ -6,6 +6,7 @@ const PRESENTATION_IDENTITIES=Object.freeze({
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},
  'event.warEnded':{name:'Fin de hostilidades',systemId:'military',eventId:'warEnded',subeventId:'hostilitiesTerminated',scope:'pair',entityType:'civilization',conditionIds:['hostilitiesActive'],consequenceId:'hostilitiesEnded',resolver:'endWar'},
  'event.territoryTransfer':{name:'Cambio de propietario',systemId:'civilizations',eventId:'territoryTransfer',subeventId:'ownerChanged',scope:'region',entityType:'region',conditionIds:['territoryTransferValid'],consequenceId:'ownershipChanged',resolver:'transferTerritory'},
+ 'water.lake.polluted':{name:'Lago contaminado',systemId:'pollution',scope:'region',entityType:'lake',fallbackVisualId:'water.polluted'},
  'state.warActive':{name:'Guerra activa',systemId:'military',entityType:'civilization',scope:'pair'},
  'state.soldiers':{name:'Guarnición',systemId:'military',entityType:'region',scope:'region'},
  'route.foreignTrade':{name:'Intercambio exterior',systemId:'trade',scope:'route'},
