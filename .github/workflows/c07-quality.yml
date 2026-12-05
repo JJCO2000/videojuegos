@@ -130,7 +130,21 @@ jobs:
           ./node_modules/.bin/cap add android
           ./node_modules/.bin/cap sync android
           cd android
-          bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$RUNNER_TEMP/mc04-gradle.log"
+          mkdir -p ../mc04-evidence
+          cp ../package-lock.json ../mc04-evidence/package-lock.json
+          # Retry only the transient HTTP rate-limit condition. Preserve every attempt.
+          for attempt in 1 2 3; do
+            log="../mc04-evidence/gradle-attempt-${attempt}.log"
+            if bash gradlew :app:processDebugMainManifest :app:dependencies --configuration debugRuntimeClasspath --no-daemon > "$log" 2>&1; then
+              cp "$log" "$RUNNER_TEMP/mc04-gradle.log"
+              break
+            fi
+            tail -n 60 "$log"
+            if ! grep -qE 'status code 429|Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
           cd ..
           python3 - <<'PY'
           import pathlib, xml.etree.ElementTree as ET, json
@@ -153,9 +167,10 @@ jobs:
           cp "$RUNNER_TEMP/mc04-gradle.log" mc04-evidence/gradle-dependencies.txt
           cp package-lock.json mc04-evidence/package-lock.json
       - name: Archive baseline only (no APK or credentials)
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mc04-android-permissions-baseline
           path: C07-ultima-civilizacion/mc04-evidence/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
