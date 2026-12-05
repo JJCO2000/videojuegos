@@ -106,6 +106,47 @@ async function main(){
    ck(JSON.stringify(observed[2])===JSON.stringify(observed[0]),'recovered lake restores the clean identity, label and color');
    ck(observed.every(o=>!o.falseLake&&o.preserved),'river-only exposure never creates a lake and rendering preserves projection');
   }
+  for(const seed of [35001,35002,35003,35004]){
+   const world=m.newWorld(seed,'settlement','off','standard','normal',true,true,true,true);
+   const [owner,rival]=Object.keys(world.civilizations);
+   const border=world.edges.find(e=>{
+    const a=world.cells[e.a],b=world.cells[e.b];
+    return (a.ownerId===owner&&a.pop>0&&b.ownerId===rival)||(b.ownerId===owner&&b.pop>0&&a.ownerId===rival);
+   });
+   ck(border,'directed diplomacy has an inhabited border');
+   const region=world.cells[border.a].ownerId===owner?border.a:border.b;
+   const opened=m.view(world);
+   m.action(world,'recruit',{regionId:region,count:12});
+   m.action(world,'declareWar',rival);
+   const declared=m.view(world);
+   m.action(world,'setBorder',false);
+   m.action(world,'offerPeace',rival);
+   const offered=m.view(world);
+   m.action(world,'acceptPeace',owner,'small',rival);
+   const agreed=m.view(world);
+   m.action(world,'setBorder',true);
+   world.turn++;
+   const reopened=m.view(world);
+   const observed=await page.evaluate(views=>{
+    const live=s;
+    const count=id=>document.querySelectorAll(`#map [data-visual-id="${id}"]`).length;
+    try{
+     return views.map(view=>{
+      s=view;
+      const before=JSON.stringify(s);
+      renderMap();
+      return {borders:count('route.border'),war:count('state.warActive'),closed:count('state.borderClosed'),
+       declaration:count('event.war'),offer:count('event.peaceOffer'),peace:count('event.warEnded'),preserved:JSON.stringify(s)===before};
+     });
+    }finally{s=live;renderMap();}
+   },[opened,declared,offered,agreed,reopened]);
+   ck(observed[0].borders>0&&!observed[0].war&&!observed[0].closed,'open territorial border has no hostile or closed state');
+   ck(observed[1].war>0&&observed[1].declaration===1&&!observed[1].closed,'war declaration and active war are separate');
+   ck(observed[2].war===observed[1].war&&observed[2].closed>0&&observed[2].offer===1,'peace offer does not end war or reopen the border');
+   ck(!observed[3].war&&observed[3].peace===1&&observed[3].closed===observed[2].closed,'confirmed peace ends only active war');
+   ck(!observed[4].war&&!observed[4].closed&&!observed[4].declaration&&!observed[4].offer&&!observed[4].peace,'reopening and event expiration leave the territorial border');
+   ck(observed.every(o=>o.preserved&&o.borders===observed[0].borders),'diplomacy rendering preserves state and territorial boundaries');
+  }
   ck(faults.length===0,'no errors in directed visual fixtures');
   await page.locator('#completeMode').uncheck();await page.locator('#settlementMode').uncheck();await page.locator('#balanceDifficulty').selectOption('');await click('reset');ck(await page.locator('#integratedPanel').isHidden(),'reset to historical mode');rows.at(-1).checks=checks;await context.close();
  }
