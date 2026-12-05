@@ -52,6 +52,16 @@ async function main(){
   ck(await page.locator('#speed').inputValue()==='7000','settings apply to actual game clock');
   ck(await noOverflow(),'game fits initial viewport');
   ck(await page.locator('#map').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'full map visible on opening viewport');
+  const mapBox=await page.locator('#map').boundingBox();
+  ck(mapBox.width>=(await page.evaluate(()=>innerWidth))*.99&&mapBox.height>=(await page.evaluate(()=>innerHeight))*.50,'map surface takes full width and at least half the initial viewport');
+  ck(await page.locator('#map [data-i]>rect:first-child').evaluateAll(tiles=>{
+   const boxes=tiles.map(tile=>tile.getBoundingClientRect());
+   const width=Math.max(...boxes.map(r=>r.right))-Math.min(...boxes.map(r=>r.left));
+   const height=Math.max(...boxes.map(r=>r.bottom))-Math.min(...boxes.map(r=>r.top));
+   return width>innerWidth*.65&&height>document.getElementById('map').clientHeight*.65;
+  }),'the territory tiles fill most of the available map on both axes');
+  ck(await page.locator('#gameInspector').isHidden()&&await page.locator('.game-dock').isVisible(),'map starts with dock and no inspector');
+  ck(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),'the match fits without document scrolling');
   ck(await page.locator('#stats .stat:visible').count()===2,'compact HUD leaves the map visible');
   ck(await page.locator('[data-card-id]').evaluateAll(buttons=>buttons.length===new Set(buttons.map(b=>b.dataset.cardId)).size&&buttons.every(b=>document.getElementById(b.getAttribute('aria-controls')))),'all navigation cards have distinct IDs and a live destination');
   const settings=page.locator('[data-card-id="game.settings"]');
@@ -64,6 +74,7 @@ async function main(){
   ck(await front('settings').isVisible(),'game settings access opens shared settings page');
   await button('Volver').click();
   ck(await settings.evaluate(el=>el===document.activeElement),'return restores focus to game settings access');
+  await button('Civilización').click();
   await button('Ciencia').click();
   await button('Datos').click();
   ck(await front('data').isVisible()&&await page.locator('#gameScreen').isHidden(),'data opens a separate directory of pages');
@@ -74,16 +85,33 @@ async function main(){
   await button('Evolución de la población').click();
   ck(await page.locator('#populationChart polyline').getAttribute('points')===await page.locator('#trend polyline').getAttribute('points'),'population chart reflects real history');
   await button('Volver').click();
+  await button('Leyenda del mapa').click();
+  ck(await page.locator('#navigationLegend #structureLegend').isVisible(),'map legend is reachable from Datos');
+  await button('Volver').click();
   await button('Volver').click();
   ck(await page.locator('[data-game-panel="science"]').isVisible(),'nested back restores the prior inspector tab');
   await button('Desastres').click();
   ck((await page.locator('#disasterList').textContent()).includes('Sin desastres'),'empty disaster page reports no active events');
   await button('Volver').click();
 
-  for(const [name,id] of [['Construir','build'],['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
+  await button('Construir').click();
+  ck(await page.locator('[data-game-panel="build"]').isVisible(),'construction opens directly from the dock');
+  ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
+  const tool=page.locator('#tools [data-type="farm"]');
+  const ordersBeforeTool=await page.evaluate(()=>window.__trace.requests.length);
+  if(mode==='http')await tool.tap();else await tool.press('Enter');
+  await page.waitForFunction(()=>active==='farm'&&document.getElementById('gameInspector').hidden);
+  ck(await page.evaluate(()=>window.__trace.requests.length)===ordersBeforeTool,'selecting a tool sends no order before choosing a region');
+  ck(await page.locator('#gameInspector').isHidden()&&await page.evaluate(()=>active)==='farm','selecting a tool releases the full map to target a region');
+  if(mode==='http')await button('Cancelar selección').tap();else await page.keyboard.press('Escape');
+  ck(await page.evaluate(()=>active)===null&&await button('Cancelar selección').isHidden(),'target selection can be cancelled with touch or Escape');
+  await button('Civilización').click();
+  for(const [name,id] of [['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
    await button(name).click();
    ck(await page.locator('[data-game-panel="'+id+'"]').isVisible()&&await page.locator('#map').isVisible(),'distinct panel keeps territory: '+name);
   }
+  await button('Cerrar panel').click();
+  ck(await page.locator('#gameInspector').isHidden(),'closing the inspector exposes the full map');
   await button('Tienda').click();
   ck(await front('shop').isVisible(),'store has its own screen');
   await button('Volver').click();

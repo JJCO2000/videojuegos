@@ -18,11 +18,15 @@ const GAME_NAVIGATION = Object.freeze({
  ],
  data: [
   {id:'data.indicators', label:'Indicadores del mundo', page:'indicators'},
-  {id:'data.population', label:'Evolución de la población', page:'population'}
+  {id:'data.population', label:'Evolución de la población', page:'population'},
+  {id:'data.legend', label:'Leyenda del mapa', page:'legend'}
  ],
- inspector: [
+ dock: [
   {id:'game.region', label:'Región', panel:'region'},
   {id:'game.build', label:'Construir', panel:'build'},
+  {id:'game.civilization', label:'Civilización', panel:'science', group:true}
+ ],
+ inspector: [
   {id:'game.science', label:'Ciencia', panel:'science'},
   {id:'game.government', label:'Gobierno', panel:'government'},
   {id:'game.trade', label:'Comercio', panel:'trade'},

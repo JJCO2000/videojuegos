@@ -37,9 +37,3 @@
 #gameHud .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 #gameHud .stat{overflow-wrap:anywhere}
 @media(max-width:720px){#gameHud .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (orientation:landscape) and (max-height:550px){
- body:not([data-lab]) #gameScreen .mapwrap svg{height:clamp(112px,calc(100svh - 270px),280px)}
- body:not([data-lab]) #gameScreen .inspector{max-height:calc(100svh - 200px);overflow:auto}
- body:not([data-lab]) #gameScreen .game-header{padding-bottom:5px}
- body:not([data-lab]) #gameScreen .territory{padding:8px}
-}
