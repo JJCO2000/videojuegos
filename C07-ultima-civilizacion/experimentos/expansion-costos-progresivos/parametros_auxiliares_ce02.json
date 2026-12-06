@@ -1,6 +1,16 @@
 {
   "version": "CE02.06 auxiliary schema 1",
   "catalogs": {
+    "SEED_PROFILE_RULES": {
+      "source": "probabilidades/perfiles-semilla.js",
+      "kind": "active",
+      "fields": [
+        "enabled|flag|boolean|initialization",
+        "center|ratio|unitPositive|initialization",
+        "spread|ratio|unitPositive|initialization",
+        "adjustmentCycles|cycles|positiveInteger|cycle"
+      ]
+    },
     "NAVAL_RULES": {
       "source": "sistemas/invasion-marina.js",
       "kind": "active",
@@ -8,7 +18,7 @@
         "enabled fog allowBorderRoads varyBySeed|flag|boolean|initialization",
         "firstDeparture travelCycles retryCycles|cycles|positiveInteger|cycle",
         "launchChance forceLossOnDefeat landingDisadvantage rainVariation hazardVariation|ratio|unit|cycle",
-        "initialForces forceGrowth forceLimit launchMinimum|people|positiveInteger|cycle"
+        "initialForces forceGrowth forceLimit launchMinimum initialWorkers workerGrowth workersPerSoldier|people|positiveInteger|cycle"
       ]
     },
     "N": {
@@ -554,34 +564,24 @@
   "scope": "canonical compiled core; numerical rule metadata without a second editable value; presentation/identity catalogs remain CE03",
   "inlineClassification": [
     {
+      "source": "probabilidades/perfiles-semilla.js",
+      "anchor": "Math.sqrt(-2*Math.log(",
+      "reason": "Escala radial de la transformación Box-Muller."
+    },
+    {
+      "source": "probabilidades/perfiles-semilla.js",
+      "anchor": "2*Math.PI*uniform",
+      "reason": "Conversión de la muestra angular a una vuelta en radianes."
+    },
+    {
       "source": "sistemas/invasion-marina.js",
       "anchor": "uniform(s.seed,0,'islandClimate',s.capital)*2-1:0",
       "reason": "Normalización de la semilla al intervalo climático simétrico."
     },
     {
       "source": "sistemas/invasion-marina.js",
-      "anchor": "uniform(s.seed,0,'offshoreAggression',0):.5",
-      "reason": "Punto medio del perfil rival con variación desactivada."
-    },
-    {
-      "source": "sistemas/invasion-marina.js",
       "anchor": "2-s.naval.hazardFactor",
       "reason": "Sesgo seco complementario al sesgo húmedo."
-    },
-    {
-      "source": "sistemas/invasion-marina.js",
-      "anchor": "forceGrowth*(.5+sea.aggression)",
-      "reason": "Escala de crecimiento de la fuerza de ultramar."
-    },
-    {
-      "source": "sistemas/invasion-marina.js",
-      "anchor": "launchChance*(.5+sea.aggression)",
-      "reason": "Escala de iniciativa de la expedición."
-    },
-    {
-      "source": "sistemas/guerra.js",
-      "anchor": "id ? .5+s.naval.aggression:1",
-      "reason": "Escala de iniciativa terrestre del rival marítimo."
     },
     {
       "source": "sistemas/geografia.js",

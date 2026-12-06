@@ -91,3 +91,56 @@ assert.equal(outcome.next,16);
 assert.equal(evaluate('state.naval.lastBattle.visualId'),'event.navalLandingRepelled');
 assert.equal(evaluate('state.naval.lastBattle.combatVisualId'),'event.navalBattle');
 console.log('Invasión marítima: inicio propio, semilla reproducible, travesía, conquista, neblina, bloqueo, avance interior y rechazo.');
+
+const profileChecks=evaluate(`(()=>{
+ const domains=['islandHazard.flood','islandHazard.drought','offshoreAggression'];
+ const data=Object.fromEntries(domains.map(id=>{
+  const samples=Array.from({length:10000},(_,seed)=>gaussianSeedProfile(seed,id));
+  const mean=samples.reduce((a,b)=>a+b,0)/samples.length;
+  return [id,{mean,zeros:samples.filter(x=>x===0).length,ones:samples.filter(x=>x===1).length,
+   regular:samples.filter(x=>x>=.27&&x<=.73).length}];
+ }));
+ const same=gaussianSeedProfile(45,domains[0])===gaussianSeedProfile(45,domains[0]);
+ const base=.2;
+ const risks={};
+ for(const id of ['flood','drought']){
+  let hazard=state.naval.hazards[id];
+  hazard.profile=1;hazard.firstEligibleTurn=null;state.eventState.current=[];
+  const blocked=islandHazardProbability(state,id,11,0);
+  const first=islandHazardProbability(state,id,12,base);
+  state.eventState.current=[{id}];
+  const afterTrigger=islandHazardProbability(state,id,12,base);
+  state.eventState.current=[];
+  const relaxed=islandHazardProbability(state,id,12+SEED_PROFILE_RULES.adjustmentCycles,base);
+  hazard.profile=0;hazard.firstEligibleTurn=null;
+  const zero=islandHazardProbability(state,id,13,base);
+  const recovering=islandHazardProbability(state,id,14,base);
+  risks[id]={blocked,first,afterTrigger,relaxed,zero,recovering};
+ }
+ const offshore=newWorld(45,'settlement','balanced','standard','normal',true,true,true,true,islandGeography(45),true);
+ offshore.turn=NAVAL_RULES.firstDeparture;
+ offshore.naval.aggression=0;offshore.naval.forces=NAVAL_RULES.forceLimit;offshore.naval.workers=NAVAL_RULES.forceLimit;
+ stepIslandInvasion(offshore);
+ const pacific=offshore.naval.voyage===null;
+ offshore.naval.aggression=1;offshore.naval.forces=NAVAL_RULES.forceLimit;offshore.naval.workers=0;
+ stepIslandInvasion(offshore);
+ const waiting=offshore.naval.voyage===null;
+ offshore.naval.forces=NAVAL_RULES.forceLimit;offshore.naval.workers=NAVAL_RULES.forceLimit*NAVAL_RULES.workersPerSoldier;
+ stepIslandInvasion(offshore);
+ return {data,same,risks,pacific,waiting,ready:offshore.naval.voyage?.departure===offshore.turn};
+})()`);
+for(const sample of Object.values(profileChecks.data)){
+ assert(sample.mean>.48&&sample.mean<.52);
+ assert(sample.zeros>50&&sample.ones>50);
+ assert(sample.regular>6400&&sample.regular<7200);
+}
+assert(profileChecks.same&&profileChecks.pacific&&profileChecks.waiting&&profileChecks.ready);
+for(const risk of Object.values(profileChecks.risks)){
+ assert.equal(risk.blocked,0);
+ assert.equal(risk.first,1);
+ assert.equal(risk.afterTrigger,.2);
+ assert.equal(risk.relaxed,.2);
+ assert.equal(risk.zero,0);
+ assert(risk.recovering>0&&risk.recovering<.2);
+}
+console.log(JSON.stringify(profileChecks));

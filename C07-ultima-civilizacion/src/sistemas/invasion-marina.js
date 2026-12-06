@@ -9,6 +9,9 @@ const NAVAL_RULES=Object.freeze({
  retryCycles:5,
  launchChance:.16,
  initialForces:12,
+ initialWorkers:8,
+ workerGrowth:2,
+ workersPerSoldier:1,
  forceGrowth:2,
  forceLimit:48,
  launchMinimum:18,
@@ -21,9 +24,11 @@ const NAVAL_RULES=Object.freeze({
 function initializeIslandInvasion(s){
  const vary=NAVAL_RULES.varyBySeed;
  const climate=vary?uniform(s.seed,0,'islandClimate',s.capital)*2-1:0;
- const aggression=vary?uniform(s.seed,0,'offshoreAggression',0):.5;
+ const profile=domain=>vary?gaussianSeedProfile(s.seed,domain):SEED_PROFILE_RULES.center;
+ const aggression=profile('offshoreAggression');
+ const hazards=Object.fromEntries(['flood','drought'].map(id=>[id,{profile:profile('islandHazard.'+id),firstEligibleTurn:null}]));
  s.naval={
-  rival:'civilization.1',forces:NAVAL_RULES.initialForces,aggression,
+  rival:'civilization.1',forces:NAVAL_RULES.initialForces,workers:NAVAL_RULES.initialWorkers,aggression,hazards,
   rainFactor:1+climate*NAVAL_RULES.rainVariation,
   hazardFactor:1+climate*NAVAL_RULES.hazardVariation,
   nextDeparture:NAVAL_RULES.firstDeparture,voyage:null,lastBattle:null,landedPopulation:0
@@ -33,8 +38,7 @@ function initializeIslandInvasion(s){
 function islandEventFactor(s,id){
  if(!s.naval)return 1;
  if(id==='rain')return s.naval.rainFactor;
- if(id==='flood')return s.naval.hazardFactor;
- if(id==='drought'||id==='wildfire')return 2-s.naval.hazardFactor;
+ if(id==='wildfire')return 2-s.naval.hazardFactor;
  return 1;
 }
 
@@ -45,10 +49,12 @@ function stepIslandInvasion(s){
   if(sea.voyage.arrival<=s.turn)resolveIslandLanding(s);
   return;
  }
- if(s.cells.some(c=>c.ownerId===sea.rival))return;
- sea.forces=Math.min(NAVAL_RULES.forceLimit,sea.forces+NAVAL_RULES.forceGrowth*(.5+sea.aggression));
+ if(s.cells.some(c=>c.ownerId===sea.rival)||sea.aggression===0)return;
+ sea.workers=Math.min(NAVAL_RULES.forceLimit*NAVAL_RULES.workersPerSoldier,sea.workers+NAVAL_RULES.workerGrowth);
+ const limit=Math.min(NAVAL_RULES.forceLimit,sea.workers/NAVAL_RULES.workersPerSoldier);
+ sea.forces=Math.min(limit,sea.forces+NAVAL_RULES.forceGrowth*(SEED_PROFILE_RULES.center+sea.aggression));
  if(s.turn<sea.nextDeparture||sea.forces<NAVAL_RULES.launchMinimum)return;
- if(uniform(s.seed,s.turn,'navalDeparture',0)>=NAVAL_RULES.launchChance*(.5+sea.aggression))return;
+ if(uniform(s.seed,s.turn,'navalDeparture',0)>=applySeedProfile(NAVAL_RULES.launchChance,sea.aggression))return;
  const coast=s.cells.filter(c=>c.ownerId===s.controlledOwnerId&&c.down===-1);
  if(!coast.length)return;
  const target=coast[Math.floor(uniform(s.seed,s.turn,'navalTarget',0)*coast.length)];
