@@ -26,19 +26,27 @@ jobs:
           node-version: '22'
       - run: python3 --version
       - run: npm test
-      - name: Compare actual CE01 baseline (CE02.07)
+      - name: Replay frozen CE02 and CE04 acceptance
         run: |
-          git fetch --no-tags --depth=1 origin 34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6
-          git fetch --no-tags --depth=1 origin c09f5b00ebea885ad5d0bc7605b54f0cfcd0b411
+          historical_head=b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
+          git fetch --no-tags --depth=1 origin \
+            "$historical_head" \
+            34ae0ef5f4a5a4b8dddd66f20ece0096a23fa6e6 \
+            c09f5b00ebea885ad5d0bc7605b54f0cfcd0b411 \
+            be37c301ba6074b6ae7f927704725b2dc0f665b0
+          historical_worktree=$(mktemp -d "$RUNNER_TEMP/c07-historical.XXXXXX")
+          git worktree add --detach "$historical_worktree" "$historical_head"
+          cd "$historical_worktree/C07-ultima-civilizacion"
+          npm run build
+          node pruebas/control_ce02_inventario.cjs
+          node pruebas/control_ce03_inventario.cjs
+          node pruebas/control_ce03_causal.cjs
+          node pruebas/control_ce04_sistemas.cjs
+          node pruebas/control_ce04_flujo.cjs
+          node pruebas/control_ce04_worker.cjs
+          node pruebas/control_ce04_fisica.cjs
+          node pruebas/control_ce04_economia.cjs
           node pruebas/control_ce02_cierre.cjs
-      - name: Accept integrated systems (CE04.04)
-        run: |
-          git fetch --no-tags --depth=1 origin be37c301ba6074b6ae7f927704725b2dc0f665b0
-          git fetch --no-tags --depth=1 origin b10f12ca0affcac1aa04ccaf0cc852fc9d047d77
-          git fetch --no-tags --depth=1 origin 580ef71a86a7129c6db6d75e69f9c8a478908bbf
-          git fetch --no-tags --depth=1 origin 9c6f5ab96ad9fe135e9cf2e940906773c2709990
-          git fetch --no-tags --depth=1 origin adbf9896158e9b70c1aaac35dc54929bc90f9a70
-          git fetch --no-tags --depth=1 origin 16e852ea6ae3bc91885426148b451eb2ea5d4df4
           node pruebas/control_ce04_cierre.cjs
 
   fast-repairs:
