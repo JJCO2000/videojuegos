@@ -883,11 +883,12 @@
       "source": "sistemas/ciclo.js",
       "fn": "baseTick",
       "steps": [
-        "pollutionTransport(prev)",
+        "pollutionTransport(prev,usesEventWater(s))",
         "stepWater(s,prev,ev)",
         "afterWaterEvents(s)",
         "eventRouteFactor(s,e)",
         "stepProduction(s,prev,ev,transport)",
+        "updateIslandPollution(s)",
         "collectEventConsequences(s,cap)",
         "stepTrade(s,cap,tr",
         "stepForeignTrade(s,cap,tr",
@@ -905,7 +906,7 @@
         "civilizationScope(s,actorId)",
         "validateActorAction(a,type,id)",
         "ACTION_HANDLERS[type](a,id)",
-        "else order(a,type,id,tier)"
+        "else order(a,type,id,tier,null,payment)"
       ]
     }
   },
@@ -1003,8 +1004,8 @@
       "to": "materials",
       "field": "prior potable water and remaining workers",
       "latency": "previousCycleWater",
-      "producerAnchor": "materialPlan(c)",
-      "consumerAnchor": "const waterRatio=Math.min(1,c.water/Math.max(1,need(c)))"
+      "producerAnchor": "materialPlan(c,eventWater)",
+      "consumerAnchor": "const waterRatio=eventWater?1:Math.min(1,c.water/Math.max(1,need(c)))"
     },
     {
       "from": "materials",
@@ -1076,7 +1077,7 @@
       "field": "water and food support",
       "latency": "sameCycle",
       "producerAnchor": "c.water=water(c)",
-      "consumerAnchor": "ws=old?clamp(c.water"
+      "consumerAnchor": "ws=old&&!eventWater?clamp(c.water"
     },
     {
       "from": "migration",
@@ -1139,7 +1140,7 @@
       "to": "structures",
       "field": "reserved instance",
       "latency": "command",
-      "producerAnchor": "reserveStructure(s,c,type,tier,b)",
+      "producerAnchor": "reserveStructure(s,c,type,tier,{...b,cost:amount,...paymentRecord})",
       "consumerAnchor": "function reserveStructure("
     },
     {
@@ -1276,14 +1277,14 @@
       "field": "common engine dispatch",
       "latency": "message",
       "producerAnchor": "function action(",
-      "consumerAnchor": "action(state,m.action,m.id,m.sizeTier)"
+      "consumerAnchor": "action(state,m.action,m.id,m.sizeTier,undefined,m.payment)"
     },
     {
       "from": "worker",
       "to": "renderer",
       "field": "structured-cloned view",
       "latency": "message",
-      "producerAnchor": "view:view(state)",
+      "producerAnchor": "view:islandPlayerView(state,view(state))",
       "consumerAnchor": "worker.onmessage="
     },
     {
