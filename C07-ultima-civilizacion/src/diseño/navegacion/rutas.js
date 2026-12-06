@@ -17,12 +17,12 @@ const GAME_NAVIGATION = Object.freeze({
  ],
  alerts: [{id:'game.disasters', label:'Desastres', page:'disasters', icon:'!', badge:'hudAlertCount'}],
  resources: [
-  {id:'game.populationValue', label:'Población', page:'indicators', value:'hudPopulation'},
+  {id:'game.populationValue', visualId:'indicator.population', label:'Población', page:'indicators', value:'hudPopulation'},
   {id:'game.fundsValue', label:'Fondos', page:'indicators', value:'hudFunds'}
  ],
  data: [
   {id:'data.indicators', label:'Indicadores del mundo', page:'indicators'},
-  {id:'data.population', label:'Evolución de la población', page:'population'},
+  {id:'data.population', visualId:'indicator.population', label:'Evolución de la población', page:'population'},
   {id:'data.legend', label:'Leyenda del mapa', page:'legend'}
  ],
  dock: [

@@ -16,6 +16,7 @@ function bindGameShell(){
    const button=document.createElement('button');
    button.type='button';
    button.dataset.cardId=card.id;
+   if(card.visualId)button.dataset.visualId=card.visualId;
    button.textContent=card.label;
    if(card.icon){
     button.textContent=card.icon;
@@ -50,10 +51,12 @@ function bindGameShell(){
  const panelButtons=[...game.querySelectorAll('[data-open-panel]')];
  const closePanel=(restoreFocus=false)=>{
   inspector.hidden=true;
+  hideBuildTip();
   for(const button of panelButtons)button.setAttribute('aria-pressed','false');
   if(restoreFocus)panelTrigger?.focus({preventScroll:true});
  };
  const openPanel=(id,trigger)=>{
+  if(id!=='build')hideBuildTip();
   panelTrigger=trigger??panelButtons.find(button=>button.dataset.openPanel===id);
   inspector.hidden=false;
   const grouped=!['region','build'].includes(id);
@@ -80,6 +83,7 @@ function bindGameShell(){
  const cancelTarget=()=>{
   if(!active)return;
   active=null;
+  hideBuildTip();
   $('notice').textContent='';
   reflectTargetSelection();
  };

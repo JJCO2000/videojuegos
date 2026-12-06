@@ -181,3 +181,28 @@ body[data-screen="game"] #map[data-build-mode]:not([data-build-mode=""]) .region
  border-radius:8px;
 }
 #importantNotice button {min-width:34px;min-height:34px;padding:3px;pointer-events:auto;}
+
+/* The tooltip floats beside the palette and never sets its width. */
+body[data-screen="game"] .inspector[data-panel="build"]:has(#tools[data-compact="true"]) {
+ inset-inline-start:auto;
+ inset-inline-end:var(--hud-right);
+ overflow:visible;
+ padding:0;
+}
+body[data-screen="game"] [data-game-panel="build"] #tools[data-compact="true"] {
+ grid-template-columns:repeat(2,44px);
+ direction:rtl;
+}
+@media(min-height:490px) {
+ body[data-screen="game"] [data-game-panel="build"] #tools[data-compact="true"] {
+  grid-template-columns:44px;
+ }
+}
+#buildHint {
+ position:absolute;
+ inset-block-start:0;
+ inset-inline-end:calc(100% + 7px);
+ margin:0;
+ inline-size:min(12rem,46vw);
+ pointer-events:none;
+}

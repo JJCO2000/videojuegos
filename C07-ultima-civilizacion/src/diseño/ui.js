@@ -144,7 +144,7 @@ for(const c of s.cells){
  if(visible&&(!island||!c.lake||(s.turn>0&&c.discharge>0)))h+=`<g data-visual-id="${c.waterVisualId}" data-river-from="${c.id}" data-river-to="${c.down}">${edge(c.id,c.down,visualAsset(c.waterVisualId).fill,c.waterVisible?3:2,'marker-end="url(#arr)"')}</g>`;
 }
 for(let t of s.trades.slice(0,30))for(let id of t.path){let e=s.edges.find(x=>x.id===id);if(e)h+=edge(e.a,e.b,visualAsset('route.trade').fill,2)}h+=borderMarkers(s,pos);for(let c of s.cells){if(c.hiddenByFog)continue;let [x,y]=pos(c.id);let v=regionVisual(c),dot=v.trend.dot;h+=`<circle cx="${x-55}" cy="${y-28}" r="7" fill="${dot}" stroke="${visualAsset('map.dotStroke').fill}" pointer-events="none"/><text class="map-label" x="${x}" y="${y+12}" text-anchor="middle">${c.type} ${c.id+1}</text><text class="map-num map-population" x="${x}" y="${y+28}" text-anchor="middle">${c.pop} hab. ${c.lastDelta>0?'+':''}${c.lastDelta||''}</text>`;if(s.completeMode)h+=`<text class="map-num map-owner" x="${x}" y="${y-43}" text-anchor="middle">G${c.ownerId.split('.').at(-1)} · ${c.soldiers||0} sold.</text>`;let i=0;for(let m of v.structures)for(let j=0;j<m.count;j++){let slot=i++;h+=visualImage(m.visualId,x-30+(slot%6)*12-(m.units?4+m.units:6),y-17+Math.floor(slot/6)*12-(m.units?4+m.units:6),m.units?2*(4+m.units):12,m.units?2*(4+m.units):12)||`<circle class="point" cx="${x-30+(slot%6)*12}" cy="${y-17+Math.floor(slot/6)*12}" r="${m.units?4+m.units:5}" fill="${m.asset.fill}" opacity="${m.status==='abandoned'||m.status==='idle'?.35:m.status==='damaged'?.65:1}" pointer-events="none"/>`;}let q=s.queue.filter(q=>q.id===c.id);if(q.length)h+=`<text class="map-num" x="${x}" y="${y-32}" text-anchor="middle">Obra ${q[0].left}c</text>`;if(c.isFlooded)h+=`<text class="map-num" x="${x}" y="${y+44}" text-anchor="middle">Inundación</text>`;for(const [j,event] of (c.eventMarkers??[]).entries())h+=mapEventMarker(event,c.id,x+50,y-33+j*10);for(const [j,mark] of (c.maintenanceMarkers??[]).entries())h+=mapMaintenanceMarker(mark,c.id,x-67,y+15+j*10);if(c.fatalityVisualId)h+=visualImage(c.fatalityVisualId,x+42,y+24,18,18)||`<circle cx="${x+55}" cy="${y+35}" r="6" fill="${visualAsset(c.fatalityVisualId).fill}"><title>${c.deaths} muertes acumuladas</title></circle>`;if(c.conflict)h+=`<text class="map-num" x="${x+33}" y="${y-32}">Conflicto</text>`};for(const g of s.migration?.groups??[]){const [a,b]=pos(g.from),[c,d]=pos(g.to),x=a+(c-a)*g.progress,y=b+(d-b)*g.progress;h+=edge(g.from,g.to,visualAsset(g.visualId).fill,2,'stroke-dasharray="3 5"');h+=visualImage(g.visualId,x-6,y-6,12,12)||`<circle cx="${x}" cy="${y}" r="6" fill="${visualAsset(g.visualId).fill}"><title>${g.people} viajeros</title></circle>`;h+=`<text class="map-num" x="${x}" y="${y-8}" text-anchor="middle">${g.people}</text>`;}h+=renderNavalMarkers(s,pos,width,height);map.innerHTML=h;showBuildTargeting();if(hex)mapCamera.setBounds(width,height,positions)}
-function use(t,i){if(!canTargetBuild(s.cells[i])){$('notice').textContent='No puedes construir en territorio rival.';return;}selected=i;active=null;if(typeof reflectTargetSelection==='function')reflectTargetSelection();$('notice').textContent='Orden enviada.';send({type:'action',action:t,id:i,sizeTier:$('sizeTier').value})}
+function use(t,i){if(!canTargetBuild(s.cells[i])){$('notice').textContent='No puedes construir en territorio rival.';return;}selected=i;active=null;hideBuildTip();if(typeof reflectTargetSelection==='function')reflectTargetSelection();$('notice').textContent='Orden enviada.';send({type:'action',action:t,id:i,sizeTier:$('sizeTier').value})}
 function isCompactBuildMode(){return s.mapType==='island-1'&&document.body?.dataset.lab!=='true';}
 function renderTools(){
  const glyphs={industry:'▤',farm:'✳',filter:'◈',road:'═',housing:'⌂',close:'⊘',relief:'+',repair:'⚒'};
@@ -153,23 +153,29 @@ function renderTools(){
   ['repair','Reparar',s.repairCost+' fondos','action.repair.region']];
  const compact=isCompactBuildMode();
  compactBuildTools=compact;
+ $('tools').setAttribute('data-compact',String(compact));
  $('tools').innerHTML=rows.filter(([id])=>!compact||Object.hasOwn(PLAYER_BUILD_TOOLS,id)).map(([id,name,detail,visualId])=>{
   const icon=visualImage(visualId,0,0,24,24);
-  return `<button class="tool" data-type="${id}" data-visual-id="${visualId}" data-label="${name}" aria-label="${name}" title="${name} · ${detail}" aria-pressed="false"><span class="tool-icon" aria-hidden="true">${icon?`<svg viewBox="0 0 24 24">${icon}</svg>`:glyphs[id]??'◇'}</span><span><strong>${name}</strong><small>${detail}</small></span></button>`;
+  return `<button class="tool" data-type="${id}" data-visual-id="${visualId}" data-label="${name}" aria-label="${name}" ${compact?'aria-keyshortcuts="?"':'title="'+name+' · '+detail+'"'} aria-pressed="false"><span class="tool-icon" aria-hidden="true">${icon?`<svg viewBox="0 0 24 24">${icon}</svg>`:glyphs[id]??'◇'}</span><span><strong>${name}</strong><small>${detail}</small></span></button>`;
  }).join('');
 }
 function bindTools(){
  for(const button of document.querySelectorAll('.tool')){
-  let moved=false;
+  let moved=false,held=false,pressTimer;
   button.onpointerdown=event=>{
    if(event.button!==0)return;
-   moved=false;
+   moved=false;held=false;
+   clearTimeout(pressTimer);
+   if(isCompactBuildMode())pressTimer=setTimeout(()=>{held=showBuildTip(button.dataset.type,true);},BUILD_TIPS.holdDelay);
    drag={t:button.dataset.type,x:event.clientX,y:event.clientY,moved:false};
    button.setPointerCapture(event.pointerId);
   };
   button.onpointermove=event=>{
-   if(!drag)return;
-   if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>7)drag.moved=true;
+   if(!drag||held)return;
+   if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>7){
+    clearTimeout(pressTimer);
+    drag.moved=true;
+   }
    if(!drag.moved)return;
    showBuildTargeting();
    const ghost=$('ghost');
@@ -181,6 +187,7 @@ function bindTools(){
    ghost.textContent=button.textContent+(quote?' · '+quote.cost+' fondos · '+quote.time+' ciclos':'');
   };
   button.onpointerup=event=>{
+   clearTimeout(pressTimer);
    const completed=drag;
    drag=null;
    $('ghost').style.display='none';
@@ -190,11 +197,19 @@ function bindTools(){
    if(region)use(completed.t,+region.dataset.i);
    showBuildTargeting();
   };
-  button.onpointercancel=()=>{drag=null;moved=true;$('ghost').style.display='none';showBuildTargeting();};
+  button.onpointercancel=()=>{clearTimeout(pressTimer);drag=null;moved=true;$('ghost').style.display='none';showBuildTargeting();};
+  button.oncontextmenu=event=>{if(isCompactBuildMode())event.preventDefault();};
+  button.onkeydown=event=>{
+   if(event.key==='?'&&showBuildTip(button.dataset.type,true))event.preventDefault();
+  };
   button.onclick=event=>{
-   if(moved&&event.detail!==0)return;
+   if((moved||held)&&event.detail!==0)return;
    active=button.dataset.type;
-   $('notice').textContent='Selecciona una región · '+(button.dataset.label??button.textContent);
+   if(isCompactBuildMode()){
+    $('notice').textContent='';
+    hideBuildTip();
+    showBuildTip(active);
+   }else $('notice').textContent='Selecciona una región · '+(button.dataset.label??button.textContent);
    if(typeof reflectTargetSelection==='function')reflectTargetSelection();
    if(event.detail===0)$('map').querySelector?.('[data-i="'+selected+'"]')?.focus();
   };

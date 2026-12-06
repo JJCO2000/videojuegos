@@ -156,6 +156,10 @@ async function main(){
    'construction presents four symbols without a covering panel');
 
   ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
+  ck(await page.locator('#tools').evaluate(el=>innerWidth-el.getBoundingClientRect().right<=12),'construction tools stick to the right margin');
+  ck(await page.locator('[data-card-id="game.populationValue"][data-visual-id="indicator.population"]').count()===1&&
+   await page.evaluate(()=>IDENTITY_CARDS['presentation.indicator.population'].causalContract.functionId==='populationTotal'),
+   'population UI references its canonical identity and total formula');
   const tool=page.locator('#tools [data-type="housing"]');
   const ordersBeforeTool=await page.evaluate(()=>window.__trace.requests.length);
   if(mode==='http')await tool.tap();else await tool.press('Enter');
@@ -165,6 +169,29 @@ async function main(){
   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active)==='housing','selecting a tool keeps construction open');
   if(mode==='http')await button('Cancelar selección').tap();else await page.keyboard.press('Escape');
   ck(await page.evaluate(()=>active)===null&&await button('Cancelar selección').isHidden(),'target selection can be cancelled with touch or Escape');
+  const hint=page.locator('#buildHint');
+  await tool.click();
+  ck(await hint.isVisible(),'second selection still offers a short introductory tip');
+  await hint.waitFor({state:'hidden',timeout:5000});
+  ck(await page.evaluate(()=>active==='housing'),'tip expires independently of placement mode');
+  await tool.click();
+  ck(await hint.isHidden(),'experienced player sees only placement feedback on a quick tap');
+  await page.keyboard.press('Escape');
+  const toolBox=await tool.boundingBox();
+  const x=toolBox.x+toolBox.width/2,y=toolBox.y+toolBox.height/2;
+  if(mode==='http'){
+   const session=await context.newCDPSession(page);
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   await hint.waitFor({state:'visible',timeout:2500});
+   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   await session.detach();
+  }else{
+   await page.mouse.move(x,y);
+   await page.mouse.down();
+   await hint.waitFor({state:'visible',timeout:2500});
+   await page.mouse.up();
+  }
+  ck(await hint.isVisible()&&await page.evaluate(()=>active===null),'holding a tool reveals help without selecting a project');
   const targets=await page.evaluate(()=>{
    return s.cells.filter(c=>c.ownerId===s.controlledOwnerId).map(c=>{
     const tile=$('map').querySelector('[data-i="'+c.id+'"] polygon').getBoundingClientRect();

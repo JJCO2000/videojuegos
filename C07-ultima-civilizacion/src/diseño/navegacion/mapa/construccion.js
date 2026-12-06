@@ -1,5 +1,5 @@
 const PLAYER_BUILD_TOOLS=Object.freeze({
- industry:'Genera bienes. Consume minerales y agua, y contamina.',
+ industry:'Produce bienes e ingresos en fondos. Consume minerales y agua, y contamina.',
  housing:'Aumenta la capacidad de población. La comunidad necesita agua y alimento para crecer.',
  filter:'Mejora el agua contaminada. Sirve donde hay agua por tratar.',
  repair:'Recupera infraestructura deteriorada.'
@@ -21,9 +21,34 @@ function showBuildTargeting(){
  for(const tile of map.querySelectorAll('.region[data-i]')){
   tile.classList.toggle('build-target',Boolean(mode&&canTargetBuild(s?.cells[Number(tile.dataset.i)])));
  }
- const hint=$('buildHint');
- hint.hidden=!mode||!Object.hasOwn(PLAYER_BUILD_TOOLS,mode);
- hint.textContent=hint.hidden?'':PLAYER_BUILD_TOOLS[mode];
+}
+
+const BUILD_TIPS=Object.freeze({introUses:2,duration:2800,holdDelay:550,storageKey:'c07.build-tips'});
+let buildTipTimer;
+let buildTipUses;
+function hideBuildTip(){
+ clearTimeout(buildTipTimer);
+ $('buildHint').hidden=true;
+}
+function showBuildTip(tool,onDemand=false){
+ const text=PLAYER_BUILD_TOOLS[tool];
+ if(!text||!isCompactBuildMode())return false;
+ if(!onDemand){
+  if(!buildTipUses){
+   try{buildTipUses=JSON.parse(localStorage.getItem(BUILD_TIPS.storageKey))??{};}
+   catch{buildTipUses={};}
+  }
+  const uses=buildTipUses[tool]??0;
+  if(uses>=BUILD_TIPS.introUses)return false;
+  buildTipUses[tool]=uses+1;
+  try{localStorage.setItem(BUILD_TIPS.storageKey,JSON.stringify(buildTipUses));}catch{}
+ }
+ clearTimeout(buildTipTimer);
+ const tip=$('buildHint');
+ tip.textContent=text;
+ tip.hidden=false;
+ buildTipTimer=setTimeout(hideBuildTip,BUILD_TIPS.duration);
+ return true;
 }
 
 

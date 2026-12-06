@@ -1,6 +1,7 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 
 const PRESENTATION_IDENTITIES=Object.freeze({
+ 'indicator.population':{name:'Población',systemId:'demography',scope:'world'},
  'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
  'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},
@@ -94,6 +95,7 @@ function identityCausalContract(c,r){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
  }
+ if(cat==='presentation'&&id==='indicator.population')return make('observation','formulas/poblacion.js','populationTotal','function populationTotal(','population','people','Living residents and people in transit.');
  if(cat==='presentation'&&(id==='state.vegetation.loss'||id==='context.wildfire.vegetationLoss'))return make('observation','background/proyeccion.js','vegetationProjection','function vegetationProjection(','deforestation','ratio','Forest with recorded vegetation loss. The combined identity additionally requires an active wildfire in the same region.');
  if(cat==='presentation')return make('observation',r.systems[c.systemId],null,null,null,null,'State, route or dialogue reference; not a standalone causal event.');
  if(cat==='action'){
