@@ -151,9 +151,9 @@ async function main(){
 
   await button('Construir').click();
   ck(await page.locator('[data-game-panel="build"]').isVisible(),'construction opens directly from the dock');
-  ck(await page.locator('[data-game-panel="build"] h2').isHidden()&&await page.locator('#tools .tool-icon:visible').count()===4&&
+  ck(await page.locator('[data-game-panel="build"] h2').isHidden()&&await page.locator('#tools .tool-icon:visible').count()===6&&
    await page.locator('#gameInspector').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),
-   'construction presents four symbols without a covering panel');
+   'construction presents six symbols without a covering panel');
 
   ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
   ck(await page.locator('#tools').evaluate(el=>innerWidth-el.getBoundingClientRect().right<=12),'construction tools stick to the right margin');
@@ -220,8 +220,14 @@ async function main(){
   for(const [name,id] of [['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
    await button(name).click();
    ck(await page.locator('[data-game-panel="'+id+'"]').isVisible()&&await page.locator('#map').isVisible(),'distinct panel keeps territory: '+name);
-   if(id==='government')ck(await page.locator('#specializationProgress li').count()===5&&await page.locator('#chooseOrientation').isHidden(),'the island shows five earned specializations');
-   if(id==='science')ck((await page.locator('#scienceRemaining').textContent()).includes('descubrimientos pendientes'),'science shows discoveries still missing');
+   if(id==='government')ck(await page.locator('#chooseOrientation').isHidden(),'the island earns specializations without a government command');
+   if(id==='science'){
+    ck((await page.locator('#scienceRemaining').textContent()).includes('descubrimientos pendientes'),'science shows discoveries still missing');
+    await page.locator('#specializationSummary').click();
+    ck(await page.locator('#specializationProgress > li:visible').count()===5&&
+     await page.locator('#specializationProgress [data-identity-id]:visible').count()===10&&
+     /0[.,]5\s*%/.test(await page.locator('#mutationChance').textContent()),'science displays the five branch pairs and mutation chance');
+   }
   }
   const regionDetails=page.locator('#regionExtended');
   ck(await page.locator('#regionQuick dd:visible').count()===3&&await page.locator('#detail').isHidden(),'region opens as three values with technical detail collapsed');

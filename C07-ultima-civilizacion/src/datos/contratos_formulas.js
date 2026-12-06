@@ -1124,6 +1124,75 @@ const FORMULA_OPTIONAL_INPUTS=Object.freeze({"assignedStructureLabor":["remainin
 // CE01 advance 2: explicit source locators for shared helpers and non-indexed dependencies.
 // These are supporting contracts, not additional game coefficients or a new execution engine.
 const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
+  "islandPollutionBand": {
+    "id": "islandPollutionBand",
+    "source": "formulas/contaminacion.js",
+    "dependencies": [
+      "ISLAND_POLLUTION_RULES"
+    ],
+    "role": "presentation band of accumulated exposure",
+    "kind": "supportingCalculation",
+    "unit": "exposure ratio -> optional band ID"
+  },
+  "pollutionTransportFraction": {
+    "id": "pollutionTransportFraction",
+    "source": "formulas/contaminacion.js",
+    "dependencies": [
+      "hasSurfaceWater",
+      "pollutionFraction"
+    ],
+    "role": "share of contaminant allowed to flow onward",
+    "kind": "supportingCalculation",
+    "unit": "cell and river-only flag -> ratio"
+  },
+  "hasSurfaceWater": {
+    "id": "hasSurfaceWater",
+    "source": "formulas/contaminacion.js",
+    "dependencies": [
+      "WATER_FORMULAS"
+    ],
+    "role": "whether a cell has a lake or river flow",
+    "kind": "supportingRead",
+    "unit": "cell -> boolean"
+  },
+  "usesEventWater": {
+    "id": "usesEventWater",
+    "source": "formulas/contaminacion.js",
+    "dependencies": [],
+    "role": "whether water acts through events in the chosen map",
+    "kind": "supportingRead",
+    "unit": "map type -> boolean"
+  },
+  "ISLAND_POLLUTION_RULES": {
+    "id": "ISLAND_POLLUTION_RULES",
+    "source": "formulas/contaminacion.js",
+    "dependencies": [],
+    "role": "island pollution thresholds, exposure and crop penalty",
+    "kind": "supportingCatalog"
+  },
+  "ISLAND_ECONOMY_RULES": {
+    "id": "ISLAND_ECONOMY_RULES",
+    "source": "formulas/costos.js",
+    "dependencies": [],
+    "role": "island construction payment and regional reserve policy",
+    "kind": "supportingCatalog"
+  },
+  "islandFoodPrice": {
+    "id": "islandFoodPrice",
+    "source": "formulas/costos.js",
+    "dependencies": ["ISLAND_ECONOMY_RULES"],
+    "role": "alternative quote from an existing construction price",
+    "kind": "supportingCalculation",
+    "unit": "construction type and funds -> food units or unavailable"
+  },
+  "islandFoodSpendable": {
+    "id": "islandFoodSpendable",
+    "source": "formulas/costos.js",
+    "dependencies": ["ISLAND_ECONOMY_RULES", "need"],
+    "role": "regional food surplus after reserving the upcoming ration",
+    "kind": "supportingCalculation",
+    "unit": "regional stock and demand -> spendable food units"
+  },
   "N": {
     "id": "N",
     "source": "datos/base.js",

@@ -1,0 +1,112 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const vm=require('node:vm');
+
+const source=readFileSync(join(__dirname,'../dist/worker.js'),'utf8');
+let response;
+const context=vm.createContext({self:{postMessage(value){response=structuredClone(value);}}});
+const evaluate=code=>vm.runInContext(code,context);
+evaluate(source);
+function send(message){
+ response=null;
+ context.self.onmessage({data:message});
+ assert(response,'worker response');
+ return response;
+}
+function success(message,type='state'){
+ const result=send(message);
+ assert.equal(result.type,type,result.error);
+ return result.view??result.data;
+}
+function reject(message,reason){
+ const before=evaluate('JSON.stringify(state)');
+ const result=send(message);
+ assert.equal(result.type,'error');
+ assert.match(result.error,reason);
+ assert.equal(evaluate('JSON.stringify(state)'),before,'rejected commands leave no side effects');
+}
+function start(island=true){
+ return success({type:'init',seed:42,settlementMode:true,completeMode:true,difficulty:'normal',
+  ...(island?{mapType:'island-1'}:{})});
+}
+const build=(action,id,payment)=>({type:'action',action,id,payment});
+const setFunds=amount=>evaluate(`civilizationAccount(state).funds=${amount}`);
+
+for(const type of ['farm','industry']){
+ const game=start();
+ const {id}=game.cells.find(c=>c.quotes[type].foodSpendable>=c.quotes[type].foodCost);
+ const quote=game.cells[id].quotes[type];
+ setFunds(0);
+ reject(build(type,id,'funds'),/Fondos insuficientes/);
+ const paid=success(build(type,id,'food'));
+ assert.equal(paid.funds,0);
+ assert.equal(paid.foodStock,game.foodStock-quote.foodCost);
+ for(const {regionId} of paid.recentOrders.at(-1).foodSources)
+  assert(paid.cells[regionId].food>=evaluate(`need(state.cells[${regionId}])`));
+ const order=paid.recentOrders.at(-1);
+ assert.equal(order.payment,'food');
+ assert.equal(order.cost,quote.foodCost);
+ assert.equal(paid.queue.at(-1).identityId,order.identityId);
+ assert.equal(paid.cells[id].structures.find(e=>e.id===order.entityId).status,'building');
+ assert.equal(paid.cells[id][type],game.cells[id][type]);
+ reject(build(type,id,'food'),/Límite/);
+ for(let i=0;i<quote.time;i++)success({type:'tick'});
+ const after=success({type:'export'},'export');
+ assert.equal(after.history.at(-1).cells[id].structures.find(e=>e.id===order.entityId).status,'operational');
+
+ start();
+ setFunds(60);
+ evaluate(`state.cells[${id}].food=0`);
+ const funds=success(build(type,id,'funds'));
+ assert.equal(funds.funds,60-quote.cost);
+ assert.equal(funds.cells[id].food,0);
+ assert.equal(funds.recentOrders.at(-1).payment,'funds');
+}
+
+const {id}=start().cells[0];
+evaluate(`for(const c of state.cells)c.food=need(c);state.cells[${id}].food=need(state.cells[${id}])+islandFoodPrice('farm',project(state,'farm',${id}).cost)-1`);
+reject(build('farm',id,'food'),/después de apartar las raciones/);
+evaluate(`state.cells[${id}].food+=1`);
+const exact=success(build('farm',id,'food'));
+assert.equal(exact.cells[id].food,evaluate(`need(state.cells[${id}])`));
+reject(build('housing',id,'food'),/requiere Fondos/);
+reject(build('repair',id,'food'),/pago habitual/);
+reject(build('industry',id,'goods'),/Forma de pago/);
+start(false);
+reject(build('farm',id,'food'),/requiere Fondos/);
+
+start();
+const before=evaluate('JSON.stringify(state)');
+success({type:'forecast',action:'farm',id, payment:'food'},'forecast');
+assert.equal(evaluate('JSON.stringify(state)'),before);
+evaluate(`state.cells[${id}].food=0`);
+setFunds(0);
+reject(build('relief',id),/Fondos insuficientes/);
+setFunds(60);
+const rations=success(build('relief',id));
+assert.equal(rations.funds,60-rations.cells[id].ration.cost);
+assert.equal(rations.cells[id].food,rations.recentOrders.at(-1).amount);
+assert.equal(rations.events[0].identityId,'presentation.economy.emergencyRations');
+reject(build('relief',id),/este ciclo/);
+const newCycle=success({type:'tick'});
+assert.equal(newCycle.turn,1);
+assert.notEqual(newCycle.cells[id].ration.reason,'Ya se enviaron raciones a esta región en este ciclo');
+evaluate(`state.cells[${id}].food=need(state.cells[${id}])`);
+reject(build('relief',id),/ya tiene reservada/);
+evaluate(`transferTerritory(state,${id},'civilization.1','secession')`);
+reject(build('relief',id),/fuera de territorio/);
+reject(build('industry',id,'food'),/fuera de territorio/);
+
+const science=start();
+assert.equal(science.mutationChancePerDiscovery,.005);
+assert.equal(science.specializationProgress.length,5);
+for(const item of science.specializationProgress)
+ assert.equal(Object.keys(science.orientations[item.id].suborientations).length,2);
+const cards=require('./motor.cjs').registrySnapshot().identityCards;
+for(const type of ['farm','industry'])
+ for(const payment of ['funds','food'])
+  assert(cards['presentation.construction.'+type+'.'+payment]);
+assert(cards['presentation.economy.emergencyRations']);
+console.log('Economía Isla: ambos pagos y recuperación, reserva exacta, raciones condicionadas, atomicidad, propiedad, previsión y tarjetas.');

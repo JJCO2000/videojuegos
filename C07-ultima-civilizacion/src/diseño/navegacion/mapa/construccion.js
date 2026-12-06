@@ -1,4 +1,6 @@
 const PLAYER_BUILD_TOOLS=Object.freeze({
+ farm:'Produce Alimento. Puedes pagar la obra con Fondos o con Alimento sobrante de tu civilización.',
+ relief:'Compra raciones para una región con falta de Alimento. Una entrega por ciclo.',
  industry:'Produce bienes e ingresos en fondos. Consume minerales y puede contaminar.',
  housing:'Aumenta la capacidad de población. La comunidad necesita alimento para crecer.',
  filter:'Reduce la contaminación del río.',
@@ -16,6 +18,7 @@ function canTargetBuild(cell){
 function showBuildTargeting(){
  if(document.body?.dataset.screen!=='game')return;
  const mode=active??(drag?.moved?drag.t:null);
+ $('buildPaymentChoice').hidden=quoteFor(s?.cells[selected],mode)?.foodCost===undefined;
  const map=$('map');
  map.dataset.buildMode=mode??'';
  for(const tile of map.querySelectorAll('.region[data-i]')){
@@ -54,7 +57,7 @@ function showBuildTip(tool,onDemand=false){
 
 function regionAdvice(cell){
  if(!cell.pop)return 'Sin habitantes. Revisa el alimento y los daños antes de invertir.';
- if(cell.diagnostic?.foodShort>0)return 'Falta alimento. La comunidad puede iniciar una granja si tiene fondos y trabajadores.';
+ if(cell.diagnostic?.foodShort>0)return 'Falta Alimento. Construye una granja o envía raciones de emergencia.';
  if(cell.condition<.7)return 'Infraestructura deteriorada. Usa Reparar.';
  if(cell.lastDelta<0)return 'La población está bajando. Abre Ver detalle para ver las causas.';
  return '';

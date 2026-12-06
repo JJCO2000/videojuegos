@@ -18,3 +18,19 @@ const AUTOMATIC_COST_STEP=.25;
 function automaticConstructionCost(baseCost,priorCount){return Math.ceil(baseCost*(1+AUTOMATIC_COST_STEP*priorCount));}
 
 function orientedConstructionCost(baseCost,factor){return Math.ceil(baseCost*factor);}
+
+// Isla: an alternative payment uses owned stocks while protecting the next ration in each region.
+const ISLAND_ECONOMY_RULES=Object.freeze({
+ foodPayable:Object.freeze(['farm','industry']),
+ foodPerFund:1,
+ foodReserveCycles:1
+});
+
+function islandFoodPrice(type,cost){
+ return ISLAND_ECONOMY_RULES.foodPayable.includes(type)?
+  Math.ceil(cost*ISLAND_ECONOMY_RULES.foodPerFund):null;
+}
+function islandFoodSpendable(cell){
+ if(!cell)return 0;
+ return Math.max(0,cell.food-need(cell)*ISLAND_ECONOMY_RULES.foodReserveCycles);
+}

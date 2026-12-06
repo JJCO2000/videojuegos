@@ -1,6 +1,15 @@
 {
   "version": "CE02.06 auxiliary schema 1",
   "catalogs": {
+    "ISLAND_ECONOMY_RULES": {
+      "source": "formulas/costos.js",
+      "kind": "active",
+      "fields": [
+        "foodPayable|constructionIds|idList|order",
+        "foodPerFund|foodPerFund|positive|order",
+        "foodReserveCycles|cycles|positiveInteger|order"
+      ]
+    },
     "ISLAND_POLLUTION_RULES": {
       "source": "formulas/contaminacion.js",
       "kind": "active",

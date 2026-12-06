@@ -56,6 +56,11 @@ function identityCards(r){
  for(const [id,d] of Object.entries(r.endingModel.definitions))add('ending',id,d,{systemId:'endings',scope:d.terminal?'world':'civilization',...(d.terminal&&d.conditionId?{conditionIds:[d.conditionId],consequenceId:'ending.'+id}:{})});
  for(const [id,d] of Object.entries(r.endingModel.trials))add('legacy',id,d,{systemId:'endings',scope:'civilization'});
  for(const [id,d] of Object.entries(r.orientations)){const subs=Object.values(d.suborientations);add('orientation',id,d,{systemId:'civilizations',status:'experimental',scope:'civilization',rarity:d.rarity,suborientationIds:subs.map(b=>b.id),conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:subs.map(b=>b.effectId)});for(const b of subs)add('suborientation',b.id,b,{status:'experimental',scope:'civilization',parentOrientationId:id,conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:[b.effectId],factor:b.factor,description:b.description,fallbackVisualId:'orientation.'+id});}
+ for(const type of ISLAND_ECONOMY_RULES.foodPayable)for(const payment of ['funds','food']){
+  const id='construction.'+type+'.'+payment;
+  add('presentation',id,{name:B[type].name+(payment==='food'?' con Alimento':' con Fondos'),systemId:'construction',scope:'region',visualId:id,fallbackVisualId:B[type].visualId});
+ }
+ add('presentation','economy.emergencyRations',{name:'Raciones de emergencia',systemId:'society',scope:'region',visualId:'economy.emergencyRations',fallbackVisualId:'visual.placeholder'});
  for(const [id,d] of Object.entries(PRESENTATION_IDENTITIES))add('presentation',id,{...d,visualId:id},{status:'experimental',layer:id.startsWith('state.')?'persistentState':'entityEffect'});
  for(const [id,d] of Object.entries(NAVAL_IDENTITIES))add('presentation',id,{...d,visualId:id},{systemId:'military',layer:id===NAVAL_VISUAL_IDS.fog?'persistentState':'entityEffect',relatedVisualIds:d.relatedVisualIds,parentEventId:d.parentEventId??null,...(d.description?{description:d.description}:{})});
  for(const c of Object.values(cards))c.causalContract=identityCausalContract(c,r);
@@ -102,6 +107,8 @@ function identityCausalContract(c,r){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
  }
+ if(cat==='presentation'&&id.startsWith('construction.'))return make('transition','sistemas/construccion.js','order','const amount=payment','orders.cost',id.endsWith('.food')?'food':'funds','The selected payment is debited once when the construction is reserved.');
+ if(cat==='presentation'&&id==='economy.emergencyRations')return make('transition','sistemas/sociedad.js','relief','c.food+=amount','cells.food','food','Local rations purchased with funds once per region per cycle.');
  if(cat==='presentation'&&id.startsWith('pollution.'))return make('observation','sistemas/contaminacion.js','updateIslandPollution','function updateIslandPollution(','pollutionState','ratio','Exposure is projected to the river first and to the region after sustained exposure.');
  if(cat==='presentation'&&id==='indicator.food')return make('observation','background/motor.js','view','function view(','foodStock','units','Sum of food stored in controlled regions.');
  if(cat==='presentation'&&id==='indicator.population')return make('observation','formulas/poblacion.js','populationTotal','function populationTotal(','population','people','Living residents and people in transit.');
