@@ -1,0 +1,149 @@
+{
+  "base": "464c6361bfa31a43fb5189893a913ed2ca36bdc5",
+  "candidate": "6f4e6f9cc6595e5871a9090ebeca47273c3232fd",
+  "checks": 1125,
+  "cycles": 1105,
+  "rows": [
+    {
+      "seed": 44001,
+      "level": "normal",
+      "mode": "off",
+      "branch": "industrial.clean",
+      "cycles": 60
+    },
+    {
+      "seed": 44001,
+      "level": "normal",
+      "mode": "balanced",
+      "branch": "industrial.clean",
+      "cycles": 60
+    },
+    {
+      "seed": 44001,
+      "level": "hell",
+      "mode": "off",
+      "branch": "industrial.clean",
+      "cycles": 46
+    },
+    {
+      "seed": 44001,
+      "level": "hell",
+      "mode": "balanced",
+      "branch": "industrial.clean",
+      "cycles": 46
+    },
+    {
+      "seed": 44002,
+      "level": "normal",
+      "mode": "off",
+      "branch": "commercial.network",
+      "cycles": 60
+    },
+    {
+      "seed": 44002,
+      "level": "normal",
+      "mode": "balanced",
+      "branch": "commercial.network",
+      "cycles": 60
+    },
+    {
+      "seed": 44002,
+      "level": "hell",
+      "mode": "off",
+      "branch": "commercial.network",
+      "cycles": 46
+    },
+    {
+      "seed": 44002,
+      "level": "hell",
+      "mode": "balanced",
+      "branch": "commercial.network",
+      "cycles": 46
+    },
+    {
+      "seed": 44003,
+      "level": "normal",
+      "mode": "off",
+      "branch": "commercial.logistics",
+      "cycles": 60
+    },
+    {
+      "seed": 44003,
+      "level": "normal",
+      "mode": "balanced",
+      "branch": "commercial.logistics",
+      "cycles": 60
+    },
+    {
+      "seed": 44003,
+      "level": "hell",
+      "mode": "off",
+      "branch": "commercial.logistics",
+      "cycles": 49
+    },
+    {
+      "seed": 44003,
+      "level": "hell",
+      "mode": "balanced",
+      "branch": "commercial.logistics",
+      "cycles": 49
+    },
+    {
+      "seed": 44004,
+      "level": "normal",
+      "mode": "off",
+      "branch": "agricultural.intensive",
+      "cycles": 60
+    },
+    {
+      "seed": 44004,
+      "level": "normal",
+      "mode": "balanced",
+      "branch": "agricultural.intensive",
+      "cycles": 60
+    },
+    {
+      "seed": 44004,
+      "level": "hell",
+      "mode": "off",
+      "branch": "agricultural.intensive",
+      "cycles": 60
+    },
+    {
+      "seed": 44004,
+      "level": "hell",
+      "mode": "balanced",
+      "branch": "agricultural.intensive",
+      "cycles": 60
+    },
+    {
+      "seed": 44005,
+      "level": "normal",
+      "mode": "off",
+      "branch": "agricultural.water",
+      "cycles": 60
+    },
+    {
+      "seed": 44005,
+      "level": "normal",
+      "mode": "balanced",
+      "branch": "agricultural.water",
+      "cycles": 60
+    },
+    {
+      "seed": 44005,
+      "level": "hell",
+      "mode": "off",
+      "branch": "agricultural.water",
+      "cycles": 46
+    },
+    {
+      "seed": 44005,
+      "level": "hell",
+      "mode": "balanced",
+      "branch": "agricultural.water",
+      "cycles": 57
+    }
+  ],
+  "scope": "V8 source reconstruction, JSON state equality, 60 cycles max per pair, not balance or native browser"
+}

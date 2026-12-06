@@ -1,0 +1,41 @@
+:root {
+ --navigation-access-height: 44px;
+ --navigation-access-width: 78px;
+ --navigation-access-gap: 6px;
+ --navigation-utilities-align: flex-end;
+ --navigation-settings-order: 1;
+ --navigation-game-layout: "territory inspector" / minmax(0, 2.2fr) minmax(250px, 1fr);
+}
+
+.front-actions [data-navigation] {display:grid;}
+.front-utilities,.game-accesses,.navigation-accesses {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:var(--navigation-access-gap);
+ justify-content:var(--navigation-utilities-align);
+}
+.front-utilities button,.game-accesses button,.navigation-list button {
+ min-height:var(--navigation-access-height);
+}
+.front-utilities button,.game-accesses button {
+ min-width:var(--navigation-access-width);
+}
+[data-screen-to="settings"] {order:var(--navigation-settings-order);}
+#gameScreen .layout {
+ grid-template:var(--navigation-game-layout);
+ align-items:start;
+}
+.territory {grid-area:territory;}
+.inspector {grid-area:inspector;}
+.navigation-list {display:grid;gap:var(--navigation-access-gap);}
+.navigation-list button {text-align:start;}
+#populationChart {width:100%;max-height:180px;}
+body:not([data-lab]) #stats {grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0;}
+body:not([data-lab]) #stats .stat:nth-child(n+3) {display:none;}
+body:not([data-lab]) #gameHud .stat b {font-size:19px;}
+body[data-lab] .navigation-accesses {display:none;}
+@media(max-width:720px) {
+ #gameScreen {--navigation-game-layout:"territory" "inspector" / minmax(0,1fr);}
+ .game-accesses {margin-inline-start:auto;}
+}

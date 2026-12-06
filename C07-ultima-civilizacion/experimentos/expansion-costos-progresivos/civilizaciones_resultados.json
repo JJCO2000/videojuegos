@@ -1,0 +1,34 @@
+{
+  "base": "68074869ea822a734430a2d0ca2f941d5bb0380b",
+  "candidate": "83ab74f7a4912d2f3c5485c21b675173cb6150ad",
+  "ownership": {
+    "seeds": 50,
+    "checks": 1050
+  },
+  "simulation": {
+    "seeds": [
+      32101,
+      32102,
+      32103,
+      32104,
+      32105
+    ],
+    "levels": [
+      "normal",
+      "hard",
+      "extreme",
+      "hell"
+    ],
+    "worlds": 20,
+    "replays": 20,
+    "cycles": 700,
+    "totalCyclesIncludingReplay": 1400,
+    "checks": 15845,
+    "rivalOrders": 44,
+    "autoOrders": 19,
+    "transfers": 1969,
+    "discoveries": 37
+  },
+  "runtime": "V8 reconstructed from source and exact diffs",
+  "status": "diagnostic, not balance"
+}

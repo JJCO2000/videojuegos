@@ -1,2 +1,2 @@
-const INFRASTRUCTURE_RULES=Object.freeze({wear:.006,conflictWear:.012,floodWear:.06,repairGain:.48});
-function infrastructureDamage(turn,scarcity,conflict,flood,techFactor){return Math.min(1,turn/40)*(RULES.wear*(.55+.45*(scarcity||0))+RULES.conflictWear*(conflict?1:0)+RULES.floodWear*(flood||0))*techFactor;}
+const INFRASTRUCTURE_RULES=Object.freeze({wear:.006,conflictWear:.012,floodWear:.06,repairGain:.48,wearRampCycles:40,scarcityWearShare:.45,regionalRepairThreshold:.995,criticalConditionWarning:.35});
+function infrastructureDamage(turn,scarcity,conflict,flood,techFactor){return Math.min(1,turn/INFRASTRUCTURE_RULES.wearRampCycles)*(RULES.wear*((1-INFRASTRUCTURE_RULES.scarcityWearShare)+INFRASTRUCTURE_RULES.scarcityWearShare*(scarcity||0))+RULES.conflictWear*(conflict?1:0)+RULES.floodWear*(flood||0))*techFactor;}

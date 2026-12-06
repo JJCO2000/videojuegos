@@ -5,7 +5,10 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/costos.js",
     "symbols": [
       "B",
-      "constructionCost",
+      "CONSTRUCTION_TERRAIN_RULES",
+      "constructionCost", "orientedConstructionCost",
+      "AUTOMATIC_COST_STEP",
+      "automaticConstructionCost",
       "constructionTerrainMultiplier",
       "constructionDuration",
       "SERVICE_COSTS",
@@ -97,7 +100,7 @@ const FORMULA_DOMAINS=Object.freeze({
       "tradeScore",
       "tradeSurplus",
       "tradeTransfer",
-      "tradeIncome",
+      "tradeIncome", "TRADE_RULES", "FOREIGN_TRADE", "foreignTradeQuote",
       "market",
       "value"
     ]
@@ -108,7 +111,16 @@ const FORMULA_DOMAINS=Object.freeze({
     "symbols": [
       "catalog",
       "probability",
-      "expansionProbability"
+      "expansionProbability",
+      "EXPANSION_SATURATION_STEP",
+      "expansionSaturation",
+      "DYNAMIC_PROBABILITY_RULES",
+      "probabilityByPressure",
+      "EVENT_PRESSURE_FORMULAS",
+      "eventPressure",
+      "centeredEventExposure",
+      "SCIENCE_OFFER_RULES",
+      "scienceOfferWeight"
     ]
   },
   "travelProbability": {
@@ -151,13 +163,15 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/ciencia.js",
     "symbols": [
       "SCIENCE_RULES",
-      "researchProgress"
+      "researchProgress",
+      "scienceOpportunityContext"
     ]
   },
   "geography": {
     "systemId": "geography",
     "source": "formulas/geografia.js",
     "symbols": [
+      "WORLD_RULES",
       "terrainHill",
       "terrainHeight",
       "terrainRain"
@@ -168,7 +182,8 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/expansion.js",
     "symbols": [
       "expansionDemand",
-      "expansionEligibility"
+      "expansionEligibility",
+      "regionalSameTypeCount"
     ]
   },
   "difficulty": {
@@ -176,6 +191,9 @@ const FORMULA_DOMAINS=Object.freeze({
     "source": "formulas/dificultad.js",
     "symbols": ["DIFFICULTIES", "difficultyWear", "difficultyExtraHazard"]
   },
+  "military": {"systemId":"military","source":"formulas/guerra.js","symbols":["MILITARY_RULES","recruitable","campaignFood","militaryStrength","battleLosses"]},
+  "political": {"systemId":"civilizations","source":"formulas/civilizaciones.js","symbols":["orientationFactor","secessionFunds"]},
+  "integratedProbability": {"systemId":"civilizations","source":"probabilidades/catalogo.js","symbols":["MILITARY_AI_RULES","warInitiativeChance","battleChance","SUCCESSION_RULES","successionPressure","secessionChance","MUTATION_RULES","mutationChance"]},
   "network": {
     "systemId": "economy",
     "source": "formulas/redes.js",

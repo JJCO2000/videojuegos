@@ -61,6 +61,30 @@ const rows=[
 ['militaryExpand','region',.04,['militaryTech','space','funds','labor','supply'],3,'reserve barracks/recruitment; remove labor on recruitment','event.militaryExpand']
 ];
 const catalog=Object.freeze(Object.fromEntries(rows.map(([id,scope,base,requires,cooldown,effect,visualId])=>[id,Object.freeze({id,scope,base,requires:Object.freeze(requires),cooldown,effect,visualId,clock:id==='scienceOffer'||id==='successionCrisis'?'decision':'cycle'})])));
+// LIX: continuous game-pressure factors, not real-world forecasts.
+// Keep eligibility and base rates; missing observations preserve historical reference calculations.
+const DYNAMIC_PROBABILITY_RULES=Object.freeze({sensitivity:.5,neutralExposure:.5,maxPressure:1,rainReference:3,slopeReference:180});
+function probabilityByPressure(p,pressure){
+ if(!Number.isFinite(p)||p<0||p>1)throw Error('Invalid probability');
+ const x=Number.isFinite(pressure)?Math.max(-DYNAMIC_PROBABILITY_RULES.maxPressure,Math.min(DYNAMIC_PROBABILITY_RULES.maxPressure,pressure)):0;
+ const oddsFactor=Math.exp(DYNAMIC_PROBABILITY_RULES.sensitivity*x);
+ return p===0||p===1?p:p*oddsFactor/(1-p+p*oddsFactor);
+}
+// LX candidate: moderate exposure is the neutral point; missing observations retain baseline.
+function centeredEventExposure(value){return value-DYNAMIC_PROBABILITY_RULES.neutralExposure;}
+const EVENT_PRESSURE_FORMULAS=Object.freeze({
+ rain:s=>Number.isFinite(s.localRain)?(s.localRain-DYNAMIC_PROBABILITY_RULES.rainReference)/DYNAMIC_PROBABILITY_RULES.rainReference:0,
+ drought:s=>Number.isFinite(s.dryCycles)?centeredEventExposure(Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles):0,
+ flood:s=>Number.isFinite(s.dischargeRatio)?centeredEventExposure(Math.max(0,s.dischargeRatio/EVENT_RULES.floodThreshold-1)):0,
+ landslide:s=>Number.isFinite(s.slope)&&Number.isFinite(s.wetCycles)?centeredEventExposure(s.slope/DYNAMIC_PROBABILITY_RULES.slopeReference*probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles)):0,
+ storm:s=>Number.isFinite(s.wetCycles)?centeredEventExposure(probClamp(s.wetCycles/EVENT_RULES.wetRecentCycles)):0,
+ wildfire:s=>Number.isFinite(s.dryCycles)?centeredEventExposure(Math.max(0,s.dryCycles-EVENT_RULES.droughtDryCycles)/EVENT_RULES.droughtDryCycles):0,
+ breakdown:s=>Number.isFinite(s.wearSeverity)?centeredEventExposure(probClamp(s.wearSeverity)):0,
+ goodHarvest:s=>Number.isFinite(s.waterRatio)&&Number.isFinite(s.fertility)?centeredEventExposure(probClamp(Math.max(0,s.waterRatio-1))*probClamp(s.fertility/100)):0,
+ cropFailure:s=>Number.isFinite(s.waterRatio)?centeredEventExposure(probClamp(1-s.waterRatio)):0
+});
+function eventPressure(id,s){const f=EVENT_PRESSURE_FORMULAS[id];return f?f(s):0;}
+
 function probability(id,s={}){
  const e=catalog[id];if(!e)throw Error('Unknown event');if(e.requires.some(k=>s[k]!==true)||s.cooldownActive)return 0;
  let p=e.base;
@@ -78,11 +102,30 @@ function probability(id,s={}){
  if(id==='tradeAgreement'&&s.doctrine==='commerce')p*=EVENT_RULES.commerceAgreementFactor;
  if(id==='successionCrisis'&&s.supplyShort)p*=EVENT_RULES.successionShortFactor;
  if(id==='secession'&&s.supplyShort)p*=EVENT_RULES.secessionShortFactor;
- if(['drought','flood','landslide','snowmelt','volcano','storm','wildfire'].includes(id))p*=EVENT_RULES.disasterIntensity;return probClamp(p);
+ if(['drought','flood','landslide','snowmelt','volcano','storm','wildfire'].includes(id))p*=EVENT_RULES.disasterIntensity;return probabilityByPressure(probClamp(p),eventPressure(id,s));
 }
 // Deterministic keyed stream: order of evaluation does not change a draw.
 function uniform(seed,cycle,id,target){let h=2166136261;for(const ch of JSON.stringify([seed,cycle,id,target])){h=Math.imul(h^ch.charCodeAt(0),16777619)}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);return ((h^(h>>>16))>>>0)/4294967296;}
 function propose(seed,cycle,id,target,state){const p=probability(id,state);const u=uniform(seed,cycle,id,target);return {id,target,cycle,p,occurs:u<p,visualId:catalog[id].visualId,effect:catalog[id].effect};}
 if(typeof module!=='undefined')module.exports={catalog,probability,propose,toCycle,relation20,war20,uniform,EVENT_RULES};
 
-function expansionProbability(eventId,ctx,demand,viability,missingCount,policy){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability:0;}
+// LVIII: local same-type saturation; other risks and eligibility unchanged.
+const EXPANSION_SATURATION_STEP=1;
+function expansionSaturation(priorCount){return 1/(1+EXPANSION_SATURATION_STEP*priorCount);}
+function expansionProbability(eventId,ctx,demand,viability,missingCount,policy,priorCount=0){return !missingCount&&policy!=='off'?probability(eventId,ctx)*demand*viability*expansionSaturation(priorCount):0;}
+
+// LXI: draw weight, not a probability of completing a technology. All eligible weights positive.
+const SCIENCE_OFFER_RULES=Object.freeze({sensitivity:.5,neutral:.5});
+function scienceOfferWeight(rarityWeight,pressure){
+ return rarityWeight*Math.exp(SCIENCE_OFFER_RULES.sensitivity*(clamp(pressure,0,1)-SCIENCE_OFFER_RULES.neutral));
+}
+
+// Integrated runtime probabilities. Reserved catalog probabilities remain distinct.
+const MILITARY_AI_RULES=Object.freeze({interval:6,campaignThreshold:.5,maxInitiative:.2,baselineOpportunity:.25,recruitableShareDivisor:3});
+function warInitiativeChance(readiness,scarcity,pressure){const R=MILITARY_AI_RULES;return R.maxInitiative*clamp(readiness,0,1)*(1-clamp(scarcity,0,1))*(R.baselineOpportunity+(1-R.baselineOpportunity)*clamp(pressure,0,1));}
+function battleChance(a,b,supplyA,supplyB){const attack=militaryStrength(a,supplyA),defense=militaryStrength(b,supplyB)*(1+MILITARY_RULES.terrainDefense*(b.biomeId==='mountain'?1:0))+MILITARY_RULES.civilResistance*b.pop;return {attack,defense,p:attack>0&&supplyA>=MILITARY_RULES.minSupply?attack/(attack+Math.max(1,defense)):0};}
+const SUCCESSION_RULES=Object.freeze({interval:20,maxSplitProbability:.35});
+function successionPressure(c){return clamp((c.unrest+c.scarcity+1-c.condition)/3,0,1);}
+const MUTATION_RULES=Object.freeze({probabilityPerDiscovery:.005});
+function secessionChance(c){return SUCCESSION_RULES.maxSplitProbability*successionPressure(c);}
+function mutationChance(unlocked,knowledge){return unlocked||!knowledge?0:MUTATION_RULES.probabilityPerDiscovery;}

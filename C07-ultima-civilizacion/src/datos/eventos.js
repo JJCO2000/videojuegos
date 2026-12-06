@@ -26,23 +26,24 @@ const EVENT_EFFECTS=Object.freeze({
  foodProductionIncreased:{systemId:'production',targetType:'region',field:'foodProduction',operation:'factor',parameter:'goodHarvestFactor',unit:'ratio'},
  cropFoodProductionReduced:{systemId:'production',targetType:'region',field:'foodProduction',operation:'factor',parameter:'cropFailureFactor',unit:'ratio'}
 });
-// Contextual contracts, not executable. Each reserved visual uses the parent asset until art exists.
+// Contexts of actual effects; wood/fauna recipes remain unsupported. No extra damage or event draw.
+const CONTEXT_EFFECT_LINKS=Object.freeze({lakeOverflow:['regionalFloodDamage'],marketOverflow:['floodRouteCapacityReduced'],industrialOverflow:['regionalFloodDamage'],farmOverflow:['regionalFloodDamage'],roadOverflow:['floodRouteCapacityReduced'],farmWaterShort:['baseWaterInputReduced'],industryWaterShort:['baseWaterInputReduced'],marketIsolation:['roadClosed'],industryFailure:['entityBreakdownDamage'],filterFailure:['entityBreakdownDamage'],farmFailure:['entityBreakdownDamage']});
 const EVENT_CONTEXTS=Object.freeze([
  ['flood','lakeOverflow','region',['lakeCapacityExceeded'],'localizedDamage','event.flood.lakeOverflow'],
- ['flood','marketOverflow','market',['lakeOverflow','marketExposed'],'tradeCapacityReduced','event.flood.market'],
- ['flood','industrialOverflow','industry',['lakeOverflow','industryExposed'],'entityConditionReduced','event.flood.industry'],
- ['flood','farmOverflow','farm',['lakeOverflow','farmExposed'],'localizedCropLoss','event.flood.farm'],
- ['flood','roadOverflow','road',['lakeOverflow','roadExposed'],'routeCapacityReduced','event.flood.road'],
+ ['flood','marketOverflow','market',['floodActive','marketExposed'],'tradeCapacityReduced','event.flood.market'],
+ ['flood','industrialOverflow','industry',['floodActive','industryExposed'],'industryCapacityReduced','event.flood.industry'],
+ ['flood','farmOverflow','farm',['floodActive','farmExposed'],'farmCapacityReduced','event.flood.farm'],
+ ['flood','roadOverflow','road',['floodActive','roadExposed'],'routeCapacityReduced','event.flood.road'],
  ['drought','farmWaterShort','farm',['droughtActive','farmWaterShort'],'cropInputLimited','event.drought.farm'],
  ['drought','industryWaterShort','industry',['droughtActive','industryWaterShort'],'industryInputLimited','event.drought.industry'],
  ['wildfire','woodInputShort','industry',['woodRecipe','woodStockShort'],'industryInputLimited','event.fire.industry'],
- ['landslide','marketIsolation','market',['roadClosed','noAlternateRoute'],'importsInterrupted','event.landslide.market'],
+ ['landslide','marketIsolation','market',['roadClosed','noAlternateRoute'],'tradeAccessLost','event.landslide.market'],
  ['breakdown','industryFailure','industry',['industryOperating','entityOrInfrastructureWorn'],'entityConditionReduced','event.breakdown.industry'],
  ['breakdown','filterFailure','filter',['filterOperating','entityOrInfrastructureWorn'],'treatmentReduced','event.breakdown.filter'],
  ['breakdown','farmFailure','farm',['farmOperating','entityOrInfrastructureWorn'],'farmCapacityReduced','event.breakdown.farm'],
  ['PROPOSED.faunaLoss','animalInputShort','industry',['faunaLoss','animalRecipe','animalStockShort'],'industryInputLimited','event.fauna.industry']
-].map(([eventId,subeventId,entityType,conditionIds,consequenceId,visualId])=>Object.freeze({id:eventId+'.'+subeventId,eventId,subeventId,entityType,conditionIds,consequenceId,visualId,fallbackVisualId:catalog[eventId]?.visualId??null,status:eventId==='breakdown'&&['industryFailure','filterFailure','farmFailure'].includes(subeventId)?'experimental':'pending',...(eventId==='breakdown'&&['industryFailure','filterFailure','farmFailure'].includes(subeventId)?{effectIds:['entityBreakdownDamage']}:{})})));
-function eventDefinition(id){const base=catalog[id];if(!base)return null;const runtime=EVENT_RUNTIME[id];return {id,scope:base.scope,conditionIds:base.requires,visualId:base.visualId,status:runtime?'active':'disabled',name:runtime?.name??id,effectIds:runtime?.effects??[],phase:runtime?.phase??null,runtimeScope:runtime?'region':null,...(Object.values(EXPANSION_TYPES).some(d=>d.eventId===id)?{experimentalRuntime:'expansion',experimentalConsequence:'reserveConstruction'}:{}),...(id==='breakdown'?{experimentalEffectIds:['entityBreakdownDamage'],experimentalTarget:'structure'}:{})};}
+].map(([eventId,subeventId,entityType,conditionIds,consequenceId,visualId])=>Object.freeze({id:eventId+'.'+subeventId,eventId,subeventId,entityType,conditionIds,consequenceId,visualId,fallbackVisualId:catalog[eventId]?.visualId??null,status:Object.hasOwn(CONTEXT_EFFECT_LINKS,subeventId)?'experimental':'pending',...(Object.hasOwn(CONTEXT_EFFECT_LINKS,subeventId)?{effectIds:CONTEXT_EFFECT_LINKS[subeventId],activation:eventId==='breakdown'?'entityDamage':'completeMode',evidence:eventId==='breakdown'?'directDamage':'existingEffect'}:{})})));
+function eventDefinition(id){const base=catalog[id];if(!base)return null;const runtime=EVENT_RUNTIME[id];return {id,scope:base.scope,conditionIds:base.requires,visualId:base.visualId,status:runtime?'active':'disabled',name:runtime?.name??id,effectIds:runtime?.effects??[],phase:runtime?.phase??null,runtimeScope:runtime?'region':null,...(Object.hasOwn(EVENT_PRESSURE_FORMULAS,id)?{probabilityFormula:'probabilityByPressure',pressureFormulaId:id,probabilitySource:'probabilidades/catalogo.js'}:{}),...(Object.values(EXPANSION_TYPES).some(d=>d.eventId===id)?{experimentalRuntime:'expansion',experimentalConsequence:'reserveConstruction'}:{}),...(id==='breakdown'?{experimentalEffectIds:['entityBreakdownDamage'],experimentalTarget:'structure'}:{})};}
 function eventParameter(id,field){const e=EVENT_RUNTIME[id]?.effects.map(k=>EVENT_EFFECTS[k]).find(x=>x.field===field);if(!e?.parameter)throw Error('Missing effect parameter '+id+':'+field);return EVENT_RULES[e.parameter];}
 
 function eventsInPhase(phase){return Object.keys(EVENT_RUNTIME).filter(id=>EVENT_RUNTIME[id].phase===phase).sort((a,b)=>EVENT_RUNTIME[a].priority-EVENT_RUNTIME[b].priority);}

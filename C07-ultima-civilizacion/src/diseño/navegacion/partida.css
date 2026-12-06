@@ -1,0 +1,93 @@
+/* Disposición de la partida. El laboratorio conserva su flujo documental. */
+:root {
+ --battle-edge: clamp(6px, 1.1vw, 16px);
+ --battle-control: 44px;
+ --battle-drawer-width: min(360px, 54%);
+ --battle-drawer-height: 56%;
+ --battle-drawer-start: auto;
+ --battle-drawer-end: 0;
+ --battle-surface: #1b2929;
+}
+body[data-screen="game"] #gameRoot {
+ max-width:none;
+ margin:0;
+ padding:0;
+}
+body[data-screen="game"] #gameScreen {
+ position:relative;
+ display:block;
+ height:100vh;
+ height:100dvh;
+ overflow:hidden;
+ background:#182727;
+}
+body[data-screen="game"] :is(.map-owner,.map-population) {visibility:hidden;}
+body[data-screen="game"] #gameScreen .layout {
+ position:relative;
+ display:block;
+ height:100%;
+ min-height:0;
+ isolation:isolate;
+}
+body[data-screen="game"] .territory {
+ height:100%;
+ padding:0;
+ border:0;
+ border-radius:0;
+ position:relative;
+ background:#244553;
+}
+body[data-screen="game"] .territory>h2,
+body[data-screen="game"] .territory>.legend {display:none;}
+body[data-screen="game"] .mapwrap {
+ height:100%;
+ border:0;
+ border-radius:0;
+}
+body[data-screen="game"] #map {height:100%;width:100%;}
+body[data-screen="game"] .map-label {font-size:15px;}
+body[data-screen="game"] .map-num {font-size:13px;}
+body[data-screen="game"] .map-status {
+ position:absolute;
+ z-index:1;
+ inset-block-start:6px;
+ inset-inline-start:var(--battle-edge);
+ max-inline-size:calc(100% - 2 * var(--battle-edge));
+ display:flex;
+ flex-wrap:wrap;
+ align-items:start;
+ gap:4px;
+ pointer-events:none;
+}
+body[data-screen="game"] #notice {
+ min-height:0;
+ background:#182727;
+ padding:4px 8px;
+ border-radius:6px;
+ pointer-events:none;
+}
+body[data-screen="game"] #notice:empty {display:none;}
+body[data-screen="game"] #cancelTarget {pointer-events:auto;min-height:var(--battle-control);}
+body[data-screen="game"] .inspector {
+ position:absolute;
+ z-index:2;
+ inset-block:0;
+ inset-inline:var(--battle-drawer-start) var(--battle-drawer-end);
+ inline-size:var(--battle-drawer-width);
+ min-inline-size:0;
+ overflow:auto;
+ border-color:#697975;
+ border-radius:0;
+ background:var(--battle-surface);
+}
+body[data-screen="game"] .inspector-head {display:flex;justify-content:end;margin-bottom:6px;}
+body[data-screen="game"] .inspector-head button {min-height:var(--battle-control);}
+body[data-screen="game"] #gameNavigation {position:static;background:none;padding:0;}
+body:not([data-screen="game"]) :is(.game-dock,.inspector-head) {display:none;}
+@media(orientation:portrait) {
+ body[data-screen="game"] .inspector {
+  inset: auto 0 0;
+  inline-size:100%;
+  max-block-size:var(--battle-drawer-height);
+ }
+}

@@ -5,7 +5,7 @@ function expansionEligibility(s,c,type,quote,space,validation){
  const d=EXPANSION_TYPES[type],eventId=d.eventId,policy=EXPANSION_POLICIES[s.expansion.policy],R=EXPANSION_RULES;
  const projected={...c};for(const q of c.structures??[])if(q.status==='building')projected[q.typeId]+=STRUCTURE_SCALE[q.sizeTier].units;
  projected[type]+=1;const labor=allocateLabor(projected),workOK=LABOR.priority.every(k=>labor.assigned[k]===labor.demands[k]);
- const waterEnough=c.water>=need(c),needsMet=c.support>=R.essentialSupport&&waterEnough&&c.food>=need(c)*R.stockHorizon;
+ const waterEnough=usesEventWater(s)||c.water>=need(c),needsMet=c.support>=R.essentialSupport&&waterEnough&&c.food>=need(c)*R.stockHorizon;
  const housing=c.reserveHousing+c.housing*STRUCTURE_TYPES.housing.capacity.residents;
  const demand=expansionDemand(c,type,housing,R);
  const oreNeed=projected.industry*MATERIAL_RULES.orePerCapacity;
@@ -14,3 +14,6 @@ function expansionEligibility(s,c,type,quote,space,validation){
  const missing=catalog[eventId].requires.filter(k=>ctx[k]!==true);if(validation)missing.push('constructionValidator');if(c.condition<R.minCondition||c.conflict)missing.push('stableInfrastructure');if(type!=='farm'&&!needsMet)missing.push('essentialNeeds');if(ctx.cooldownActive)missing.push('cooldown');
  return {ctx,demand,missing};
 }
+
+// Count live/reserved installations, not all regional infrastructure or capacity units.
+function regionalSameTypeCount(c,type){return (c?.structures??[]).filter(e=>e.typeId===type&&['operational','building'].includes(e.status)).length;}

@@ -1,0 +1,57 @@
+/* Mover los cuadros desde aquí. Cada grupo tiene sus propias anclas. */
+body[data-screen="game"] #gameScreen {
+ --hud-edge: max(8px, env(safe-area-inset-left));
+ --hud-right: max(8px, env(safe-area-inset-right));
+ --hud-top: max(8px, env(safe-area-inset-top));
+ --hud-bottom: max(8px, env(safe-area-inset-bottom));
+ --hud-tools-top: var(--hud-top);
+ --hud-tools-left: var(--hud-edge);
+ --hud-resources-top: var(--hud-top);
+ --hud-resources-right: var(--hud-right);
+ --hud-region-left: var(--hud-edge);
+ --hud-region-bottom: var(--hud-bottom);
+ --hud-civilization-left: calc(var(--hud-region-left) + 58px);
+ --hud-civilization-bottom: var(--hud-bottom);
+ --hud-build-right: var(--hud-right);
+ --hud-build-bottom: var(--hud-bottom);
+ --hud-region-card-bottom: calc(var(--hud-bottom) + 53px);
+}
+body[data-screen="game"] #gameHud,
+body[data-screen="game"] .game-dock {
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+}
+body[data-screen="game"] #gameHud {
+ display:block;
+ z-index:4;
+ border:0;
+ padding:0;
+}
+body[data-screen="game"] .game-dock {z-index:3;}
+body[data-screen="game"] :is(.hud-tools,.hud-resources,.game-dock button) {
+ position:absolute;
+ pointer-events:auto;
+}
+body[data-screen="game"] .hud-tools {inset:var(--hud-tools-top) auto auto var(--hud-tools-left);}
+body[data-screen="game"] .hud-resources {inset:var(--hud-resources-top) var(--hud-resources-right) auto auto;}
+body[data-screen="game"] .game-dock [data-card-id="game.region"] {left:var(--hud-region-left);bottom:var(--hud-region-bottom);}
+body[data-screen="game"] .game-dock [data-card-id="game.civilization"] {left:var(--hud-civilization-left);bottom:var(--hud-civilization-bottom);}
+body[data-screen="game"] .game-dock [data-card-id="game.build"] {right:var(--hud-build-right);bottom:var(--hud-build-bottom);}
+body[data-screen="game"] .map-status {inset-block-start:calc(var(--hud-tools-top) + var(--battle-control) + 7px);}
+body[data-screen="game"] .inspector:not([data-panel="region"]) {inset-block:calc(var(--hud-top) + 58px) calc(var(--hud-bottom) + 50px);}
+@media(max-width:350px){
+ body[data-screen="game"] .hud-tools {gap:3px;}
+}
+
+/* Desplazamientos opcionales de cada cuadro dentro de sus grupos. */
+body[data-screen="game"] #hudMore {translate:var(--hud-more-x, 0) var(--hud-more-y, 0);}
+body[data-screen="game"] #play {translate:var(--hud-play-x, 0) var(--hud-play-y, 0);}
+body[data-screen="game"] #hudClock {translate:var(--hud-clock-x, 0) var(--hud-clock-y, 0);}
+body[data-screen="game"] [data-navigation="alerts"] {translate:var(--hud-alerts-x, 0) var(--hud-alerts-y, 0);}
+body[data-screen="game"] [data-card-id="game.populationValue"] {translate:var(--hud-population-x, 0) var(--hud-population-y, 0);}
+body[data-screen="game"] [data-card-id="game.fundsValue"] {translate:var(--hud-funds-x, 0) var(--hud-funds-y, 0);}
+
+body[data-screen="game"] #gameScreen:has([data-card-id="game.foodValue"]:not([hidden])) .map-status {
+ inset-block-start:calc(var(--hud-top) + 80px);
+}

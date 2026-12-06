@@ -1,0 +1,34 @@
+{
+  "candidate": "01cce53b08e216a64e583ecf46b11f8cdd6e339c",
+  "base": "e7b900d87ac78b7fea67c9e4b2037483ddf070cc",
+  "mainOrientations": 5,
+  "exceptional": 1,
+  "suborientations": 11,
+  "directed": {
+    "checks": 410,
+    "cycles": 132,
+    "choices": 11,
+    "mutationTrials": 1000,
+    "unlocks": 4,
+    "seedRange": [
+      41101,
+      42100
+    ]
+  },
+  "effects": {
+    "checks": 137,
+    "seedRange": [
+      42201,
+      42220
+    ]
+  },
+  "totalChecks": 547,
+  "ci": [
+    {
+      "id": 47217510409,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "limitations": "V8 reconstructed source/diffs, not full games; mutation draw test with discovery fixture, not 1000 real researches. UI controls added but browser not tested. One choice per government, mutation exception, provisional modifiers; no balance or art."
+}

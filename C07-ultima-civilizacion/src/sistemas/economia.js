@@ -3,7 +3,7 @@ function qualityLoss(c){return waterQualityLoss(c.poll,c.discharge??c.flow,c.lak
 const routingCache=new WeakMap();
 function paths(s,from,capacity=null){
  let cached=routingCache.get(s);if(!cached){cached=new Map();routingCache.set(s,cached)}
- const open=s.edges.filter(e=>e.active&&(!capacity||capacity[e.id]>0));
+ const open=s.edges.filter(e=>e.active&&(!s.civilizations||(s.cells[e.a].ownerId===s.cells[from].ownerId&&s.cells[e.b].ownerId===s.cells[from].ownerId))&&(!capacity||capacity[e.id]>0));
  const signature=open.map(e=>e.id+':'+e.cost).join('|')+'#'+from;
  if(cached.has(signature))return cached.get(signature);
  const result=shortestNetworkPaths(s.cells.length,open,from);if(cached.size>=128)cached.clear();cached.set(signature,result);return result;
