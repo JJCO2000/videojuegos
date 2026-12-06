@@ -22,7 +22,7 @@ for(const c of Object.values(cards)){
 const coreCount=Object.keys(cards).length;
 assert.equal(Object.values(kindCounts).reduce((a,b)=>a+b,0),coreCount);
 assert.equal(manifest.coreCards,coreCount);
-assert.equal(manifest.cards.length,coreCount+16);assert.equal(manifest.issues.length,0);
+assert.equal(manifest.cards.length,coreCount+27);assert.equal(manifest.issues.length,0);
 const shared=r.conditions.waterEnough.uses.filter(x=>x.status!=='pending');
 assert(shared.some(x=>x.functionId==='eventContext')&&shared.some(x=>x.functionId==='expansionEligibility'),'shared predicate separate evaluator');
 const pending=r.eventContexts.filter(x=>x.status==='pending');assert.equal(pending.length,2);
@@ -108,8 +108,8 @@ assert.equal(activeEventCases,9);assert.equal(activeEffectCases,11);
 const alternate=cards['event.breakdown'].causalContract.effects.find(x=>x.activation==='entityModeReplacement');assert.equal(alternate.entityType,'structure');assert.equal(alternate.consequenceId,'entityBreakdownDamage');assert.equal(breakdownCases,3);
 // Acceptance independent of the implementation that generated the inventory.
 function acceptInventory(inv){
- assert.equal(inv.cards.length,coreCount+16);
- assert.equal(new Set(inv.cards.map(c=>c.cardId)).size,coreCount+16);
+ assert.equal(inv.cards.length,coreCount+27);
+ assert.equal(new Set(inv.cards.map(c=>c.cardId)).size,coreCount+27);
  assert.equal(new Set(inv.cards.map(c=>c.chain.visualId)).size,inv.visualIds);
  assert.equal(inv.issues.length,0);
  for(const row of inv.cards){

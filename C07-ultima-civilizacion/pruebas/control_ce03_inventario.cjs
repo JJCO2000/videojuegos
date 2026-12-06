@@ -30,6 +30,8 @@ each('legacy',r.endingModel.trials,'historia/desenlaces.js');
 each('orientation',r.orientations,'datos/orientaciones.js');
 for(const o of Object.values(r.orientations))for(const d of Object.values(o.suborientations))add('suborientation',d.id,d,'datos/orientaciones.js','canonicalRegistry');
 each('presentation',get('PRESENTATION_IDENTITIES'),'datos/identidades.js');
+each('presentation',get('islandEconomyIdentities()'),'datos/identidades.js');
+each('presentation',get('NAVAL_IDENTITIES'),'datos/identidades-marinas.js');
 const exactKeys=(a,b,msg)=>assert.deepEqual([...a].sort(),[...b].sort(),msg);
 exactKeys(Object.keys(r.identityCards),expected.keys(),'exact core identity inventory');
 const coreCount=expected.size;
@@ -44,7 +46,7 @@ for(const id of addedPresentationIds){
  assert.equal(expected.get(key)?.category,'presentation',key);
  assert.equal(published.identityCards[key].visualId,id,key);
 }
-assert.equal(expected.size,195+addedPresentationIds.length,'versioned identity census');
+assert.equal(expected.size,234,'versioned identity census');
 const json=x=>JSON.stringify(x);
 const cards=[],categoryCounts={},statusCounts={},visualCounts={},issues=[],sharedVisuals={};
 const physicalCategories=new Set(['context','migration','maintenance','expansion','ending','orientation','suborientation','event','presentation']);
@@ -98,7 +100,7 @@ for(const [key,e] of expected){
  cards.push({cardId:key,sourceId:e.id,category:c.category,source:e.source,origin:e.origin,systemId:c.systemId,declaredStatus:c.status,inventoryStatus:status,scope:c.scope??null,chain,visual,causalContract:c.causalContract??null});
 }
 exactKeys(Object.keys(renderer.VISUALS),Object.keys(sharedVisuals),'every generated visual reference accounted for');
-assert.equal(Object.keys(sharedVisuals).length,183+addedPresentationIds.length,'versioned visual census');
+assert.equal(Object.keys(sharedVisuals).length,221,'versioned visual census');
 assert.equal(Object.values(r.events).filter(e=>e.status==='active').length,9);
 assert.equal(r.eventContexts.filter(e=>e.status==='pending').length,2);
 assert.equal(categoryCounts.orientation,6);assert.equal(categoryCounts.suborientation,11);

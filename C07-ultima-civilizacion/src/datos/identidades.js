@@ -36,9 +36,32 @@ const PRESENTATION_IDENTITIES=Object.freeze({
  'route.border':{name:'Frontera territorial',systemId:'civilizations',scope:'route'}
 });
 // Identity-only references. Do not extend the probability catalog or activate events.
+function islandEconomyIdentities(){
+ const cards={};
+ for(const type of ISLAND_ECONOMY_RULES.foodPayable)for(const payment of ['funds','food']){
+  const id='construction.'+type+'.'+payment;
+  cards[id]={name:B[type].name+(payment==='food'?' con Alimento':' con Fondos'),systemId:'construction',scope:'region',visualId:id,fallbackVisualId:B[type].visualId};
+ }
+ const id='economy.emergencyRations';
+ cards[id]={name:'Raciones de emergencia',systemId:'society',scope:'region',visualId:id,fallbackVisualId:'visual.placeholder'};
+ return cards;
+}
+
+function islandPollutionIdentityConditions(){
+ const conditions={};
+ for(const [visual,d] of Object.entries(PRESENTATION_IDENTITIES)){
+  if(!visual.startsWith('pollution.'))continue;
+  const id=d.conditionIds[0];
+  conditions[id]={id,systemId:'pollution',status:'experimental',source:'sistemas/contaminacion.js',
+   functionId:'updateIslandPollution',anchor:visual.startsWith('pollution.river.')?"river&&band?'pollution.river.'":"regional?'pollution.region.'",
+   meaning:'The corresponding pollution band is visible on the river or on the region according to its exposure.'};
+ }
+ return conditions;
+}
+
 function identityEventReferences(){
  const refs=Object.fromEntries(Object.values(PRESENTATION_IDENTITIES).filter(d=>d.resolver).map(d=>[d.eventId,{id:d.eventId,status:'experimental',systemId:d.systemId,source:SYSTEMS[d.systemId],functionId:d.resolver,kind:'explicitResolver',scope:d.scope,conditionIds:d.conditionIds,consequenceId:d.consequenceId}]));
- for(const d of Object.values(NAVAL_IDENTITIES).filter(d=>d.eventId))refs[d.eventId]={id:d.eventId,status:'experimental',systemId:'military',source:'sistemas/invasion-marina.js',functionId:d.resolver,kind:'explicitResolver',scope:d.scope,conditionIds:d.conditionIds,consequenceId:d.consequenceId};
+ for(const d of Object.values(NAVAL_IDENTITIES).filter(d=>d.eventId))refs[d.eventId]={id:d.eventId,status:'experimental',systemId:'military',source:'sistemas/invasion-marina.js',functionId:d.resolver,kind:'explicitResolver',scope:d.scope,conditionIds:d.conditionIds,consequenceId:d.consequenceId,...(d.emittedEventId?{emittedEventId:d.emittedEventId}:{})};
  for(const d of EVENT_CONTEXTS.filter(x=>x.status==='pending'&&!Object.hasOwn(catalog,x.eventId)))refs[d.eventId]={id:d.eventId,status:'pending',systemId:'events',source:'datos/eventos.js',kind:'proposal',scope:'region',functionId:null};
  return refs;
 }
@@ -61,11 +84,7 @@ function identityCards(r){
  for(const [id,d] of Object.entries(r.endingModel.definitions))add('ending',id,d,{systemId:'endings',scope:d.terminal?'world':'civilization',...(d.terminal&&d.conditionId?{conditionIds:[d.conditionId],consequenceId:'ending.'+id}:{})});
  for(const [id,d] of Object.entries(r.endingModel.trials))add('legacy',id,d,{systemId:'endings',scope:'civilization'});
  for(const [id,d] of Object.entries(r.orientations)){const subs=Object.values(d.suborientations);add('orientation',id,d,{systemId:'civilizations',status:'experimental',scope:'civilization',rarity:d.rarity,suborientationIds:subs.map(b=>b.id),conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:subs.map(b=>b.effectId)});for(const b of subs)add('suborientation',b.id,b,{status:'experimental',scope:'civilization',parentOrientationId:id,conditionIds:[id==='mutation'?'mutationUnlocked':'orientationAvailable'],consequenceId:'orientationActivated',effectIds:[b.effectId],factor:b.factor,description:b.description,fallbackVisualId:'orientation.'+id});}
- for(const type of ISLAND_ECONOMY_RULES.foodPayable)for(const payment of ['funds','food']){
-  const id='construction.'+type+'.'+payment;
-  add('presentation',id,{name:B[type].name+(payment==='food'?' con Alimento':' con Fondos'),systemId:'construction',scope:'region',visualId:id,fallbackVisualId:B[type].visualId});
- }
- add('presentation','economy.emergencyRations',{name:'Raciones de emergencia',systemId:'society',scope:'region',visualId:'economy.emergencyRations',fallbackVisualId:'visual.placeholder'});
+ for(const [id,d] of Object.entries(islandEconomyIdentities()))add('presentation',id,d);
  for(const [id,d] of Object.entries(PRESENTATION_IDENTITIES))add('presentation',id,{...d,visualId:id},{status:'experimental',layer:id.startsWith('state.')?'persistentState':'entityEffect'});
  for(const [id,d] of Object.entries(NAVAL_IDENTITIES))add('presentation',id,{...d,visualId:id},{systemId:'military',layer:id===NAVAL_VISUAL_IDS.fog?'persistentState':'entityEffect',relatedVisualIds:d.relatedVisualIds,parentEventId:d.parentEventId??null,...(d.description?{description:d.description}:{})});
  for(const c of Object.values(cards))c.causalContract=identityCausalContract(c,r);
@@ -145,12 +164,16 @@ function identityConditionUse(c,id){
  const q=c.causalContract,kind=q.kind,base={cardId:c.id,status:kind==='pending'?'pending':c.status,systemId:c.systemId,source:q.conditionSource??q.source,functionId:q.conditionFunction??q.functionId,role:'predicate',meaning:q.meaning,anchor:q.anchor};
  if(kind==='pending')return {...base,role:'reserved',source:null,functionId:null,anchor:null};
  const entry=(anchor,meaning,role='predicate',extra={})=>({...base,anchor,meaning,role,...extra});
+ if(c.category==='presentation'&&(Object.hasOwn(NAVAL_IDENTITIES,c.sourceId)||c.sourceId.startsWith('pollution.'))){
+  const binding=(Object.hasOwn(NAVAL_IDENTITIES,c.sourceId)?navalIdentityConditions():islandPollutionIdentityConditions())[id];
+  if(binding)return entry(binding.anchor,binding.meaning,'predicate',{source:binding.source,functionId:binding.functionId});
+ }
  if(c.category==='event'&&kind==='event'){
   const map={dryRecent:['dryRecent:c.dryCycles>=','dry-cycle threshold'],river:['river:c.flow>=','river threshold or lake'],highWater:['highWater:c.discharge>=','discharge relative to normal flow'],mountain:["mountain:c.biomeId==='mountain'","mountain biome"],wetRecent:['wetRecent:c.wetCycles>0','recent wet cycles'],coastal:["coastal:c.biomeId==='coast'","coastal biome"],vegetation:["vegetation:c.biomeId==='forest'","forest with vegetation remaining"],farm:['farm:c.farm>0&&c.pop>0','inhabited region with farm'],waterEnough:['waterEnough:c.water>=need(c)','water meets demand'],waterShort:['waterShort:c.water<need(c)','water below demand'],worn:['worn:c.structures?canBreak','worn region or eligible damaged installation'],operating:['operating:c.structures?canBreak','operation/assigned labor required']};
   if(map[id])return entry(...map[id]);
  }
  if(kind==='reservation'){
-  const map={farmDemand:'farmDemand:demand>0',goodsDemand:'goodsDemand:demand>0',housingDemand:'housingDemand:demand>0',space:'space,funds:',funds:'s.funds-quote.cost>=R.reserveFunds',labor:'labor:workOK&&c.pop>0',waterEnough:'waterEnough=c.water>=need(c)',farmTech:'farmTech:!d.requiredTech',industryTech:'industryTech:!d.requiredTech',industryInputs:'industryInputs:waterEnough&&c.ore'};
+  const map={farmDemand:'farmDemand:demand>0',goodsDemand:'goodsDemand:demand>0',housingDemand:'housingDemand:demand>0',space:'space,funds:',funds:'s.funds-quote.cost>=R.reserveFunds',labor:'labor:workOK&&c.pop>0',waterEnough:'waterEnough=usesEventWater(s)||c.water>=need(c)',farmTech:'farmTech:!d.requiredTech',industryTech:'industryTech:!d.requiredTech',industryInputs:'industryInputs:waterEnough&&c.ore'};
   return entry(map[id]??'const missing=catalog[eventId].requires',id+' evaluated by expansionEligibility; additional construction validator, infrastructure and budget gates also apply');
  }
  if(c.category==='context'){
@@ -177,7 +200,7 @@ function identityConditionUse(c,id){
   const map={populationZero:['p===0','global living population including transit is zero'],simulationHorizon:['s.turn>=MAX','configured horizon reached'],provisionalLegacy:['s.completedGame','explicit accepted finish after provisional trial, not automatic victory']};
   if(map[id])return entry(...map[id]);
  }
- if(c.category==='orientation'||c.category==='suborientation')return entry(id==='mutationUnlocked'?'!a.mutationUnlocked':'!!a.orientation',id==='mutationUnlocked'?'mutation unlocked; no second mutation, complete mode and game not ended':'initial branch available only without an existing orientation; complete mode and game not ended');
+ if(c.category==='orientation'||c.category==='suborientation')return entry(id==='mutationUnlocked'?'!a.mutationUnlocked':'const prior=a.orientation?.orientationId',id==='mutationUnlocked'?'mutation unlocked; no second mutation, complete mode and game not ended':'initial branch available only without an existing orientation; complete mode and game not ended');
  if(c.category==='presentation'&&id==='journeyComplete')return entry('if(s.turn<g.arrival)','arrival due; voluntary arrival attributed only if destination owner remains original');
  return base;
 }

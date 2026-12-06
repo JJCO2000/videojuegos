@@ -12,9 +12,21 @@ for(const [id,x] of Object.entries(r.identityEventReferences)){
  if(x.status==='pending'){assert.equal(x.functionId,null);continue;}
  const source=fs.readFileSync(path.join(root,x.source),'utf8');
  assert(source.includes('function '+x.functionId+'('),'actual resolver '+id);
- assert(source.includes("eventId:'"+id+"'"),'actual event producer '+id);
- for(const c of x.conditionIds){const d=r.conditions[c];assert.equal(d.source,x.source);assert.equal(d.functionId,x.functionId);}
- const effect=r.consequences[x.consequenceId];assert.equal(effect.source,x.source);assert.equal(effect.functionId,x.functionId);
+ const eventId=x.emittedEventId??id;
+ const resultEvent=id==='navalLandingLost'||id==='navalLandingRepelled';
+ assert(source.includes(resultEvent?"eventId:won?'navalLandingLost':'navalLandingRepelled'":"eventId:'"+eventId+"'"),'actual event producer '+id);
+ for(const c of x.conditionIds){
+  const d=r.conditions[c];assert.equal(d.source,x.source);
+  if(c==='voyageArrived')assert.equal(d.functionId,'stepIslandInvasion');
+  else assert.equal(d.functionId,x.functionId);
+ }
+ const effect=r.consequences[x.consequenceId];
+ if(id==='navalLandingLost'){
+  assert.equal(effect.functionId,'transferTerritory');
+  assert(source.includes("transferTerritory(s,c.id,sea.rival,'navalLanding')"));
+ }else{
+  assert.equal(effect.source,x.source);assert.equal(effect.functionId,x.functionId);
+ }
 }
 for(const x of Object.values(r.expansions)){
  const c=cards['event.'+x.eventId];assert.equal(c.status,'experimental');assert.equal(c.probabilityStatus,'disabled');assert.equal(r.events[x.eventId].status,'disabled');assert.equal(c.entityType,x.entityType);assert.equal(c.consequenceId,x.consequenceId);exact(c.conditionIds,x.conditionIds);assert.equal(c.activation,'expansionStep');
