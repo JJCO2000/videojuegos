@@ -71,6 +71,7 @@ function bindGameShell(){
  };
  $('closeInspector').onclick=()=>{cancelTarget();closePanel(true);};
  reflectTargetSelection=()=>{
+  showBuildTargeting();
   if(laboratory)return;
   $('cancelTarget').hidden=!active;
   for(const tool of $('tools').querySelectorAll('[data-type]'))tool.setAttribute('aria-pressed',String(tool.dataset.type===active));
@@ -203,8 +204,10 @@ function bindGameShell(){
   mapCamera?.focusRegion(selected);
   $('map').querySelector('[data-i="'+selected+'"]')?.focus({preventScroll:true});
  },()=>current);
+ $('dismissImportantNotice').onclick=()=>{$('importantNotice').hidden=true;};
  refreshNavigationPage=()=>{
   if(s){
+   refreshIslandNotices(s);
    $('hudTurn').textContent=fmt(s.turn);
    $('hudPopulation').textContent=fmt(s.pop);
    $('hudFunds').textContent=fmt(s.funds);
@@ -214,6 +217,8 @@ function bindGameShell(){
     $('quickPopulation').textContent=fmt(cell.pop);
     $('quickWater').textContent=fmt(cell.water)+' / '+cell.need;
     $('quickCondition').textContent=pct(cell.condition);
+    $('regionAdvice').textContent=s.mapType==='island-1'?regionAdvice(cell):'';
+    $('regionAdvice').hidden=!$('regionAdvice').textContent;
    }
   }
   refreshPage();

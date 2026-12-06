@@ -152,3 +152,32 @@ body[data-screen="game"] [data-game-panel="build"] .tool-icon {background:transp
 @media(max-height:330px) and (orientation:landscape) {
  body[data-screen="game"] [data-game-panel="build"] #tools {grid-template-columns:repeat(3,44px);}
 }
+
+body[data-screen="game"] #map[data-build-mode]:not([data-build-mode=""]) .region.build-target > .terrain-tile:first-child {
+ stroke:#fff1a8;
+ stroke-width:3;
+ stroke-linejoin:round;
+}
+body[data-screen="game"] #map[data-build-mode]:not([data-build-mode=""]) .region:not(.build-target) {
+ opacity:.65;
+}
+#buildHint {
+ max-width:12rem;
+ padding:6px 8px;
+ background:#1d302c;
+ color:#fff1be;
+ border-radius:6px;
+}
+
+#importantNotice:not([hidden]) {
+ display:flex;
+ align-items:center;
+ gap:6px;
+ max-width:min(320px,75vw);
+ padding:4px 7px;
+ background:#292921;
+ border:1px solid #e5cb88;
+ color:#fff1be;
+ border-radius:8px;
+}
+#importantNotice button {min-width:34px;min-height:34px;padding:3px;pointer-events:auto;}

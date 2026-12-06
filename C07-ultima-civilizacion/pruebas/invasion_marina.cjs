@@ -144,3 +144,24 @@ for(const risk of Object.values(profileChecks.risks)){
  assert(risk.recovering>0&&risk.recovering<.2);
 }
 console.log(JSON.stringify(profileChecks));
+
+start(45);
+const communityOutcome=evaluate(`(()=>{
+ const own=civilizationScope(state),cell=own.cells[own.capital];
+ own.turn=MIGRATION_RULES.autoInterval;
+ own.funds=100;
+ own.expansion.policy='balanced';
+ own.expansion.budget=0;
+ cell.water=200;
+ cell.food=0;
+ expansionStep(own);
+ const farm=own.queue.find(q=>q.origin==='auto'&&q.type==='farm');
+ cell.industry=ISLAND_SPECIALIZATION_RULES.industry;
+ stepIslandSpecialization(state);
+ return {farm:!!farm,automatic:civilizationAccount(own).orientation?.suborientationId,choices:islandSpecializationProgress(state).length};
+})()`);
+assert.equal(communityOutcome.farm,true);
+assert.equal(communityOutcome.automatic,'industrial.manufacturing');
+assert.equal(communityOutcome.choices,5);
+assert.equal(send({type:'action',action:'chooseOrientation',id:'war.recruitment'}).type,'error');
+console.log(JSON.stringify(communityOutcome));

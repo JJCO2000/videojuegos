@@ -151,17 +151,18 @@ async function main(){
 
   await button('Construir').click();
   ck(await page.locator('[data-game-panel="build"]').isVisible(),'construction opens directly from the dock');
-  ck(await page.locator('[data-game-panel="build"] h2').isHidden()&&await page.locator('#tools .tool-icon:visible').count()===8&&
+  ck(await page.locator('[data-game-panel="build"] h2').isHidden()&&await page.locator('#tools .tool-icon:visible').count()===4&&
    await page.locator('#gameInspector').evaluate(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'),
-   'construction presents eight symbols without a covering panel');
+   'construction presents four symbols without a covering panel');
 
   ck(JSON.stringify(await page.locator('#map').boundingBox())===JSON.stringify(mapBox),'opening a construction overlay does not resize the map');
-  const tool=page.locator('#tools [data-type="farm"]');
+  const tool=page.locator('#tools [data-type="housing"]');
   const ordersBeforeTool=await page.evaluate(()=>window.__trace.requests.length);
   if(mode==='http')await tool.tap();else await tool.press('Enter');
-  await page.waitForFunction(()=>active==='farm'&&!document.getElementById('gameInspector').hidden);
+  ck((await page.locator('#buildHint').textContent()).includes('capacidad de población')&&await page.locator('#map .build-target').count()>0,'active construction explains its impact and outlines eligible hexagons');
+  await page.waitForFunction(()=>active==='housing'&&!document.getElementById('gameInspector').hidden);
   ck(await page.evaluate(()=>window.__trace.requests.length)===ordersBeforeTool,'selecting a tool sends no order before choosing a region');
-  ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active)==='farm','selecting a tool keeps construction open');
+  ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active)==='housing','selecting a tool keeps construction open');
   if(mode==='http')await button('Cancelar selección').tap();else await page.keyboard.press('Escape');
   ck(await page.evaluate(()=>active)===null&&await button('Cancelar selección').isHidden(),'target selection can be cancelled with touch or Escape');
   const targets=await page.evaluate(()=>{
@@ -178,13 +179,13 @@ async function main(){
    await page.mouse.down();
    await page.mouse.move(target.x,target.y,{steps:6});
    await page.mouse.up();
-   await page.waitForFunction(()=>!busy&&window.__trace.requests.some(m=>m.action==='farm'));
-   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(id=>s.queue.some(q=>q.id===id&&q.type==='farm'),target.id),'dropping a tool queues construction and keeps the palette open');
+   await page.waitForFunction(()=>!busy&&window.__trace.requests.some(m=>m.action==='housing'));
+   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(id=>s.queue.some(q=>q.id===id&&q.type==='housing'),target.id),'dropping a tool queues construction and keeps the palette open');
   }
   await tool.click();
   const regionTarget=page.locator('#map [data-i="'+next.id+'"] > polygon').first();
   if(mode==='http')await regionTarget.tap();else await regionTarget.click();
-  await page.waitForFunction(id=>!busy&&s.queue.some(q=>q.id===id&&q.type==='farm'),next.id);
+  await page.waitForFunction(id=>!busy&&s.queue.some(q=>q.id===id&&q.type==='housing'),next.id);
   ck(await page.locator('#gameInspector').isVisible()&&await page.evaluate(()=>active===null),'tapping a symbol and then a region queues a second build with the palette still open');
   await button('Construir').click();
   ck(await page.locator('#gameInspector').isHidden(),'construction button toggles the palette closed');
@@ -192,6 +193,8 @@ async function main(){
   for(const [name,id] of [['Ciencia','science'],['Gobierno','government'],['Comercio','trade'],['Historia','history'],['Región','region']]){
    await button(name).click();
    ck(await page.locator('[data-game-panel="'+id+'"]').isVisible()&&await page.locator('#map').isVisible(),'distinct panel keeps territory: '+name);
+   if(id==='government')ck(await page.locator('#specializationProgress li').count()===5&&await page.locator('#chooseOrientation').isHidden(),'the island shows five earned specializations');
+   if(id==='science')ck((await page.locator('#scienceRemaining').textContent()).includes('descubrimientos pendientes'),'science shows discoveries still missing');
   }
   const regionDetails=page.locator('#regionExtended');
   ck(await page.locator('#regionQuick dd:visible').count()===3&&await page.locator('#detail').isHidden(),'region opens as three values with technical detail collapsed');
@@ -239,12 +242,13 @@ async function main(){
   await button('Desastres').click();
   const disasterRows=page.locator('#disasterList button');
   ck(await disasterRows.count()>0,'real worker events appear in disaster directory');
+  ck(await disasterRows.evaluateAll(rows=>rows.every(row=>/^\d+\. /.test(row.textContent))),'island incidents carry sequence numbers');
   ck(await disasterRows.evaluateAll(buttons=>buttons.length===new Set(buttons.map(b=>b.dataset.occurrenceId)).size&&buttons.every(b=>IDENTITY_CARDS[b.dataset.visualId]&&[...document.querySelectorAll('#map [data-visual-id]')].some(mark=>mark.dataset.visualId===b.dataset.visualId&&(mark.dataset.regionId===b.dataset.regionId||mark.dataset.regionId===undefined)))),'active events retain distinct occurrences and identity links shared with the map');
   const first=disasterRows.first();
   const label=await first.textContent();
   const region=Number(await first.getAttribute('data-region-id'));
   await first.click();
-  ck(await front('incident').isVisible()&&label.startsWith(await page.locator('#incidentTitle').textContent()),'event row opens its own detail');
+  ck(await front('incident').isVisible()&&label.replace(/^\d+\. /,'').startsWith(await page.locator('#incidentTitle').textContent()),'event row opens its own detail');
   await button('Volver').click();
   ck(await disasterRows.first().evaluate(el=>el===document.activeElement),'return restores the event row');
   await disasterRows.first().click();
@@ -298,6 +302,11 @@ async function main(){
   for(let turn=1;turn<=11;turn++){
    await advance();
    await page.waitForFunction(turn=>s.turn===turn&&!busy,turn);
+   if(turn===8){
+    ck((await page.locator('#importantNoticeText').textContent()).includes('barco rival'),'naval departure raises a visible notice');
+    await button('Cerrar aviso').click();
+    ck(await page.locator('#importantNotice').isHidden(),'the notice dismisses without pausing play');
+   }
    if(turn>=8&&turn<=10)ck(await page.locator('[data-visual-id="event.navalVoyage"] [data-visual-id="entity.navalShip"]').count()===1,'visible ship has its own identity distinct from the voyage');
   }
   const landing=await page.evaluate(()=>s.naval.lastBattle);
@@ -306,7 +315,7 @@ async function main(){
   ck(await fog.count()===1&&await page.locator('[data-visual-id="event.navalBattle"] [data-visual-id="event.navalLandingLost"]').count()===1,'the landing and fog are separate mapped identities');
   ck(await page.evaluate(id=>s.cells[id].hiddenByFog&&!('structures' in s.cells[id])&&!s.queue.some(q=>q.id===id),landing.target),'the worker omits rival construction data');
   await button('Construir').click();
-  await page.locator('#tools [data-type="farm"]').click();
+  await page.locator('#tools [data-type="housing"]').click();
   await fog.locator('polygon').click();
   ck(await page.locator('#notice').textContent()==='No puedes construir en territorio rival.','the build interface denies enemy territory');
 

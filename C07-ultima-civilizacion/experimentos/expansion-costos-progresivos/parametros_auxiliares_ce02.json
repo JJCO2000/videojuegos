@@ -1,6 +1,13 @@
 {
   "version": "CE02.06 auxiliary schema 1",
   "catalogs": {
+    "ISLAND_SPECIALIZATION_RULES": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": [
+        "industry agriculture trade conquest relocation|progress|positiveInteger|cycle"
+      ]
+    },
     "SEED_PROFILE_RULES": {
       "source": "probabilidades/perfiles-semilla.js",
       "kind": "active",
@@ -87,7 +94,7 @@
         "minCondition housingThreshold essentialSupport|ratio|unit|eligibleDraw",
         "stockHorizon|cycles|positive|eligibleDraw",
         "rivalDecisionInterval|cycles|positiveInteger|decision",
-        "rivalBudget|funds|nonnegative|decision"
+        "rivalBudget islandCommunityBudget|funds|nonnegative|decision"
       ]
     },
     "EXPANSION_POLICIES": {
