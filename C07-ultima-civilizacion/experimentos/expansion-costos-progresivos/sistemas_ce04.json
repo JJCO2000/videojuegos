@@ -1,0 +1,1328 @@
+{
+  "version": "CE04.01",
+  "scope": "31 system ownership cards and explicit source anchors; declared integration paths, not exhaustive dataflow or proof of physical propagation",
+  "cards": {
+    "endings": {
+      "id": "endings",
+      "source": "historia/desenlaces.js",
+      "entryPoints": [
+        "endingStatus",
+        "recordLegacies",
+        "finishGame",
+        "continueGovernment"
+      ],
+      "inputs": [
+        "populationTotal",
+        "turn",
+        "legacies",
+        "governmentStatus"
+      ],
+      "outputs": [
+        "completedGame",
+        "legacies",
+        "controlledOwnerId"
+      ],
+      "phases": [
+        "cycleEnd",
+        "command",
+        "projection"
+      ],
+      "authority": "simulation",
+      "notes": "Terminal status and provisional trials; no validated final victory."
+    },
+    "military": {
+      "id": "military",
+      "source": "sistemas/guerra.js",
+      "entryPoints": [
+        "militarySupply",
+        "resolveCampaigns",
+        "militaryRecruit",
+        "endWar"
+      ],
+      "inputs": [
+        "soldiers",
+        "food",
+        "residualCapacity",
+        "wars",
+        "pending",
+        "ownerId"
+      ],
+      "outputs": [
+        "military",
+        "soldiers",
+        "food",
+        "deaths",
+        "territoryTransfer"
+      ],
+      "phases": [
+        "command",
+        "baseTick",
+        "afterInfrastructure"
+      ],
+      "authority": "simulation",
+      "notes": "Supply consumes shared residual route capacity; territorial transfers delegated."
+    },
+    "civilizations": {
+      "id": "civilizations",
+      "source": "sistemas/civilizaciones.js",
+      "entryPoints": [
+        "civilizationScope",
+        "validateActorAction",
+        "transferTerritory",
+        "successionStep",
+        "rivalDecision"
+      ],
+      "inputs": [
+        "ownerId",
+        "funds",
+        "population",
+        "queues",
+        "tech"
+      ],
+      "outputs": [
+        "civilizations",
+        "ownerId",
+        "controlledOwnerId",
+        "politics",
+        "territoryLog"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "beforeWeather",
+        "cycleEnd"
+      ],
+      "authority": "simulation",
+      "notes": "Per-owner accounts, authorization and political ownership; territory mutation only through transfer resolver."
+    },
+    "migration": {
+      "id": "migration",
+      "source": "sistemas/migracion.js",
+      "entryPoints": [
+        "migrationStep",
+        "relocatePopulation",
+        "sanitaryRisk"
+      ],
+      "inputs": [
+        "pop",
+        "capacity",
+        "unrest",
+        "scarcity",
+        "housing",
+        "risk",
+        "remains",
+        "waterQuality"
+      ],
+      "outputs": [
+        "migration.groups",
+        "pop",
+        "deaths",
+        "remains"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "society",
+        "demographyInput"
+      ],
+      "authority": "simulation",
+      "notes": "Transit is living population; deaths and arrivals accounted once."
+    },
+    "expansion": {
+      "id": "expansion",
+      "source": "sistemas/expansion.js",
+      "entryPoints": [
+        "expansionCandidate",
+        "expansionStep",
+        "setExpansionBudget"
+      ],
+      "inputs": [
+        "funds",
+        "budget",
+        "labor",
+        "water",
+        "stocks",
+        "space",
+        "policy"
+      ],
+      "outputs": [
+        "expansion",
+        "orders",
+        "queue"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "afterScience"
+      ],
+      "authority": "simulation",
+      "notes": "Delegates paid reservation to common construction validator; no instant capacity."
+    },
+    "materials": {
+      "id": "materials",
+      "source": "sistemas/materiales.js",
+      "entryPoints": [
+        "materialPlan",
+        "finishMaterials",
+        "materialDemand"
+      ],
+      "inputs": [
+        "ore",
+        "oreDeposit",
+        "labor",
+        "priorWater",
+        "industry",
+        "condition"
+      ],
+      "outputs": [
+        "ore",
+        "oreDeposit",
+        "materials",
+        "materialBalance",
+        "labor"
+      ],
+      "phases": [
+        "initialization",
+        "production",
+        "afterTrade"
+      ],
+      "authority": "simulation",
+      "notes": "Prior potable water and pre-trade mineral consumption; imports available next cycle."
+    },
+    "environment": {
+      "id": "environment",
+      "source": "ambientes/catalogo.js",
+      "entryPoints": [
+        "classifyBiome",
+        "physicalProfile",
+        "initializeIdentity"
+      ],
+      "inputs": [
+        "terrain",
+        "settlementRole"
+      ],
+      "outputs": [
+        "biomeId",
+        "physicalProfile",
+        "identity"
+      ],
+      "phases": [
+        "initialization",
+        "projection"
+      ],
+      "authority": "definition",
+      "notes": "Biome and settlement identities; physical geography initializes fields."
+    },
+    "climate": {
+      "id": "climate",
+      "source": "ambientes/clima.js",
+      "entryPoints": [
+        "climate"
+      ],
+      "inputs": [
+        "seed",
+        "turn"
+      ],
+      "outputs": [
+        "weatherFactor",
+        "floodWeather",
+        "alerts"
+      ],
+      "phases": [
+        "beforeBaseTick"
+      ],
+      "authority": "simulation",
+      "notes": "Legacy schedule only when probabilistic event state is absent."
+    },
+    "geography": {
+      "id": "geography",
+      "source": "sistemas/geografia.js",
+      "entryPoints": [
+        "makeWorld",
+        "hydrology"
+      ],
+      "inputs": [
+        "seed",
+        "terrain",
+        "neighbors"
+      ],
+      "outputs": [
+        "cells",
+        "edges",
+        "hydroRank",
+        "down",
+        "lakeCapacity"
+      ],
+      "phases": [
+        "initialization"
+      ],
+      "authority": "simulation",
+      "notes": "Fixed topology and drainage rank; not a full multiple-basin solver."
+    },
+    "hydrology": {
+      "id": "hydrology",
+      "source": "sistemas/hidrologia.js",
+      "entryPoints": [
+        "stepWater"
+      ],
+      "inputs": [
+        "rain",
+        "eventWaterInput",
+        "down",
+        "hydroRank",
+        "lakeVolume",
+        "lakeCapacity"
+      ],
+      "outputs": [
+        "discharge",
+        "lakeVolume",
+        "flood",
+        "waterBalance"
+      ],
+      "phases": [
+        "baseTick"
+      ],
+      "authority": "simulation",
+      "notes": "Water storage/discharge; potable supply calculated later by production/economy."
+    },
+    "pollution": {
+      "id": "pollution",
+      "source": "sistemas/contaminacion.js",
+      "entryPoints": [
+        "pollutionTransport"
+      ],
+      "inputs": [
+        "priorPoll",
+        "priorDischarge",
+        "down"
+      ],
+      "outputs": [
+        "incoming",
+        "decayed",
+        "exported"
+      ],
+      "phases": [
+        "baseTick"
+      ],
+      "authority": "calculation",
+      "notes": "Transport ledger from prior snapshot; production applies concentration and finalization balances it."
+    },
+    "production": {
+      "id": "production",
+      "source": "sistemas/produccion.js",
+      "entryPoints": [
+        "stepProduction"
+      ],
+      "inputs": [
+        "labor",
+        "structures",
+        "priorPoll",
+        "transport",
+        "water",
+        "ore",
+        "tech",
+        "condition",
+        "eventCropFactor"
+      ],
+      "outputs": [
+        "poll",
+        "waste",
+        "water",
+        "food",
+        "goods",
+        "production",
+        "emission",
+        "incomeByOwner"
+      ],
+      "phases": [
+        "baseTick"
+      ],
+      "authority": "simulation",
+      "notes": "Owns regional production update; delegates labor and mineral plan."
+    },
+    "labor": {
+      "id": "labor",
+      "source": "sistemas/trabajadores.js",
+      "entryPoints": [
+        "laborCoverage"
+      ],
+      "inputs": [
+        "pop",
+        "soldiers",
+        "capacityUnits"
+      ],
+      "outputs": [
+        "laborCoverage"
+      ],
+      "phases": [
+        "production"
+      ],
+      "authority": "calculation",
+      "notes": "Formula allocation in formulas/trabajadores.js; assignments applied by production and structures; extraction shares remaining workers."
+    },
+    "trade": {
+      "id": "trade",
+      "source": "sistemas/intercambio.js",
+      "entryPoints": [
+        "stepTrade",
+        "stepForeignTrade",
+        "tradeRouteCapacity",
+        "setBorder"
+      ],
+      "inputs": [
+        "stocks",
+        "demand",
+        "activeEdges",
+        "capacity",
+        "ownerId",
+        "funds",
+        "wars"
+      ],
+      "outputs": [
+        "stocks",
+        "residualCapacity",
+        "trades",
+        "incomeByOwner",
+        "closedBorders"
+      ],
+      "phases": [
+        "command",
+        "baseTick"
+      ],
+      "authority": "simulation",
+      "notes": "Domestic and foreign trade share one per-cycle capacity ledger."
+    },
+    "economy": {
+      "id": "economy",
+      "source": "sistemas/economia.js",
+      "entryPoints": [
+        "water",
+        "qualityLoss",
+        "paths",
+        "quote"
+      ],
+      "inputs": [
+        "poll",
+        "discharge",
+        "lakeVolume",
+        "edges",
+        "capacity",
+        "demand"
+      ],
+      "outputs": [
+        "waterQuote",
+        "qualityLoss",
+        "paths",
+        "quotes"
+      ],
+      "phases": [
+        "production",
+        "trade",
+        "projection"
+      ],
+      "authority": "calculation",
+      "notes": "Routing WeakMap cache is auxiliary, not authoritative physical state."
+    },
+    "construction": {
+      "id": "construction",
+      "source": "sistemas/construccion.js",
+      "entryPoints": [
+        "project",
+        "validateOrder",
+        "order",
+        "close"
+      ],
+      "inputs": [
+        "funds",
+        "ownership",
+        "queue",
+        "space",
+        "orientation",
+        "budget"
+      ],
+      "outputs": [
+        "funds",
+        "queue",
+        "orders",
+        "reservedStructure"
+      ],
+      "phases": [
+        "command",
+        "expansion",
+        "finalization"
+      ],
+      "authority": "simulation",
+      "notes": "Manual and automatic orders share validation; completion in finalization."
+    },
+    "structures": {
+      "id": "structures",
+      "source": "sistemas/entidades.js",
+      "entryPoints": [
+        "reserveStructure",
+        "completeStructure",
+        "allocateStructureLabor",
+        "repairStructure",
+        "structureProjection"
+      ],
+      "inputs": [
+        "structureType",
+        "sizeTier",
+        "queue",
+        "labor",
+        "condition",
+        "funds"
+      ],
+      "outputs": [
+        "structures",
+        "capacityCounts",
+        "condition",
+        "laborAssigned"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "production",
+        "finalization"
+      ],
+      "authority": "simulation",
+      "notes": "Instance lifecycle and assignments; regional and individual repair differ."
+    },
+    "infrastructure": {
+      "id": "infrastructure",
+      "source": "sistemas/infraestructura.js",
+      "entryPoints": [
+        "infrastructure",
+        "repair",
+        "condition"
+      ],
+      "inputs": [
+        "scarcity",
+        "conflict",
+        "flood",
+        "tech",
+        "difficulty",
+        "funds"
+      ],
+      "outputs": [
+        "condition",
+        "maintenance",
+        "funds"
+      ],
+      "phases": [
+        "command",
+        "afterSociety"
+      ],
+      "authority": "simulation",
+      "notes": "Wear applied after production; consequence affects later cycles."
+    },
+    "demography": {
+      "id": "demography",
+      "source": "sistemas/demografia.js",
+      "entryPoints": [
+        "stepDemography",
+        "snapshot"
+      ],
+      "inputs": [
+        "food",
+        "water",
+        "goods",
+        "housing",
+        "poll",
+        "migrationRisk"
+      ],
+      "outputs": [
+        "pop",
+        "deaths",
+        "births",
+        "scarcity",
+        "stress",
+        "capacity",
+        "diagnostic"
+      ],
+      "phases": [
+        "baseTick",
+        "snapshot"
+      ],
+      "authority": "simulation",
+      "notes": "Consumption and population change after trade and military supply."
+    },
+    "society": {
+      "id": "society",
+      "source": "sistemas/sociedad.js",
+      "entryPoints": [
+        "socialInit",
+        "society",
+        "relief"
+      ],
+      "inputs": [
+        "pop",
+        "priorPop",
+        "scarcity",
+        "unrest",
+        "housing",
+        "funds"
+      ],
+      "outputs": [
+        "unrest",
+        "conflict",
+        "moved",
+        "displaced",
+        "food",
+        "funds"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "afterBaseTick"
+      ],
+      "authority": "simulation",
+      "notes": "Legacy instant flight or migration journey resolver; relief uses storage cap."
+    },
+    "science": {
+      "id": "science",
+      "source": "sistemas/ciencia.js",
+      "entryPoints": [
+        "drawResearch",
+        "selectResearch",
+        "science"
+      ],
+      "inputs": [
+        "offers",
+        "tech",
+        "funds",
+        "science",
+        "healthyPopulation"
+      ],
+      "outputs": [
+        "science",
+        "tech",
+        "offers",
+        "research",
+        "funds"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "afterMilitary"
+      ],
+      "authority": "simulation",
+      "notes": "Eligible offer selection, paid progress, technology applied to subsequent computations."
+    },
+    "events": {
+      "id": "events",
+      "source": "sistemas/eventos.js",
+      "entryPoints": [
+        "startEventCycle",
+        "eventStart",
+        "afterWaterEvents",
+        "collectEventConsequences",
+        "publishEvents"
+      ],
+      "inputs": [
+        "seed",
+        "turn",
+        "weather",
+        "conditions",
+        "roads",
+        "structures",
+        "production"
+      ],
+      "outputs": [
+        "eventState",
+        "condition",
+        "deforestation",
+        "road.active",
+        "factors",
+        "contextLog"
+      ],
+      "phases": [
+        "beforeBaseTick",
+        "baseTick",
+        "afterScience"
+      ],
+      "authority": "simulation",
+      "notes": "Nine active events; contextual consequences observe real effects, not extra mutations."
+    },
+    "diagnostics": {
+      "id": "diagnostics",
+      "source": "sistemas/diagnostico.js",
+      "entryPoints": [
+        "diagnose",
+        "forecast"
+      ],
+      "inputs": [
+        "diagnostic",
+        "region",
+        "command",
+        "stateClone"
+      ],
+      "outputs": [
+        "causes",
+        "options",
+        "forecast"
+      ],
+      "phases": [
+        "projection",
+        "query"
+      ],
+      "authority": "readOnly",
+      "notes": "Forecast simulates copies, not live state."
+    },
+    "cycle": {
+      "id": "cycle",
+      "source": "sistemas/ciclo.js",
+      "entryPoints": [
+        "baseTick"
+      ],
+      "inputs": [
+        "simulationState"
+      ],
+      "outputs": [
+        "simulationState"
+      ],
+      "phases": [
+        "baseTick"
+      ],
+      "authority": "orchestration",
+      "notes": "Orders physical phases; no independent second world."
+    },
+    "finalization": {
+      "id": "finalization",
+      "source": "sistemas/finalizacion.js",
+      "entryPoints": [
+        "finishTick"
+      ],
+      "inputs": [
+        "incomeByOwner",
+        "queue",
+        "transport",
+        "production",
+        "trades"
+      ],
+      "outputs": [
+        "funds",
+        "queue",
+        "structures",
+        "edges",
+        "mass",
+        "events"
+      ],
+      "phases": [
+        "baseTickEnd"
+      ],
+      "authority": "simulation",
+      "notes": "Credits income, completes orders and balances pollution."
+    },
+    "history": {
+      "id": "history",
+      "source": "historia/cronologia.js",
+      "entryPoints": [
+        "milestones"
+      ],
+      "inputs": [
+        "populationTotal",
+        "initialPop",
+        "tech",
+        "turn"
+      ],
+      "outputs": [
+        "milestones"
+      ],
+      "phases": [
+        "projection"
+      ],
+      "authority": "readOnly",
+      "notes": "Milestones computed here; motor appends history and demography owns snapshot."
+    },
+    "dialogue": {
+      "id": "dialogue",
+      "source": "dialogos/reacciones.js",
+      "entryPoints": [
+        "dialogue"
+      ],
+      "inputs": [
+        "events",
+        "alerts"
+      ],
+      "outputs": [
+        "voice"
+      ],
+      "phases": [
+        "projection"
+      ],
+      "authority": "readOnly",
+      "notes": "Text from existing state; no simulation action."
+    },
+    "projection": {
+      "id": "projection",
+      "source": "background/proyeccion.js",
+      "entryPoints": [
+        "regionProjection"
+      ],
+      "inputs": [
+        "region",
+        "turn",
+        "maintenance",
+        "remains",
+        "structures"
+      ],
+      "outputs": [
+        "markers",
+        "labels",
+        "populationTrend"
+      ],
+      "phases": [
+        "projection"
+      ],
+      "authority": "readOnly",
+      "notes": "Derived markers; visual reference never enables an event."
+    },
+    "motor": {
+      "id": "motor",
+      "source": "background/motor.js",
+      "entryPoints": [
+        "newWorld",
+        "cycle",
+        "action",
+        "view"
+      ],
+      "inputs": [
+        "seed",
+        "mode",
+        "command",
+        "state"
+      ],
+      "outputs": [
+        "simulationState",
+        "view",
+        "history",
+        "eventLog"
+      ],
+      "phases": [
+        "initialization",
+        "command",
+        "cycle",
+        "projection"
+      ],
+      "authority": "orchestration",
+      "notes": "Common engine for tests and Worker; validates actor before dispatch."
+    },
+    "worker": {
+      "id": "worker",
+      "source": "background/worker.js",
+      "entryPoints": [
+        "self.onmessage=",
+        "state=newWorld(",
+        "action(state,",
+        "cycle(state)",
+        "view(state)"
+      ],
+      "inputs": [
+        "message",
+        "privateState"
+      ],
+      "outputs": [
+        "privateState",
+        "stateMessage",
+        "forecast",
+        "export",
+        "error"
+      ],
+      "phases": [
+        "message"
+      ],
+      "authority": "authority",
+      "notes": "Single live state in Worker; structured-clone message boundary. Headless tests call same engine. Unknown messages and malformed initialization/action/rating envelopes reject explicitly; input validation at message boundary."
+    },
+    "renderer": {
+      "id": "renderer",
+      "source": "diseño/ui.js",
+      "entryPoints": [
+        "send",
+        "render",
+        "renderMap"
+      ],
+      "inputs": [
+        "viewMessage",
+        "userInput"
+      ],
+      "outputs": [
+        "DOM",
+        "commandMessage"
+      ],
+      "phases": [
+        "presentation"
+      ],
+      "authority": "presentation",
+      "notes": "Local view replica only; no authoritative world mutation."
+    }
+  },
+  "flow": {
+    "cycle": {
+      "source": "background/motor.js",
+      "fn": "cycle",
+      "steps": [
+        "rivalDecision(s,id)",
+        "startEventCycle(s)",
+        "climate(s)",
+        "baseTick(s)",
+        "society(s,p)",
+        "infrastructure(s)",
+        "reconcileGarrisons(s)",
+        "resolveCampaigns(s)",
+        "science(",
+        "publishEvents(s)",
+        "expansionStep(",
+        "successionStep(s)",
+        "recordLegacies(s,economic)",
+        "s.eventLog.push(",
+        "s.history.push("
+      ]
+    },
+    "baseTick": {
+      "source": "sistemas/ciclo.js",
+      "fn": "baseTick",
+      "steps": [
+        "pollutionTransport(prev,usesEventWater(s))",
+        "stepWater(s,prev,ev)",
+        "afterWaterEvents(s)",
+        "eventRouteFactor(s,e)",
+        "stepProduction(s,prev,ev,transport)",
+        "updateIslandPollution(s)",
+        "collectEventConsequences(s,cap)",
+        "stepTrade(s,cap,tr",
+        "stepForeignTrade(s,cap,tr",
+        "finishMaterials(s,prev,tr)",
+        "militarySupply(s,cap)",
+        "legacyEconomicObservation(s,tr,true)",
+        "stepDemography(s,prev,ev,tr)",
+        "finishTick(s,prev,ev,tr"
+      ]
+    },
+    "command": {
+      "source": "background/motor.js",
+      "fn": "action",
+      "steps": [
+        "civilizationScope(s,actorId)",
+        "validateActorAction(a,type,id)",
+        "ACTION_HANDLERS[type](a,id)",
+        "else order(a,type,id,tier,null,payment)"
+      ]
+    }
+  },
+  "links": [
+    {
+      "from": "geography",
+      "to": "hydrology",
+      "field": "down/hydroRank",
+      "latency": "sameCycle",
+      "producerAnchor": "hydroRank",
+      "consumerAnchor": "b.hydroRank-a.hydroRank"
+    },
+    {
+      "from": "environment",
+      "to": "geography",
+      "field": "biome profiles",
+      "latency": "initialization",
+      "producerAnchor": "function physicalProfile(",
+      "consumerAnchor": "physicalProfile("
+    },
+    {
+      "from": "climate",
+      "to": "hydrology",
+      "field": "weatherFactor",
+      "latency": "sameCycle",
+      "producerAnchor": "s.weatherFactor",
+      "consumerAnchor": "s.weatherFactor??1"
+    },
+    {
+      "from": "events",
+      "to": "hydrology",
+      "field": "rain/drought",
+      "latency": "sameCycle",
+      "producerAnchor": "function eventWaterInput(",
+      "consumerAnchor": "eventWaterInput(s,c,s.turn)"
+    },
+    {
+      "from": "hydrology",
+      "to": "events",
+      "field": "discharge and flow",
+      "latency": "sameCycle",
+      "producerAnchor": "c.discharge=q",
+      "consumerAnchor": "dischargeRatio:c.discharge"
+    },
+    {
+      "from": "hydrology",
+      "to": "economy",
+      "field": "discharge/lake volume",
+      "latency": "sameCycle",
+      "producerAnchor": "c.lakeVolume=lake.volume",
+      "consumerAnchor": "c.discharge??c.flow"
+    },
+    {
+      "from": "pollution",
+      "to": "production",
+      "field": "incoming/decay/export",
+      "latency": "sameCycle",
+      "producerAnchor": "return {incoming,exported,decayed,removed,emitted}",
+      "consumerAnchor": "incoming[c.id]"
+    },
+    {
+      "from": "production",
+      "to": "economy",
+      "field": "pollution → quality loss → water",
+      "latency": "sameCycle",
+      "producerAnchor": "c.poll=raw-rem",
+      "consumerAnchor": "waterSupply(c)"
+    },
+    {
+      "from": "economy",
+      "to": "production",
+      "field": "potable water",
+      "latency": "sameCycle",
+      "producerAnchor": "function water(c)",
+      "consumerAnchor": "c.water=water(c)"
+    },
+    {
+      "from": "labor",
+      "to": "production",
+      "field": "coverage",
+      "latency": "sameCycle",
+      "producerAnchor": "function laborCoverage(",
+      "consumerAnchor": "allocateLabor(c)"
+    },
+    {
+      "from": "structures",
+      "to": "production",
+      "field": "effective capacity",
+      "latency": "sameCycle",
+      "producerAnchor": "function allocateStructureLabor(",
+      "consumerAnchor": "allocateStructureLabor(c,s.turn)"
+    },
+    {
+      "from": "production",
+      "to": "materials",
+      "field": "prior potable water and remaining workers",
+      "latency": "previousCycleWater",
+      "producerAnchor": "materialPlan(c,eventWater)",
+      "consumerAnchor": "const waterRatio=eventWater?1:Math.min(1,c.water/Math.max(1,need(c)))"
+    },
+    {
+      "from": "materials",
+      "to": "production",
+      "field": "mineral throughput",
+      "latency": "sameCycle",
+      "producerAnchor": "return throughput",
+      "consumerAnchor": "materialGoodsOutput(c,materialThroughput)"
+    },
+    {
+      "from": "production",
+      "to": "trade",
+      "field": "produced food/goods",
+      "latency": "sameCycle",
+      "producerAnchor": "c.food+=c.production",
+      "consumerAnchor": "tradeSurplus(a[res],demand(a,res))"
+    },
+    {
+      "from": "economy",
+      "to": "trade",
+      "field": "route quotes",
+      "latency": "sameCycle",
+      "producerAnchor": "function quote(",
+      "consumerAnchor": "quote(s,a.id,res,cap)"
+    },
+    {
+      "from": "events",
+      "to": "trade",
+      "field": "reduced route capacity",
+      "latency": "sameCycle",
+      "producerAnchor": "function eventRouteFactor(",
+      "consumerAnchor": "tradeTransfer(surplus,q.deficit,q.path.map(id=>cap[id]))"
+    },
+    {
+      "from": "trade",
+      "to": "materials",
+      "field": "ore imports/exports",
+      "latency": "nextCycleUse",
+      "producerAnchor": "resource:res",
+      "consumerAnchor": "m.imports=tr.filter"
+    },
+    {
+      "from": "trade",
+      "to": "military",
+      "field": "shared residual road capacity",
+      "latency": "sameCycle",
+      "producerAnchor": "cap[id]-=amount",
+      "consumerAnchor": "cap[id]-=x.amount"
+    },
+    {
+      "from": "military",
+      "to": "demography",
+      "field": "food consumed before civilians",
+      "latency": "sameCycle",
+      "producerAnchor": "s.cells[x.id].food-=x.amount",
+      "consumerAnchor": "fs=old?clamp(c.food"
+    },
+    {
+      "from": "trade",
+      "to": "demography",
+      "field": "food available after imports",
+      "latency": "sameCycle",
+      "producerAnchor": "b[res]+=amount",
+      "consumerAnchor": "fs=old?clamp(c.food"
+    },
+    {
+      "from": "production",
+      "to": "demography",
+      "field": "water and food support",
+      "latency": "sameCycle",
+      "producerAnchor": "c.water=water(c)",
+      "consumerAnchor": "ws=old&&!eventWater?clamp(c.water"
+    },
+    {
+      "from": "migration",
+      "to": "demography",
+      "field": "sanitary hazard",
+      "latency": "sameCycle",
+      "producerAnchor": "function sanitaryRisk(",
+      "consumerAnchor": "sanitaryRisk(c)"
+    },
+    {
+      "from": "demography",
+      "to": "society",
+      "field": "scarcity/population loss",
+      "latency": "sameCycle",
+      "producerAnchor": "c.scarcity=deficit",
+      "consumerAnchor": "previous[c.id]-c.pop"
+    },
+    {
+      "from": "society",
+      "to": "migration",
+      "field": "flight pressure and destination",
+      "latency": "sameCycle",
+      "producerAnchor": "migrationStep(s,previous,ev)",
+      "consumerAnchor": "pressure<RULES.flightThreshold"
+    },
+    {
+      "from": "society",
+      "to": "infrastructure",
+      "field": "conflict and scarcity",
+      "latency": "sameCycle",
+      "producerAnchor": "c.conflict=c.pop>0",
+      "consumerAnchor": "c.scarcity,c.conflict,c.flood"
+    },
+    {
+      "from": "infrastructure",
+      "to": "production",
+      "field": "regional condition",
+      "latency": "nextCycleUse",
+      "producerAnchor": "c.condition=clamp(old-damage",
+      "consumerAnchor": "productiveEnvironment(c)"
+    },
+    {
+      "from": "civilizations",
+      "to": "construction",
+      "field": "authority",
+      "latency": "command",
+      "producerAnchor": "function canGovernRegion(",
+      "consumerAnchor": "canGovernRegion(s,id)"
+    },
+    {
+      "from": "expansion",
+      "to": "construction",
+      "field": "paid reservation",
+      "latency": "sameCycle",
+      "producerAnchor": "order(",
+      "consumerAnchor": "function order("
+    },
+    {
+      "from": "construction",
+      "to": "structures",
+      "field": "reserved instance",
+      "latency": "command",
+      "producerAnchor": "reserveStructure(s,c,type,tier,{...b,cost:amount,...paymentRecord})",
+      "consumerAnchor": "function reserveStructure("
+    },
+    {
+      "from": "construction",
+      "to": "finalization",
+      "field": "queue progression",
+      "latency": "baseTickEnd",
+      "producerAnchor": "s.queue.push(",
+      "consumerAnchor": "constructionWorkRemaining(q.left)"
+    },
+    {
+      "from": "finalization",
+      "to": "production",
+      "field": "completed capacity",
+      "latency": "nextCycleUse",
+      "producerAnchor": "completeStructure(s,q)",
+      "consumerAnchor": "structureCounts(c)"
+    },
+    {
+      "from": "production",
+      "to": "finalization",
+      "field": "income and emissions",
+      "latency": "sameCycle",
+      "producerAnchor": "return {income,removed,emitted",
+      "consumerAnchor": "production.incomeByOwner"
+    },
+    {
+      "from": "pollution",
+      "to": "finalization",
+      "field": "mass balance transport",
+      "latency": "sameCycle",
+      "producerAnchor": "return {incoming,exported,decayed,removed,emitted}",
+      "consumerAnchor": "pollutionBalance(prev,s.cells,emitted,removed,decayed,exported)"
+    },
+    {
+      "from": "demography",
+      "to": "science",
+      "field": "healthy population",
+      "latency": "sameCycle",
+      "producerAnchor": "c.support=Math.min(fs,ws)",
+      "consumerAnchor": "c.pop*c.support*(1-c.unrest)"
+    },
+    {
+      "from": "military",
+      "to": "civilizations",
+      "field": "conquest transfer",
+      "latency": "sameCycle",
+      "producerAnchor": "transferTerritory(s,b.id,a.ownerId,'conquest')",
+      "consumerAnchor": "function transferTerritory("
+    },
+    {
+      "from": "civilizations",
+      "to": "trade",
+      "field": "owner and government eligibility",
+      "latency": "sameCycle",
+      "producerAnchor": "function transferTerritory(",
+      "consumerAnchor": "foreignTradeAllowed(s,a.ownerId,b.ownerId)"
+    },
+    {
+      "from": "civilizations",
+      "to": "endings",
+      "field": "government and territory",
+      "latency": "cycleEnd",
+      "producerAnchor": "function transferTerritory(",
+      "consumerAnchor": "governmentStatus(s,id)"
+    },
+    {
+      "from": "demography",
+      "to": "endings",
+      "field": "living population",
+      "latency": "cycleEnd",
+      "producerAnchor": "function stepDemography(",
+      "consumerAnchor": "populationTotal(s)"
+    },
+    {
+      "from": "demography",
+      "to": "diagnostics",
+      "field": "diagnostic facts",
+      "latency": "projection",
+      "producerAnchor": "c.diagnostic={",
+      "consumerAnchor": "const d=c.diagnostic"
+    },
+    {
+      "from": "events",
+      "to": "dialogue",
+      "field": "alerts",
+      "latency": "projection",
+      "producerAnchor": "s.alerts=",
+      "consumerAnchor": "s.alerts.length"
+    },
+    {
+      "from": "projection",
+      "to": "motor",
+      "field": "region projection",
+      "latency": "projection",
+      "producerAnchor": "function regionProjection(",
+      "consumerAnchor": "regionProjection(c,s.turn,!!eventActive(s,'wildfire',c.id,s.turn),"
+    },
+    {
+      "from": "diagnostics",
+      "to": "motor",
+      "field": "explanation",
+      "latency": "projection",
+      "producerAnchor": "function diagnose(",
+      "consumerAnchor": "explanation:diagnose(s,c)"
+    },
+    {
+      "from": "history",
+      "to": "motor",
+      "field": "milestones",
+      "latency": "projection",
+      "producerAnchor": "function milestones(",
+      "consumerAnchor": "milestones:milestones(s)"
+    },
+    {
+      "from": "dialogue",
+      "to": "motor",
+      "field": "voice",
+      "latency": "projection",
+      "producerAnchor": "function dialogue(",
+      "consumerAnchor": "voice:dialogue(s)"
+    },
+    {
+      "from": "endings",
+      "to": "worker",
+      "field": "terminal tick guard",
+      "latency": "message",
+      "producerAnchor": "function endingStatus(",
+      "consumerAnchor": "if(!endingStatus(state).ended)"
+    },
+    {
+      "from": "motor",
+      "to": "worker",
+      "field": "common engine dispatch",
+      "latency": "message",
+      "producerAnchor": "function action(",
+      "consumerAnchor": "action(state,m.action,m.id,m.sizeTier,undefined,m.payment)"
+    },
+    {
+      "from": "worker",
+      "to": "renderer",
+      "field": "structured-cloned view",
+      "latency": "message",
+      "producerAnchor": "view:islandPlayerView(state,view(state))",
+      "consumerAnchor": "worker.onmessage="
+    },
+    {
+      "from": "renderer",
+      "to": "worker",
+      "field": "commands",
+      "latency": "message",
+      "producerAnchor": "worker.postMessage(m)",
+      "consumerAnchor": "self.onmessage="
+    },
+    {
+      "from": "science",
+      "to": "production",
+      "field": "technology modifiers",
+      "latency": "nextCycleUse",
+      "producerAnchor": "s.tech[k]=true",
+      "consumerAnchor": "staffedFoodOutput(c,s,l,ratio,other)"
+    },
+    {
+      "from": "motor",
+      "to": "cycle",
+      "field": "physical state delegated to baseTick",
+      "latency": "sameCycle",
+      "producerAnchor": "baseTick(s);",
+      "consumerAnchor": "function baseTick(s)"
+    },
+    {
+      "from": "cycle",
+      "to": "finalization",
+      "field": "physical phase results and ledgers",
+      "latency": "baseTickEnd",
+      "producerAnchor": "return finishTick(s,prev,ev,tr,income,oldFunds,transport,production)",
+      "consumerAnchor": "function finishTick(s,prev,ev,tr,income,oldFunds,transport,production)"
+    }
+  ],
+  "openReview": [
+    "CE04.02: runtime phase trace, common validator and Worker protocol including malformed messages and initialization",
+    "CE04.03: counterfactual propagation, shared ledgers and next-cycle dependencies",
+    "CE04.04: regression and closure; no browser or visual implementation"
+  ]
+}

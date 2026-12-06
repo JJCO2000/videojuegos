@@ -12,15 +12,19 @@ function expansionCandidate(s,c,type){
 function needForExpansion(c,type){return demand(c,type==='farm'?'food':'goods');}
 function expansionStep(s){
  const x=s.expansion;if(!x)return;
+ const community=s.mapType==='island-1'&&s.actorId===s.controlledOwnerId;
  const record=(reason,extra={})=>x.lastDecision={cycle:s.turn,policy:x.policy,reason,...extra};
  if(x.policy==='off'||s.turn>=MAX||!ownedCells(s).some(c=>c.pop)){record('paused');return;}
  // Commands were executed before the tick; the same cycle is reserved for the player.
  if(s.orders.some(o=>o.turn===s.turn&&o.origin!=='auto'&&(!s.civilizations||o.ownerId===s.actorId))){record('manualPriority');return;}
  if(s.migration&&s.turn%MIGRATION_RULES.autoInterval!==0){record('settlementCadence');return;}
- if(x.budget<=0){record('budgetNotAuthorized');return;}
+ if(x.budget<=0&&!community){record('budgetNotAuthorized');return;}
  if(s.queue.some(q=>q.origin==='auto'&&(!s.civilizations||q.ownerId===s.actorId))){record('automaticWorkInProgress');return;}
- const proposals=ownedCells(s).filter(c=>c.pop).flatMap(c=>Object.keys(EXPANSION_TYPES).map(type=>expansionCandidate(s,c,type)));
- const eligible=proposals.filter(p=>p.p>0),selected=eligible.filter(p=>uniform(s.seed,s.turn,p.eventId,p.regionId)<p.p).sort((a,b)=>b.p-a.p||a.regionId-b.regionId||a.type.localeCompare(b.type))[0];
+ // Island communities supervise subsistence. The existing validator enforces cost and local capacity.
+ if(community)x.budget=Math.max(x.budget,EXPANSION_RULES.islandCommunityBudget);
+ const types=community?['farm']:Object.keys(EXPANSION_TYPES);
+ const proposals=ownedCells(s).filter(c=>c.pop).flatMap(c=>types.map(type=>expansionCandidate(s,c,type)));
+ const eligible=proposals.filter(p=>p.p>0),selected=eligible.filter(p=>community||uniform(s.seed,s.turn,p.eventId,p.regionId)<p.p).sort((a,b)=>b.p-a.p||a.regionId-b.regionId||a.type.localeCompare(b.type))[0];
  if(!selected){record(eligible.length?'noDraw':'noEligibleProject',{eligible:eligible.length,blocked:proposals.length-eligible.length});return;}
  const {type,eventId,regionId,p,demand,viability,conditions,priorCount,baseCost,saturation}=selected;const visualId=catalog[eventId].visualId;
  // Same atomic validator/reservation; no direct increment, no free construction.

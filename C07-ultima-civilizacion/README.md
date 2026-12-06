@@ -44,3 +44,6 @@ Los valores de XXXVII se conservan en `src/probabilidades/migracion.js`. El regi
 Producción por sector, emisión y tratamiento, flujos demográficos enteros, trabajo por entidad, geografía, demanda/probabilidad de expansión, intercambio y consumo mineral tienen fórmulas localizadas. Ver `src/formulas/README.md` y `src/datos/formulas.js`. El motor aplica los resultados sin cambiar coeficientes. La guía documental de cada carpeta de Drive define propósito y límites. Copias versionadas no son otra fuente editable.
 
 XLIII: red de transporte, elegibilidad de expansión, balances por dominio, avance de obra y mortalidad de viaje localizados en fórmulas/probabilidades; misma física, validadores, RNG y cache. La guía maestra de Drive es el punto de entrada y el índice vigente contiene el estado.
+
+## LXXIV — Control estructural (candidato integrado, no main)
+El modo opt-in Partida integrada contiene civilizaciones, guerra, comercio exterior, sucesión, migración voluntaria, orientaciones y cierres provisionales. V0.13 predeterminado conserva compatibilidad; las descripciones anteriores son históricas. Phaser no instalado, Capacitor configurado pero no probado. `src/datos/contratos_formulas.js` indexa entradas y salidas de fórmulas; no duplica coeficientes. Ver control LXXIV y PR23, 176 partidas funcionales con dos semillas, no balance.

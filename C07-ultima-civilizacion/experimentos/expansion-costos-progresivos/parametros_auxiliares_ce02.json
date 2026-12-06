@@ -1,0 +1,1036 @@
+{
+  "version": "CE02.06 auxiliary schema 1",
+  "catalogs": {
+    "ISLAND_ECONOMY_RULES": {
+      "source": "formulas/costos.js",
+      "kind": "active",
+      "fields": [
+        "foodPayable|constructionIds|idList|order",
+        "foodPerFund|foodPerFund|positive|order",
+        "foodReserveCycles|cycles|positiveInteger|order"
+      ]
+    },
+    "ISLAND_POLLUTION_RULES": {
+      "source": "formulas/contaminacion.js",
+      "kind": "active",
+      "fields": [
+        "visibleRatio elevatedRatio severeRatio droughtCropFactor|ratio|unit|cycle",
+        "regionalExposureCycles|cycles|positiveInteger|cycle"
+      ]
+    },
+    "ISLAND_SPECIALIZATION_SYNERGIES": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": [
+        "*.*|technologyId|text|definition"
+      ]
+    },
+    "ISLAND_MASTERY_MULTIPLIER": {
+      "source": "formulas/civilizaciones.js",
+      "kind": "active",
+      "fields": ["$|ratio|positive|order"]
+    },
+    "ISLAND_MASTERY_TECH": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": ["*.*|technologyId|text|definition"]
+    },
+    "ISLAND_SPECIALIZATION_RULES": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": [
+        "firstOfferCycle masteryCycle tradeWindow garrisonCycles|cycles|positiveInteger|cycle",
+        "offerSize|cards|positiveInteger|cycle",
+        "garrisonRegions|regions|positiveInteger|cycle",
+        "garrisonSoldiers|people|positiveInteger|cycle",
+        "industry agriculture trade conquest relocation|progress|positiveInteger|cycle"
+      ]
+    },
+    "SEED_PROFILE_RULES": {
+      "source": "probabilidades/perfiles-semilla.js",
+      "kind": "active",
+      "fields": [
+        "enabled|flag|boolean|initialization",
+        "center|ratio|unitPositive|initialization",
+        "spread|ratio|unitPositive|initialization",
+        "adjustmentCycles|cycles|positiveInteger|cycle"
+      ]
+    },
+    "NAVAL_RULES": {
+      "source": "sistemas/invasion-marina.js",
+      "kind": "active",
+      "fields": [
+        "enabled fog allowBorderRoads varyBySeed|flag|boolean|initialization",
+        "firstDeparture travelCycles retryCycles|cycles|positiveInteger|cycle",
+        "launchChance forceLossOnDefeat landingDisadvantage rainVariation hazardVariation|ratio|unit|cycle",
+        "initialForces forceGrowth forceLimit launchMinimum initialWorkers workerGrowth workersPerSoldier|people|positiveInteger|cycle"
+      ]
+    },
+    "N": {
+      "source": "datos/base.js",
+      "kind": "fixedTopology",
+      "fields": [
+        "$|regionsPerSide|positiveInteger|initialization"
+      ]
+    },
+    "COUNT": {
+      "source": "datos/base.js",
+      "kind": "derived",
+      "fields": [
+        "$|regions|positiveInteger|initialization"
+      ]
+    },
+    "MAX": {
+      "source": "datos/base.js",
+      "kind": "active",
+      "fields": [
+        "$|cycles|positiveInteger|game"
+      ]
+    },
+    "EVENT_RULES": {
+      "source": "probabilidades/catalogo.js",
+      "kind": "mixedActiveReserved",
+      "fields": [
+        "scienceRarityWeights.*|offerWeight|positive|discovery",
+        "initialRoadChance forestChance desertGeneration|probability|unit|initialization",
+        "disasterIntensity|multiplier|nonnegative|eligibleDraw",
+        "rainAmount|water/cycle|nonnegative|event",
+        "droughtDuration floodDuration slideDuration stormDuration fireDuration goodHarvestDuration cropFailureDuration breakdownDuration|cycles|positiveInteger|event",
+        "droughtDryCycles wetRecentCycles|cycles|positiveInteger|eligibility",
+        "rainBase.*|probability|unit|eligibleDraw",
+        "deforestationRainPenalty mountainRainBonus|probabilityIncrement|unit|eligibleDraw",
+        "droughtRainFactor droughtFactor floodRouteFactor stormRouteFactor fireProductionFactor cropFailureFactor|multiplier|unit|event",
+        "floodThreshold|dischargeRatio|positive|eligibility",
+        "floodDamage fireVegetationLoss breakdownDamage wornThreshold|fraction|unit|event",
+        "goodHarvestFactor|multiplier|positive|event",
+        "hungerWarFactor hungerExpansionFactor prosperityExpansionFactor expansionFocus hydraulicProtection sanitationProtection resilienceProtection desertDroughtFactor jungleDroughtFactor commerceAgreementFactor successionShortFactor secessionShortFactor diplomaticFocus.*|multiplier|nonnegative|eligibleDraw",
+        "deforestationDroughtBonus deforestationSlideBonus|multiplierIncrement|nonnegative|eligibleDraw",
+        "battleMilitary battleOther|conditionalProbability|unit|encounter",
+        "warHorizon|cycles|positiveInteger|referenceHorizon"
+      ]
+    },
+    "relation20": {
+      "source": "probabilidades/catalogo.js",
+      "kind": "reservedHistoricalCalculator",
+      "fields": [
+        "*|horizonProbability|unit|referenceHorizon"
+      ]
+    },
+    "war20": {
+      "source": "probabilidades/catalogo.js",
+      "kind": "reservedHistoricalCalculator",
+      "fields": [
+        "*.*|horizonProbability|unit|referenceHorizon"
+      ]
+    },
+    "EXPANSION_RULES": {
+      "source": "datos/expansion.js",
+      "kind": "active",
+      "fields": [
+        "reserveFunds initialBudget|funds|nonnegative|order",
+        "budgetOptions|funds[]|numericList|setting",
+        "minCondition housingThreshold essentialSupport|ratio|unit|eligibleDraw",
+        "stockHorizon|cycles|positive|eligibleDraw",
+        "rivalDecisionInterval|cycles|positiveInteger|decision",
+        "rivalBudget islandCommunityBudget|funds|nonnegative|decision"
+      ]
+    },
+    "EXPANSION_POLICIES": {
+      "source": "datos/expansion.js",
+      "kind": "active",
+      "fields": [
+        "*.name|text|text|definition",
+        "*.focus|focusId|nullText|eligibleDraw"
+      ]
+    },
+    "EXPANSION_TYPES": {
+      "source": "datos/expansion.js",
+      "kind": "active",
+      "fields": [
+        "*.eventId *.demandId|id|text|eligibleDraw",
+        "*.requiredTech|techId|nullText|eligibility"
+      ]
+    },
+    "BIOMES": {
+      "source": "ambientes/catalogo.js",
+      "kind": "active",
+      "fields": [
+        "*.name *.visualId|text|text|definition",
+        "*.fertility *.minerals *.access|index0to100|index100|initialization"
+      ]
+    },
+    "SETTLEMENTS": {
+      "source": "ambientes/catalogo.js",
+      "kind": "active",
+      "fields": [
+        "*.name|text|text|definition",
+        "*.fertility *.minerals *.access|index0to100|index100|initialization",
+        "*.pop|residents|positiveInteger|initialization",
+        "*.marketBonus|marketIndex|nonnegative|transfer"
+      ]
+    },
+    "STRUCTURE_SCALE": {
+      "source": "datos/entidades.js",
+      "kind": "active",
+      "fields": [
+        "*.units|capacityUnits|positiveInteger|definition",
+        "*.name|text|text|definition"
+      ]
+    },
+    "STRUCTURE_TYPES": {
+      "source": "datos/entidades.js",
+      "kind": "active",
+      "fields": [
+        "*.footprint|landSlots/unit|positiveInteger|construction",
+        "farm.capacity.food|food/capacityUnit/cycle|positive|cycle",
+        "industry.capacity.goodsBase|goods/capacityUnit/cycle|positive|cycle",
+        "industry.capacity.goodsMineralDivisor|mineralIndex/goods|positive|cycle",
+        "industry.capacity.funds|funds/capacityUnit/cycle|positive|cycle",
+        "industry.capacity.pollution|pollution/capacityUnit/cycle|nonnegative|cycle",
+        "filter.capacity.water|water/capacityUnit/cycle|positive|cycle",
+        "filter.capacity.pollutionRemoval|pollution/capacityUnit/cycle|positive|cycle",
+        "housing.capacity.residents|residents/capacityUnit|positiveInteger|cycle"
+      ]
+    },
+    "STRUCTURE_LIMITS": {
+      "source": "datos/entidades.js",
+      "kind": "active",
+      "fields": [
+        "regionFootprint|landSlots|positiveInteger|order",
+        "maxInstancesPerType|instances|positiveInteger|order",
+        "legacyMaxUnitsPerType|capacityUnits|positiveInteger|order"
+      ]
+    },
+    "RULES.tech": {
+      "source": "datos/reglas.js",
+      "kind": "active",
+      "fields": [
+        "*.name *.effect|text|text|definition",
+        "*.cost|sciencePoints|positive|research",
+        "*.rarity|rarityId|text|offer",
+        "*.prereq|technologyId|nullText|eligibility"
+      ]
+    },
+    "TECH_EFFECTS": {
+      "source": "datos/reglas.js",
+      "kind": "active",
+      "fields": [
+        "*.parameter|effectParameterId|text|definition",
+        "irrigation.value purification.value circular.value resilience.value|multiplier|positive|cycle",
+        "logistics.value|resourceUnits/cycle|positive|cycle",
+        "storage.value|food|positive|afterConsumption"
+      ]
+    },
+    "ORIENTATIONS": {
+      "source": "datos/orientaciones.js",
+      "kind": "active",
+      "fields": [
+        "*.id *.name *.rarity|text|text|definition",
+        "*.suborientations.*.id *.suborientations.*.name *.suborientations.*.parentOrientationId *.suborientations.*.effectId *.suborientations.*.systemId *.suborientations.*.description|text|text|definition",
+        "*.suborientations.*.factor|multiplier|positive|applicableAction"
+      ]
+    },
+    "EVENT_RUNTIME": {
+      "source": "datos/eventos.js",
+      "kind": "active",
+      "fields": [
+        "*.priority|phaseOrder|nonnegativeInteger|eligibleDraw",
+        "*.name *.phase|text|text|definition",
+        "*.durationKey|EVENT_RULES.key|nullText|event",
+        "*.effects|effectId[]|idList|event"
+      ]
+    },
+    "EVENT_EFFECTS": {
+      "source": "datos/eventos.js",
+      "kind": "active",
+      "fields": [
+        "*.systemId *.targetType *.field *.operation *.unit|text|text|definition",
+        "*.parameter|EVENT_RULES.key|text|event",
+        "*.targetInstance|flag|boolean|event"
+      ]
+    },
+    "LEGACY_RULES": {
+      "source": "historia/desenlaces.js",
+      "kind": "experimental",
+      "fields": [
+        "tradeShare deterioration|fraction|unit|cycle",
+        "trialDuration|cycles|positiveInteger|trial"
+      ]
+    },
+    "LEGACY_TRIALS": {
+      "source": "historia/desenlaces.js",
+      "kind": "experimental",
+      "fields": [
+        "*.id *.name *.domain *.status|text|text|definition",
+        "*.duration|cycles|positiveInteger|trial"
+      ]
+    }
+  },
+  "manualConsumerAnchors": [
+    [
+      "B",
+      "*.cost",
+      "sistemas/construccion.js",
+      "constructionCost(b.cost,multiplier,units)",
+      "dynamic row selection in project"
+    ],
+    [
+      "B",
+      "*.time",
+      "sistemas/construccion.js",
+      "constructionDuration(b.time,type,multiplier,units)",
+      "dynamic row selection in project"
+    ],
+    [
+      "catalog",
+      "*.base",
+      "probabilidades/catalogo.js",
+      "let p=e.base",
+      "probability reads selected event"
+    ],
+    [
+      "catalog",
+      "*.cooldown",
+      "sistemas/eventos.js",
+      "e.end+catalog[id].cooldown",
+      "event cooldown by ID"
+    ],
+    [
+      "catalog",
+      "*.cooldown",
+      "sistemas/expansion.js",
+      "s.turn+catalog[eventId].cooldown+1",
+      "expansion cooldown by ID"
+    ],
+    [
+      "LABOR",
+      "workers.*",
+      "formulas/trabajadores.js",
+      "Object.entries(LABOR.workers)",
+      "enumeration of worker demand"
+    ],
+    [
+      "DIFFICULTIES",
+      "*.wear",
+      "formulas/dificultad.js",
+      "base*profile.wear",
+      "profile passed by infrastructure"
+    ],
+    [
+      "DIFFICULTIES",
+      "*.scarcity",
+      "formulas/dificultad.js",
+      "(profile.scarcity-1)",
+      "profile passed by demography"
+    ],
+    [
+      "MORTALITY_PROFILES",
+      "*.multiplier",
+      "sistemas/migracion.js",
+      "p.multiplier",
+      "profile selected by ID"
+    ],
+    [
+      "MORTALITY_PROFILES",
+      "*.until",
+      "sistemas/migracion.js",
+      "s.turn>p.until",
+      "profile horizon"
+    ],
+    [
+      "EVENT_RULES",
+      "scienceRarityWeights.*",
+      "sistemas/ciencia.js",
+      "RULES.rarityWeights[RULES.tech[k].rarity]",
+      "facade alias, dynamic rarity"
+    ],
+    [
+      "EVENT_RULES",
+      "rainBase.*",
+      "probabilidades/catalogo.js",
+      "EVENT_RULES.rainBase[s.biome]",
+      "biome key"
+    ],
+    [
+      "relation20",
+      "*",
+      "probabilidades/catalogo.js",
+      "relation20[rel]",
+      "historical conditional calculator, not active integrated declaration"
+    ],
+    [
+      "war20",
+      "*.*",
+      "probabilidades/catalogo.js",
+      "war20[s.doctrine]?.[rel]",
+      "historical conditional calculator, not integrated AI"
+    ],
+    [
+      "BIOMES",
+      "*.fertility",
+      "sistemas/geografia.js",
+      "c.fertility=profile.fertility",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "BIOMES",
+      "*.minerals",
+      "sistemas/geografia.js",
+      "c.minerals=profile.minerals",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "BIOMES",
+      "*.access",
+      "sistemas/geografia.js",
+      "c.access=profile.access",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "SETTLEMENTS",
+      "*.fertility",
+      "sistemas/geografia.js",
+      "c.fertility=profile.fertility",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "SETTLEMENTS",
+      "*.minerals",
+      "sistemas/geografia.js",
+      "c.minerals=profile.minerals",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "SETTLEMENTS",
+      "*.access",
+      "sistemas/geografia.js",
+      "c.access=profile.access",
+      "physicalProfile selects biome or settlement"
+    ],
+    [
+      "SETTLEMENTS",
+      "*.pop",
+      "sistemas/geografia.js",
+      "c.pop=profile.pop",
+      "settlement overrides default population"
+    ],
+    [
+      "SETTLEMENTS",
+      "*.marketBonus",
+      "formulas/comercio.js",
+      "SETTLEMENTS[c.settlementRole]?.marketBonus",
+      "market capacity"
+    ],
+    [
+      "STRUCTURE_SCALE",
+      "*.units",
+      "datos/entidades.js",
+      "units:scale.units",
+      "selected structure size"
+    ],
+    [
+      "STRUCTURE_TYPES",
+      "*.footprint",
+      "datos/entidades.js",
+      "footprint:b.footprint*scale.units",
+      "selected structure footprint"
+    ],
+    [
+      "RULES.tech",
+      "*.cost",
+      "sistemas/ciencia.js",
+      "s.science>=t.cost",
+      "selected technology"
+    ],
+    [
+      "ORIENTATIONS",
+      "*.suborientations.*.factor",
+      "formulas/civilizaciones.js",
+      "?b.factor:1",
+      "selected branch, only applicable effect"
+    ],
+    [
+      "EVENT_RUNTIME",
+      "*.priority",
+      "datos/eventos.js",
+      "EVENT_RUNTIME[a].priority-EVENT_RUNTIME[b].priority",
+      "phase order"
+    ],
+    [
+      "LEGACY_TRIALS",
+      "*.duration",
+      "historia/desenlaces.js",
+      "LEGACY_TRIALS[key].duration",
+      "selected legacy trial"
+    ]
+  ],
+  "localRules": [
+    {
+      "id": "activeFloodMinimum",
+      "source": "sistemas/eventos.js",
+      "anchor": "Math.max(.25,floodIntensity",
+      "unit": "ratio",
+      "range": "[0,1]",
+      "horizon": "activeFloodCycle",
+      "owner": "afterWaterEvents",
+      "decision": "single physical floor; keep local; distinct from observation threshold"
+    },
+    {
+      "id": "diagnosticForecast",
+      "source": "sistemas/diagnostico.js",
+      "anchor": "const horizon=5",
+      "unit": "cycles",
+      "range": ">0 integer",
+      "horizon": "forecast",
+      "owner": "forecast",
+      "decision": "single named local forecast horizon"
+    },
+    {
+      "id": "diagnosticPollution",
+      "source": "sistemas/diagnostico.js",
+      "anchor": "pollutionNotice=5",
+      "unit": "percentage points",
+      "range": "[0,100]",
+      "horizon": "observation",
+      "owner": "diagnosticBaseline",
+      "decision": "single named local threshold shared by cause and advice"
+    },
+    {
+      "id": "diagnosticInfrastructure",
+      "source": "sistemas/diagnostico.js",
+      "anchor": "repairNotice=70",
+      "unit": "percentage points",
+      "range": "[0,100]",
+      "horizon": "observation",
+      "owner": "diagnosticBaseline",
+      "decision": "single named local threshold in rounded diagnostic units; maintenance raw ratio remains distinct"
+    },
+    {
+      "id": "materialShortTolerance",
+      "source": "sistemas/diagnostico.js",
+      "anchor": "materialNoticeTolerance=1e-6",
+      "unit": "ore",
+      "range": ">=0",
+      "horizon": "observation",
+      "owner": "diagnosticBaseline",
+      "decision": "single named local numerical display tolerance for cause/advice"
+    },
+    {
+      "id": "maintenanceNotice",
+      "source": "datos/mantenimiento.js",
+      "anchor": "c.condition<.70",
+      "unit": "ratio",
+      "range": "[0,1]",
+      "horizon": "observation",
+      "owner": "maintenanceProjection",
+      "decision": "notice not damage threshold; compare against rounded diagnostic separately"
+    },
+    {
+      "id": "pollutionUpstreamNotice",
+      "source": "sistemas/produccion.js",
+      "anchor": "c.poll>=2&&prev[c.down].poll<1",
+      "unit": "pollution mass",
+      "range": ">=0",
+      "horizon": "observation",
+      "owner": "stepProduction",
+      "decision": "local warning only, not transport or decay"
+    },
+    {
+      "id": "deficitNotice",
+      "source": "sistemas/demografia.js",
+      "anchor": "deficit>.2",
+      "unit": "ratio",
+      "range": "[0,1]",
+      "horizon": "observation",
+      "owner": "stepDemography",
+      "decision": "event notice; not mortality coefficient"
+    },
+    {
+      "id": "innovationMilestone",
+      "source": "historia/cronologia.js",
+      "anchor": "innovationTarget=3",
+      "unit": "technologies",
+      "range": ">0 integer",
+      "horizon": "milestone",
+      "owner": "milestones",
+      "decision": "single named target for report and completion; historical exact-count achievement predicate preserved, CE05 review"
+    },
+    {
+      "id": "expansionMilestone",
+      "source": "historia/cronologia.js",
+      "anchor": "expansionMultiplier=1.5",
+      "unit": "multiplier",
+      "range": ">0",
+      "horizon": "milestone",
+      "owner": "milestones",
+      "decision": "single named multiplier for target and condition"
+    },
+    {
+      "id": "routingCacheLimit",
+      "source": "sistemas/economia.js",
+      "anchor": "cached.size>=128",
+      "unit": "entries",
+      "range": ">0 integer",
+      "horizon": "cache",
+      "owner": "paths",
+      "decision": "performance configuration; not physical balance"
+    },
+    {
+      "id": "defaultHorizonConversion",
+      "source": "probabilidades/catalogo.js",
+      "anchor": "const toCycle=(q,n=20)",
+      "unit": "cycles",
+      "range": ">0 integer",
+      "horizon": "reference",
+      "owner": "toCycle",
+      "decision": "historical generic default; active war calculator passes explicit horizon"
+    },
+    {
+      "id": "topology",
+      "source": "sistemas/geografia.js",
+      "anchor": "hillX=r()*3,hillY=r()*2",
+      "unit": "grid coordinates",
+      "range": "fixed 4x4",
+      "horizon": "initialization",
+      "owner": "makeWorld",
+      "decision": "historical map generator only; configured worlds supply adjacency and seats independently; legacy port row 12+draw*4 and fallback capital 5 preserved"
+    },
+    {
+      "id": "pollutionExponent",
+      "source": "formulas/poblacion.js",
+      "anchor": "poison**2",
+      "unit": "exponent",
+      "range": "fixed model",
+      "horizon": "cycle",
+      "owner": "mortalityComponents",
+      "decision": "mathematical shape of formula; not independently editable coefficient"
+    }
+  ],
+  "scope": "canonical compiled core; numerical rule metadata without a second editable value; presentation/identity catalogs remain CE03",
+  "inlineClassification": [
+    {
+      "source": "probabilidades/perfiles-semilla.js",
+      "anchor": "Math.sqrt(-2*Math.log(",
+      "reason": "Escala radial de la transformación Box-Muller."
+    },
+    {
+      "source": "probabilidades/perfiles-semilla.js",
+      "anchor": "2*Math.PI*uniform",
+      "reason": "Conversión de la muestra angular a una vuelta en radianes."
+    },
+    {
+      "source": "sistemas/invasion-marina.js",
+      "anchor": "uniform(s.seed,0,'islandClimate',s.capital)*2-1:0",
+      "reason": "Normalización de la semilla al intervalo climático simétrico."
+    },
+    {
+      "source": "sistemas/invasion-marina.js",
+      "anchor": "2-s.naval.hazardFactor",
+      "reason": "Sesgo seco complementario al sesgo húmedo."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "flipEast=Boolean(seed&1),flipSouth=Boolean(seed&2),transpose=Boolean(seed&4)",
+      "reason": "Bits de la semilla que orientan el relieve del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "size=6",
+      "reason": "Dimensión fija de la isla del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['2:2',55],['2:3',111],['2:4',85]",
+      "reason": "Perfil local del lago, rebosadero y región aguas abajo."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['1:2',155],['2:1',153],['3:2',178],['3:1',145]",
+      "reason": "Cotas locales del perímetro de la cuenca y su afluente."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "['3:3',163],['4:2',151],['4:3',68]",
+      "reason": "Cotas locales de la divisoria y la vertiente directa."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "basin=u===2&&v===2",
+      "reason": "Coordenadas de la depresión central del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "coast?20:inland===1?82:156",
+      "reason": "Cotas base de costa, ladera e interior del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "Math.floor(random()*24)",
+      "reason": "Amplitud del relieve generado del mapa tipo 1."
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "h>=148?'mountain':'forest'",
+      "reason": "Umbral local para asignar biomas del mapa tipo 1."
+    },
+    {
+      "source": "datos/base.js",
+      "anchor": "Math.round(x*10)/10",
+      "reason": "accounting precision"
+    },
+    {
+      "source": "datos/base.js",
+      "anchor": "Math.imul(1664525,x)+1013904223",
+      "reason": "deterministic generator"
+    },
+    {
+      "source": "datos/base.js",
+      "anchor": "x/4294967296",
+      "reason": "32-bit normalization"
+    },
+    {
+      "source": "formulas/poblacion.js",
+      "anchor": "poison**2",
+      "reason": "formula shape"
+    },
+    {
+      "source": "formulas/poblacion.js",
+      "anchor": "Math.floor(expectedD+1e-9)",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "formulas/materiales.js",
+      "anchor": "c.minerals/100",
+      "reason": "index normalization"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "100*(1-c.stress)",
+      "reason": "index normalization"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "Math.min(100,connections*TRADE_RULES.connectionValue)",
+      "reason": "index upper bound"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": ",0,100))",
+      "reason": "index upper bound"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "+1e-9)*10)/10",
+      "reason": "settlement precision and tolerance"
+    },
+    {
+      "source": "formulas/comercio.js",
+      "anchor": "cash+1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "formulas/redes.js",
+      "anchor": "d[edge.b]-1e-8",
+      "reason": "network numerical tolerance"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(farmNeed+waterNeed)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(waterNeed+pollution)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/ciencia.js",
+      "anchor": "(disconnected+farmNeed)/2",
+      "reason": "equal mean"
+    },
+    {
+      "source": "formulas/geografia.js",
+      "anchor": "(x-hillX)**2+(y-hillY)**2",
+      "reason": "squared distance"
+    },
+    {
+      "source": "formulas/geografia.js",
+      "anchor": "(draw-.5)",
+      "reason": "centered draw"
+    },
+    {
+      "source": "formulas/expansion.js",
+      "anchor": "potentialExtraction+1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "const toCycle=(q,n=20)",
+      "reason": "local default reference horizon"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "let h=2166136261",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h^ch.charCodeAt(0),16777619)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "h^=h>>>16",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h,0x7feb352d)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "h^=h>>>15",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "Math.imul(h,0x846ca68b)",
+      "reason": "deterministic hash"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "((h^(h>>>16))>>>0)/4294967296",
+      "reason": "32-bit normalization"
+    },
+    {
+      "source": "probabilidades/catalogo.js",
+      "anchor": "(c.unrest+c.scarcity+1-c.condition)/3",
+      "reason": "equal mean of three observations"
+    },
+    {
+      "source": "ambientes/catalogo.js",
+      "anchor": "Math.imul(c.id+1,2654435761)",
+      "reason": "deterministic keyed seed"
+    },
+    {
+      "source": "sistemas/eventos.js",
+      "anchor": "Math.max(.25,floodIntensity",
+      "reason": "local minimum active flood"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "hillX=r()*3,hillY=r()*2",
+      "reason": "fixed map topology"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "cells[5]",
+      "reason": "fixed fallback region"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "port=configuration?configuration.port:12+Math.floor(r()*4)",
+      "reason": "historical coast topology fallback; configured port supplied explicitly"
+    },
+    {
+      "source": "sistemas/geografia.js",
+      "anchor": "c.health=100",
+      "reason": "full health index"
+    },
+    {
+      "source": "sistemas/economia.js",
+      "anchor": "cached.size>=128",
+      "reason": "bounded performance cache"
+    },
+    {
+      "source": "sistemas/hidrologia.js",
+      "anchor": "Math.imul(s.turn,2654435761)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/hidrologia.js",
+      "anchor": "Math.imul(c.id+1,1597334677)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/materiales.js",
+      "anchor": "c.minerals/100",
+      "reason": "index normalization"
+    },
+    {
+      "source": "sistemas/materiales.js",
+      "anchor": "extracted/rate-1e-9",
+      "reason": "floating-point tolerance"
+    },
+    {
+      "source": "sistemas/produccion.js",
+      "anchor": "c.poll>=2&&prev[c.down].poll<1",
+      "reason": "local upstream notice"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(qualityLoss(c)*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(c.flood*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(c.work*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(condition(c)*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "round(100*(1-c.stress))",
+      "reason": "health index"
+    },
+    {
+      "source": "sistemas/demografia.js",
+      "anchor": "deficit>.2",
+      "reason": "local deficit notice"
+    },
+    {
+      "source": "sistemas/migracion.js",
+      "anchor": "base[a.id]<2",
+      "reason": "must retain one resident in origin"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "Math.max(...s.cells.map(c=>c.x)))/2",
+      "reason": "midpoint of configured horizontal extent for initial two-owner laboratory partition; structural, not balance coefficient"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "N/2",
+      "reason": "two-way partition of fixed topology"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "nextId:2",
+      "reason": "two original civilization IDs"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "own.length<2",
+      "reason": "secession requires remaining territory"
+    },
+    {
+      "source": "sistemas/civilizaciones.js",
+      "anchor": "own.filter(x=>x.pop>0).length<2",
+      "reason": "secession validator"
+    },
+    {
+      "source": "sistemas/ciencia.js",
+      "anchor": "Math.imul(Object.keys(s.tech).length+1,2654435761)",
+      "reason": "deterministic seed"
+    },
+    {
+      "source": "sistemas/ciencia.js",
+      "anchor": ",1597334677)",
+      "reason": "deterministic owner seed"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "pollutionNotice=5",
+      "reason": "local diagnostic threshold"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "repairNotice=70",
+      "reason": "local diagnostic threshold"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "materialNoticeTolerance=1e-6",
+      "reason": "local display tolerance"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "Math.round(e.condition*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "const horizon=5",
+      "reason": "local forecast horizon"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(qualityLoss(c)*100)",
+      "reason": "percentage projection"
+    },
+    {
+      "source": "historia/cronologia.js",
+      "anchor": "innovationTarget=3",
+      "reason": "local milestone target"
+    },
+    {
+      "source": "historia/cronologia.js",
+      "anchor": "expansionMultiplier=1.5",
+      "reason": "local milestone multiplier"
+    },
+    {
+      "source": "datos/mantenimiento.js",
+      "anchor": "c.condition<.70",
+      "reason": "local maintenance marker"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.events.slice(0,12)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.eventLog.slice(-30)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.orders.slice(-100)",
+      "reason": "projection window"
+    },
+    {
+      "source": "background/motor.js",
+      "anchor": "s.history.slice(-100)",
+      "reason": "projection window"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(c.unrest*100)",
+      "reason": "percentage projection, CE05 diagnostic only; no physical coefficient change"
+    },
+    {
+      "source": "sistemas/diagnostico.js",
+      "anchor": "round(sanitaryRisk(c)*100)",
+      "reason": "percentage projection, CE05 diagnostic only; no physical coefficient change"
+    }
+  ],
+  "reservedProbabilityKeys": [
+    "hungerWarFactor",
+    "diplomaticFocus",
+    "battleMilitary",
+    "battleOther",
+    "warHorizon",
+    "sanitationProtection",
+    "commerceAgreementFactor",
+    "successionShortFactor",
+    "secessionShortFactor"
+  ],
+  "censusExclusions": {
+    "sistemas/tinyqueue.js": "third-party algorithm, not balance configuration",
+    "datos/contratos_formulas.js": "schema/contract metadata",
+    "datos/formulas.js": "source index metadata",
+    "datos/registro.js": "registry and identity metadata",
+    "datos/identidades.js": "identity metadata",
+    "datos/migracion.js": "identity links"
+  }
+}

@@ -1,0 +1,71 @@
+body:not([data-screen="game"]) .region-quick {display:none;}
+body[data-screen="game"] .inspector[data-panel="region"] {
+ inset:auto auto var(--hud-region-card-bottom) 50%;
+ translate:-50% 0;
+ inline-size:min(328px, calc(100% - 24px));
+ max-block-size:calc(100% - var(--hud-region-card-bottom) - var(--hud-top) - 55px);
+ padding:10px 12px;
+ border:1px solid #95a397;
+ border-radius:11px;
+ background:#1c2d2cf5;
+ box-shadow:0 4px 20px #10211c99;
+}
+body[data-screen="game"] .inspector[data-panel="region"] .inspector-head {
+ position:sticky;
+ top:0;
+ height:0;
+ margin:0;
+ z-index:1;
+}
+body[data-screen="game"] .inspector[data-panel="region"] #closeInspector {
+ inline-size:44px;
+ min-block-size:44px;
+ padding:0;
+ background:transparent;
+ border:0;
+ font-size:21px;
+ align-self:start;
+}
+body[data-screen="game"] #regionTitle {
+ margin:0 44px 8px 0;
+ font-size:17px;
+}
+.region-quick {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:5px;
+ margin:0 0 6px;
+}
+.region-quick div {
+ padding:4px 5px;
+ border-radius:5px;
+ background:#304543;
+}
+.region-quick dt {font-size:11px;color:#c2d4ce;}
+.region-quick dd {margin:1px 0 0;font-size:15px;font-weight:700;}
+body[data-screen="game"] #regionExtended {margin:0;}
+body[data-screen="game"] #regionExtended summary {
+ display:flex;
+ align-items:center;
+ min-block-size:28px;
+ width:fit-content;
+ font-size:12px;
+ color:#dde8dd;
+}
+body[data-screen="game"] #regionExtended[open] summary {margin-bottom:6px;}
+body[data-screen="game"] #regionalMaintenance {
+ border:0;
+ margin:0 0 4px;
+ padding:0;
+}
+body[data-screen="game"] #regionalMaintenance:has(#repairRegion[hidden]) {display:none;}
+body[data-screen="game"] #regionalMaintenance :is(h2,p) {display:none;}
+body[data-screen="game"] #repairRegion {min-block-size:38px;padding:4px 8px;}
+@media(orientation:landscape) {
+ body[data-screen="game"] .inspector[data-panel="region"] {
+  inset:calc(var(--hud-top) + 58px) var(--hud-right) auto auto;
+  translate:none;
+  inline-size:min(295px,37%);
+  max-block-size:calc(100% - var(--hud-top) - var(--hud-bottom) - 110px);
+ }
+}

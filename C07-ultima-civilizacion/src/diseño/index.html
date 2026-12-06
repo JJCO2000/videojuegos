@@ -1,1 +1,142 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Última civilización · Laboratorio XXXI</title><style>/*STYLE*/</style></head><body><main><header><div><div class="sub">LABORATORIO XXXI · TRABAJADORES (CANDIDATO)</div><h1>Última civilización</h1></div><div class="row"><input id="seed" type="number" value="42" aria-label="Semilla"><button id="random">Mundo al azar</button><label><input id="laborMode" type="checkbox"> Trabajadores B (al reiniciar)</label><label><input id="entityMode" type="checkbox"> Entidades (experimental)</label><label><input id="materialMode" type="checkbox"> Insumos (experimental)</label><label><input id="expansionMode" type="checkbox"> Expansión autónoma (experimental)</label><label><input id="settlementMode" type="checkbox"> Migración lenta (experimental)</label><label><input id="completeMode" type="checkbox"> Partida integrada (al reiniciar)</label><label>Balance <select id="balanceDifficulty"><option value="">Sin ajuste (laboratorio)</option>/*DIFFICULTIES*/</select></label><label>Perfil de mortalidad histórico <select id="mortalityProfile"><option value="standard">Normal</option><option value="initialCrisis">Catástrofe inicial (experimental)</option></select></label><label>Prioridad <select id="expansionPolicy"><option value="balanced">Equilibrada</option><option value="agriculture">Agrícola</option><option value="industry">Industrial</option><option value="off">Pausada</option></select></label><label id="autoBudgetLabel" hidden>Autorizar <select id="autoBudget" aria-label="Presupuesto de expansión"></select></label><button id="autoBudgetGrant" hidden>Autorizar fondos</button><label>Tamaño <select id="sizeTier"><option value="small">Pequeña</option><option value="medium">Mediana</option><option value="large">Grande</option></select></label><button id="reset">Reiniciar semilla</button></div></header><div class="row"><b id="cycle">Ciclo 0</b><div class="row"><button id="play">Iniciar</button><select id="speed" aria-label="Velocidad"><option value="7000">7 s</option><option value="4000" selected>4 s</option><option value="1800">1.8 s</option></select><button id="step">+1 ciclo</button></div></div><section id="stats" class="stats"></section><div id="alert" aria-live="polite"></div><div class="layout"><section class="panel"><h2>Tu territorio</h2><div id="tools" class="tools"></div><details><summary>Qué hace cada construcción</summary><div id="toolGuide"></div></details><div id="notice" role="status">Arrastra una acción a una región. Puedes pausar en cualquier momento.</div><div id="voice" class="voice"></div><div class="mapwrap"><svg id="map" viewBox="0 0 640 455" aria-label="Mapa de territorios"></svg></div><div class="legend"><span>Verde: crecimiento · rojo: pérdida · negro: vacío</span><span>Azul: agua · marrón: carretera · líneas verdes: comercio · violeta: conflicto</span><span id="structureLegend"></span></div><section id="integratedPanel" hidden><h2>Gobiernos y órdenes</h2><div id="governmentList"></div><p id="governmentSelection"></p><div class="row"><label>Orientación y rama <select id="orientationChoice"></select></label><button id="chooseOrientation">Adoptar</button></div><div id="orientationStatus"></div><div class="row"><label>Traslado <select id="relocationTarget"></select></label><label>Habitantes <input id="relocationCount" type="number" min="1" value="2"></label><button id="relocatePopulation">Trasladar</button></div><div class="row"><label>Soldados <input id="soldierCount" type="number" min="1" value="12"></label><button id="recruit">Reclutar</button><button id="demobilize">Desmovilizar</button></div><div class="row"><label>Rival <select id="rivalTarget"></select></label><button id="declareWar">Declarar guerra</button><button id="offerPeace">Ofrecer paz</button><button id="acceptPeace">Aceptar paz</button><button id="continueGovernment">Continuar con gobierno</button></div><div class="row"><label>Región vecina <select id="campaignTarget"></select></label><button id="campaign">Atacar</button><button id="setBorder">Cerrar frontera</button></div><div id="legacyStatus"></div><button id="finishGame">Terminar con legado</button></section><details id="identityPanel"><summary>Tarjetas de identidad y referencias visuales</summary><label>Identidad <select id="identitySelect"></select></label><div id="identityCard" class="event"></div></details><h2>Ciencia · elige un descubrimiento</h2><div id="science" class="tech"></div><p class="small">Investigar consume fondos por ciclo. Las tres opciones se mantienen hasta completar un descubrimiento; la rareza cambia la frecuencia, no garantiza mayor poder.</p><h2>Hitos opcionales</h2><div id="milestones" class="row"></div></section><aside class="panel"><h2 id="regionTitle">Comunidad</h2><div id="detail" class="detail"></div><div id="entityRepairs"></div><p id="hint" class="small"></p><section class="diagnosis"><h2>¿Qué está pasando aquí?</h2><div id="causes"></div><h2>¿Qué puedes hacer?</h2><div id="options"></div><h2>Simular antes de invertir</h2><p class="small">Compara 5 ciclos con y sin una acción; no cambia la partida.</p><div class="row"><select id="forecastAction" aria-label="Acción a simular"></select><button id="forecast">Comparar</button></div><div id="forecastResult" role="status"></div></section><h2>Historial de esta comunidad</h2><div id="regionalLog" class="history"></div><h2>Historia del mundo</h2><svg id="trend" viewBox="0 0 300 95"></svg><div id="events"></div></aside></div><details class="panel"><summary>Registrar experiencia y exportar</summary><div id="ratings" class="rating"></div><textarea id="comment" placeholder="Qué te hizo continuar o abandonar"></textarea><button id="rate">Guardar evaluación</button> <button id="export">Exportar JSON</button></details><p class="sub">El motor mantiene el estado en un Web Worker. Modo integrado opcional: economía, acontecimientos, gobiernos, guerra y legados. Prototipo sin arte final.</p></main><div id="ghost" class="dragghost"></div><script>const WORKER_SOURCE=/*WORKER*/;/*UI*/</script></body></html>
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Última civilización</title><style>/*STYLE*/</style></head>
+<body>
+<main id="gameRoot">
+ <section id="frontDoor" aria-label="Menús de Última civilización">
+  <section data-front-screen="home" class="front-home">
+   <h1 tabindex="-1">Última civilización</h1>
+   <div class="front-actions" data-navigation="home"></div>
+   <div class="front-utilities" data-navigation="homeUtilities"></div>
+  </section>
+  <section data-front-screen="play" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Jugar</h2>
+   <div class="front-actions">
+    <div data-navigation="play"></div>
+    <button id="continueCampaign" disabled>Continuar partida</button>
+   </div>
+  </section>
+  <section data-front-screen="difficulty" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Dificultad</h2><div id="campaignDifficulties" class="difficulty-grid"></div>
+  </section>
+  <section data-front-screen="setup" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Preparar mundo</h2>
+   <p id="campaignDifficulty"></p>
+   <form id="campaignSetup">
+    <label for="campaignMap">Tipo de mapa</label>
+    <select id="campaignMap"><option value="island-1">Tipo 1 · Isla</option><option value="">Mapa anterior</option></select>
+    <label for="campaignSeed">Semilla del mapa</label>
+    <div class="row"><input id="campaignSeed" type="number" min="1" max="4294967295" step="1" required><button type="button" id="shuffleCampaign">Al azar</button></div>
+    <p id="campaignWarning" hidden>Iniciar sustituirá la partida abierta en esta sesión.</p>
+    <button class="primary-action" type="submit">Empezar partida</button>
+   </form>
+  </section>
+  <section data-front-screen="guide" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Cómo jugar</h2>
+   <ol><li>Selecciona una región en el mapa para revisar su situación.</li><li>Abre Construir, Ciencia o Gobierno para actuar.</li><li>Avanza el tiempo y consulta Historia para ver las consecuencias.</li></ol>
+  </section>
+  <section data-front-screen="progress" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Progreso</h2><p id="campaignProgress"></p>
+  </section>
+  <section data-front-screen="settings" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Ajustes</h2>
+   <label for="campaignSpeed">Duración de cada ciclo</label>
+   <select id="campaignSpeed"></select>
+  </section>
+  <section data-front-screen="shop" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Tienda</h2><p>Vista previa de la tienda. Las compras y recompensas se habilitarán en una fase posterior.</p>
+   <details><summary>Juego completo</summary><p>Desbloqueo permanente para acceder a la continuidad histórica.</p></details>
+   <details><summary>Paquetes de recursos</summary><p>Fondos, alimentos, bienes y mineral.</p></details>
+   <details><summary>Recompensas voluntarias</summary><p>Acceso opcional a recompensas de recursos.</p></details>
+  </section>
+  <section data-front-screen="disasters" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Desastres y acontecimientos</h2>
+   <div id="disasterList" class="navigation-list"></div>
+  </section>
+  <section data-front-screen="incident" hidden><button data-front-back>Volver</button>
+   <h2 id="incidentTitle" tabindex="-1">Acontecimiento</h2>
+   <p id="incidentSummary"></p>
+   <p id="incidentDescription"></p>
+   <div id="incidentConsequences" class="navigation-list"></div>
+   <button type="button" id="incidentRegion">Ver región en el mapa</button>
+  </section>
+  <section data-front-screen="data" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Datos</h2>
+   <div class="navigation-list" data-navigation="data"></div>
+  </section>
+  <section data-front-screen="indicators" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Indicadores del mundo</h2><p id="indicatorCycle"></p>
+   <section id="worldIndicators" class="stats" aria-label="Indicadores del mundo"></section>
+  </section>
+  <section data-front-screen="legend" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Leyenda del mapa</h2><div id="navigationLegend"></div>
+  </section>
+  <section data-front-screen="population" hidden><button data-front-back>Volver</button>
+   <h2 tabindex="-1">Evolución de la población</h2>
+   <p id="populationSummary"></p>
+   <svg id="populationChart" viewBox="0 0 300 95" role="img" aria-label="Serie de habitantes por ciclo"></svg>
+  </section>
+ </section>
+ <section id="gameScreen" hidden aria-label="Partida">
+  <details id="labControls" hidden><summary>Controles de laboratorio</summary><div class="row"><input id="seed" type="number" value="42" aria-label="Semilla"><button id="random">Mundo al azar</button><label><input id="laborMode" type="checkbox"> Trabajadores B (al reiniciar)</label><label><input id="entityMode" type="checkbox"> Entidades (experimental)</label><label><input id="materialMode" type="checkbox"> Insumos (experimental)</label><label><input id="expansionMode" type="checkbox"> Expansión autónoma (experimental)</label><label><input id="settlementMode" type="checkbox"> Migración lenta (experimental)</label><label><input id="completeMode" type="checkbox"> Partida integrada (al reiniciar)</label><label>Balance <select id="balanceDifficulty"><option value="">Sin ajuste (laboratorio)</option>/*DIFFICULTIES*/</select></label><label>Perfil de mortalidad histórico <select id="mortalityProfile"><option value="standard">Normal</option><option value="initialCrisis">Catástrofe inicial (experimental)</option></select></label><label>Prioridad <select id="expansionPolicy"><option value="balanced">Equilibrada</option><option value="agriculture">Agrícola</option><option value="industry">Industrial</option><option value="off">Pausada</option></select></label><label id="autoBudgetLabel" hidden>Autorizar <select id="autoBudget" aria-label="Presupuesto de expansión"></select></label><button id="autoBudgetGrant" hidden>Autorizar fondos</button><label>Tamaño <select id="sizeTier"><option value="small">Pequeña</option><option value="medium">Mediana</option><option value="large">Grande</option></select></label><button id="reset">Reiniciar semilla</button></div></details>
+  <header id="gameHud" class="game-hud" aria-label="Tiempo y recursos">
+   <div class="hud-tools">
+    <details id="hudMore" class="hud-popover">
+     <summary aria-label="Más opciones" title="Más opciones"><span aria-hidden="true">⋯</span></summary>
+     <nav class="hud-menu" aria-label="Más opciones"><button id="gameMenu" type="button">Menú</button><div data-navigation="game"></div></nav>
+    </details>
+    <button id="play" type="button">Iniciar</button>
+    <details id="hudClock" class="hud-popover">
+     <summary aria-label="Controles del tiempo" title="Controles del tiempo"><span aria-hidden="true">◷</span><b id="hudTurn">0</b></summary>
+     <div class="hud-menu"><b id="cycle">Ciclo 0</b><label>Velocidad <select id="speed"><option value="7000">7 s</option><option value="4000" selected>4 s</option><option value="1800">1.8 s</option></select></label><button id="step" type="button">+1 ciclo</button></div>
+    </details>
+    <div data-navigation="alerts"></div>
+   </div>
+   <div class="hud-resources" data-navigation="resources" aria-label="Resumen de recursos"></div>
+   <section id="stats" class="stats"></section><div id="alert" aria-live="polite"></div>
+  </header>
+  <div class="layout">
+   <section class="panel territory"><h2>Territorio</h2><div class="map-status"><button id="cancelTarget" type="button" aria-label="Cancelar selección" title="Cancelar selección" hidden>×</button><div id="notice" role="status"></div><div id="importantNotice" hidden><span id="importantNoticeText" role="status"></span><button id="dismissImportantNotice" type="button" aria-label="Cerrar aviso">×</button></div></div><div class="mapwrap"><svg id="map" viewBox="0 0 640 455" aria-label="Mapa de territorios"></svg></div><section id="regionalMaintenance" class="diagnosis" aria-label="Mantenimiento regional" hidden><h2 id="maintenanceTitle"></h2><p id="maintenanceCondition"></p><button id="repairRegion" data-visual-id="action.repair.region"></button></section><div id="mapLegend" class="legend"><span>Verde: crecimiento · rojo: pérdida · negro: vacío</span><span>Azul: agua · marrón: carretera · líneas verdes: comercio · violeta: conflicto</span><span id="structureLegend"></span></div></section>
+   <aside id="gameInspector" class="panel inspector" aria-label="Paneles de la partida" hidden>
+    <div class="inspector-head"><button id="closeInspector" type="button" aria-label="Cerrar panel" title="Cerrar panel">×</button></div>
+    <nav id="gameNavigation" aria-label="Acciones de la partida" data-navigation="inspector"></nav>
+    <section data-game-panel="region">
+     <h2 id="regionTitle">Comunidad</h2>
+     <dl id="regionQuick" class="region-quick">
+      <div><dt>Población</dt><dd id="quickPopulation"></dd></div>
+      <div><dt id="quickWaterLabel">Agua</dt><dd id="quickWater"></dd></div>
+      <div><dt>Infraestructura</dt><dd id="quickCondition"></dd></div>
+     </dl>
+     <p id="regionAdvice" class="small" hidden></p>
+     <details id="regionExtended">
+      <summary>Ver detalle</summary>
+      <div id="detail" class="detail"></div><div id="entityRepairs"></div><p id="hint" class="small"></p>
+      <section class="diagnosis"><h2>¿Qué está pasando aquí?</h2><div id="causes"></div><h2>¿Qué puedes hacer?</h2><div id="options"></div><h2>Simular antes de invertir</h2><p class="small">Compara 5 ciclos con y sin una acción, sin cambiar la partida.</p><div class="row"><select id="forecastAction" aria-label="Acción a simular"></select><button id="forecast">Comparar</button></div><div id="forecastResult" role="status"></div></section>
+     </details>
+    </section>
+    <section data-game-panel="build" hidden><h2>Construcción y servicios</h2><div id="tools" class="tools"></div><label id="buildPaymentChoice" hidden>Pagar con <select id="buildPayment"><option value="funds">Fondos</option><option value="food">Alimento</option></select></label><p id="buildHint" role="status" hidden></p><details><summary>Qué hace cada construcción</summary><div id="toolGuide"></div></details></section>
+    <section data-game-panel="science" hidden><h2>Ciencia · elige un descubrimiento</h2><button id="reviewSpecialization" type="button" hidden>Elegir especialización</button><details id="scienceCatalog" hidden><summary id="scienceRemaining"></summary><ul id="sciencePending"></ul></details><div id="science" class="tech"></div><details id="scienceSpecializations" hidden><summary id="specializationSummary">Especializaciones</summary><ul id="specializationProgress"></ul><p id="mutationChance" class="small"></p></details><p class="small">Investigar consume fondos por ciclo. Las tres opciones se mantienen hasta completar un descubrimiento; la rareza cambia la frecuencia, no garantiza mayor poder.</p></section>
+    <section data-game-panel="government" hidden><p id="governmentUnavailable" hidden>Disponible en partida integrada.</p><section id="integratedPanel" hidden><h2>Gobiernos y órdenes</h2><div id="governmentList"></div><p id="governmentSelection"></p><div class="row"><label>Orientación y rama <select id="orientationChoice"></select></label><button id="chooseOrientation">Adoptar</button></div><div id="orientationStatus"></div><div class="row"><label>Traslado <select id="relocationTarget"></select></label><label>Habitantes <input id="relocationCount" type="number" min="1" value="2"></label><button id="relocatePopulation">Trasladar</button></div><div class="row"><label>Soldados <input id="soldierCount" type="number" min="1" value="12"></label><button id="recruit">Reclutar</button><button id="demobilize">Desmovilizar</button></div><div class="row"><label>Rival <select id="rivalTarget"></select></label><button id="declareWar">Declarar guerra</button><button id="offerPeace">Ofrecer paz</button><button id="acceptPeace">Aceptar paz</button><button id="continueGovernment">Continuar con gobierno</button></div><div class="row"><label>Región vecina <select id="campaignTarget"></select></label><button id="campaign">Atacar</button><button id="setBorder">Cerrar frontera</button></div><div id="legacyStatus"></div><button id="finishGame">Terminar con legado</button></section></section>
+    <section data-game-panel="trade" hidden><h2>Comercio</h2><p id="tradeSummary"></p></section>
+    <section data-game-panel="history" hidden><div id="voice" class="voice"></div><h2>Historial de esta comunidad</h2><div id="repairHistory" aria-label="Reparaciones confirmadas"></div><div id="regionalLog" class="history"></div><h2>Historia del mundo</h2><svg id="trend" viewBox="0 0 300 95"></svg><div id="events"></div><h2>Hitos opcionales</h2><div id="milestones" class="row"></div></section>
+   </aside>
+  </div>
+  <nav class="map-camera" aria-label="Cámara del mapa">
+   <button id="mapZoomOut" type="button" aria-label="Alejar mapa">−</button>
+   <button id="mapFit" type="button">Encuadrar</button>
+   <button id="mapZoomIn" type="button" aria-label="Acercar mapa">+</button>
+  </nav>
+  <nav class="game-dock" aria-label="Controles del mapa" data-navigation="dock"></nav>
+  <section id="gameDiagnostics" hidden><details id="identityPanel"><summary>Tarjetas de identidad y referencias visuales</summary><label>Identidad <select id="identitySelect"></select></label><div id="identityCard" class="event"></div></details><details class="panel"><summary>Registrar experiencia y exportar</summary><div id="ratings" class="rating"></div><textarea id="comment" placeholder="Qué te hizo continuar o abandonar"></textarea><button id="rate">Guardar evaluación</button> <button id="export">Exportar JSON</button></details></section>
+ </section>
+</main>
+<dialog id="specializationDialog" aria-labelledby="specializationTitle">
+ <div class="specialization-dialog-head">
+  <h2 id="specializationTitle">Elige tu especialización</h2>
+  <button id="deferSpecialization" type="button" autofocus>Más tarde</button>
+ </div>
+ <div id="specializationCards"></div>
+ <p id="specializationError" role="status" hidden></p>
+</dialog>
+<div id="ghost" class="dragghost"></div><script>const WORKER_SOURCE=/*WORKER*/;/*UI*/</script></body></html>
