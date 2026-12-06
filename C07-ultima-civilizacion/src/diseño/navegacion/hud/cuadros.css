@@ -130,3 +130,6 @@ body[data-screen="game"] .game-dock [data-card-id="game.build"] {
  background:linear-gradient(155deg,#77643d,#493d2c 68%);
  color:#fff0bf;
 }
+
+body[data-screen="game"] .hud-resources button[hidden] {display:none;}
+body[data-screen="game"] .hud-resources [data-card-id="game.foodValue"]::before {background:#d6c779;}

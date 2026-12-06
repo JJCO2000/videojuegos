@@ -110,7 +110,7 @@ async function main(){
    await step.click();
   };
   ck(await step.isHidden()&&await button('Datos').isHidden(),'secondary controls are hidden until expanded');
-  ck(await page.locator('.hud-resources button:visible').count()===2,'HUD only shows two resource meters');
+  ck(await page.locator('.hud-resources button:visible').count()===3,'HUD shows population, food and funds in the island');
   ck(await page.evaluate(()=>[$('hudPopulation').textContent,$('hudFunds').textContent].join('/')===[fmt(s.pop),fmt(s.funds)].join('/')),'meters show canonical population and funds');
   await page.locator('[data-card-id="game.populationValue"]').click();
   ck(await front('indicators').isVisible(),'tapping a value opens the detailed indicators');

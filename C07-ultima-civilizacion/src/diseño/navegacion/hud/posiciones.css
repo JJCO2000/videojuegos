@@ -51,3 +51,7 @@ body[data-screen="game"] #hudClock {translate:var(--hud-clock-x, 0) var(--hud-cl
 body[data-screen="game"] [data-navigation="alerts"] {translate:var(--hud-alerts-x, 0) var(--hud-alerts-y, 0);}
 body[data-screen="game"] [data-card-id="game.populationValue"] {translate:var(--hud-population-x, 0) var(--hud-population-y, 0);}
 body[data-screen="game"] [data-card-id="game.fundsValue"] {translate:var(--hud-funds-x, 0) var(--hud-funds-y, 0);}
+
+body[data-screen="game"] #gameScreen:has([data-card-id="game.foodValue"]:not([hidden])) .map-status {
+ inset-block-start:calc(var(--hud-top) + 80px);
+}

@@ -2,6 +2,13 @@
 
 const PRESENTATION_IDENTITIES=Object.freeze({
  'indicator.population':{name:'Población',systemId:'demography',scope:'world'},
+ 'indicator.food':{name:'Alimento',systemId:'production',scope:'civilization'},
+ 'pollution.river.visible':{name:'Contaminación en río · 20%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRiver20']},
+ 'pollution.river.elevated':{name:'Contaminación en río · 30%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRiver30']},
+ 'pollution.river.severe':{name:'Contaminación en río · 40%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRiver40']},
+ 'pollution.region.visible':{name:'Contaminación en región · 20%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRegion20']},
+ 'pollution.region.elevated':{name:'Contaminación en región · 30%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRegion30']},
+ 'pollution.region.severe':{name:'Contaminación en región · 40%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRegion40']},
  'event.nomadicDeparture':{name:'Traslado voluntario',systemId:'migration',eventId:'migration',subeventId:'voluntaryDeparture',scope:'region',entityType:'migrationGroup',conditionIds:['voluntaryRelocationValid'],consequenceId:'populationInTransit',fallbackVisualId:'migration.group'},
  'event.nomadicArrival':{name:'Llegada voluntaria',systemId:'migration',eventId:'migration',subeventId:'voluntaryArrival',scope:'region',entityType:'region',conditionIds:['journeyComplete'],consequenceId:'populationArrived',fallbackVisualId:'migration.group'},
  'event.peaceOffer':{name:'Oferta de paz',systemId:'military',eventId:'peaceOffer',subeventId:'offerRegistered',scope:'pair',entityType:'civilization',conditionIds:['peaceOfferEligible'],consequenceId:'peaceOfferRegistered',resolver:'offerPeace'},
@@ -95,6 +102,8 @@ function identityCausalContract(c,r){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
  }
+ if(cat==='presentation'&&id.startsWith('pollution.'))return make('observation','sistemas/contaminacion.js','updateIslandPollution','function updateIslandPollution(','pollutionState','ratio','Exposure is projected to the river first and to the region after sustained exposure.');
+ if(cat==='presentation'&&id==='indicator.food')return make('observation','background/motor.js','view','function view(','foodStock','units','Sum of food stored in controlled regions.');
  if(cat==='presentation'&&id==='indicator.population')return make('observation','formulas/poblacion.js','populationTotal','function populationTotal(','population','people','Living residents and people in transit.');
  if(cat==='presentation'&&(id==='state.vegetation.loss'||id==='context.wildfire.vegetationLoss'))return make('observation','background/proyeccion.js','vegetationProjection','function vegetationProjection(','deforestation','ratio','Forest with recorded vegetation loss. The combined identity additionally requires an active wildfire in the same region.');
  if(cat==='presentation')return make('observation',r.systems[c.systemId],null,null,null,null,'State, route or dialogue reference; not a standalone causal event.');

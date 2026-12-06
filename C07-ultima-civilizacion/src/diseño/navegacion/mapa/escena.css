@@ -122,6 +122,9 @@ body[data-screen="game"] .inspector[data-panel="build"] {
  border-radius:0;
  scrollbar-width:thin;
 }
+body[data-screen="game"] #gameScreen:has([data-card-id="game.foodValue"]:not([hidden])) .inspector[data-panel="build"] {
+ inset-block-start:calc(var(--hud-top) + 80px);
+}
 body[data-screen="game"] .inspector[data-panel="build"] .inspector-head,
 body[data-screen="game"] [data-game-panel="build"] > :is(h2,details),
 body[data-screen="game"] [data-game-panel="build"] .tool > :not(.tool-icon) {display:none;}

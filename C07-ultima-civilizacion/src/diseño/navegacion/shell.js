@@ -214,12 +214,16 @@ function bindGameShell(){
    refreshIslandNotices(s);
    $('hudTurn').textContent=fmt(s.turn);
    $('hudPopulation').textContent=fmt(s.pop);
+   $('hudFood').parentElement.hidden=s.mapType!=='island-1';
+   $('hudFood').textContent=fmt(s.foodStock??0);
    $('hudFunds').textContent=fmt(s.funds);
    $('hudAlertCount').textContent=s.alerts.length?fmt(s.alerts.length):'';
    const cell=s.cells[selected];
    if(cell){
     $('quickPopulation').textContent=fmt(cell.pop);
-    $('quickWater').textContent=fmt(cell.water)+' / '+cell.need;
+    const island=s.mapType==='island-1';
+    $('quickWaterLabel').textContent=island?'Contaminación':'Agua';
+    $('quickWater').textContent=island?pct(cell.pollutionState?.ratio??0):fmt(cell.water)+' / '+cell.need;
     $('quickCondition').textContent=pct(cell.condition);
     $('regionAdvice').textContent=s.mapType==='island-1'?regionAdvice(cell):'';
     $('regionAdvice').hidden=!$('regionAdvice').textContent;

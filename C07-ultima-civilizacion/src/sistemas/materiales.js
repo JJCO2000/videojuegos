@@ -1,9 +1,9 @@
 // Experimental XXXV. One raw resource; no duplicate workers or routing network.
 function initializeMaterials(s){s.materialMode=true;for(const c of s.cells){c.ore=0;c.oreDeposit=c.minerals*MATERIAL_RULES.depositMultiplier;c.materials={workers:0,extracted:0,required:0,consumed:0,short:0,throughput:0,imports:0,exports:0};}s.history=[snapshot(s)];return s;}
-function materialPlan(c){
+function materialPlan(c,eventWater=false){
  const l=c.labor,workers=l.unemployed,other=productiveEnvironment(c);
  // Prior-cycle potable water: avoids circular same-cycle pollution -> water -> emissions.
- const waterRatio=Math.min(1,c.water/Math.max(1,need(c)));
+ const waterRatio=eventWater?1:Math.min(1,c.water/Math.max(1,need(c)));
  const desired=c.industry*damagedLaborCoverage(c,'industry')*other*waterRatio;
  const extracted=extractionPotential(c,workers,other);
  c.oreDeposit-=extracted;c.ore+=extracted;

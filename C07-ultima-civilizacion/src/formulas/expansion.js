@@ -5,7 +5,7 @@ function expansionEligibility(s,c,type,quote,space,validation){
  const d=EXPANSION_TYPES[type],eventId=d.eventId,policy=EXPANSION_POLICIES[s.expansion.policy],R=EXPANSION_RULES;
  const projected={...c};for(const q of c.structures??[])if(q.status==='building')projected[q.typeId]+=STRUCTURE_SCALE[q.sizeTier].units;
  projected[type]+=1;const labor=allocateLabor(projected),workOK=LABOR.priority.every(k=>labor.assigned[k]===labor.demands[k]);
- const waterEnough=c.water>=need(c),needsMet=c.support>=R.essentialSupport&&waterEnough&&c.food>=need(c)*R.stockHorizon;
+ const waterEnough=usesEventWater(s)||c.water>=need(c),needsMet=c.support>=R.essentialSupport&&waterEnough&&c.food>=need(c)*R.stockHorizon;
  const housing=c.reserveHousing+c.housing*STRUCTURE_TYPES.housing.capacity.residents;
  const demand=expansionDemand(c,type,housing,R);
  const oreNeed=projected.industry*MATERIAL_RULES.orePerCapacity;

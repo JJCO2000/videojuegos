@@ -1,7 +1,7 @@
 const PLAYER_BUILD_TOOLS=Object.freeze({
- industry:'Produce bienes e ingresos en fondos. Consume minerales y agua, y contamina.',
- housing:'Aumenta la capacidad de población. La comunidad necesita agua y alimento para crecer.',
- filter:'Mejora el agua contaminada. Sirve donde hay agua por tratar.',
+ industry:'Produce bienes e ingresos en fondos. Consume minerales y puede contaminar.',
+ housing:'Aumenta la capacidad de población. La comunidad necesita alimento para crecer.',
+ filter:'Reduce la contaminación del río.',
  repair:'Recupera infraestructura deteriorada.'
 });
 
@@ -53,9 +53,8 @@ function showBuildTip(tool,onDemand=false){
 
 
 function regionAdvice(cell){
- if(!cell.pop)return 'Sin habitantes. Revisa agua y alimento antes de invertir.';
- if(cell.diagnostic?.waterShort>0)return cell.poison>0?'Falta agua potable. Usa Tratamiento.':'Falta agua. Tratamiento solo sirve si hay agua contaminada.';
- if(cell.diagnostic?.foodShort>0)return 'Falta alimento. La comunidad puede iniciar una granja si tiene agua y trabajadores.';
+ if(!cell.pop)return 'Sin habitantes. Revisa el alimento y los daños antes de invertir.';
+ if(cell.diagnostic?.foodShort>0)return 'Falta alimento. La comunidad puede iniciar una granja si tiene fondos y trabajadores.';
  if(cell.condition<.7)return 'Infraestructura deteriorada. Usa Reparar.';
  if(cell.lastDelta<0)return 'La población está bajando. Abre Ver detalle para ver las causas.';
  return '';

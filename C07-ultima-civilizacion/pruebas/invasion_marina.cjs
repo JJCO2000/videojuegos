@@ -165,3 +165,34 @@ assert.equal(communityOutcome.automatic,'industrial.manufacturing');
 assert.equal(communityOutcome.choices,5);
 assert.equal(send({type:'action',action:'chooseOrientation',id:'war.recruitment'}).type,'error');
 console.log(JSON.stringify(communityOutcome));
+
+const riverCheck=evaluate(`(()=>{
+ // 7 → 6 → 5: advance from last cycle's snapshot, never the partially updated graph.
+ const cells=[{id:0,down:-1,flow:12,discharge:12,poll:0},{id:1,down:0,flow:12,discharge:12,poll:0},
+  {id:2,down:1,flow:12,discharge:12,poll:200},{id:3,down:0,flow:0,discharge:0,poll:20}];
+ const states=[];
+ updateIslandPollution({cells});
+ states.push(cells.map(c=>c.pollutionState));
+ for(let turn=0;turn<2;turn++){
+  const previous=cells.map(c=>({...c})),{incoming}=pollutionTransport(previous,true);
+  for(const c of cells)c.poll=previous[c.id].poll*(1-POLLUTION_RULES.decayShare-pollutionTransportFraction(previous[c.id],true))+incoming[c.id];
+  updateIslandPollution({cells});
+  states.push(cells.map(c=>c.pollutionState));
+ }
+ const s=newWorld(45,'settlement','balanced','standard','normal',true,true,true,true,islandGeography(45),true);
+ s.mapType='island-1';
+ const a=civilizationScope(s),c=s.cells[s.capital];
+ c.pop=100;c.initialPop=100;c.food=0;c.water=0;a.funds=200;a.expansion.budget=100;
+ return {states,levels:[.19,.2,.3,.4].map(islandPollutionBand),eligible:expansionCandidate(a,c,'farm').p>0};
+})()`);
+assert.deepEqual(Array.from(riverCheck.levels),[null,'visible','elevated','severe']);
+assert.equal(riverCheck.states[0][2].riverVisualId,'pollution.river.severe');
+assert.equal(riverCheck.states[0][2].regionVisualId,null);
+assert.equal(riverCheck.states[1][0].riverVisualId,null);
+assert.match(riverCheck.states[1][1].riverVisualId,/^pollution\.river\./);
+assert.match(riverCheck.states[1][2].regionVisualId,/^pollution\.region\./);
+assert.match(riverCheck.states[2][0].riverVisualId,/^pollution\.river\./);
+assert.equal(riverCheck.states[2][3].riverVisualId,null);
+assert.match(riverCheck.states[2][3].regionVisualId,/^pollution\.region\./);
+assert.equal(riverCheck.eligible,true);
+console.log('Isla: 20/30/40, salto fluvial por ciclo, exposición de región y granja automática en seco.');

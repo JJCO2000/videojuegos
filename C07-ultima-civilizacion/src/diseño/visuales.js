@@ -1,5 +1,6 @@
 // R10. Cambiar aquí una referencia visual cambia todas sus apariciones, no el estado físico.
 const VISUALS=Object.freeze({
+ 'indicator.food':{fill:'#d6c779'},
  'indicator.population':{fill:'#a4d7cd'},
  'visual.placeholder':{fill:'#8b8b8b'},
  "state.infrastructure.damaged":{fill:"#bd7370"},"action.repair.region":{fill:"#8cde87"},"action.repair.structure":{fill:"#5dc6e8"},

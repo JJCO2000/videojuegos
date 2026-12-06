@@ -1,6 +1,14 @@
 {
   "version": "CE02.06 auxiliary schema 1",
   "catalogs": {
+    "ISLAND_POLLUTION_RULES": {
+      "source": "formulas/contaminacion.js",
+      "kind": "active",
+      "fields": [
+        "visibleRatio elevatedRatio severeRatio droughtCropFactor|ratio|unit|cycle",
+        "regionalExposureCycles|cycles|positiveInteger|cycle"
+      ]
+    },
     "ISLAND_SPECIALIZATION_RULES": {
       "source": "sistemas/especializaciones-isla.js",
       "kind": "active",
@@ -832,7 +840,7 @@
     },
     {
       "source": "sistemas/demografia.js",
-      "anchor": "round(poison*100)",
+      "anchor": "round(qualityLoss(c)*100)",
       "reason": "percentage projection"
     },
     {

@@ -18,6 +18,7 @@ const GAME_NAVIGATION = Object.freeze({
  alerts: [{id:'game.disasters', label:'Desastres', page:'disasters', icon:'!', badge:'hudAlertCount'}],
  resources: [
   {id:'game.populationValue', visualId:'indicator.population', label:'Población', page:'indicators', value:'hudPopulation'},
+  {id:'game.foodValue', visualId:'indicator.food', label:'Alimento', page:'indicators', value:'hudFood'},
   {id:'game.fundsValue', label:'Fondos', page:'indicators', value:'hudFunds'}
  ],
  data: [
