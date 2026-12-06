@@ -372,7 +372,7 @@ const foreignArray=vm.runInNewContext("['N','COUNT']");
 eq(Array.from(foreignArray),['N','COUNT'],'cross-realm dependency list preserves order and values');
 ck(!Array.from(foreignArray).every((id,i)=>id===['COUNT','N'][i]),'comparison distinguishes changed dependencies');
 const auxCards=r.formulaAuxiliaryContracts;
-ck(auxCards&&Object.keys(auxCards).length===58,'50 baseline auxiliary cards plus 8 island pollution and economy contracts');for(const id of ['geographicGraph','rectangularGraph','HISTORICAL_GEOGRAPHY'])ck(auxCards[id]?.source==='datos/base.js',id+' geographic auxiliary contract');
+ck(auxCards&&Object.keys(auxCards).length===60,'58 prior auxiliary cards plus 2 island mastery contracts');for(const id of ['geographicGraph','rectangularGraph','HISTORICAL_GEOGRAPHY'])ck(auxCards[id]?.source==='datos/base.js',id+' geographic auxiliary contract');
 for(const [id,node] of Object.entries(auxCards)){ck(node.id===id&&node.source===graph[id].source&&typeof node.kind==='string',id+' auxiliary classification');eq(Array.from(node.dependencies),Array.from(graph[id].dependencies),id+' auxiliary edges');ck(!Object.hasOwn(r.formulaContracts,id),id+' no duplicate formula contract');}
 const utility=vm.runInNewContext(compiled+'\n({N,COUNT,MAX,clone,key,rng,neighbors,uniform,toCycle,probClamp,migrationParameterIndex})',{module:{exports:{}}});
 eq(utility.COUNT,utility.N**2,'grid count');ck(Number.isInteger(utility.MAX)&&utility.MAX>0,'valid horizon');

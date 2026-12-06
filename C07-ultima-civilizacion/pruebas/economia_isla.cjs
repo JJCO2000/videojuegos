@@ -147,4 +147,71 @@ assert.equal(evaluate("orientationFactor(state,'construction.farm')"),.85);
 assert.equal(evaluate("techValue(state,'irrigation',1)*orientationFactor(state,'farmOutput')"),1.8125);
 assert(cards['presentation.specialization.synergy.agricultural.intensive']);
 
+function setupMastery(){
+ start();
+ evaluate(`{
+  const account=civilizationAccount(state);
+  account.specializationOffer={cards:[{branch:'agricultural.intensive'}]};
+  action(state,'chooseOrientation','agricultural.intensive');
+  state.cells[0].farm=ISLAND_SPECIALIZATION_RULES.agriculture;
+  state.turn=ISLAND_SPECIALIZATION_RULES.masteryCycle-1;
+ }`);
+}
+setupMastery();
+reject({type:'action',action:'chooseMastery',id:'deepen'},/dos cartas avanzadas/);
+evaluate(`{
+ const account=civilizationAccount(state);
+ account.tech.irrigation=true;
+ stepIslandSpecialization(state);
+}`);
+assert.equal(evaluate('civilizationAccount(state).masteryOffer'),undefined,'before cycle 100');
+evaluate(`{
+ const account=civilizationAccount(state);
+ delete account.tech.irrigation;
+ state.turn++;
+ stepIslandSpecialization(state);
+}`);
+assert.equal(evaluate('civilizationAccount(state).masteryOffer'),undefined,'technology required');
+evaluate('civilizationAccount(state).tech.irrigation=true;stepIslandSpecialization(state)');
+const advanced=evaluate('civilizationAccount(state).masteryOffer');
+assert.deepEqual(Array.from(advanced.cards,c=>c.id),['deepen','combine']);
+assert.equal(advanced.cards[0].factor,1.375);
+assert(cards[advanced.identityId]);
+for(const c of advanced.cards)assert(cards[c.identityId],'identity for each advanced path');
+reject({type:'action',action:'chooseMastery',id:'war.recruitment'},/dos cartas avanzadas/);
+
+const snapshot=evaluate('JSON.stringify(state)');
+for(const [option,farmFactor,filterFactor] of [['deepen',1.375,1],['combine',1.25,.8]]){
+ evaluate(`state=JSON.parse(${JSON.stringify(snapshot)})`);
+ const advancedView=success({type:'action',action:'chooseMastery',id:option});
+ assert.equal(advancedView.civilizations[0].orientation.suborientationId,'agricultural.intensive');
+ assert.equal(advancedView.civilizations[0].mastery.id,option);
+ assert.equal(advancedView.civilizations[0].masteryOffer,undefined);
+ assert.equal(advancedView.recentOrders.at(-1).consequenceId,'masteryActivated');
+ assert.equal(evaluate("orientationFactor(state,'farmOutput')"),farmFactor);
+ assert.equal(evaluate("orientationFactor(state,'construction.filter')"),filterFactor);
+ reject({type:'action',action:'chooseMastery',id:option},/dos cartas avanzadas/);
+}
+
+start();
+evaluate(`{
+ const account=civilizationAccount(state),rules=ISLAND_SPECIALIZATION_RULES;
+ account.specializationOffer={cards:[{branch:'war.supply'}]};
+ action(state,'chooseOrientation','war.supply');
+ state.turn=rules.masteryCycle;
+ const forts=ownedCells(state).slice(0,rules.garrisonRegions);
+ const requirements=forts.map(cell=>{
+  cell.soldiers=rules.garrisonSoldiers;
+  return {regionId:cell.id,ownerId:account.id,required:1,consumed:1};
+ });
+ state.military.supply=requirements;
+ for(let n=1;n<rules.garrisonCycles;n++){stepIslandSpecialization(state);state.turn++;}
+ if(account.masteryOffer)throw Error('defense unlocked too early');
+ state.turn++;
+ stepIslandSpecialization(state);
+ if(account.defenseStreak!==1)throw Error('a missing cycle must interrupt the streak');
+ for(let n=1;n<rules.garrisonCycles;n++){state.turn++;stepIslandSpecialization(state);}
+ if(!account.masteryOffer||!account.defenseReady)throw Error('sustained defense did not unlock mastery');
+}`);
+
 console.log('Economía Isla: ambos pagos y recuperación, reserva exacta, raciones condicionadas, atomicidad, propiedad, previsión y tarjetas.');

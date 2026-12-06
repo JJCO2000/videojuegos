@@ -225,6 +225,9 @@ function bindTools(){
 $('entityRepairs').onclick=e=>{const b=e.target.closest('[data-repair-entity]');if(b)send({type:'action',action:'repairStructure',id:b.dataset.repairEntity})};$('forecast').onclick=()=>{pause();$('forecastResult').textContent='Calculando…';send({type:'forecast',id:selected,action:$('forecastAction').value,sizeTier:$('sizeTier').value,payment:chosenBuildPayment(s.cells[selected],$('forecastAction').value)})};$('map').onclick=e=>{let g=e.target.closest('.region[data-i]');if(g){if(s.cells[+g.dataset.i]?.hiddenByFog){$('notice').textContent=active?'No puedes construir en territorio rival.':'Territorio rival bajo neblina.';return;}if(active)use(active,+g.dataset.i);else{selected=+g.dataset.i;render()}}};$('map').onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.i!==undefined){e.preventDefault();if(active)use(active,+e.target.dataset.i);else{selected=+e.target.dataset.i;render()}}};$('science').onclick=e=>{let b=e.target.closest('[data-research]');if(b)send({type:'action',action:'research',id:b.dataset.research})};$('play').onclick=()=>timer?pause():run();$('speed').onchange=()=>{if(timer)run()};$('step').onclick=()=>send({type:'tick'});function reset(n,mapType){const difficulty=$('balanceDifficulty').value||null;if(difficulty||$('completeMode').checked){$('settlementMode').checked=true;$('mortalityProfile').value='standard';}pause();pending=[];active=null;if(typeof reflectTargetSelection==='function')reflectTargetSelection();$('notice').textContent='';$('forecastResult').textContent='';selected=0;$('seed').value=n;send({type:'init',seed:n,...(mapType?{mapType}:{}),difficulty,completeMode:$('completeMode').checked,laborMode:$('laborMode').checked,entityMode:$('entityMode').checked,materialMode:$('materialMode').checked,settlementMode:$('settlementMode').checked,mortalityProfile:$('mortalityProfile').value,expansionMode:$('expansionMode').checked,expansionPolicy:$('expansionPolicy').value})}$('autoBudgetGrant').onclick=()=>{if(s?.expansion)send({type:'action',action:'expansionBudget',id:+$('autoBudget').value})};$('expansionPolicy').onchange=()=>{if(s?.expansion)send({type:'action',action:'expansionPolicy',id:$('expansionPolicy').value})};$('random').onclick=()=>reset(crypto.getRandomValues(new Uint32Array(1))[0]||1);$('reset').onclick=()=>{let n=+$('seed').value;if(Number.isInteger(n)&&n>0&&n<=4294967295)reset(n)};$('sizeTier').onchange=()=>render();bindIntegrated();reset(42);
 
 function selectOptions(el,rows){const prior=el.value;el.innerHTML=rows.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');if(rows.some(([v])=>String(v)===prior))el.value=prior;}
+function specializationPercent(factor){
+ return new Intl.NumberFormat('es-MX',{style:'percent',signDisplay:'exceptZero',maximumFractionDigits:1}).format(factor-1);
+}
 function renderSpecializations(government){
  const chosen=government.orientation?.suborientationId;
  const branch=Object.values(s.orientations).flatMap(orientation=>Object.values(orientation.suborientations)).find(row=>row.id===chosen);
@@ -237,8 +240,9 @@ function renderSpecializations(government){
   for(const branch of Object.values(s.orientations[row.id].suborientations)){
    const text=document.createElement('li');
    text.dataset.identityId='suborientation.'+branch.id;
-   const value=Math.round((branch.factor-1)*100);
-   text.textContent=branch.name+(branch.id===chosen?' · Activa':'')+' · '+(value>0?'+':'')+value+'% · '+branch.description;
+   const mastery=government.mastery?.branch===branch.id?government.mastery:null;
+   const status=mastery?(mastery.id==='deepen'?' · Profundizada':' · Combinada'):(branch.id===chosen?' · Activa':'');
+   text.textContent=branch.name+status+' · '+specializationPercent(mastery?.factor??branch.factor)+' · '+branch.description;
    branches.append(text);
   }
   item.append(name,branches);

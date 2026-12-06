@@ -25,12 +25,24 @@
         "*.*|technologyId|text|definition"
       ]
     },
+    "ISLAND_MASTERY_MULTIPLIER": {
+      "source": "formulas/civilizaciones.js",
+      "kind": "active",
+      "fields": ["$|ratio|positive|order"]
+    },
+    "ISLAND_MASTERY_TECH": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": ["*.*|technologyId|text|definition"]
+    },
     "ISLAND_SPECIALIZATION_RULES": {
       "source": "sistemas/especializaciones-isla.js",
       "kind": "active",
       "fields": [
-        "firstOfferCycle tradeWindow|cycles|positiveInteger|cycle",
+        "firstOfferCycle masteryCycle tradeWindow garrisonCycles|cycles|positiveInteger|cycle",
         "offerSize|cards|positiveInteger|cycle",
+        "garrisonRegions|regions|positiveInteger|cycle",
+        "garrisonSoldiers|people|positiveInteger|cycle",
         "industry agriculture trade conquest relocation|progress|positiveInteger|cycle"
       ]
     },

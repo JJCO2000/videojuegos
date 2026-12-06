@@ -1,6 +1,10 @@
 // Thresholds count the player's actual development during the island campaign.
 const ISLAND_SPECIALIZATION_RULES=Object.freeze({
  firstOfferCycle:12,
+ masteryCycle:100,
+ garrisonRegions:2,
+ garrisonSoldiers:12,
+ garrisonCycles:10,
  offerSize:3,
  tradeWindow:4,
  industry:3,
@@ -39,11 +43,21 @@ const ISLAND_SPECIALIZATION_SYNERGIES=Object.freeze({
  'agricultural.intensive':'irrigation'
 });
 
+const ISLAND_MASTERY_TECH=Object.freeze({
+ 'industrial.manufacturing':'resilience','industrial.clean':ISLAND_SPECIALIZATION_SYNERGIES['industrial.clean'],
+ 'commercial.network':'logistics','commercial.logistics':ISLAND_SPECIALIZATION_SYNERGIES['commercial.logistics'],
+ 'agricultural.water':'purification','agricultural.intensive':ISLAND_SPECIALIZATION_SYNERGIES['agricultural.intensive']
+});
+
 function stepIslandSpecialization(s){
  if(s.mapType!=='island-1'||!s.completeMode||s.turn<ISLAND_SPECIALIZATION_RULES.firstOfferCycle||
     endingStatus(s).ended||governmentStatus(s,s.controlledOwnerId).status!=='active')return;
  const account=civilizationAccount(s);
- if(account.specializationOffer||account.orientation&&account.orientation.orientationId!=='mutation')return;
+ if(account.orientation&&account.orientation.orientationId!=='mutation'){
+  stepIslandMastery(s,account);
+  return;
+ }
+ if(account.specializationOffer)return;
  const ranked=islandSpecializationProgress(s).map(row=>({
   ...row,tiebreak:uniform(s.seed,s.turn,'specializationOffer',row.id)
  })).sort((a,b)=>b.units/b.goal-a.units/a.goal||a.tiebreak-b.tiebreak);
@@ -65,4 +79,48 @@ function validateIslandSpecialization(s,branch){
     account.orientation&&account.orientation.orientationId!=='mutation'){
   throw Error('Elige una de las tres cartas disponibles');
  }
+}
+
+function stepIslandMastery(s,account){
+ if(account.mastery||account.masteryOffer)return;
+ const initial=orientationBranch(account.orientation.suborientationId);
+ const rules=ISLAND_SPECIALIZATION_RULES;
+ if(initial.parentOrientationId==='war'&&!account.defenseReady){
+  const supplied=s.military.supply.filter(entry=>{
+   const cell=s.cells[entry.regionId];
+   return cell.ownerId===account.id&&cell.soldiers>=rules.garrisonSoldiers&&
+    entry.ownerId===account.id&&entry.required-entry.consumed<=Number.EPSILON*Math.max(1,entry.required);
+  });
+  const prior=account.lastDefenseTurn===s.turn-1?account.defenseStreak:0;
+  account.defenseStreak=supplied.length>=rules.garrisonRegions?prior+1:0;
+  account.lastDefenseTurn=s.turn;
+  if(account.defenseStreak>=rules.garrisonCycles)account.defenseReady=true;
+ }
+ if(s.turn<rules.masteryCycle)return;
+ const progress=islandSpecializationProgress(s).find(row=>row.id===initial.parentOrientationId);
+ const tech=ISLAND_MASTERY_TECH[initial.id];
+ if(!(progress.units>=progress.goal||account.defenseReady)||tech&&!account.tech[tech])return;
+ const sister=Object.values(ORIENTATIONS[initial.parentOrientationId].suborientations)
+  .find(branch=>branch.id!==initial.id);
+ account.masteryOffer={turn:s.turn,identityId:'presentation.specialization.masteryOffer',cards:[
+  {id:'deepen',name:'Profundizar',branch:initial.id,previousFactor:initial.factor,
+   factor:deepenedOrientationFactor(initial.factor),identityId:'presentation.specialization.deepen.'+initial.id},
+  {id:'combine',name:'Combinar',branch:sister.id,factor:sister.factor,
+   identityId:'presentation.specialization.combine.'+initial.id}
+ ]};
+}
+
+function chooseMastery(s,id){
+ const account=civilizationAccount(s);
+ const card=account.masteryOffer?.cards.find(option=>option.id===id);
+ if(s.mapType!=='island-1'||s.actorId!==s.controlledOwnerId||governmentStatus(s,s.actorId).status!=='active'||!card||account.mastery){
+  throw Error('Elige una de las dos cartas avanzadas disponibles');
+ }
+ const {branch,factor,identityId}=card;
+ const effectId=orientationBranch(branch).effectId;
+ account.mastery={id,branch,factor,identityId,turn:s.turn};
+ delete account.masteryOffer;
+ s.orders.push({turn:s.turn+1,type:'chooseMastery',id,cost:0,identityId,branch,effectId,factor,consequenceId:'masteryActivated'});
+ s.events.unshift({kind:'orientation',ownerId:account.id,identityId,visualId:identityId.slice('presentation.'.length),
+  consequenceId:'masteryActivated',text:card.name+' · '+orientationBranch(branch).name});
 }

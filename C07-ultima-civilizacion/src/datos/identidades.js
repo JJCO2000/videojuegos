@@ -1,6 +1,15 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 
 const PRESENTATION_IDENTITIES=Object.freeze({
+ 'specialization.masteryOffer':{name:'Oferta de rama avanzada',systemId:'civilizations',scope:'civilization'},
+ ...Object.fromEntries(Object.values(ORIENTATIONS).filter(o=>o.id!=='mutation').flatMap(o=>
+  Object.values(o.suborientations).flatMap(initial=>['deepen','combine'].map(mode=>{
+   const target=mode==='deepen'?initial:Object.values(o.suborientations).find(branch=>branch.id!==initial.id);
+   const id='specialization.'+mode+'.'+initial.id;
+   return [id,{name:(mode==='deepen'?'Profundizar ':'Combinar con ')+target.name,
+    systemId:'civilizations',scope:'civilization',fallbackVisualId:'suborientation.'+target.id,
+    consequenceId:'masteryActivated'}];
+  })))),
  'specialization.offer':{name:'Oferta de especialización',systemId:'civilizations',scope:'civilization'},
  ...Object.fromEntries(Object.entries(ISLAND_SPECIALIZATION_SYNERGIES).map(([id,technology])=>[
   'specialization.synergy.'+id,{name:orientationBranch(id).name+' y '+RULES.tech[technology].name,
@@ -135,6 +144,9 @@ function identityCausalContract(c,r){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
  }
+ if(cat==='presentation'&&id==='specialization.masteryOffer')return make('observation','sistemas/especializaciones-isla.js','stepIslandMastery','account.masteryOffer=','masteryOffer','cards','Two options become available once the timing and evidence gates are met.');
+ if(cat==='presentation'&&(id.startsWith('specialization.deepen.')||id.startsWith('specialization.combine.')))
+  return make('transition','sistemas/especializaciones-isla.js','chooseMastery','account.mastery=','civilizations.mastery','branch effect','The player accepts one eligible advanced branch effect.');
  if(cat==='presentation'&&id==='specialization.offer')return make('observation','sistemas/especializaciones-isla.js','stepIslandSpecialization','account.specializationOffer=','specializationOffer','cards','A stable selection of three branches becomes available at the first milestone.');
  if(cat==='presentation'&&id.startsWith('specialization.synergy.')){
   const branchId=id.slice('specialization.synergy.'.length);
@@ -151,7 +163,7 @@ function identityCausalContract(c,r){
  if(cat==='presentation')return make('observation',r.systems[c.systemId],null,null,null,null,'State, route or dialogue reference; not a standalone causal event.');
  if(cat==='action'){
   const fn=id==='finishGame'||id==='continueGovernment'?id:ACTION_HANDLERS[id]?.name??'order';
-  const source=id==='road'?'datos/acciones.js':r.systems[c.systemId];
+  const source=id==='road'?'datos/acciones.js':id==='chooseMastery'?'sistemas/especializaciones-isla.js':r.systems[c.systemId];
   return make('command',source,fn,'function '+fn+'(',null,null,'Command entry; validates and delegates. Detailed subsystem effects verified in associated causal cards and CE04/CE05.');
  }
  return make('definition',r.systems[c.systemId],null,null,null,null,'Entity, resource, technology or terrain definition; no independent event chain required.');

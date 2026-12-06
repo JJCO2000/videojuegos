@@ -250,6 +250,9 @@ body[data-screen="game"] [data-game-panel="build"] #tools[data-compact="true"] {
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:8px;
 }
+@media(min-width:561px) {
+ #specializationDialog[data-stage="advanced"] #specializationCards {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 .specialization-card {display:grid;align-content:start;gap:5px;text-align:start;}
 .specialization-card strong {color:#ffe4a6;}
 .specialization-card small {color:#cfe6b7;}

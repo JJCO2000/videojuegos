@@ -1124,6 +1124,21 @@ const FORMULA_OPTIONAL_INPUTS=Object.freeze({"assignedStructureLabor":["remainin
 // CE01 advance 2: explicit source locators for shared helpers and non-indexed dependencies.
 // These are supporting contracts, not additional game coefficients or a new execution engine.
 const FORMULA_AUXILIARY_CONTRACTS=Object.freeze({
+  "ISLAND_MASTERY_MULTIPLIER": {
+    "id": "ISLAND_MASTERY_MULTIPLIER",
+    "source": "formulas/civilizaciones.js",
+    "dependencies": [],
+    "role": "scale the improvement of a deepened island branch",
+    "kind": "supportingCatalog"
+  },
+  "deepenedOrientationFactor": {
+    "id": "deepenedOrientationFactor",
+    "source": "formulas/civilizaciones.js",
+    "dependencies": ["ISLAND_MASTERY_MULTIPLIER"],
+    "role": "scale the change relative to the neutral multiplier",
+    "kind": "supportingCalculation",
+    "unit": "branch multiplier -> advanced branch multiplier"
+  },
   "islandPollutionBand": {
     "id": "islandPollutionBand",
     "source": "formulas/contaminacion.js",

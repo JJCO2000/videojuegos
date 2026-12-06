@@ -46,7 +46,7 @@ for(const id of addedPresentationIds){
  assert.equal(expected.get(key)?.category,'presentation',key);
  assert.equal(published.identityCards[key].visualId,id,key);
 }
-assert.equal(expected.size,234,'versioned identity census');
+assert.equal(expected.size,256,'versioned identity census');
 const json=x=>JSON.stringify(x);
 const cards=[],categoryCounts={},statusCounts={},visualCounts={},issues=[],sharedVisuals={};
 const physicalCategories=new Set(['context','migration','maintenance','expansion','ending','orientation','suborientation','event','presentation']);
@@ -100,7 +100,7 @@ for(const [key,e] of expected){
  cards.push({cardId:key,sourceId:e.id,category:c.category,source:e.source,origin:e.origin,systemId:c.systemId,declaredStatus:c.status,inventoryStatus:status,scope:c.scope??null,chain,visual,causalContract:c.causalContract??null});
 }
 exactKeys(Object.keys(renderer.VISUALS),Object.keys(sharedVisuals),'every generated visual reference accounted for');
-assert.equal(Object.keys(sharedVisuals).length,221,'versioned visual census');
+assert.equal(Object.keys(sharedVisuals).length,243,'versioned visual census');
 assert.equal(Object.values(r.events).filter(e=>e.status==='active').length,9);
 assert.equal(r.eventContexts.filter(e=>e.status==='pending').length,2);
 assert.equal(categoryCounts.orientation,6);assert.equal(categoryCounts.suborientation,11);
