@@ -18,10 +18,19 @@
         "regionalExposureCycles|cycles|positiveInteger|cycle"
       ]
     },
+    "ISLAND_SPECIALIZATION_SYNERGIES": {
+      "source": "sistemas/especializaciones-isla.js",
+      "kind": "active",
+      "fields": [
+        "*.*|technologyId|text|definition"
+      ]
+    },
     "ISLAND_SPECIALIZATION_RULES": {
       "source": "sistemas/especializaciones-isla.js",
       "kind": "active",
       "fields": [
+        "firstOfferCycle tradeWindow|cycles|positiveInteger|cycle",
+        "offerSize|cards|positiveInteger|cycle",
         "industry agriculture trade conquest relocation|progress|positiveInteger|cycle"
       ]
     },

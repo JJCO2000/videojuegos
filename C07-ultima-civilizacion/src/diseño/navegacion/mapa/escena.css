@@ -225,3 +225,34 @@ body[data-screen="game"] [data-game-panel="build"] #tools[data-compact="true"] {
  border-radius:.45rem;
  font-size:.8rem;
 }
+
+#specializationDialog {
+ color:#eef3e9;
+ background:#1c302e;
+ border:1px solid #78857a;
+ border-radius:14px;
+ padding:clamp(12px,3vw,24px);
+ inline-size:min(90vw,48rem);
+ max-block-size:86dvh;
+ overflow:auto;
+}
+#specializationDialog::backdrop {background:#0b191bbb;}
+.specialization-dialog-head {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-block-end:12px;
+}
+.specialization-dialog-head h2 {margin:0;font-size:clamp(1rem,3vw,1.45rem);}
+#specializationCards {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+}
+.specialization-card {display:grid;align-content:start;gap:5px;text-align:start;}
+.specialization-card strong {color:#ffe4a6;}
+.specialization-card small {color:#cfe6b7;}
+@media(max-width:560px) {
+ #specializationCards {grid-template-columns:1fr;}
+}

@@ -208,10 +208,12 @@ function bindGameShell(){
   mapCamera?.focusRegion(selected);
   $('map').querySelector('[data-i="'+selected+'"]')?.focus({preventScroll:true});
  },()=>current);
+ $('deferSpecialization').onclick=()=>$('specializationDialog').close();
  $('dismissImportantNotice').onclick=()=>{$('importantNotice').hidden=true;};
  refreshNavigationPage=()=>{
   if(s){
    refreshIslandNotices(s);
+   refreshSpecializationOffer(s);
    $('hudTurn').textContent=fmt(s.turn);
    $('hudPopulation').textContent=fmt(s.pop);
    $('hudFood').parentElement.hidden=s.mapType!=='island-1';

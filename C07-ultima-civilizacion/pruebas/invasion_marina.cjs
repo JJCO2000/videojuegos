@@ -157,13 +157,17 @@ const communityOutcome=evaluate(`(()=>{
  expansionStep(own);
  const farm=own.queue.find(q=>q.origin==='auto'&&q.type==='farm');
  cell.industry=ISLAND_SPECIALIZATION_RULES.industry;
+ own.turn=ISLAND_SPECIALIZATION_RULES.firstOfferCycle;
  stepIslandSpecialization(state);
- return {farm:!!farm,automatic:civilizationAccount(own).orientation?.suborientationId,choices:islandSpecializationProgress(state).length};
+ const account=civilizationAccount(own);
+ return {farm:!!farm,automatic:account.orientation,choices:account.specializationOffer.cards.length,
+  industry:account.specializationOffer.cards.some(card=>card.branch==='industrial.manufacturing')};
 })()`);
 assert.equal(communityOutcome.farm,true);
-assert.equal(communityOutcome.automatic,'industrial.manufacturing');
-assert.equal(communityOutcome.choices,5);
-assert.equal(send({type:'action',action:'chooseOrientation',id:'war.recruitment'}).type,'error');
+assert.equal(communityOutcome.automatic,null);
+assert.equal(communityOutcome.choices,3);
+assert.equal(communityOutcome.industry,true);
+assert.equal(send({type:'action',action:'chooseOrientation',id:'mutation.adaptation'}).type,'error');
 console.log(JSON.stringify(communityOutcome));
 
 const riverCheck=evaluate(`(()=>{

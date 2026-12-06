@@ -109,4 +109,42 @@ for(const type of ['farm','industry'])
  for(const payment of ['funds','food'])
   assert(cards['presentation.construction.'+type+'.'+payment]);
 assert(cards['presentation.economy.emergencyRations']);
+const decision=()=>evaluate('civilizationAccount(state).specializationOffer');
+start();
+reject({type:'action',action:'chooseOrientation',id:'industrial.manufacturing'},/tres cartas/);
+const firstCycle=evaluate('ISLAND_SPECIALIZATION_RULES.firstOfferCycle');
+for(let i=1;i<firstCycle;i++)success({type:'tick'});
+assert.equal(decision(),undefined);
+const milestone=success({type:'tick'});
+const offered=milestone.civilizations[0].specializationOffer;
+assert.equal(offered.turn,firstCycle);
+assert.equal(new Set(offered.cards.map(c=>c.id)).size,3);
+assert(cards[offered.identityId]);
+const fixedOffer=JSON.stringify(offered);
+success({type:'tick'});
+assert.equal(JSON.stringify(decision()),fixedOffer,'offer is stable while deferred');
+assert.equal(evaluate('civilizationAccount(state).orientation'),null);
+const allowed=offered.cards[0];
+assert(cards[allowed.identityId]);
+const foreign=evaluate(`Object.values(ORIENTATIONS).filter(o=>o.id!=='mutation').flatMap(o=>Object.values(o.suborientations)).find(b=>!${JSON.stringify(offered.cards.map(c=>c.branch))}.includes(b.id)).id`);
+reject({type:'action',action:'chooseOrientation',id:foreign},/tres cartas/);
+const chosen=success({type:'action',action:'chooseOrientation',id:allowed.branch});
+assert.equal(chosen.civilizations[0].orientation.suborientationId,allowed.branch);
+assert.equal(chosen.civilizations[0].specializationOffer,undefined);
+reject({type:'action',action:'chooseOrientation',id:allowed.branch},/tres cartas/);
+
+start();
+evaluate(`{
+ const account=civilizationAccount(state);
+ account.specializationOffer={cards:[{branch:'agricultural.intensive'}]};
+ action(state,'chooseOrientation','agricultural.intensive');
+ account.tech.irrigation=true;
+ account.mutationUnlocked=true;
+}`);
+assert.equal(evaluate("civilizationAccount(state).orientation.suborientationId"),'agricultural.intensive');
+assert.equal(evaluate("orientationFactor(state,'farmOutput')"),1.25);
+assert.equal(evaluate("orientationFactor(state,'construction.farm')"),.85);
+assert.equal(evaluate("techValue(state,'irrigation',1)*orientationFactor(state,'farmOutput')"),1.8125);
+assert(cards['presentation.specialization.synergy.agricultural.intensive']);
+
 console.log('Economía Isla: ambos pagos y recuperación, reserva exacta, raciones condicionadas, atomicidad, propiedad, previsión y tarjetas.');

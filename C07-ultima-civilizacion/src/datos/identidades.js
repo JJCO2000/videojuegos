@@ -1,6 +1,11 @@
 // LXIX: presentation index derived from authoritative definitions; never drives simulation.
 
 const PRESENTATION_IDENTITIES=Object.freeze({
+ 'specialization.offer':{name:'Oferta de especialización',systemId:'civilizations',scope:'civilization'},
+ ...Object.fromEntries(Object.entries(ISLAND_SPECIALIZATION_SYNERGIES).map(([id,technology])=>[
+  'specialization.synergy.'+id,{name:orientationBranch(id).name+' y '+RULES.tech[technology].name,
+   systemId:orientationBranch(id).systemId,scope:'civilization',fallbackVisualId:'orientation.'+orientationBranch(id).parentOrientationId}
+ ])),
  'indicator.population':{name:'Población',systemId:'demography',scope:'world'},
  'indicator.food':{name:'Alimento',systemId:'production',scope:'civilization'},
  'pollution.river.visible':{name:'Contaminación en río · 20%',systemId:'pollution',scope:'region',fallbackVisualId:'water.polluted',conditionIds:['pollutionRiver20']},
@@ -68,6 +73,10 @@ function identityCards(r){
 }
 // A per-use contract avoids assigning a shared condition ID to the wrong evaluator.
 // These descriptors are read-only and never used to authorize a gameplay action.
+function cardsForOrientationEffect(id){
+ const [source,functionId,anchor,unit]=({"construction.industry":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.road":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.filter":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.housing":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.*":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"industryEmission":["formulas/produccion.js","activeIndustryEmission","orientationFactor(s,'industryEmission'","pollution/cycle"],"routeCapacity":["sistemas/intercambio.js","tradeRouteCapacity","orientationFactor(","units/cycle"],"farmOutput":["formulas/produccion.js","staffedFoodOutput","orientationFactor(s,'farmOutput'","food/cycle"],"recruitCost":["sistemas/guerra.js","militaryRecruit","orientationFactor(s,'recruitCost'","funds"],"campaignFood":["sistemas/guerra.js","militarySupply","orientationFactor(s,\'campaignFood\'","food/cycle"],"voluntaryRisk":["sistemas/migracion.js","relocatePopulation","orientationFactor(s,'voluntaryRisk'","ratio"]})[id];
+ return {id,source,functionId,anchor,unit};
+}
 function identityCausalContract(c,r){
  const make=(kind,source,functionId,anchor,measure,unit,meaning,extra={})=>({kind,source,functionId,anchor,measure,unit,meaning,conditionIds:c.conditionIds,consequenceId:c.consequenceId,effectIds:c.effectIds,visualId:c.visualId,...extra});
  const pending=()=>make('pending',null,null,null,null,null,'No executable effect claimed; reserved reference or unsupported rule.');
@@ -95,7 +104,7 @@ function identityCausalContract(c,r){
  if(cat==='ending')return make('terminal','historia/desenlaces.js','endingStatus','function endingStatus(','outcome','categorical','Terminal outcome; legacyComplete is provisional, not validated victory.');
  if(cat==='legacy')return make('observation','historia/desenlaces.js','recordLegacies','r.achieved[key]','achieved','trial','Evidence of experimental trial, not a validated victory.',{conditionFunction:'legacyObservation',duration:r.endingModel.trials[id].duration});
  if(cat==='orientation'||cat==='suborientation'){
-  const effects=({"construction.industry":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.road":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.filter":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.housing":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"construction.*":["sistemas/construccion.js","project","orientationFactor(s,'construction.'+type)","funds"],"industryEmission":["formulas/produccion.js","activeIndustryEmission","orientationFactor(s,'industryEmission'","pollution/cycle"],"routeCapacity":["sistemas/intercambio.js","tradeRouteCapacity","orientationFactor(","units/cycle"],"farmOutput":["formulas/produccion.js","staffedFoodOutput","orientationFactor(s,'farmOutput'","food/cycle"],"recruitCost":["sistemas/guerra.js","militaryRecruit","orientationFactor(s,'recruitCost'","funds"],"campaignFood":["sistemas/guerra.js","militarySupply","orientationFactor(s,\'campaignFood\'","food/cycle"],"voluntaryRisk":["sistemas/migracion.js","relocatePopulation","orientationFactor(s,'voluntaryRisk'","ratio"]}),consumers=c.effectIds.map(k=>{const x=effects[k];return {id:k,source:x[0],functionId:x[1],anchor:x[2],unit:x[3]};});
+  const consumers=c.effectIds.map(cardsForOrientationEffect);
   return make(cat==='orientation'?'choiceGroup':'transition','sistemas/civilizaciones.js','chooseOrientation','a.orientation=','orientation','suborientationId','Only the selected branch applies; mutation requires unlock, not all parent effects simultaneously.',{consumers});
  }
  if(cat==='presentation'&&Object.hasOwn(NAVAL_IDENTITIES,id)){
@@ -106,6 +115,13 @@ function identityCausalContract(c,r){
  if(cat==='presentation'&&c.eventId){
   const d=PRESENTATION_IDENTITIES[id],fn=d.resolver??(id==='event.nomadicDeparture'?'relocatePopulation':'migrationStep');
   return make('transition',r.systems[c.systemId],fn,'function '+fn+'(',c.consequenceId,'record','Existing transition; reference may be derived from order, group or log, not new physical effect.');
+ }
+ if(cat==='presentation'&&id==='specialization.offer')return make('observation','sistemas/especializaciones-isla.js','stepIslandSpecialization','account.specializationOffer=','specializationOffer','cards','A stable selection of three branches becomes available at the first milestone.');
+ if(cat==='presentation'&&id.startsWith('specialization.synergy.')){
+  const branchId=id.slice('specialization.synergy.'.length);
+  const branch=orientationBranch(branchId),technology=ISLAND_SPECIALIZATION_SYNERGIES[branchId];
+  const consumer=cardsForOrientationEffect(branch.effectId);
+  return make('observation',consumer.source,consumer.functionId,consumer.anchor,branch.effectId,consumer.unit,'Both the technology and the selected branch modify the same calculation.',{relatedIdentityIds:['suborientation.'+branchId,'technology.'+technology]});
  }
  if(cat==='presentation'&&id.startsWith('construction.'))return make('transition','sistemas/construccion.js','order','const amount=payment','orders.cost',id.endsWith('.food')?'food':'funds','The selected payment is debited once when the construction is reserved.');
  if(cat==='presentation'&&id==='economy.emergencyRations')return make('transition','sistemas/sociedad.js','relief','c.food+=amount','cells.food','food','Local rations purchased with funds once per region per cycle.');
