@@ -343,6 +343,7 @@ async function main(){
   ck(await page.evaluate(id=>s.cells[id].hiddenByFog&&!('structures' in s.cells[id])&&!s.queue.some(q=>q.id===id),landing.target),'the worker omits rival construction data');
   await button('Construir').click();
   await page.locator('#tools [data-type="housing"]').click();
+  if(await button('Cerrar aviso').isVisible())await button('Cerrar aviso').click();
   await fog.locator('polygon').click();
   ck(await page.locator('#notice').textContent()==='No puedes construir en territorio rival.','the build interface denies enemy territory');
 
