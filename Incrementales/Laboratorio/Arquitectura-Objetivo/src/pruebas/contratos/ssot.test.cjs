@@ -23,10 +23,10 @@ const code=(s,n)=>s.slice(n.start,n.end);
 const prop=(o,k)=>o.properties.find(x=>(x.key?.name??x.key?.value)===k).value;
 const evalIn=(c,s)=>vm.runInContext(s,c,{timeout:2000});
 const eq=(a,b)=>assert.deepEqual(JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(b)));
-function context(newer, extra={}){
+function context(newer, extra={}, transform=s=>s){
  const c=vm.createContext({...extra});
  if(newer)for(const file of owners){
-  const source=read(file,root);
+  const source=transform(read(file,root),file);
   evalIn(c,ast(source).body.map(n=>code(source,n.type==='ExportNamedDeclaration'?n.declaration:n)).join('\n'));
  }
  return c;
@@ -124,4 +124,59 @@ test('SSOT-08: new imports resolve to their sole owner; no syntax errors in modi
   }
  }
  assert.equal(matched.size,3);for(const o of owners)ast(read(o,root));
+});
+
+// Cross-module contract: real reset methods, the real DimensionState base class,
+// and actual player cost expressions. Decimal is a symbolic stand-in, not runtime.
+function resetFixture(newer,transform){
+ const DC=new Proxy({}, {get:(_,k)=>String(k)});
+ class Decimal {constructor(x){this.v=x instanceof Decimal?x.v:x;}}
+ Decimal.NUMBER_MAX_VALUE='NUMBER_MAX_VALUE';
+ const c=context(newer,{DC,Decimal,player:{dimensions:{infinity:[],time:[]}}},transform);
+ const base=read('src/core/dimensions/dimension.js',bench);
+ evalIn(c,code(base,node(base,n=>n.type==='ClassDeclaration'&&n.id.name==='DimensionState')));
+ const result={};
+ const normalized=x=>{
+  if(x instanceof Decimal)x=x.v;
+  if(typeof x==='number')return 'E'+Math.round(Math.log10(x));
+  return x;
+ };
+ for(const [fam,k,clsName] of [['infinity','id','InfinityDimensionState'],['time','td','TimeDimensionState']]){
+  const s=get('player',newer);
+  const p=node(s,n=>n.type==='AssignmentExpression'&&n.left.object?.name==='window'&&n.left.property?.name==='player').right;
+  const value=prop(prop(prop(p,'dimensions'),fam).arguments[0].body,'cost');
+  const data=c.player.dimensions[fam];
+  for(let tier=0;tier<8;tier++){
+   c.tier=tier;data.push({cost:evalIn(c,'('+code(s,value)+')'),bought:99,amount:'dirty',baseAmount:77,isUnlocked:true});
+  }
+  const start=data.map(x=>normalized(x.cost));
+  const source=get(k,newer);evalIn(c,code(source,node(source,n=>n.type==='ClassDeclaration'&&n.id.name===clsName)));
+  const all=Array.from({length:8},(_,i)=>evalIn(c,'new '+clsName+'('+(i+1)+')'));
+  for(const d of data)d.cost='dirty';
+  if(k==='id'){
+   c.InfinityDimensions={all};
+   const obj=node(source,n=>n.type==='VariableDeclarator'&&n.id.name==='InfinityDimensions').init;
+   evalIn(c,'(function'+code(source,prop(obj,'fullReset'))+')')();
+  }else{
+   c.TimeDimensions={all};
+   evalIn(c,code(source,node(source,n=>n.type==='FunctionDeclaration'&&n.id.name==='fullResetTimeDimensions'))+';fullResetTimeDimensions()');
+  }
+  const reset=data.map(x=>normalized(x.cost));eq(start,reset);
+  for(const d of data){assert.equal(d.amount,'D0');assert.equal(d.bought,0);if(k==='id'){assert.equal(d.baseAmount,0);assert.equal(d.isUnlocked,false);}}
+  result[fam]={start,reset};
+ }
+ return result;
+}
+test('SSOT-09: both eight-tier families share initial and reset costs; reset state matches legacy',()=>{
+ eq(resetFixture(true),resetFixture(false));
+});
+test('SSOT-10: change the single owner in memory; startup and reset follow, other tiers unchanged',()=>{
+ const original=resetFixture(true);
+ const changed=resetFixture(true,(s,f)=>f===owners[0]?s.replace('[8, 9, 10,','[11, 9, 10,').replace('["D1", "D5"','["D2", "D5"'):s);
+ for(const [fam,expected] of [['infinity','E11'],['time','D2']]){
+  assert.equal(changed[fam].start[0],expected);
+  assert.equal(changed[fam].reset[0],expected);
+  eq(changed[fam].start.slice(1),original[fam].start.slice(1));
+  eq(changed[fam].reset.slice(1),original[fam].reset.slice(1));
+ }
 });
