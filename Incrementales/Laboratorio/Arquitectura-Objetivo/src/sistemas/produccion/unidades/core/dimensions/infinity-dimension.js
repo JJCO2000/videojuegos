@@ -1,4 +1,5 @@
 import { DC } from "../constants";
+import { infinityBaseCostNumber } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
 
 import { DimensionState } from "./dimension";
 
@@ -54,9 +55,8 @@ class InfinityDimensionState extends DimensionState {
     this._costMultiplier = COST_MULTS[tier];
     const POWER_MULTS = [null, 50, 30, 10, 5, 5, 5, 5, 5];
     this._powerMultiplier = POWER_MULTS[tier];
-    const BASE_COSTS = [null, 1e8, 1e9, 1e10, 1e20, 1e140, 1e200, 1e250, 1e280];
-    this._baseCost = new Decimal(BASE_COSTS[tier]);
-    this.ipRequirement = BASE_COSTS[1];
+    this._baseCost = new Decimal(infinityBaseCostNumber(tier));
+    this.ipRequirement = infinityBaseCostNumber(1);
   }
 
   /** @returns {Decimal} */

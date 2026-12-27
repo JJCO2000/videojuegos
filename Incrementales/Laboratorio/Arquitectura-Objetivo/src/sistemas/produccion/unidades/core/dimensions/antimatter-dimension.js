@@ -1,4 +1,6 @@
 import { DC } from "../constants";
+import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
+import { antimatterPurchaseMultiplier } from "../../../../../formulas/dominios/produccion/multiplicador-por-compras.js";
 
 import { DimensionState } from "./dimension";
 
@@ -21,16 +23,7 @@ export function antimatterDimensionCommonMultiplier() {
     BreakInfinityUpgrade.slowestChallengeMult,
     InfinityUpgrade.totalTimeMult,
     InfinityUpgrade.thisInfinityTimeMult,
-    Achievement(48),
-    Achievement(56),
-    Achievement(65),
-    Achievement(72),
-    Achievement(73),
-    Achievement(74),
-    Achievement(76),
-    Achievement(84),
-    Achievement(91),
-    Achievement(92),
+    ...COMMON_AD_ACHIEVEMENT_IDS.map(id => Achievement(id)),
     TimeStudy(91),
     TimeStudy(101),
     TimeStudy(161),
@@ -91,14 +84,9 @@ export function getDimensionFinalMultiplierUncached(tier) {
 function applyNDMultipliers(mult, tier) {
   let multiplier = mult.times(GameCache.antimatterDimensionCommonMultiplier.value);
 
-  let buy10Value;
-  if (Laitela.continuumActive) {
-    buy10Value = AntimatterDimension(tier).continuumValue;
-  } else {
-    buy10Value = Math.floor(AntimatterDimension(tier).bought / 10);
-  }
-
-  multiplier = multiplier.times(Decimal.pow(AntimatterDimensions.buyTenMultiplier, buy10Value));
+  multiplier = multiplier.times(antimatterPurchaseMultiplier(
+    Decimal, Laitela.continuumActive, AntimatterDimension(tier), () => AntimatterDimensions.buyTenMultiplier
+  ));
   multiplier = multiplier.times(DimBoost.multiplierToNDTier(tier));
 
   let infinitiedMult = DC.D1.timesEffectsOf(

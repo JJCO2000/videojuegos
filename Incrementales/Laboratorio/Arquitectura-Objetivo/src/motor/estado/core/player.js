@@ -3,6 +3,7 @@ import { GlyphInfo } from "@/components/modals/options/SelectGlyphInfoDropdown";
 
 import { AUTOMATOR_MODE, AUTOMATOR_TYPE } from "./automator/automator-backend";
 import { DC } from "./constants";
+import { infinityBaseCost, timeBaseCost } from "../../../datos/dominios/produccion/costos-dimensiones-base.js";
 import { deepmergeAll } from "@/utility/deepmerge";
 import { GlyphTypes } from "./glyph-effects";
 
@@ -20,11 +21,11 @@ window.player = {
       isUnlocked: false,
       bought: 0,
       amount: DC.D0,
-      cost: [DC.E8, DC.E9, DC.E10, DC.E20, DC.E140, DC.E200, DC.E250, DC.E280][tier],
+      cost: infinityBaseCost(tier + 1, DC),
       baseAmount: 0
     })),
     time: Array.range(0, 8).map(tier => ({
-      cost: [DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350][tier],
+      cost: timeBaseCost(tier + 1, DC),
       amount: DC.D0,
       bought: 0
     }))

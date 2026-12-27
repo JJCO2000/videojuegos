@@ -3,6 +3,15 @@ import { GameDatabase } from "../secret-formula/game-database";
 
 import { Quotes } from "./quotes";
 
+const RUN_REQUIREMENTS = Object.freeze({ glyphLevel: 5000, glyphRarity: 100 });
+
+function getRunRequirements() {
+  return {
+    hasLevelRequirement: player.records.bestReality.glyphLevel >= RUN_REQUIREMENTS.glyphLevel,
+    hasRarityRequirement: strengthToRarity(player.records.bestReality.glyphStrength) >= RUN_REQUIREMENTS.glyphRarity
+  };
+}
+
 export const ENSLAVED_UNLOCKS = {
   FREE_TICKSPEED_SOFTCAP: {
     id: 0,
@@ -14,15 +23,13 @@ export const ENSLAVED_UNLOCKS = {
     id: 1,
     price: TimeSpan.fromYears(1e40).totalMilliseconds,
     secondaryRequirement() {
-      const hasLevelRequirement = player.records.bestReality.glyphLevel >= 5000;
-      const hasRarityRequirement = strengthToRarity(player.records.bestReality.glyphStrength) >= 100;
+      const { hasLevelRequirement, hasRarityRequirement } = getRunRequirements();
       return hasLevelRequirement && hasRarityRequirement;
     },
     description() {
-      const hasLevelRequirement = player.records.bestReality.glyphLevel >= 5000;
-      const hasRarityRequirement = strengthToRarity(player.records.bestReality.glyphStrength) >= 100;
+      const { hasLevelRequirement, hasRarityRequirement } = getRunRequirements();
       return `Unlock The Nameless Ones' Reality (requires ${hasLevelRequirement ? "[✓]" : "[✗]"} a level
-      ${formatInt(5000)} Glyph and ${hasRarityRequirement ? "[✓]" : "[✗]"} a ${formatRarity(100)} rarity Glyph)`;
+      ${formatInt(RUN_REQUIREMENTS.glyphLevel)} Glyph and ${hasRarityRequirement ? "[✓]" : "[✗]"} a ${formatRarity(RUN_REQUIREMENTS.glyphRarity)} rarity Glyph)`;
     }
   }
 };

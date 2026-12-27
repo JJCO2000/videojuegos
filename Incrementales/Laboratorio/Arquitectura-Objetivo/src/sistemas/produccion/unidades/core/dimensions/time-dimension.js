@@ -1,4 +1,5 @@
 import { DC } from "../constants";
+import { timeBaseCost } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
 
 import { DimensionState } from "./dimension";
 
@@ -141,8 +142,7 @@ export function updateTimeDimensionCosts() {
 class TimeDimensionState extends DimensionState {
   constructor(tier) {
     super(() => player.dimensions.time, tier);
-    const BASE_COSTS = [null, DC.D1, DC.D5, DC.E2, DC.E3, DC.E2350, DC.E2650, DC.E3000, DC.E3350];
-    this._baseCost = BASE_COSTS[tier];
+    this._baseCost = timeBaseCost(tier, DC);
     const COST_MULTS = [null, 3, 9, 27, 81, 24300, 72900, 218700, 656100];
     this._costMultiplier = COST_MULTS[tier];
     const E6000_SCALING_AMOUNTS = [null, 7322, 4627, 3382, 2665, 833, 689, 562, 456];

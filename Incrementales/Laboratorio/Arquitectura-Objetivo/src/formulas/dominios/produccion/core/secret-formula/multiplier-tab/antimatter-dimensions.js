@@ -1,4 +1,6 @@
 import { DC } from "../../constants";
+import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
+import { antimatterPurchaseMultiplier } from "../../../multiplicador-por-compras.js";
 import { PlayerProgress } from "../../player-progress";
 
 import { MultiplierTabHelper } from "./helper-functions";
@@ -62,14 +64,16 @@ export const AD = {
   purchase: {
     name: dim => (dim ? `Purchased AD ${dim}` : "Purchases"),
     multValue: dim => {
-      const getPurchases = ad => (Laitela.continuumActive
-        ? AntimatterDimension(ad).continuumValue
-        : Math.floor(AntimatterDimension(ad).bought / 10)
-      );
-      if (dim) return Decimal.pow(AntimatterDimensions.buyTenMultiplier, getPurchases(dim));
+      const getMultiplier = tier => {
+        const baseMultiplier = AntimatterDimensions.buyTenMultiplier;
+        return antimatterPurchaseMultiplier(
+          Decimal, Laitela.continuumActive, AntimatterDimension(tier), () => baseMultiplier
+        );
+      };
+      if (dim) return getMultiplier(dim);
       return AntimatterDimensions.all
         .filter(ad => ad.isProducing)
-        .map(ad => Decimal.pow(AntimatterDimensions.buyTenMultiplier, getPurchases(ad.tier)))
+        .map(ad => getMultiplier(ad.tier))
         .reduce((x, y) => x.times(y), DC.D1);
     },
     isActive: () => !EternityChallenge(11).isRunning,
@@ -116,16 +120,7 @@ export const AD = {
     name: "Achievement Rewards",
     multValue: dim => {
       const allMult = DC.D1.timesEffectsOf(
-        Achievement(48),
-        Achievement(56),
-        Achievement(65),
-        Achievement(72),
-        Achievement(73),
-        Achievement(74),
-        Achievement(76),
-        Achievement(84),
-        Achievement(91),
-        Achievement(92)
+        ...COMMON_AD_ACHIEVEMENT_IDS.map(id => Achievement(id))
       );
 
       const dimMults = Array.repeat(DC.D1, 9);
