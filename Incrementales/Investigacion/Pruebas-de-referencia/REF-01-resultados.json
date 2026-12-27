@@ -1,0 +1,372 @@
+{
+  "upstream": "5409e320cecef96a917cca1dfb68f1f183e499ca",
+  "snapshotTree": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+  "lockSha256": "a7d27a1d257542f8d11b0df9bc7147a800b064841ca39e400ff782a577ba1bee",
+  "node": "v24.24.0",
+  "acorn": "8.19.0",
+  "npm": "11.21.3",
+  "counts": {
+    "PASS": 15,
+    "FAIL": 1,
+    "HALLAZGO": 3,
+    "BLOQUEADO": 3
+  },
+  "results": [
+    {
+      "id": "R01",
+      "title": "Integridad de las dos copias",
+      "mode": "hash Git + disco",
+      "status": "PASS",
+      "filesPerCopy": 827,
+      "tree": "3c30b3831f21437c92040cf66fd239a9de68fa73"
+    },
+    {
+      "id": "R02",
+      "title": "Cuatro familias y cardinalidad de accessors",
+      "mode": "aislado: clases originales/DC simbólico",
+      "status": "PASS",
+      "counts": [
+        8,
+        8,
+        8,
+        4
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Cardinalidad de estado y autobuyers iniciales",
+      "mode": "aislado: fragmentos originales/DC simbólico",
+      "status": "PASS",
+      "state": [
+        8,
+        8,
+        8,
+        4
+      ],
+      "autobuyers": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Cardinalidad de vistas",
+      "mode": "estático: plantillas",
+      "status": "PASS",
+      "counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        4
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Propagación de 8 a 12 (solo subclase desechable en VM)",
+      "mode": "aislado + estático",
+      "status": "HALLAZGO",
+      "accessor": 12,
+      "state": 8,
+      "note": "No se cambió fuente ni se ejecutó una partida; extensión no propaga estado."
+    },
+    {
+      "id": "R06",
+      "title": "Costos iniciales por familia",
+      "mode": "aislado: literales y DC simbólico",
+      "status": "PASS",
+      "infinity": [
+        "1e8",
+        "1e9",
+        "1e10",
+        "1e20",
+        "1e140",
+        "1e200",
+        "1e250",
+        "1e280"
+      ],
+      "time": [
+        "1",
+        "5",
+        "1e2",
+        "1e3",
+        "1e2350",
+        "1e2650",
+        "1e3000",
+        "1e3350"
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Reset Infinity: 8 tiers, costo, cantidad y flags",
+      "mode": "aislado: método real/DC simbólico",
+      "status": "PASS",
+      "tiers": 8
+    },
+    {
+      "id": "R08",
+      "title": "Reset Time: 8 tiers, costo, cantidad y compra",
+      "mode": "aislado: función real/DC simbólico",
+      "status": "PASS",
+      "tiers": 8
+    },
+    {
+      "id": "R09",
+      "title": "Coincidencia tabla estado vs dominio",
+      "mode": "aislado: representación simbólica, no precisión Decimal",
+      "status": "PASS",
+      "matched": 16,
+      "note": "Dos fuentes coinciden, pero sigue existiendo deuda SSOT."
+    },
+    {
+      "id": "R10",
+      "title": "Producción por diff",
+      "mode": "aislado: métodos originales, Number pequeño",
+      "status": "PASS",
+      "diffMs": [
+        0,
+        50,
+        1000,
+        2500
+      ],
+      "output": [
+        0,
+        1,
+        20,
+        50
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Producción a moneda y dimensión destino",
+      "mode": "aislado: métodos originales, Number pequeño",
+      "status": "PASS",
+      "currency": 17,
+      "target": 15
+    },
+    {
+      "id": "R12",
+      "title": "Escalamiento de costo y umbral",
+      "mode": "aislado: clase original, Number pequeño",
+      "status": "PASS",
+      "costs": [
+        10,
+        100,
+        1000,
+        100000,
+        100000000
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "Factor por compra en motor vs desglose",
+      "mode": "aislado: prefijo AST real y función de desglose",
+      "status": "PASS",
+      "cases": [
+        {
+          "continuum": false,
+          "bought": 9,
+          "v": 0,
+          "m": 1,
+          "d": 1
+        },
+        {
+          "continuum": false,
+          "bought": 10,
+          "v": 0,
+          "m": 2,
+          "d": 2
+        },
+        {
+          "continuum": false,
+          "bought": 19,
+          "v": 0,
+          "m": 2,
+          "d": 2
+        },
+        {
+          "continuum": false,
+          "bought": 20,
+          "v": 0,
+          "m": 4,
+          "d": 4
+        },
+        {
+          "continuum": true,
+          "bought": 0,
+          "v": 3,
+          "m": 8,
+          "d": 8
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "Compra helper: cero, exacta, múltiple y acumulada",
+      "mode": "aislado: función original, Number pequeño",
+      "status": "PASS",
+      "cases": [
+        null,
+        {
+          "quantity": 1,
+          "price": 10
+        },
+        {
+          "quantity": 1,
+          "price": 10
+        },
+        {
+          "quantity": 2,
+          "price": 110
+        },
+        {
+          "quantity": 3,
+          "price": 1110
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "Equivalencia del comando pausa (tab vs común)",
+      "mode": "aislado: funciones originales y stubs explícitos",
+      "status": "FAIL",
+      "tab": {
+        "paused": true,
+        "autoRelease": false
+      },
+      "common": {
+        "paused": true,
+        "autoRelease": true
+      },
+      "note": "Contrato de equivalencia; diferencia legacy no autorizada como resultado objetivo."
+    },
+    {
+      "id": "R16",
+      "title": "Validación y texto de desbloqueo en límites",
+      "mode": "aislado: funciones originales y formatting stub",
+      "status": "PASS",
+      "cases": [
+        {
+          "level": 4999,
+          "rarity": 100,
+          "unlocks": false,
+          "text": "Unlock The Nameless Ones' Reality (requires [✗] a level\n      5000 Glyph and [✓] a 100 rarity Glyph)"
+        },
+        {
+          "level": 5000,
+          "rarity": 99,
+          "unlocks": false,
+          "text": "Unlock The Nameless Ones' Reality (requires [✓] a level\n      5000 Glyph and [✗] a 100 rarity Glyph)"
+        },
+        {
+          "level": 5000,
+          "rarity": 100,
+          "unlocks": true,
+          "text": "Unlock The Nameless Ones' Reality (requires [✓] a level\n      5000 Glyph and [✓] a 100 rarity Glyph)"
+        },
+        {
+          "level": 5001,
+          "rarity": 100,
+          "unlocks": true,
+          "text": "Unlock The Nameless Ones' Reality (requires [✓] a level\n      5000 Glyph and [✓] a 100 rarity Glyph)"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "Operaciones de progreso en componentes",
+      "mode": "estático: casos manualmente auditados",
+      "status": "HALLAZGO",
+      "components": [
+        "src/components/tabs/time-studies/EnslavedTimeStudy.vue",
+        "src/components/tabs/celestial-v/VTab.vue",
+        "src/components/modals/RealityGlyphCreationModal.vue",
+        "src/components/modals/EnslavedHintsModal.vue",
+        "src/components/tabs/celestial-pelle/PelleGalaxyGeneratorPanel.vue"
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "RNG aislado reproducible y estado de reloj transitorio",
+      "mode": "aislado + estático",
+      "status": "PASS",
+      "seed": 123456,
+      "sequence": [
+        -1250529052,
+        372467569,
+        561134079,
+        -1343180295,
+        -2143916322
+      ],
+      "note": "No demuestra determinismo del gameLoop completo."
+    },
+    {
+      "id": "R19",
+      "title": "Serialización, carga, migraciones y slot real",
+      "mode": "integral",
+      "status": "BLOQUEADO",
+      "reason": "Requiere runtime y dependencias exactas (pako, Decimal y globals); no sustituidos."
+    },
+    {
+      "id": "R20",
+      "title": "Grafo de módulos y escrituras",
+      "mode": "estático + reejecución auditoría 02",
+      "status": "HALLAZGO",
+      "files": 679,
+      "edges": 1326,
+      "cycles": [
+        8,
+        3
+      ],
+      "counts": {
+        "core": {
+          "files": 238,
+          "writeFiles": 84,
+          "writeSites": 1442,
+          "refFiles": 153,
+          "globalWriteFiles": 15,
+          "globalWriteSites": 112
+        },
+        "ui": {
+          "files": 421,
+          "writeFiles": 71,
+          "writeSites": 169,
+          "refFiles": 174,
+          "globalWriteFiles": 1,
+          "globalWriteSites": 1
+        },
+        "other": {
+          "files": 20,
+          "writeFiles": 1,
+          "writeSites": 60,
+          "refFiles": 1,
+          "globalWriteFiles": 3,
+          "globalWriteSites": 8
+        }
+      },
+      "note": "Se conserva deuda de acoplamiento, no un objetivo."
+    },
+    {
+      "id": "R21",
+      "title": "Instalación offline y build",
+      "mode": "instalación aislada",
+      "status": "BLOQUEADO",
+      "installExit": 1,
+      "detail": [
+        "npm error code ENOTCACHED",
+        "npm error request to https://registry.npmjs.org/webpack failed: cache mode is 'only-if-cached' but no cached response is available."
+      ],
+      "note": "Dependencias no disponibles localmente; build no ejecutado."
+    },
+    {
+      "id": "R22",
+      "title": "Integración de partida, compra, prestigio, offline y recuperación real",
+      "mode": "integral",
+      "status": "BLOQUEADO",
+      "reason": "No hay build/runtime integral certificado; faltan fixtures de partida de referencia y entorno sin servicios externos."
+    }
+  ]
+}
