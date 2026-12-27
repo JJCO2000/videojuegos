@@ -21,4 +21,8 @@ Origen de las rutas: `../Antimatter-Dimensions/` (snapshot upstream 5409e320cece
 
 ## Procedimiento de incorporación
 
-Para cada módulo: registrar origen (SHA, ruta y licencia), símbolos/propietarios, contrato, consumidores y dependencias. Decidir si es utilidad genérica reutilizable autorizada o requiere implementación original. Un módulo solo tendrá un destino ejecutable. Mantener la evidencia de referencia en Investigación; no copiar el juego completo ni assets. Comenzar por utilidades independientes y contratos, luego datos, sistemas, motor e interfaz. Comparar pruebas antes y después. Ninguna incorporación hasta que el alcance concreto y las condiciones de P1 estén resueltos.
+Para cada módulo: registrar origen (SHA, ruta y licencia), símbolos/propietarios, contrato, consumidores y dependencias. Decidir si es utilidad genérica reutilizable autorizada o requiere implementación original. Un módulo solo tendrá un destino ejecutable. Mantener la evidencia de referencia en Investigación; no copiar el juego completo ni assets. Comenzar por utilidades independientes y contratos, luego datos, sistemas, motor e interfaz. Comparar pruebas antes y después. Ninguna incorporación que modifique o dependa del juego integrado hasta que el alcance concreto y las condiciones de P1 estén resueltos. Son posibles utilidades genéricas independientes, autorizadas y con sus propias pruebas, sin que ello levante P1.
+
+## Primera incorporación realizada
+
+Se autorizó INC-01 como biblioteca genérica independiente, sin alterar las copias de estudio. Consultar [INC-01](INC-01-Incorporacion.md) y [registro de autoridad](REGISTRO-SSOT-01.md). Los símbolos genéricos `Array.range` y `xorshift32Update` se adaptaron una sola vez bajo MIT; los otros módulos son originales. No se levantó el gate P1 integral.
