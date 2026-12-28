@@ -51,3 +51,6 @@ jobs:
       - name: Eliminar salida local si existe (no se publica ni se sube artefacto)
         if: always()
         run: rm -rf -- dist
+      - name: Compilar en modo diagnostico sin los 10 recursos CSS ausentes
+        if: always() && steps.install.outcome == 'success'
+        run: node build/diagnostico-sin-recursos.cjs --ci-disposable
