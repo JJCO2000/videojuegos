@@ -1,0 +1,2 @@
+# Recursos auditivos propios — pendientes
+Inventario central en [catalogo.json](../catalogo.json), categoría auditivo. Se registraron seis llamadas existentes, agrupadas en cuatro entradas: tres rutas literales y una familia de referencias dinámicas. No se conoce ni se ha reproducido su contenido sonoro. Futuro diseño propio: efectos de interacción y recompensas, ambiente, música original y ajustes de silencio/volumen. Registrar cada recurso aprobado, destino propio, origen/licencia y consumidor. Por ahora no hay audio incorporado.

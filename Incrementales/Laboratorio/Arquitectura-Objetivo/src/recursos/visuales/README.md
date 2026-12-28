@@ -1,0 +1,2 @@
+# Recursos visuales propios — pendientes
+Inventario central en [catalogo.json](../catalogo.json), categoría visual. Reservamos este subsistema para los recursos originales del futuro laboratorio: fondos, iconografía, tipografías, cursores, animaciones y videos. Todavía no se ha creado ningún archivo gráfico ni una nueva dirección artística. Cuando se apruebe un recurso, registrar su destino propio, autor/licencia, consumidor y estado en el catálogo. No reconstruir los recursos faltantes del videojuego de referencia.

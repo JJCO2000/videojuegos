@@ -1,0 +1,979 @@
+{
+  "version": 1,
+  "alcance": "Inventario de referencias literales CSS/HTML públicos, URL relativas Vue auditadas, src/href images de Vue y llamadas new Audio; no es inventario exhaustivo de rutas dinámicas. Solo metadatos, ningún recurso creado.",
+  "destinos": {
+    "visual": "src/recursos/visuales/",
+    "auditivo": "src/recursos/auditivos/"
+  },
+  "recursos": [
+    {
+      "id": "auditivo:audio/credits.mp3",
+      "categoria": "auditivo",
+      "referenciaHistorica": "audio/credits.mp3",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/CreditsContainer.vue",
+          "literal": "audio/credits.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "auditivo:audio/news.mp3",
+      "categoria": "auditivo",
+      "referenciaHistorica": "audio/news.mp3",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/proyecciones/core/secret-formula/news.js",
+          "literal": "audio/news.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "auditivo:audio/note{indice}.mp3",
+      "categoria": "auditivo",
+      "referenciaHistorica": "audio/note{indice}.mp3",
+      "estado": "pendiente-dinamico",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/modals/GlyphShowcasePanelEntry.vue",
+          "literal": "audio/note${GLYPH_TYPES.indexOf(glyph.type) + 1}.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/glyphs/EquippedGlyphs.vue",
+          "literal": "audio/note${sound}.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/glyphs/GlyphInventory.vue",
+          "literal": "audio/note${col}.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "auditivo:audio/s12-startup.mp3",
+      "categoria": "auditivo",
+      "referenciaHistorica": "audio/s12-startup.mp3",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/ui-modes/s12/S12Taskbar.vue",
+          "literal": "audio/s12-startup.mp3",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:icon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "icon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/new-ui-styles.css",
+          "literal": "../icon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/about.html",
+          "literal": "icon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "icon.png",
+          "tratamientoDiagnostico": "omitir-html"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/achhidden.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/achhidden.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/achhidden.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/cancer achievements.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/cancer achievements.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/cancer achievements.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/celestial-navigation-bg.webp",
+      "categoria": "visual",
+      "referenciaHistorica": "images/celestial-navigation-bg.webp",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-navigation/CelestialNavigationTab.vue",
+          "literal": "images/celestial-navigation-bg.webp",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/dark-bg.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/dark-bg.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-Dark Metro.css",
+          "literal": "../images/dark-bg.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-Dark.css",
+          "literal": "../images/dark-bg.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/dark-bg.png",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/dinamico:images/s12/${S12Games.entries[S12Games.selected].image}",
+      "categoria": "visual",
+      "referenciaHistorica": "images/dinamico:images/s12/${S12Games.entries[S12Games.selected].image}",
+      "estado": "pendiente-dinamico",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/modals/secret-themes/S12GamesModal.vue",
+          "literal": "`images/s12/${S12Games.entries[S12Games.selected].image}`",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/dinamico:images/s12/${game.image}",
+      "categoria": "visual",
+      "referenciaHistorica": "images/dinamico:images/s12/${game.image}",
+      "estado": "pendiente-dinamico",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/modals/secret-themes/S12GameEntries.vue",
+          "literal": "`images/s12/${game.image}`",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/dinamico:images/s12/${icon.image}",
+      "categoria": "visual",
+      "referenciaHistorica": "images/dinamico:images/s12/${icon.image}",
+      "estado": "pendiente-dinamico",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/ui-modes/s12/DesktopIcons.vue",
+          "literal": "`images/s12/${icon.image}`",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/dinamico:images/s12/${tab.key}.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/dinamico:images/s12/${tab.key}.png",
+      "estado": "pendiente-dinamico",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/ui-modes/s12/TaskbarIcon.vue",
+          "literal": "`images/s12/${tab.key}.png`",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/laitela-icon-dark.svg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/laitela-icon-dark.svg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/laitela-icon-dark.svg",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/laitela-icon.svg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/laitela-icon.svg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/laitela-icon.svg",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/loading.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/loading.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/loading.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/noise.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/noise.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/noise.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/normal achievements.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/normal achievements.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/normal achievements.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/realityanimbg.webm",
+      "categoria": "visual",
+      "referenciaHistorica": "images/realityanimbg.webm",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "images/realityanimbg.webm",
+          "tratamientoDiagnostico": "omitir-html"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s1-bg.svg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s1-bg.svg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S1.css",
+          "literal": "../images/s1-bg.svg",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s1-bg.svg",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s12-bg.jpg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s12-bg.jpg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S12.css",
+          "literal": "../images/s12-bg.jpg",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s12-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s12/win7-start-menu-inactive.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s12/win7-start-menu-inactive.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/ui-modes/s12/S12Taskbar.vue",
+          "literal": "images/s12/win7-start-menu-inactive.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s12/xmark.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s12/xmark.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S12.css",
+          "literal": "../images/s12/xmark.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s2-bg.svg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s2-bg.svg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S2.css",
+          "literal": "../images/s2-bg.svg",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s2-bg.svg",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s5-bg.jpg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s5-bg.jpg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S5.css",
+          "literal": "../images/s5-bg.jpg",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s5-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/s8-bg.jpg",
+      "categoria": "visual",
+      "referenciaHistorica": "images/s8-bg.jpg",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S8.css",
+          "literal": "../images/s8-bg.jpg",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s8-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/secret achievements.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/secret achievements.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "../images/secret achievements.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/snow1.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/snow1.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S1.css",
+          "literal": "../images/snow1.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow1.png",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/snow2.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/snow2.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S1.css",
+          "literal": "../images/snow2.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow2.png",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/snow3.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/snow3.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S1.css",
+          "literal": "../images/snow3.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow3.png",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/stars-bg.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/stars-bg.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S10.css",
+          "literal": "../images/stars-bg.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S6.css",
+          "literal": "../images/stars-bg.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/stars-bg.png",
+          "tratamientoDiagnostico": "omitir-css"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/stars-bg.webm",
+      "categoria": "visual",
+      "referenciaHistorica": "images/stars-bg.webm",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "images/stars-bg.webm",
+          "tratamientoDiagnostico": "omitir-html"
+        }
+      ]
+    },
+    {
+      "id": "visual:images/std_coin.png",
+      "categoria": "visual",
+      "referenciaHistorica": "images/std_coin.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/modals/RespecIAPModal.vue",
+          "literal": "images/std_coin.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/modals/StdStoreModal.vue",
+          "literal": "images/std_coin.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/shop/ShopButton.vue",
+          "literal": "images/std_coin.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/tabs/shop/ShopTab.vue",
+          "literal": "images/std_coin.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/Barrio-Regular.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/Barrio-Regular.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "Barrio-Regular.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/BlobEmoji-Bold.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/BlobEmoji-Bold.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "BlobEmoji-Bold.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/MonospaceTypewriter.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/MonospaceTypewriter.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/new-ui-styles.css",
+          "literal": "MonospaceTypewriter.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/old-ui.css",
+          "literal": "MonospaceTypewriter.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "MonospaceTypewriter.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/Runescape.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/Runescape.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "Runescape.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/cursor.cur",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/cursor.cur",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "cursor.cur",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/theme-S4.css",
+          "literal": "cursor.cur",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/cursor2.cur",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/cursor2.cur",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/old-ui.css",
+          "literal": "cursor2.cur",
+          "tratamientoDiagnostico": "solo-inventario"
+        },
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "cursor2.cur",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fa-solid-900.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fa-solid-900.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/styles.css",
+          "literal": "fa-solid-900.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-brands-400.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-brands-400.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-brands-400.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-brands-400.woff2",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-brands-400.woff2",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-brands-400.woff2",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-regular-400.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-regular-400.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-regular-400.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-regular-400.woff2",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-regular-400.woff2",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-regular-400.woff2",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-solid-900.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-solid-900.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-solid-900.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-solid-900.woff2",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-solid-900.woff2",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-solid-900.woff2",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-v4compatibility.ttf",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-v4compatibility.ttf",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-v4compatibility.ttf",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/fontawesome/webfonts/fa-v4compatibility.woff2",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/fontawesome/webfonts/fa-v4compatibility.woff2",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "literal": "../webfonts/fa-v4compatibility.woff2",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/addNodeIcon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/addNodeIcon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/addNodeIcon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/backIcon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/backIcon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/backIcon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/connectIcon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/connectIcon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/connectIcon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/cross.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/cross.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/cross.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/deleteIcon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/deleteIcon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/deleteIcon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/downArrow.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/downArrow.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/downArrow.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/editIcon.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/editIcon.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/editIcon.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/leftArrow.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/leftArrow.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/leftArrow.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/minus.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/minus.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/minus.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/plus.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/plus.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/plus.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/rightArrow.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/rightArrow.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/rightArrow.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/upArrow.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/upArrow.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/upArrow.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    },
+    {
+      "id": "visual:stylesheets/img/network/zoomExtends.png",
+      "categoria": "visual",
+      "referenciaHistorica": "stylesheets/img/network/zoomExtends.png",
+      "estado": "ausente-en-laboratorio",
+      "destinoPropio": null,
+      "referencias": [
+        {
+          "archivo": "src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "literal": "img/network/zoomExtends.png",
+          "tratamientoDiagnostico": "solo-inventario"
+        }
+      ]
+    }
+  ]
+}

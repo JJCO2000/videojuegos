@@ -14,6 +14,12 @@ module.exports = {
   pages: {
     index: { entry: paths.entry, template: paths.template }
   },
+  chainWebpack(config) {
+    const CopyPlugin = require("copy-webpack-plugin");
+    config.plugin("public-classified").use(CopyPlugin, [{
+      patterns: [{ from: paths.publicDir, to: ".", globOptions: { ignore: ["**/index.html"] } }]
+    }]);
+  },
   configureWebpack: {
     devtool: DEV ? "eval-source-map" : "source-map",
     resolve: {

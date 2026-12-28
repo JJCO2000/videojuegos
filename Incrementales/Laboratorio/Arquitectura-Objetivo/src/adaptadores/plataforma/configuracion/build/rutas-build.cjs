@@ -10,6 +10,7 @@ module.exports = Object.freeze({
   root,
   src,
   publicDir,
+  resourceCatalog: path.join(src, "recursos/catalogo.json"),
   entry: path.join(src, "motor/simulacion/main.js"),
   template: path.join(publicDir, "index.html"),
   supportedBrowsers: path.join(src, "adaptadores/plataforma/src/supported-browsers.js"),
