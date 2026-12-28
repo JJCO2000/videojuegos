@@ -1,0 +1,137 @@
+// P0.3: real-browser integration of authorized laboratory code. No real user saves,
+// no external services, no media retrieval, and no playable artifact is delivered.
+const assert = require("node:assert/strict");
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require(process.env.P03_PLAYWRIGHT);
+const paths = require("../../adaptadores/plataforma/configuracion/build/rutas-build.cjs");
+const dist = paths.dist;
+assert(process.env.GITHUB_ACTIONS === "true" && process.env.CI === "true");
+const mime = { ".html":"text/html", ".js":"application/javascript", ".css":"text/css", ".json":"application/json" };
+const server = http.createServer((req,res) => {
+  try {
+    const rel = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname).replace(/^\/+/, "") || "index.html";
+    const file = path.resolve(dist, rel);
+    if (!file.startsWith(dist + path.sep) || !fs.statSync(file).isFile()) throw Error("not found");
+    res.setHeader("Content-Type", mime[path.extname(file)] || "application/octet-stream");
+    res.end(fs.readFileSync(file));
+  } catch {res.writeHead(404);res.end();}
+});
+function start() { return new Promise(resolve=>server.listen(0,"127.0.0.1",resolve)); }
+const results=[];
+const errors=[];
+let blockedExternal=0, blockedMedia=0;
+async function ready(page) {
+  await page.goto(url,{waitUntil:"load",timeout:30000});
+  await page.waitForFunction(()=>window.GameStorage && window.GameIntervals && window.player &&
+     window.GameUI?.initialized && GameIntervals.gameLoop.isStarted, undefined, {timeout:30000});
+  await page.evaluate(()=>{GameIntervals.stop();});
+}
+let url;
+async function scenario(browser,id,title,fn) {
+  const context=await browser.newContext({serviceWorkers:"block"});
+  await context.route("**/*",route=>{
+    const request=route.request(), parsed=new URL(request.url());
+    if (parsed.origin!==url.slice(0,-1)) {blockedExternal++;return route.abort();}
+    if (request.resourceType()==="media" || /\.(mp3|wav|ogg|m4a|flac|webm|mp4)(?:$|\?)/i.test(parsed.pathname)) {
+      blockedMedia++;return route.abort();
+    }
+    return route.continue();
+  });
+  const page=await context.newPage();
+  page.on("pageerror",e=>errors.push({id,message:e.message}));
+  try {await ready(page);} catch(e) {
+    results.push({id,title,status:"BLOCKED",reason:"Startup: "+e.message});
+    await context.close();return;
+  }
+  try {const detail=await fn(page);results.push({id,title,status:"PASS",detail});}
+  catch(e){results.push({id,title,status:"FAIL",reason:e.message});}
+  finally{await context.close();}
+}
+(async()=>{
+ await start();url="http://127.0.0.1:"+server.address().port+"/";
+ const browser=await chromium.launch({headless:true,args:["--mute-audio"]});
+ try {
+  await scenario(browser,"I01","Compra, tick real, serialización y recarga",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;
+    const d=AntimatterDimension(1), bought=d.bought, cost=d.cost;
+    const funds=player.antimatter;
+    if(!buyOneDimension(1))throw Error("First purchase rejected");
+    if(d.bought!==bought+1||!player.antimatter.eq(funds.minus(cost)))throw Error("Purchase state/currency mismatch");
+    const start=player.antimatter;gameLoop(1000);
+    if(!player.antimatter.gt(start))throw Error("Real gameLoop did not produce currency");
+    GameStorage.save(true);GameIntervals.stop();
+    const saved=GameSaveSerializer.deserialize(localStorage.getItem(GameStorage.localStorageKey));
+    if(saved.saves[0].dimensions.antimatter[0].bought!==d.bought)throw Error("Serialized purchase missing");
+    return {bought:d.bought,amount:player.antimatter.toString(),version:saved.saves[0].version};
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({bought:AntimatterDimension(1).bought,amount:player.antimatter.toString()}));
+   assert.equal(after.bought,before.bought);assert(Number(after.amount)>=Number(before.amount));
+   return {before,after};
+  });
+  await scenario(browser,"I02","Separación de slots y recuperación de respaldo",async page=>page.evaluate(()=>{
+   GameIntervals.stop(); player.options.offlineProgress=false;
+   if(!buyOneDimension(1))throw Error("slot0 purchase");
+   GameStorage.save(true);GameIntervals.stop();
+   GameStorage.loadSlot(1);GameIntervals.stop();player.options.offlineProgress=false;
+   if(AntimatterDimension(1).bought!==0)throw Error("New slot contains other slot data");
+   player.antimatter=new Decimal(100);
+   if(!buyOneDimension(1)||!buyOneDimension(1))throw Error("slot1 purchases rejected");
+   GameStorage.saveToBackup(1,player.backupTimer);
+   const savedBackup=GameStorage.loadFromBackup(1);
+   if(savedBackup.dimensions.antimatter[0].bought!==2)throw Error("Backup mismatch");
+   GameStorage.save(true);GameIntervals.stop();GameStorage.loadSlot(0);GameIntervals.stop();
+   if(AntimatterDimension(1).bought!==1)throw Error("Slot0 lost its progress");
+   GameStorage.loadSlot(1);GameIntervals.stop();
+   if(AntimatterDimension(1).bought!==2)throw Error("Slot1 lost its progress");
+   return {slot0:1,slot1:2,backup:2};
+  }));
+  await scenario(browser,"I03","Carga de formato raíz antiguo y migración sintética 24→25",async page=>{
+   await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;
+    if(!buyOneDimension(1))throw Error("fixture purchase");
+    const fixture=GameSaveSerializer.deserialize(GameSaveSerializer.serialize(player));fixture.version=24;
+    localStorage.setItem(GameStorage.localStorageKey,GameSaveSerializer.serialize(fixture));
+   });
+   await ready(page);
+   return page.evaluate(()=>{
+    if(player.version!==25||AntimatterDimension(1).bought!==1||GameStorage.currentSlot!==0)throw Error("Migration or progress mismatch");
+    const root=GameSaveSerializer.deserialize(localStorage.getItem(GameStorage.localStorageKey));
+    if(root.current!==0||!root.saves)throw Error("Root migration not persisted");
+    if(GameSaveSerializer.deserialize("invalid-save!")!==undefined)throw Error("Malformed save accepted");
+    return {version:player.version,bought:1,rootMigrated:true,malformedRejected:true};
+   });
+  });
+  await scenario(browser,"I04","Progreso offline por fecha sintética de última actualización",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=true;
+    if(!buyOneDimension(1))throw Error("fixture purchase");
+    const amount=player.antimatter.toString(),time=player.speedrun.offlineTimeUsed;
+    player.lastUpdate=Date.now()-20000;GameStorage.save(true);GameIntervals.stop();
+    return {amount,time};
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({amount:player.antimatter.toString(),time:player.speedrun.offlineTimeUsed,bought:AntimatterDimension(1).bought}));
+   assert(Number(after.amount)>Number(before.amount));assert(after.time-before.time>=10000);assert.equal(after.bought,1);
+   return {before,after};
+  });
+  await scenario(browser,"I05","Prestigio: transición real con umbral sintético",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   if(!buyOneDimension(1))throw Error("fixture purchase");
+   gameLoop(1000);
+   const ip=Currency.infinityPoints.value, infinities=Currency.infinities.value;
+   player.antimatter=new Decimal(Decimal.NUMBER_MAX_VALUE);
+   player.records.thisInfinity.maxAM=new Decimal(Decimal.NUMBER_MAX_VALUE);
+   if(!Player.canCrunch)throw Error("Prestige condition not met");
+   bigCrunchReset();
+   if(!Currency.infinityPoints.value.gt(ip)||!Currency.infinities.value.gt(infinities)||AntimatterDimension(1).bought!==0)
+      throw Error("Prestige reward or reset mismatch");
+   return {infinityPoints:Currency.infinityPoints.value.toString(),infinities:Currency.infinities.value.toString(),reset:true};
+  }));
+ } finally {await browser.close();server.close();}
+ console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
+ if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
