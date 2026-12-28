@@ -18,13 +18,8 @@ function rebuyable(config) {
     // There isn't enough room in the button to fit the EC reduction and "Next:" at the same time while still
     // presenting all the information in an understandable way, so we only show it if the upgrade is maxed
     formatEffect: config.formatEffect ||
-      (value => {
-        const afterECText = config.afterEC ? config.afterEC() : "";
-        return value === config.maxUpgrades
-          ? `Currently: ${formatX(10 - value)} ${afterECText}`
-          : `Currently: ${formatX(10 - value)} | Next: ${formatX(10 - value - 1)}`;
-      }),
-    formatCost: value => format(value, 2, 0),
+      (value => domainPresentation("break-infinity-upgrades:manual:default-effect")(value, config)),
+    formatCost: value => domainPresentation("common-formatters:cost-2-0")(value),
     noLabel,
     onPurchased
   };

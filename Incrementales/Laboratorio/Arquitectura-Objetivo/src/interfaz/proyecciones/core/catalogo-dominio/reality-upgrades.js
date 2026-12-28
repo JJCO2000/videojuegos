@@ -130,3 +130,15 @@ registerDomainPresentation({
     requirement: () => `Reach ${format(DC.E11111)} EP (Best: ${format(player.records.bestReality.bestEP, 2)} EP)`
   }
 });
+
+registerDomainPresentation({
+  "reality-upgrades:manual:description": {
+    description: (props, effect) => props.textTemplate.replace("{value}",
+    ImaginaryUpgrade(props.id).effectValue === 0
+      ? formatInt(effect)
+      : format(effect + ImaginaryUpgrade(props.id).effectValue, 2, 2))
+  },
+  "reality-upgrades:manual:default-effect": {
+    formatEffect: value => formatX(value, 2, 0)
+  }
+});

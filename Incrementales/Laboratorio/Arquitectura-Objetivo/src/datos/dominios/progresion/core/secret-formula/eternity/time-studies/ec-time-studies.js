@@ -14,7 +14,7 @@ export const ecTimeStudies = [
       resource: "Eternities",
       current: () => Currency.eternities.value,
       required: completions => new Decimal(20000 + Math.min(completions, Enslaved.isRunning ? 999 : 4) * 20000),
-      formatValue: formatInt
+      formatValue: domainPresentation("common-formatters:integer-alias")
     }
   },
   {
@@ -26,7 +26,7 @@ export const ecTimeStudies = [
       resource: "Tickspeed upgrades from Time Dimensions",
       current: () => player.totalTickGained,
       required: completions => 1300 + Math.min(completions, 4) * 150,
-      formatValue: formatInt
+      formatValue: domainPresentation("common-formatters:integer-alias")
     }
   },
   {
@@ -62,7 +62,7 @@ export const ecTimeStudies = [
       resource: "Antimatter Galaxies",
       current: () => player.galaxies,
       required: completions => 160 + Math.min(completions, 4) * 14,
-      formatValue: formatInt
+      formatValue: domainPresentation("common-formatters:integer-alias")
     }
   },
   {
@@ -74,7 +74,7 @@ export const ecTimeStudies = [
       resource: "Replicanti Galaxies",
       current: () => player.replicanti.galaxies,
       required: completions => 40 + Math.min(completions, 4) * 5,
-      formatValue: formatInt
+      formatValue: domainPresentation("common-formatters:integer-alias")
     }
   },
   {

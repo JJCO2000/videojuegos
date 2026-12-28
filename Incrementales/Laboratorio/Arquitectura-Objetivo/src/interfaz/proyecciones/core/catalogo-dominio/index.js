@@ -1,3 +1,4 @@
+import "./common-formatters.js";
 import "./automator.js";
 import "./script-templates.js";
 import "./alchemy.js";

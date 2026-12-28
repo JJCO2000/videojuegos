@@ -2,7 +2,7 @@ import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
 
 import Decimal from "break_infinity.js";
 
-const formatCost = c => format(c, 2);
+const formatCost = c => domainPresentation("common-formatters:cost-2")(c);
 // eslint-disable-next-line max-params
 const expWithIncreasedScale = (base1, base2, incScale, coeff, x) =>
   Decimal.pow(base1, x).times(Decimal.pow(base2, x - incScale).max(1)).times(coeff);

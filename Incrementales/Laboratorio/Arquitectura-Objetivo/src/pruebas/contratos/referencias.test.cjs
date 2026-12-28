@@ -24,7 +24,7 @@ const eventConsumers=new Set(eventPhase.consumers.map(e=>e.path));
 const {manifest:projection,relocated}=require("./revertir-proyecciones.cjs");
 const factorConsumers=new Set(projection.factorConsumers),projectionConsumers=new Set(projection.projectionConsumers);
 const catalog=require("./catalogo-presentacion.json"),catalogConsumers=new Set(catalog.files.map(e=>e.path)),catalogBootstrap="src/motor/simulacion/merge-globals.js";
-const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side)]);
+const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));

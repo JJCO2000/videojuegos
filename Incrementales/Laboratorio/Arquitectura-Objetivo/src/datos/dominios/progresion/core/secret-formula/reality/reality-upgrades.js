@@ -21,12 +21,9 @@ const rebuyable = props => {
   props.effect = () => Math.pow(
     effect + ImaginaryUpgrade(props.id).effectOrDefault(0),
     player.reality.rebuyables[props.id] * getAdjustedGlyphEffect("realityrow1pow"));
-  props.description = () => props.textTemplate.replace("{value}",
-    ImaginaryUpgrade(props.id).effectValue === 0
-      ? formatInt(effect)
-      : format(effect + ImaginaryUpgrade(props.id).effectValue, 2, 2));
-  props.formatEffect = value => formatX(value, 2, 0);
-  props.formatCost = value => format(value, 2, 0);
+  props.description = () => domainPresentation("reality-upgrades:manual:description")(props, effect);
+  props.formatEffect = value => domainPresentation("reality-upgrades:manual:default-effect")(value);
+  props.formatCost = value => domainPresentation("common-formatters:cost-2-0")(value);
   return props;
 };
 

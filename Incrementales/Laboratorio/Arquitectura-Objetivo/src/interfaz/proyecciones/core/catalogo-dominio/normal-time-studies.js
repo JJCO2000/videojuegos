@@ -216,3 +216,9 @@ registerDomainPresentation({
       and from Effarig's Infinity`
   }
 });
+
+registerDomainPresentation({
+  "normal-time-studies:manual:142-description": {
+    description: (passiveIPMult) => `You gain ${formatX(passiveIPMult())} more Infinity Points`
+  }
+});

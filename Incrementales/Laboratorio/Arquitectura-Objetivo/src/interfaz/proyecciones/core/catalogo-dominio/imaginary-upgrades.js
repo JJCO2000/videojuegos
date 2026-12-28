@@ -144,3 +144,9 @@ registerDomainPresentation({
       at least ${formatInt(4)} empty Glyph slots`
   }
 });
+
+registerDomainPresentation({
+  "imaginary-upgrades:manual:default-effect": {
+    formatEffect: value => `+${format(value, 2, 2)}`
+  }
+});
