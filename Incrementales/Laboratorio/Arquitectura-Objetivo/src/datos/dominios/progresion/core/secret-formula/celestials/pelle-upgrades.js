@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 const formatCost = c => format(c, 2);
@@ -25,7 +27,7 @@ export const pelleUpgrades = {
     description: "Gain a multiplier to Antimatter Dimensions",
     cost: [10, 1e3, 41, 100],
     effect: x => Pelle.antimatterDimensionMult(x),
-    formatEffect: x => formatX(x, 2, 2),
+    formatEffect: x => domainPresentation("pelle-upgrades:001:formatEffect")(x),
     cap: 44
   }),
   timeSpeedMult: rebuyable({
@@ -33,7 +35,7 @@ export const pelleUpgrades = {
     description: "Gain a multiplier to game speed",
     cost: [20, 1e3, 30, 1e5],
     effect: x => Decimal.pow(1.3, x),
-    formatEffect: x => formatX(x, 2, 2),
+    formatEffect: x => domainPresentation("pelle-upgrades:002:formatEffect")(x),
     cap: 35
   }),
   glyphLevels: rebuyable({
@@ -41,7 +43,7 @@ export const pelleUpgrades = {
     description: "Increase the Glyph level allowed in Pelle",
     cost: [30, 1e3, 25, 1e15],
     effect: x => Math.floor(((3 * (x + 1)) - 2) ** 1.6),
-    formatEffect: x => formatInt(x),
+    formatEffect: x => domainPresentation("pelle-upgrades:003:formatEffect")(x),
     cap: 26
   }),
   infConversion: rebuyable({
@@ -49,7 +51,7 @@ export const pelleUpgrades = {
     description: "Increase Infinity Power conversion rate",
     cost: [40, 1e3, 20, 1e18],
     effect: x => (x * 3.5) ** 0.37,
-    formatEffect: x => `+${format(x, 2, 2)}`,
+    formatEffect: x => domainPresentation("pelle-upgrades:004:formatEffect")(x),
     cap: 21
   }),
   galaxyPower: rebuyable({
@@ -57,7 +59,7 @@ export const pelleUpgrades = {
     description: "Multiply Galaxy power",
     cost: [1000, 1e3, 10, 1e30],
     effect: x => 1 + x / 50,
-    formatEffect: x => formatX(x, 2, 2),
+    formatEffect: x => domainPresentation("pelle-upgrades:005:formatEffect")(x),
     cap: 9
   }),
   antimatterDimAutobuyers1: {

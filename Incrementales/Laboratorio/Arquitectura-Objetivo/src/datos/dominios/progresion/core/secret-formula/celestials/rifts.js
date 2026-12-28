@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -9,7 +11,7 @@ export const pelleRifts = {
     key: "vacuum",
     name: ["Vacuum", "Hollow", "Void"],
     drainResource: "IP",
-    baseEffect: x => `IP gain ${formatX(x, 2, 2)}`,
+    baseEffect: x => domainPresentation("rifts:001:baseEffect")(x),
     additionalEffects: () => [PelleRifts.vacuum.milestones[2]],
     strike: () => PelleStrikes.infinity,
     percentage: totalFill => Math.log10(totalFill.plus(1).log10() * 10 + 1) ** 2.5 / 100,
@@ -35,7 +37,7 @@ export const pelleRifts = {
       {
         resource: "vacuum",
         requirement: 0.06,
-        description: () => `Uncap Replicanti and make its unlock and upgrades ${formatX(1e130)} cheaper`,
+        description: () => domainPresentation("rifts:002:description")(),
         effect: () => 1e130
       },
       {
@@ -43,7 +45,7 @@ export const pelleRifts = {
         requirement: 0.4,
         description: () => `${TextPresentation.wordCycle(PelleRifts.vacuum.name)} also affects EP gain`,
         effect: () => Decimal.pow(4, PelleRifts.vacuum.totalFill.log10() / 2 / 308 + 3),
-        formatEffect: x => `EP gain ${formatX(x, 2, 2)}`
+        formatEffect: x => domainPresentation("rifts:003:formatEffect")(x)
       },
     ],
     galaxyGeneratorText: "There is not enough space left for more, you must fill in the $value"
@@ -54,7 +56,7 @@ export const pelleRifts = {
     name: ["Decay", "Collapse", "Disarray"],
     drainResource: "Replicanti",
     spendable: true,
-    baseEffect: x => `Replicanti speed ${formatX(x, 2, 2)}`,
+    baseEffect: x => domainPresentation("rifts:004:baseEffect")(x),
     additionalEffects: () => [PelleRifts.decay.milestones[0], PelleRifts.decay.milestones[2]],
     strike: () => PelleStrikes.powerGalaxies,
     // 0 - 1
@@ -74,13 +76,12 @@ export const pelleRifts = {
           const x = player.celestials.pelle.rebuyables.antimatterDimensionMult;
           return Decimal.pow(1e50, x - 9);
         },
-        formatEffect: x => `1st Infinity Dimension ${formatX(x, 2, 2)}`
+        formatEffect: x => domainPresentation("rifts:005:formatEffect")(x)
       },
       {
         resource: "decay",
         requirement: 0.6,
-        description: () => `When Replicanti exceeds ${format(DC.E1300)},
-          all Galaxies are ${formatPercents(0.1)} more effective`,
+        description: () => domainPresentation("rifts:006:description")(),
         effect: () => (Replicanti.amount.gt(DC.E1300) ? 1.1 : 1)
       },
       {
@@ -91,7 +92,7 @@ export const pelleRifts = {
           const x = PelleRifts.totalMilestones();
           return x ** 2 - 2 * x;
         },
-        formatEffect: x => `Max RG count +${formatInt(x)}`
+        formatEffect: x => domainPresentation("rifts:007:formatEffect")(x)
       },
     ],
     galaxyGeneratorText: "There's not enough antimatter to form new Galaxies, you need to reverse the $value"
@@ -101,7 +102,7 @@ export const pelleRifts = {
     key: "chaos",
     name: ["Chaos", "Disorder", "Impurity"],
     drainResource: ["Decay", "Collapse", "Disarray"],
-    baseEffect: x => `Time Dimensions ${formatX(x, 2, 2)}`,
+    baseEffect: x => domainPresentation("rifts:008:baseEffect")(x),
     strike: () => PelleStrikes.eternity,
     percentage: totalFill => totalFill / 10,
     percentageToFill: percentage => 10 * percentage,
@@ -138,7 +139,7 @@ export const pelleRifts = {
       {
         resource: "chaos",
         requirement: 1,
-        description: () => `You gain ${formatPercents(0.01)} of your EP gained on Eternity per second`,
+        description: () => domainPresentation("rifts:009:description")(),
       },
     ],
     galaxyGeneratorText: "Your Galaxies are too fragmented, you must stabilize the $value"
@@ -148,7 +149,7 @@ export const pelleRifts = {
     key: "recursion",
     name: ["Recursion", "Dispersion", "Destruction"],
     drainResource: "EP",
-    baseEffect: x => `EP formula: log(x)/${formatInt(308)} ➜ log(x)/${formatFloat(308 - x.toNumber(), 2)}`,
+    baseEffect: x => domainPresentation("rifts:010:baseEffect")(x),
     additionalEffects: () => [PelleRifts.recursion.milestones[0], PelleRifts.recursion.milestones[1]],
     strike: () => PelleStrikes.ECs,
     percentage: totalFill => totalFill.plus(1).log10() ** 0.4 / 4000 ** 0.4,
@@ -163,14 +164,14 @@ export const pelleRifts = {
         description: "Dimensional Boosts are more powerful based on EC completions",
         effect: () => Math.max(100 * EternityChallenges.completions ** 2, 1) *
           Math.max(1e4 ** (EternityChallenges.completions - 40), 1),
-        formatEffect: x => `Dimension Boost power ${formatX(x, 2, 2)}`
+        formatEffect: x => domainPresentation("rifts:011:formatEffect")(x)
       },
       {
         resource: "recursion",
         requirement: 0.15,
         description: "Infinity Dimensions are stronger based on EC completions",
         effect: () => Decimal.pow("1e1500", ((EternityChallenges.completions - 25) / 20) ** 1.7).max(1),
-        formatEffect: x => `Infinity Dimensions ${formatX(x)}`
+        formatEffect: x => domainPresentation("rifts:012:formatEffect")(x)
       },
       {
         resource: "recursion",
@@ -185,7 +186,7 @@ export const pelleRifts = {
     key: "paradox",
     name: ["Paradox", "Contradiction", "Fallacy"],
     drainResource: "Dilated Time",
-    baseEffect: x => `All Dimensions ${formatPow(x, 2, 3)}`,
+    baseEffect: x => domainPresentation("rifts:013:baseEffect")(x),
     additionalEffects: () => [PelleRifts.paradox.milestones[2]],
     strike: () => PelleStrikes.dilation,
     percentage: totalFill => totalFill.plus(1).log10() / 100,
@@ -206,7 +207,7 @@ export const pelleRifts = {
       {
         resource: "paradox",
         requirement: 0.25,
-        description: () => `Dilated Time gain becomes Tachyon Particles ${formatPow(1.4, 1, 1)}`,
+        description: () => domainPresentation("rifts:014:description")(),
         effect: 1.4
       },
       {
@@ -217,7 +218,7 @@ export const pelleRifts = {
           1.1075 ** (Object.values(player.dilation.rebuyables).sum() - 60),
           712
         ),
-        formatEffect: x => `Infinity Power Conversion ${formatX(x, 2, 2)}`
+        formatEffect: x => domainPresentation("rifts:015:formatEffect")(x)
       },
     ],
     galaxyGeneratorText: "It should be possible to create more, but Pelle has restricted you. Disregard the $value"

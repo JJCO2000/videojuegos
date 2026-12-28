@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -34,19 +36,19 @@ export const breakInfinityUpgrades = {
     cost: 1e4,
     description: "Antimatter Dimensions gain a multiplier based on total antimatter produced",
     effect: () => Math.pow(player.records.totalAntimatter.exponent + 1, 0.5),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("break-infinity-upgrades:001:formatEffect")(value)
   },
   currentAMMult: {
     id: "currentMult",
     cost: 5e4,
     description: "Antimatter Dimensions gain a multiplier based on current antimatter",
     effect: () => Math.pow(Currency.antimatter.exponent + 1, 0.5),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("break-infinity-upgrades:002:formatEffect")(value)
   },
   galaxyBoost: {
     id: "postGalaxy",
     cost: 5e11,
-    description: () => `All Galaxies are ${formatPercents(0.5)} stronger`,
+    description: () => domainPresentation("break-infinity-upgrades:003:description")(),
     effect: 1.5
   },
   infinitiedMult: {
@@ -54,21 +56,21 @@ export const breakInfinityUpgrades = {
     cost: 1e5,
     description: "Antimatter Dimensions gain a multiplier based on Infinities",
     effect: () => 1 + Currency.infinitiesTotal.value.pLog10() * 10,
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("break-infinity-upgrades:004:formatEffect")(value)
   },
   achievementMult: {
     id: "achievementMult",
     cost: 1e6,
     description: "Antimatter Dimensions gain a multiplier based on Achievements completed",
     effect: () => Math.max(Math.pow((Achievements.effectiveCount - 30), 3) / 40, 1),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("break-infinity-upgrades:005:formatEffect")(value)
   },
   slowestChallengeMult: {
     id: "challengeMult",
     cost: 1e7,
     description: "Antimatter Dimensions gain a multiplier based on how fast your slowest challenge run is",
     effect: () => Decimal.clampMin(50 / Time.worstChallenge.totalMinutes, 1),
-    formatEffect: value => formatX(value, 2, 2),
+    formatEffect: value => domainPresentation("break-infinity-upgrades:006:formatEffect")(value),
     hasCap: true,
     cap: DC.D3E4
   },
@@ -77,20 +79,7 @@ export const breakInfinityUpgrades = {
     cost: 2e7,
     description: "Passively generate Infinities based on your fastest Infinity",
     effect: () => player.records.bestInfinity.time,
-    formatEffect: value => {
-      if (value === Number.MAX_VALUE && !Pelle.isDoomed) return "No Infinity generation";
-      let infinities = DC.D1;
-      infinities = infinities.timesEffectsOf(
-        RealityUpgrade(5),
-        RealityUpgrade(7),
-        Ra.unlocks.continuousTTBoost.effects.infinity
-      );
-      infinities = infinities.times(getAdjustedGlyphEffect("infinityinfmult"));
-      const timeStr = Time.bestInfinity.totalMilliseconds <= 50
-        ? `${TimeSpan.fromMilliseconds(100).toStringShort()} (capped)`
-        : `${Time.bestInfinity.times(2).toStringShort()}`;
-      return `${quantify("Infinity", infinities)} every ${timeStr}`;
-    }
+    formatEffect: value => { return domainPresentation("break-infinity-upgrades:007:formatEffect")(value); }
   },
   autobuyMaxDimboosts: {
     id: "autobuyMaxDimboosts",
@@ -108,9 +97,7 @@ export const breakInfinityUpgrades = {
     costIncrease: 5,
     maxUpgrades: 8,
     description: "Reduce post-infinity Tickspeed Upgrade cost multiplier scaling",
-    afterEC: () => (EternityChallenge(11).completions > 0
-      ? `After EC11: ${formatX(Player.tickSpeedMultDecrease, 2, 2)}`
-      : ""
+    afterEC: () => (domainPresentation("break-infinity-upgrades:008:afterEC")()
     ),
     noLabel: true,
     onPurchased: () => GameCache.tickSpeedMultDecrease.invalidate()
@@ -121,9 +108,7 @@ export const breakInfinityUpgrades = {
     costIncrease: 5e3,
     maxUpgrades: 7,
     description: "Reduce post-infinity Antimatter Dimension cost multiplier scaling",
-    afterEC: () => (EternityChallenge(6).completions > 0
-      ? `After EC6: ${formatX(Player.dimensionMultDecrease, 2, 2)}`
-      : ""
+    afterEC: () => (domainPresentation("break-infinity-upgrades:009:afterEC")()
     ),
     noLabel: true,
     onPurchased: () => GameCache.dimensionMultDecrease.invalidate()
@@ -134,15 +119,9 @@ export const breakInfinityUpgrades = {
     costIncrease: 10,
     maxUpgrades: 10,
     effect: value => Player.bestRunIPPM.times(value / 20),
-    description: () => {
-      let generation = `Generate ${formatInt(5 * player.infinityRebuyables[2])}%`;
-      if (!BreakInfinityUpgrade.ipGen.isCapped) {
-        generation += ` ➜ ${formatInt(5 * (1 + player.infinityRebuyables[2]))}%`;
-      }
-      return `${generation} of your best IP/min from your last 10 Infinities`;
-    },
+    description: () => { return domainPresentation("break-infinity-upgrades:010:description")(); },
     isDisabled: effect => effect.eq(0),
-    formatEffect: value => `${format(value, 2, 1)} IP/min`,
+    formatEffect: value => domainPresentation("break-infinity-upgrades:011:formatEffect")(value),
     noLabel: false
   })
 };

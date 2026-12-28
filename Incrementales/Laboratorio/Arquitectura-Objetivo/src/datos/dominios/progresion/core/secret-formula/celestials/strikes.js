@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { DC } from "../../../../../generales/core/constants.js";
 import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
@@ -5,7 +7,7 @@ export const pelleStrikes = {
   infinity: {
     id: 1,
     requirementDescription: "Reach Infinity",
-    penaltyDescription: () => `Antimatter Dimensions are raised to ${formatPow(0.5, 1, 1)}`,
+    penaltyDescription: () => domainPresentation("strikes:001:penaltyDescription")(),
     rewardDescription: () => `Unlock ${TextPresentation.wordCycle(PelleRifts.vacuum.name)}
       and get a permanent Infinity Autobuyer`,
     rift: () => PelleRifts.vacuum
@@ -13,23 +15,21 @@ export const pelleStrikes = {
   powerGalaxies: {
     id: 2,
     requirementDescription: "Power-up Galaxies",
-    penaltyDescription: () => `Infinity Dimensions are raised to ${formatPow(0.5, 1, 1)}`,
+    penaltyDescription: () => domainPresentation("strikes:002:penaltyDescription")(),
     rewardDescription: () => `Unlock ${TextPresentation.wordCycle(PelleRifts.decay.name)}`,
     rift: () => PelleRifts.decay
   },
   eternity: {
     id: 3,
     requirementDescription: "Reach Eternity",
-    penaltyDescription: () => `Replicanti speed slows down even more above ${format(DC.E2000)}`,
+    penaltyDescription: () => domainPresentation("strikes:003:penaltyDescription")(),
     rewardDescription: () => `Unlock ${TextPresentation.wordCycle(PelleRifts.chaos.name)}`,
     rift: () => PelleRifts.chaos
   },
   ECs: {
     id: 4,
-    requirementDescription: () => `Reach ${formatInt(115)} TT`,
-    penaltyDescription: () => `In Eternity Challenges, ${TextPresentation.wordCycle(PelleRifts.vacuum.name)}
-      IP multiplier is only ${formatPercents(0.3)} as strong and capped at ${formatPercents(0.15)}
-      of the goal`,
+    requirementDescription: () => domainPresentation("strikes:004:requirementDescription")(),
+    penaltyDescription: () => domainPresentation("strikes:005:penaltyDescription")(),
     rewardDescription: () => `Unlock ${TextPresentation.wordCycle(PelleRifts.recursion.name)}`,
     rift: () => PelleRifts.recursion
   },

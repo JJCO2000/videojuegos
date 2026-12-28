@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -39,8 +41,8 @@ export const glyphEffects = {
     totalDesc: "Time Dimension multipliers ^{value}",
     shortDesc: "TD power +{value}",
     effect: (level, strength) => 1.01 + Math.pow(level, 0.32) * Math.pow(strength, 0.45) / 75,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:001:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:002:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     enabledInDoomed: true,
   },
@@ -56,7 +58,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("time")
       ? 1 + Math.pow(level, 0.35)
       : 1 + Math.pow(level, 0.3) * Math.pow(strength, 0.65) / 20),
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:003:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("time"),
     alterationType: ALTERATION_TYPE.EMPOWER,
@@ -73,7 +75,7 @@ export const glyphEffects = {
     shortDesc: "Eternities ×{value}",
     effect: (level, strength) => Math.pow((strength + 3) * level, 0.9) *
       Math.pow(3, GlyphAlteration.sacrificeBoost("time")),
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:004:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     alteredColor: () => GlyphAlteration.getBoostColor("time"),
     alterationType: ALTERATION_TYPE.BOOST
@@ -96,10 +98,10 @@ export const glyphEffects = {
       ? "EP ×{value} and ^{value2}"
       : "EP ×{value}"),
     effect: (level, strength) => Math.pow(level * strength, 3) * 100,
-    formatEffect: x => format(x, 2, 3),
+    formatEffect: x => domainPresentation("glyph-effects:005:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     conversion: x => 1 + Math.log10(x) / 1000,
-    formatSecondaryEffect: x => format(x, 4, 4),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:006:formatSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("time"),
     alterationType: ALTERATION_TYPE.ADDITION
   },
@@ -114,7 +116,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("dilation")
       ? DC.D1_005.pow(level).times(15)
       : Decimal.pow(level * strength, 1.5).times(2)),
-    formatEffect: x => format(x, 2, 1),
+    formatEffect: x => domainPresentation("glyph-effects:007:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("dilation"),
     alterationType: ALTERATION_TYPE.EMPOWER
@@ -129,7 +131,7 @@ export const glyphEffects = {
     shortDesc: "TG threshold ×{value}",
     effect: (level, strength) => 1 - Math.pow(level, 0.17) * Math.pow(strength, 0.35) / 100 -
       GlyphAlteration.sacrificeBoost("dilation") / 50,
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:008:formatEffect")(x),
     alteredColor: () => GlyphAlteration.getBoostColor("dilation"),
     alterationType: ALTERATION_TYPE.BOOST,
     combine: effects => {
@@ -160,10 +162,10 @@ export const glyphEffects = {
       : "{value} TT/hr"),
     effect: (level, strength) => Math.pow(level * strength, 0.5) / 10000,
     /** @type {function(number): string} */
-    formatEffect: x => format(3600 * x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:009:formatEffect")(x),
     combine: GlyphCombiner.add,
     conversion: x => Math.clampMin(Math.pow(10000 * x, 1.6), 1),
-    formatSecondaryEffect: x => format(x, 2, 2),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:010:formatSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("dilation"),
     alterationType: ALTERATION_TYPE.ADDITION
   },
@@ -177,8 +179,8 @@ export const glyphEffects = {
     genericDesc: "Antimatter Dimensions ^x while Dilated",
     shortDesc: "Dilated AD power +{value}",
     effect: (level, strength) => 1.1 + Math.pow(level, 0.7) * Math.pow(strength, 0.7) / 25,
-    formatEffect: x => format(x, 2, 2),
-    formatSingleEffect: x => format(x - 1, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:011:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:012:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     enabledInDoomed: true,
   },
@@ -194,7 +196,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("replication")
       ? DC.D1_007.pow(level).times(10)
       : Decimal.times(level, strength).times(3)),
-    formatEffect: x => format(x, 2, 1),
+    formatEffect: x => domainPresentation("glyph-effects:013:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("replication"),
     alterationType: ALTERATION_TYPE.EMPOWER
@@ -209,8 +211,8 @@ export const glyphEffects = {
     shortDesc: "Replicanti mult. power +{value}",
     effect: (level, strength) => 1.1 + Math.pow(level, 0.5) * strength / 25 +
       GlyphAlteration.sacrificeBoost("replication") * 3,
-    formatEffect: x => format(x, 2, 2),
-    formatSingleEffect: x => format(x - 1, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:014:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:015:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     alteredColor: () => GlyphAlteration.getBoostColor("replication"),
     alterationType: ALTERATION_TYPE.BOOST,
@@ -221,21 +223,15 @@ export const glyphEffects = {
     bitmaskIndex: 10,
     isGenerated: true,
     glyphTypes: ["replication"],
-    singleDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `Multiply Dilated Time \n[and Replicanti speed] by \n+{value} per ${format(DC.E10000)} replicanti`
-      : `Multiply Dilated Time gain by \n+{value} per ${format(DC.E10000)} replicanti`),
-    totalDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `Multiply Dilated Time and Replication speed by +{value} per ${format(DC.E10000)} replicanti`
-      : `Multiply Dilated Time gain by +{value} per ${format(DC.E10000)} replicanti`),
+    singleDesc: () => (domainPresentation("glyph-effects:016:singleDesc")()),
+    totalDesc: () => (domainPresentation("glyph-effects:017:totalDesc")()),
     genericDesc: () => (GlyphAlteration.isAdded("replication")
       ? "Dilated Time+Replicanti mult from replicanti"
       : "Dilated Time gain multiplier from replicanti"),
-    shortDesc: () => (GlyphAlteration.isAdded("replication")
-      ? `×DT and repl. by +{value} per ${format(DC.E10000)} replicanti`
-      : `×DT by +{value} per ${format(DC.E10000)} replicanti`),
+    shortDesc: () => (domainPresentation("glyph-effects:018:shortDesc")()),
     effect: (level, strength) => 0.0003 * Math.pow(level, 0.3) * Math.pow(strength, 0.65),
-    formatEffect: x => format(10000 * x, 2, 2),
-    formatSingleEffect: x => format(10000 * x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:019:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:020:formatSingleEffect")(x),
     // It's bad to stack this one additively (N glyphs acts as a DT mult of N) or multiplicatively (the raw number is
     // less than 1), so instead we do a multiplicative stacking relative to the "base" effect of a level 1, 0% glyph.
     // We also introduce a 3x mult per glyph after the first, so that stacking level 1, 0% glyphs still has an effect.
@@ -245,8 +241,8 @@ export const glyphEffects = {
       capped: false
     }),
     conversion: x => x,
-    formatSecondaryEffect: x => format(x, 2, 3),
-    formatSingleSecondaryEffect: x => format(x, 5, 5),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:021:formatSecondaryEffect")(x),
+    formatSingleSecondaryEffect: x => domainPresentation("glyph-effects:022:formatSingleSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("replication"),
     alterationType: ALTERATION_TYPE.ADDITION,
   },
@@ -255,14 +251,12 @@ export const glyphEffects = {
     bitmaskIndex: 11,
     isGenerated: true,
     glyphTypes: ["replication"],
-    singleDesc: () => `Replicanti factor for Glyph level:\n ^${format(0.4, 1, 1)}
-      ➜ ^(${format(0.4, 1, 1)} + {value})`,
-    totalDesc: () => `Replicanti factor for Glyph level: ^${format(0.4, 1, 1)}
-      ➜ ^(${format(0.4, 1, 1)} + {value})`,
+    singleDesc: () => domainPresentation("glyph-effects:023:singleDesc")(),
+    totalDesc: () => domainPresentation("glyph-effects:024:totalDesc")(),
     genericDesc: "Replicanti factor for Glyph level",
     shortDesc: "Replicanti pow. for level +{value}",
     effect: (level, strength) => Math.pow(Math.pow(level, 0.25) * Math.pow(strength, 0.4), 0.5) / 50,
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:025:formatEffect")(x),
     combine: effects => {
       let sum = effects.reduce(Number.sumReducer, 0);
       if (effects.length > 2) sum *= 6 / (effects.length + 4);
@@ -282,8 +276,8 @@ export const glyphEffects = {
     shortDesc: "ID power +{value}",
     effect: (level, strength) => 1.007 + Math.pow(level, 0.21) * Math.pow(strength, 0.4) / 75 +
       GlyphAlteration.sacrificeBoost("infinity") / 50,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:026:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:027:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     alteredColor: () => GlyphAlteration.getBoostColor("infinity"),
     alterationType: ALTERATION_TYPE.BOOST,
@@ -294,14 +288,12 @@ export const glyphEffects = {
     bitmaskIndex: 13,
     isGenerated: true,
     glyphTypes: ["infinity"],
-    singleDesc: () => `Infinity Power conversion rate: \n^${formatInt(7)}
-      ➜ ^(${formatInt(7)} + {value})`,
-    totalDesc: () => `Infinity Power conversion rate: ^${formatInt(7)}
-      ➜ ^(${formatInt(7)} + {value})`,
+    singleDesc: () => domainPresentation("glyph-effects:028:singleDesc")(),
+    totalDesc: () => domainPresentation("glyph-effects:029:totalDesc")(),
     genericDesc: "Infinity Power conversion rate",
     shortDesc: "Infinity Power conversion +{value}",
     effect: (level, strength) => Math.pow(level, 0.2) * Math.pow(strength, 0.4) * 0.04,
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:030:formatEffect")(x),
     combine: GlyphCombiner.add,
     enabledInDoomed: true,
   },
@@ -323,12 +315,12 @@ export const glyphEffects = {
       ? "IP ×{value} and ^{value2}"
       : "IP ×{value}"),
     effect: (level, strength) => Math.pow(level * (strength + 1), 6) * 10000,
-    formatEffect: x => format(x, 2, 3),
+    formatEffect: x => domainPresentation("glyph-effects:031:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     // eslint-disable-next-line no-negated-condition
     softcap: value => ((Effarig.eternityCap !== undefined) ? Math.min(value, Effarig.eternityCap.toNumber()) : value),
     conversion: x => 1 + Math.log10(x) / 1800,
-    formatSecondaryEffect: x => format(x, 4, 4),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:032:formatSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("infinity"),
     alterationType: ALTERATION_TYPE.ADDITION
   },
@@ -344,7 +336,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("infinity")
       ? DC.D1_02.pow(level)
       : Decimal.pow(level * strength, 1.5).times(2)),
-    formatEffect: x => format(x, 2, 1),
+    formatEffect: x => domainPresentation("glyph-effects:033:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("infinity"),
     alterationType: ALTERATION_TYPE.EMPOWER
@@ -367,11 +359,11 @@ export const glyphEffects = {
       ? "AD power +{value} and AG cost ×{value2}"
       : "AD power +{value}"),
     effect: (level, strength) => 1.015 + Math.pow(level, 0.2) * Math.pow(strength, 0.4) / 75,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:034:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:035:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     conversion: x => 2 / (x + 1),
-    formatSecondaryEffect: x => format(x, 3, 3),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:036:formatSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("power"),
     alterationType: ALTERATION_TYPE.ADDITION,
     enabledInDoomed: true,
@@ -386,7 +378,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("power")
       ? DC.D11111.pow(level * 220)
       : Decimal.pow(level * strength * 10, level * strength * 10)),
-    formatEffect: x => formatPostBreak(x, 2, 0),
+    formatEffect: x => domainPresentation("glyph-effects:037:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("power"),
     alterationType: ALTERATION_TYPE.EMPOWER,
@@ -402,7 +394,7 @@ export const glyphEffects = {
     shortDesc: "Dimboost mult. ×{value}",
     effect: (level, strength) => Math.pow(level * strength, 0.5) *
       Math.pow(1 + GlyphAlteration.sacrificeBoost("power"), 3),
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:038:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     alteredColor: () => GlyphAlteration.getBoostColor("power"),
     alterationType: ALTERATION_TYPE.BOOST,
@@ -413,12 +405,12 @@ export const glyphEffects = {
     bitmaskIndex: 19,
     isGenerated: true,
     glyphTypes: ["power"],
-    singleDesc: () => `Increase the bonus from buying ${formatInt(10)} Antimatter Dimensions by {value}`,
-    totalDesc: () => `Multiplier from "Buy ${formatInt(10)}" ×{value}`,
-    genericDesc: () => `"Buy ${formatInt(10)}" bonus increase`,
-    shortDesc: () => `AD "Buy ${formatInt(10)}" mult. ×{value}`,
+    singleDesc: () => domainPresentation("glyph-effects:039:singleDesc")(),
+    totalDesc: () => domainPresentation("glyph-effects:040:totalDesc")(),
+    genericDesc: () => domainPresentation("glyph-effects:041:genericDesc")(),
+    shortDesc: () => domainPresentation("glyph-effects:042:shortDesc")(),
     effect: (level, strength) => 1 + level * strength / 12,
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:043:formatEffect")(x),
     combine: GlyphCombiner.addExponents,
     enabledInDoomed: true,
   },
@@ -433,7 +425,7 @@ export const glyphEffects = {
     effect: (level, strength) => (GlyphAlteration.isEmpowered("effarig")
       ? Math.pow(level, 1.5)
       : Math.pow(level, 0.6) * strength),
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:044:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     alteredColor: () => GlyphAlteration.getEmpowermentColor("effarig"),
     alterationType: ALTERATION_TYPE.EMPOWER
@@ -447,7 +439,7 @@ export const glyphEffects = {
     genericDesc: "Glyph Instability delay",
     shortDesc: "Instability delay +{value}",
     effect: (level, strength) => Math.floor(10 * Math.pow(level * strength, 0.5)),
-    formatEffect: x => formatInt(x),
+    formatEffect: x => domainPresentation("glyph-effects:045:formatEffect")(x),
     combine: GlyphCombiner.add,
   },
   effarigblackhole: {
@@ -460,8 +452,8 @@ export const glyphEffects = {
     genericDesc: "Game speed ^x",
     shortDesc: "Game speed power +{value}",
     effect: (level, strength) => 1 + Math.pow(level, 0.25) * Math.pow(strength, 0.4) / 75,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:046:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:047:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
   },
   effarigachievement: {
@@ -475,8 +467,8 @@ export const glyphEffects = {
     shortDesc: "Achievement mult. power +{value}",
     effect: (level, strength) => 1 + Math.pow(level, 0.4) * Math.pow(strength, 0.6) / 60 +
       GlyphAlteration.sacrificeBoost("effarig") / 10,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:048:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:049:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     alteredColor: () => GlyphAlteration.getBoostColor("effarig"),
     alterationType: ALTERATION_TYPE.BOOST
@@ -486,23 +478,15 @@ export const glyphEffects = {
     bitmaskIndex: 24,
     isGenerated: true,
     glyphTypes: ["effarig"],
-    singleDesc: () => (GlyphAlteration.isAdded("effarig")
-      ? `"Buy ${formatInt(10)}" multiplier ^{value} [and\nDimension Boost multiplier ^]{value2}`
-      : `Bonus from buying ${formatInt(10)} Dimensions ^{value}`),
-    totalDesc: () => (GlyphAlteration.isAdded("effarig")
-      ? `Multiplier from "Buy ${formatInt(10)}" ^{value} and Dimension Boost multiplier ^{value2}`
-      : `Multiplier from "Buy ${formatInt(10)}" ^{value}`),
-    genericDesc: () => (GlyphAlteration.isAdded("effarig")
-      ? `"Buy ${formatInt(10)}" and Dimension Boost multipliers ^x`
-      : `"Buy ${formatInt(10)}" multiplier ^x`),
-    shortDesc: () => (GlyphAlteration.isAdded("effarig")
-      ? `Buy ${formatInt(10)} mult. ^{value}, Dimboost mult. ^{value2}`
-      : `Buy ${formatInt(10)} mult. ^{value}`),
+    singleDesc: () => (domainPresentation("glyph-effects:050:singleDesc")()),
+    totalDesc: () => (domainPresentation("glyph-effects:051:totalDesc")()),
+    genericDesc: () => (domainPresentation("glyph-effects:052:genericDesc")()),
+    shortDesc: () => (domainPresentation("glyph-effects:053:shortDesc")()),
     effect: (level, strength) => 1 + 2 * Math.pow(level, 0.25) * Math.pow(strength, 0.4),
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:054:formatEffect")(x),
     combine: GlyphCombiner.multiply,
     conversion: x => Math.pow(x, 0.4),
-    formatSecondaryEffect: x => format(x, 2, 2),
+    formatSecondaryEffect: x => domainPresentation("glyph-effects:055:formatSecondaryEffect")(x),
     alteredColor: () => GlyphAlteration.getAdditionColor("effarig"),
     alterationType: ALTERATION_TYPE.ADDITION
   },
@@ -516,8 +500,8 @@ export const glyphEffects = {
     genericDesc: "All Dimension multipliers ^x",
     shortDesc: "All Dimension power +{value}",
     effect: (level, strength) => 1 + Math.pow(level, 0.25) * Math.pow(strength, 0.4) / 500,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:056:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:057:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
   },
   effarigantimatter: {
@@ -525,11 +509,11 @@ export const glyphEffects = {
     bitmaskIndex: 26,
     isGenerated: true,
     glyphTypes: ["effarig"],
-    singleDesc: () => `Antimatter production:\n${formatInt(10)}^x ➜ ${formatInt(10)}^(x^{value})`,
+    singleDesc: () => domainPresentation("glyph-effects:058:singleDesc")(),
     genericDesc: "Antimatter production exponent power",
     shortDesc: "AM production exponent ^{value}",
     effect: (level, strength) => 1 + Math.pow(level, 0.25) * Math.pow(strength, 0.4) / 5000,
-    formatEffect: x => format(x, 4, 4),
+    formatEffect: x => domainPresentation("glyph-effects:059:formatEffect")(x),
     combine: GlyphCombiner.multiply,
   },
   timeshardpow: {
@@ -543,8 +527,8 @@ export const glyphEffects = {
     genericDesc: "Time Shards ^x",
     shortDesc: "Time Shard power +{value}",
     effect: (level, strength) => 1 + (strength / 3.5) * Math.pow(level, 0.35) / 400,
-    formatEffect: x => format(x, 3, 3),
-    formatSingleEffect: x => format(x - 1, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:060:formatEffect")(x),
+    formatSingleEffect: x => domainPresentation("glyph-effects:061:formatSingleEffect")(x),
     combine: GlyphCombiner.addExponents,
     enabledInDoomed: true,
   },
@@ -558,7 +542,7 @@ export const glyphEffects = {
     shortDesc: "Galaxy Strength -{value}",
     // Multiplies by 0.768 per glyph
     effect: level => Math.pow(level, -0.03),
-    formatEffect: x => formatPercents(1 - x, 2),
+    formatEffect: x => domainPresentation("glyph-effects:062:formatEffect")(x),
     combine: GlyphCombiner.multiply,
   },
   curseddimensions: {
@@ -570,7 +554,7 @@ export const glyphEffects = {
     shortDesc: "All Dimensions ^{value}",
     // Multiplies by 0.734 per glyph
     effect: level => Math.pow(level, -0.035),
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:063:formatEffect")(x),
     combine: GlyphCombiner.multiply,
   },
   cursedtickspeed: {
@@ -583,7 +567,7 @@ export const glyphEffects = {
     shortDesc: "TD Tickspeed threshold ×{value}",
     // Additive 3.82 per glyph
     effect: level => Math.clampMin(Math.log10(level), 1),
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:064:formatEffect")(x),
     combine: GlyphCombiner.add,
   },
   cursedEP: {
@@ -596,7 +580,7 @@ export const glyphEffects = {
     shortDesc: "EP / {value}",
     // Divides e666.6 per glyph
     effect: level => Decimal.pow10(-level / 10),
-    formatEffect: x => format(x.reciprocal()),
+    formatEffect: x => domainPresentation("glyph-effects:065:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
   },
   realityglyphlevel: {
@@ -608,7 +592,7 @@ export const glyphEffects = {
     totalDesc: "Equipped basic Glyph level +{value}",
     shortDesc: "Basic Glyph Level +{value}",
     effect: level => Math.floor(Math.sqrt(level * 90)),
-    formatEffect: x => formatInt(x),
+    formatEffect: x => domainPresentation("glyph-effects:066:formatEffect")(x),
     combine: GlyphCombiner.add,
   },
   realitygalaxies: {
@@ -620,7 +604,7 @@ export const glyphEffects = {
     totalDesc: "All Galaxy strength +{value}",
     shortDesc: "Galaxy Strength +{value}",
     effect: level => 1 + Math.pow(level / 100000, 0.5),
-    formatEffect: x => formatPercents(x - 1, 2),
+    formatEffect: x => domainPresentation("glyph-effects:067:formatEffect")(x),
     combine: GlyphCombiner.multiply,
   },
   realityrow1pow: {
@@ -632,7 +616,7 @@ export const glyphEffects = {
     totalDesc: "Reality Upgrade Amplifier multiplier ^{value}",
     shortDesc: "Amplifier Multiplier ^{value}",
     effect: level => 1 + level / 125000,
-    formatEffect: x => format(x, 3, 3),
+    formatEffect: x => domainPresentation("glyph-effects:068:formatEffect")(x),
     combine: GlyphCombiner.addExponents,
   },
   realityDTglyph: {
@@ -640,15 +624,13 @@ export const glyphEffects = {
     bitmaskIndex: 7,
     isGenerated: false,
     glyphTypes: ["reality"],
-    singleDesc: () => `Dilated Time factor for Glyph level: \n^${format(1.3, 1, 1)}
-      ➜ ^(${format(1.3, 1, 1)} + {value})`,
-    totalDesc: () => `Dilated Time factor for Glyph level: ^${format(1.3, 1, 1)}
-      ➜ ^(${format(1.3, 1, 1)} + {value})`,
+    singleDesc: () => domainPresentation("glyph-effects:069:singleDesc")(),
+    totalDesc: () => domainPresentation("glyph-effects:070:totalDesc")(),
     genericDesc: "Dilated Time factor for Glyph level",
     shortDesc: "DT pow. for level +{value}",
     // You can only get this effect on level 25000 reality glyphs anyway, might as well make it look nice
     effect: () => 0.1,
-    formatEffect: x => format(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:071:formatEffect")(x),
     combine: GlyphCombiner.add,
   },
   companiondescription: {
@@ -666,7 +648,7 @@ export const glyphEffects = {
       if (cursedCount > 0) return Math.pow(0.2 + 0.2 * Math.random(), cursedCount);
       return 0.4 + 0.6 * Math.random();
     },
-    formatEffect: x => formatPercents(x, 2, 2),
+    formatEffect: x => domainPresentation("glyph-effects:072:formatEffect")(x),
     combine: GlyphCombiner.add,
     enabledInDoomed: true,
   },
@@ -682,7 +664,7 @@ export const glyphEffects = {
     // make sure the proper parameter is being used. The actual glyph level shouldn't do anything.
     // eslint-disable-next-line no-unused-vars
     effect: (level, strength) => Decimal.pow10(1e6 * strengthToRarity(strength)),
-    formatEffect: x => formatPostBreak(x, 2),
+    formatEffect: x => domainPresentation("glyph-effects:073:formatEffect")(x),
     combine: GlyphCombiner.multiplyDecimal,
     enabledInDoomed: true,
   }

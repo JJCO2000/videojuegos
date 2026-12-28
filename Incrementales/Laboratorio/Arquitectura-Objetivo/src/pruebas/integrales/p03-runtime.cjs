@@ -296,6 +296,17 @@ async function scenario(browser,id,title,fn) {
    if(!tick.gt(0)||!g.antimatter.displayOverride().length)throw Error("Projection or tickspeed invalid");
    return {parts,total,tickspeed:tick.toString(),projection:true};
   }));
+  await scenario(browser,"I16","P1.1l: proyecciones de datos registradas, descripciones y requisitos",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const a=GameDatabase.achievements.normal.find(x=>x.id===22);
+   const b=GameDatabase.achievements.normal.find(x=>x.id===23);
+   const t=GameDatabase.eternity.timeStudies.normal.find(x=>x.id===21);
+   const x=GameDatabase.eternity.timeStudies.ec[0];
+   if(typeof a.description!=="string"||!a.description.includes(formatInt(50))||!b.description.includes(formatInt(99))||
+     typeof b.checkRequirement!=="function"||typeof t.description!=="function"||typeof t.description()!=="string"||
+     x.formatValue!==formatInt)throw Error("Catalog presentation or legacy formatter identity");
+   return {getter:true,callback:true,requirement:true,legacyIdentity:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

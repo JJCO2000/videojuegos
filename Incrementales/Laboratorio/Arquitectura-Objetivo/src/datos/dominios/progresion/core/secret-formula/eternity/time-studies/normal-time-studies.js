@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../../generales/core/constants.js";
@@ -48,31 +50,26 @@ export const normalTimeStudies = [
       return firstPart.plus(secondPart).reciprocate();
     },
     cap: DC.E2500,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:001:formatEffect")(value)
   },
   {
     id: 21,
     cost: 3,
     requirement: [11],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Improve Replicanti multiplier formula to
-      (log2(x)${formatPow(2)})+x${formatPow(0.032, 3, 3)}`,
+    description: () => domainPresentation("normal-time-studies:002:description")(),
     effect: () => Replicanti.amount.pow(0.032),
     // This is a special case because the study itself is *added* to the existing formula, but it makes more sense
     // to display a multiplicative increase just like every other study. We need to do the calculation in here in order
     // to properly show only the effect of this study and nothing else
-    formatEffect: value => {
-      const oldVal = Decimal.pow(Decimal.log2(Replicanti.amount.clampMin(1)), 2);
-      const newVal = oldVal.plus(value);
-      return formatX(newVal.div(oldVal).clampMin(1), 2, 2);
-    }
+    formatEffect: value => { return domainPresentation("normal-time-studies:003:formatEffect")(value); }
   },
   {
     id: 22,
     cost: 2,
     requirement: [11],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Base Replicanti interval limit ${formatInt(50)}ms ➜ ${formatInt(1)}ms`,
+    description: () => domainPresentation("normal-time-studies:004:description")(),
     effect: 1
   },
   {
@@ -80,7 +77,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [21],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Powers up multipliers that are based on your Infinities (Bonuses${formatPow(4)})`,
+    description: () => domainPresentation("normal-time-studies:005:description")(),
     effect: 4
   },
   {
@@ -90,7 +87,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: `You gain more Infinities based on Dimension Boosts`,
     effect: () => Math.max(DimBoost.totalBoosts, 1),
-    formatEffect: value => formatX(value, 2)
+    formatEffect: value => domainPresentation("normal-time-studies:006:formatEffect")(value)
   },
   {
     id: 33,
@@ -104,17 +101,16 @@ export const normalTimeStudies = [
     cost: 4,
     requirement: [31],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `All Galaxies give a ${formatX(DC.D1_2, 1, 1)} multiplier to Infinity Points gained`,
+    description: () => domainPresentation("normal-time-studies:007:description")(),
     effect: () => DC.D1_2.pow(Replicanti.galaxies.total + player.galaxies + player.dilation.totalTachyonGalaxies),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:008:formatEffect")(value)
   },
   {
     id: 42,
     cost: 6,
     requirement: [32],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Antimatter Galaxy requirement increases by ${formatInt(52)}
-      8th Dimensions instead of ${formatInt(60)}`,
+    description: () => domainPresentation("normal-time-studies:009:description")(),
     effect: 52
   },
   {
@@ -122,7 +118,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [41, 42],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain ${formatX(1e15)} more Infinity Points`,
+    description: () => domainPresentation("normal-time-studies:010:description")(),
     effect: 1e15
   },
   {
@@ -130,7 +126,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [51],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain ${formatX(15)} more Eternity Points`,
+    description: () => domainPresentation("normal-time-studies:011:description")(),
     effect: 15
   },
   {
@@ -138,7 +134,7 @@ export const normalTimeStudies = [
     cost: 3,
     requirement: [42, () => Perk.bypassEC5Lock.isBought || EternityChallenge(5).completions > 0],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `You gain Replicanti ${formatInt(3)} times faster`,
+    description: () => domainPresentation("normal-time-studies:012:description")(),
     effect: 3
   },
   {
@@ -149,7 +145,7 @@ export const normalTimeStudies = [
     description: "Dimensional Sacrifice affects all other Antimatter Dimensions with reduced effect",
     effect: () => Sacrifice.totalBoost.pow(0.25).clampMin(1),
     cap: DC.E210000,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:013:formatEffect")(value)
   },
   {
     id: 72,
@@ -161,7 +157,7 @@ export const normalTimeStudies = [
     description: "Dimensional Sacrifice affects 4th Infinity Dimension with greatly reduced effect",
     effect: () => Sacrifice.totalBoost.pow(0.04).clampMin(1),
     cap: DC.E30000,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:014:formatEffect")(value)
   },
   {
     id: 73,
@@ -171,14 +167,14 @@ export const normalTimeStudies = [
     description: "Dimensional Sacrifice affects 3rd Time Dimension with greatly reduced effect",
     effect: () => Sacrifice.totalBoost.pow(0.005).clampMin(1),
     cap: DC.E1300,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:015:formatEffect")(value)
   },
   {
     id: 81,
     cost: 4,
     requirement: [71],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Base Dimension Boost power becomes ${formatX(10)}`,
+    description: () => domainPresentation("normal-time-studies:016:description")(),
     effect: 10
   },
   {
@@ -189,7 +185,7 @@ export const normalTimeStudies = [
     description: "Dimension Boosts affect Infinity Dimensions",
     effect: () => DC.D1_0000109.pow(Math.pow(DimBoost.totalBoosts, 2)),
     cap: DC.E1E7,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:017:formatEffect")(value)
   },
   {
     id: 83,
@@ -199,7 +195,7 @@ export const normalTimeStudies = [
     description: "Dimension Boost multiplier based on tick upgrades gained from TDs",
     effect: () => DC.D1_0004.pow(player.totalTickGained),
     cap: DC.E30,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:018:formatEffect")(value)
   },
   {
     id: 91,
@@ -209,7 +205,7 @@ export const normalTimeStudies = [
     description: "Antimatter Dimension multiplier based on time spent in this Eternity",
     effect: () => Decimal.pow10(Math.min(Time.thisEternity.totalMinutes, 20) * 15),
     cap: DC.E300,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:019:formatEffect")(value)
   },
   {
     id: 92,
@@ -219,7 +215,7 @@ export const normalTimeStudies = [
     description: "Infinity Dimension multiplier based on fastest Eternity time",
     effect: () => DC.D2.pow(60 / Math.max(Time.bestEternity.totalSeconds, 2)),
     cap: DC.C2P30,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:020:formatEffect")(value)
   },
   {
     id: 93,
@@ -228,7 +224,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Time Dimension multiplier based on tick upgrades gained",
     effect: () => Decimal.pow(player.totalTickGained, 0.25).clampMin(1),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:021:formatEffect")(value)
   },
   {
     id: 101,
@@ -237,7 +233,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Antimatter Dimension multiplier equal to Replicanti amount",
     effect: () => Decimal.max(Replicanti.amount, 1),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:022:formatEffect")(value)
   },
   {
     id: 102,
@@ -246,7 +242,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Replicanti Galaxies boost Replicanti multiplier",
     effect: () => DC.D5.pow(player.replicanti.galaxies),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:023:formatEffect")(value)
   },
   {
     id: 103,
@@ -255,16 +251,14 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Time Dimension multiplier equal to Replicanti Galaxy amount",
     effect: () => Math.max(player.replicanti.galaxies, 1),
-    formatEffect: value => formatX(value, 2, 0)
+    formatEffect: value => domainPresentation("normal-time-studies:024:formatEffect")(value)
   },
   {
     id: 111,
     cost: 12,
     requirement: [101, 102, 103],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => (Achievement(103).canBeApplied
-      ? `Make the Infinity Point formula better log(x)/${formatFloat(307.8, 1)} ➜ log(x)/${formatInt(285)}`
-      : `Make the Infinity Point formula better log(x)/${formatInt(308)} ➜ log(x)/${formatInt(285)}`),
+    description: () => (domainPresentation("normal-time-studies:025:description")()),
     effect: 285
   },
   {
@@ -274,14 +268,11 @@ export const normalTimeStudies = [
     requirement: [111],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [122, 123],
-    description: () => (Perk.studyActiveEP.isBought
-      ? `You gain ${formatX(50)} more Eternity Points`
-      : `You gain more EP based on how fast your last ten Eternities
-      were${PlayerProgress.realityUnlocked() ? " (real time)" : ""}`),
+    description: () => (domainPresentation("normal-time-studies:026:description")()),
     effect: () => (Perk.studyActiveEP.isBought
       ? 50
       : Math.clamp(250 / Player.averageRealTimePerEternity, 1, 50)),
-    formatEffect: value => (Perk.studyActiveEP.isBought ? undefined : formatX(value, 1, 1)),
+    formatEffect: value => (domainPresentation("normal-time-studies:027:formatEffect")(value)),
     cap: 50
   },
   {
@@ -291,9 +282,7 @@ export const normalTimeStudies = [
     requirement: [111],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [121, 123],
-    description: () => (Perk.studyPassive.isBought
-      ? `You gain ${formatX(50)} more Eternity Points`
-      : `You gain ${formatX(35)} more Eternity Points`),
+    description: () => (domainPresentation("normal-time-studies:028:description")()),
     effect: () => (Perk.studyPassive.isBought ? 50 : 35)
   },
   {
@@ -309,7 +298,7 @@ export const normalTimeStudies = [
       const totalSeconds = Time.thisEternity.plus(perkEffect).totalSeconds;
       return Math.sqrt(1.39 * totalSeconds);
     },
-    formatEffect: value => formatX(value, 1, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:029:formatEffect")(value)
   },
   {
     id: 131,
@@ -318,9 +307,7 @@ export const normalTimeStudies = [
     requirement: [121],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [132, 133],
-    description: () => (Achievement(138).isUnlocked
-      ? `You can get ${formatPercents(0.5)} more Replicanti Galaxies`
-      : `Automatic Replicanti Galaxies are disabled, but you can get ${formatPercents(0.5)} more`),
+    description: () => (domainPresentation("normal-time-studies:030:description")()),
     effect: () => Math.floor(player.replicanti.boughtGalaxyCap / 2)
   },
   {
@@ -330,10 +317,7 @@ export const normalTimeStudies = [
     requirement: [122],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [131, 133],
-    description: () => (Pelle.isDoomed
-      ? `Replicanti Galaxies are ${formatPercents(0.4)} stronger`
-      : `Replicanti Galaxies are ${formatPercents(0.4)} stronger and Replicanti are 
-        ${Perk.studyPassive.isBought ? formatX(3) : formatX(1.5, 1, 1)} faster`),
+    description: () => (domainPresentation("normal-time-studies:031:description")()),
     effect: 0.4
   },
   {
@@ -343,10 +327,7 @@ export const normalTimeStudies = [
     requirement: [123],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [131, 132],
-    description: () => (Achievement(138).isUnlocked
-      ? `Replicanti Galaxies are ${formatPercents(0.5)} stronger`
-      : `Replicanti are ${formatX(10)} slower until ${format(Number.MAX_VALUE, 2)}` +
-    `, but Replicanti Galaxies are ${formatPercents(0.5)} stronger`),
+    description: () => (domainPresentation("normal-time-studies:032:description")()),
     effect: 0.5
   },
   {
@@ -356,13 +337,11 @@ export const normalTimeStudies = [
     requirement: [131],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [142, 143],
-    description: () => (Perk.studyActiveEP.isBought
-      ? `You gain ${formatX(DC.E45)} more Infinity Points`
-      : "Multiplier to Infinity Points, which decays over this Infinity"),
+    description: () => (domainPresentation("normal-time-studies:033:description")()),
     effect: () => (Perk.studyActiveEP.isBought
       ? DC.E45
       : DC.E45.divide(thisInfinityMult(Time.thisInfinity.totalSeconds)).clampMin(1)),
-    formatEffect: value => (Perk.studyActiveEP.isBought ? undefined : formatX(value, 2, 1))
+    formatEffect: value => (domainPresentation("normal-time-studies:034:formatEffect")(value))
   },
   {
     id: 142,
@@ -388,7 +367,7 @@ export const normalTimeStudies = [
       const totalSeconds = Time.thisInfinity.plus(perkEffect).totalSeconds;
       return thisInfinityMult(totalSeconds);
     },
-    formatEffect: value => formatX(value, 2, 1),
+    formatEffect: value => domainPresentation("normal-time-studies:035:formatEffect")(value),
     cap: () => Effarig.eternityCap
   },
   {
@@ -396,7 +375,7 @@ export const normalTimeStudies = [
     cost: 8,
     requirement: [141, 142, 143],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(1e4)} multiplier on all Time Dimensions`,
+    description: () => domainPresentation("normal-time-studies:036:description")(),
     effect: 1e4
   },
   {
@@ -404,7 +383,7 @@ export const normalTimeStudies = [
     cost: 7,
     requirement: [151],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(DC.E616)} multiplier on all Antimatter Dimensions`,
+    description: () => domainPresentation("normal-time-studies:037:description")(),
     effect: () => DC.E616
   },
   {
@@ -412,7 +391,7 @@ export const normalTimeStudies = [
     cost: 7,
     requirement: [151],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `${formatX(1e11)} multiplier on all Infinity Dimensions`,
+    description: () => domainPresentation("normal-time-studies:038:description")(),
     effect: 1e11
   },
   {
@@ -420,8 +399,7 @@ export const normalTimeStudies = [
     cost: 15,
     requirement: [161, 162],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Time Shard requirement for the next Tickspeed upgrade goes up slower
-      ${formatX(1.33, 0, 2)} ➜ ${formatX(1.25, 0, 2)}`,
+    description: () => domainPresentation("normal-time-studies:039:description")(),
     effect: () => TS171_MULTIPLIER
   },
   {
@@ -432,7 +410,7 @@ export const normalTimeStudies = [
       () => EternityChallenge(2).completions > 0 || Perk.bypassEC2Lock.isBought,
       () => EternityChallenge(3).completions > 0 || Perk.bypassEC3Lock.isBought],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `You gain ${formatPercents(0.01)} of your Infinity Points gained on crunch each second`,
+    description: () => domainPresentation("normal-time-studies:040:description")(),
     effect: () => gainedInfinityPoints().times(Time.deltaTime / 100)
       .timesEffectOf(Ra.unlocks.continuousTTBoost.effects.autoPrestige)
   },
@@ -441,8 +419,7 @@ export const normalTimeStudies = [
     cost: 400,
     requirement: [181, () => EternityChallenge(10).completions > 0],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => `After Eternity you permanently keep ${formatPercents(0.05)}
-    of your Infinities as Banked Infinities`,
+    description: () => domainPresentation("normal-time-studies:041:description")(),
     effect: () => Currency.infinities.value.times(0.05).floor()
   },
   {
@@ -450,9 +427,7 @@ export const normalTimeStudies = [
     cost: 730,
     requirement: [181, () => EternityChallenge(10).completions > 0, () => !Enslaved.isRunning],
     reqType: TS_REQUIREMENT_TYPE.ALL,
-    description: () => (Enslaved.isRunning
-      ? "There is not enough space in this Reality"
-      : `Replicanti can go beyond ${format(replicantiCap(), 2, 1)}, but growth slows down at higher amounts`)
+    description: () => (domainPresentation("normal-time-studies:042:description")())
   },
   {
     id: 193,
@@ -462,7 +437,7 @@ export const normalTimeStudies = [
     description: "Antimatter Dimension multiplier based on Eternities",
     effect: () => (DC.E13000.pow(Currency.eternities.value.div(1e6).clampMax(1))),
     cap: DC.E13000,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:043:formatEffect")(value)
   },
   {
     id: 201,
@@ -476,7 +451,7 @@ export const normalTimeStudies = [
     cost: 120,
     requirement: [191],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `Dimension Boost requirement scaling is reduced by ${formatInt(5)}`,
+    description: () => domainPresentation("normal-time-studies:044:description")(),
     effect: 5
   },
   {
@@ -487,14 +462,14 @@ export const normalTimeStudies = [
     description: "All Galaxies are stronger based on your Time Shards",
     effect: () => Math.pow(Currency.timeShards.value.clampMin(2).log2(), 0.005),
     cap: 1.1,
-    formatEffect: value => `+${formatPercents(value - 1, 3)}`
+    formatEffect: value => domainPresentation("normal-time-studies:045:formatEffect")(value)
   },
   {
     id: 213,
     cost: 200,
     requirement: [193],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
-    description: () => `You gain Replicanti ${formatInt(20)} times faster`,
+    description: () => domainPresentation("normal-time-studies:046:description")(),
     effect: 20
   },
   {
@@ -510,7 +485,7 @@ export const normalTimeStudies = [
       return firstPart.times(secondPart);
     },
     cap: DC.E164000,
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:047:formatEffect")(value)
   },
   {
     id: 221,
@@ -521,7 +496,7 @@ export const normalTimeStudies = [
     requiresST: [222],
     description: "Time Dimension multiplier based on Dimension Boosts",
     effect: () => DC.D1_0025.pow(DimBoost.totalBoosts),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("normal-time-studies:048:formatEffect")(value)
   },
   {
     id: 222,
@@ -530,7 +505,7 @@ export const normalTimeStudies = [
     requirement: [211],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [221],
-    description: () => `Dimension Boost costs scale by another ${formatInt(2)} less`,
+    description: () => domainPresentation("normal-time-studies:049:description")(),
     effect: 2
   },
   {
@@ -540,7 +515,7 @@ export const normalTimeStudies = [
     requirement: [212],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [224],
-    description: () => `Distant Galaxy cost scaling starts ${formatInt(7)} Galaxies later`,
+    description: () => domainPresentation("normal-time-studies:050:description")(),
     effect: 7
   },
   {
@@ -550,11 +525,7 @@ export const normalTimeStudies = [
     requirement: [212],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [223],
-    description() {
-      const effect = TimeStudy(224).effectValue;
-      return `Distant Galaxy cost scaling starts ${quantifyInt("Galaxy", effect)} later
-        (${formatInt(1)} per ${formatInt(2000)} Dim Boosts)`;
-    },
+    description() { return domainPresentation("normal-time-studies:051:description").apply(this, arguments); },
     effect: () => Math.floor(DimBoost.totalBoosts / 2000)
   },
   {
@@ -566,7 +537,7 @@ export const normalTimeStudies = [
     requiresST: [226],
     description: "You gain extra Replicanti Galaxies based on Replicanti amount",
     effect: () => Math.floor(Replicanti.amount.exponent / 1000),
-    formatEffect: value => `+${formatInt(value)} RG`
+    formatEffect: value => domainPresentation("normal-time-studies:052:formatEffect")(value)
   },
   {
     id: 226,
@@ -577,7 +548,7 @@ export const normalTimeStudies = [
     requiresST: [225],
     description: "You gain extra Replicanti Galaxies based on their max",
     effect: () => Math.floor(player.replicanti.boughtGalaxyCap / 15),
-    formatEffect: value => `+${formatInt(value)} RG`
+    formatEffect: value => domainPresentation("normal-time-studies:053:formatEffect")(value)
   },
   {
     id: 227,
@@ -588,7 +559,7 @@ export const normalTimeStudies = [
     requiresST: [228],
     description: "Dimensional Sacrifice affects 4th Time Dimension with reduced effect",
     effect: () => Math.max(Math.pow(Sacrifice.totalBoost.pLog10(), 10), 1),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("normal-time-studies:054:formatEffect")(value)
   },
   {
     id: 228,
@@ -611,7 +582,7 @@ export const normalTimeStudies = [
     requiresST: [232],
     description: "Dimension Boosts are stronger based on their amount",
     effect: () => Decimal.pow(DimBoost.totalBoosts, 0.3).clampMin(1),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("normal-time-studies:055:formatEffect")(value)
   },
   {
     id: 232,
@@ -622,7 +593,7 @@ export const normalTimeStudies = [
     requiresST: [231],
     description: "All Galaxies are stronger based on Antimatter Galaxies",
     effect: () => Math.pow(1 + player.galaxies / 1000, 0.2),
-    formatEffect: value => `+${formatPercents(value - 1, 3)}`
+    formatEffect: value => domainPresentation("normal-time-studies:056:formatEffect")(value)
   },
   {
     id: 233,
@@ -633,7 +604,7 @@ export const normalTimeStudies = [
     requiresST: [234],
     description: "Max Replicanti Galaxy upgrade is cheaper based on current Replicanti",
     effect: () => Replicanti.amount.pow(0.3),
-    formatEffect: value => `/ ${format(value, 1, 2)}`
+    formatEffect: value => domainPresentation("normal-time-studies:057:formatEffect")(value)
   },
   {
     id: 234,
@@ -655,7 +626,7 @@ export const normalTimeStudies = [
     requiresST: [221, 222, 231],
     description: "Time Study 231 improves the effect of Time Study 221",
     effect: () => TimeStudy(221).effectValue.pow(TimeStudy(231).effectValue.minus(1)).clampMin(1),
-    formatEffect: value => formatX(value, 2, 1),
+    formatEffect: value => domainPresentation("normal-time-studies:058:formatEffect")(value),
     unlocked: () => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 1
   },
   {
@@ -665,7 +636,7 @@ export const normalTimeStudies = [
     requirement: [() => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 2, 223, 224, 232],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     requiresST: [223, 224, 232],
-    description: () => `Distant Galaxy scaling threshold starts another ${formatInt(3000)} Antimatter Galaxies later`,
+    description: () => domainPresentation("normal-time-studies:059:description")(),
     effect: 3000,
     unlocked: () => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 2
   },
@@ -676,8 +647,7 @@ export const normalTimeStudies = [
     requirement: [() => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 3, 225, 226, 233],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     requiresST: [225, 226, 233],
-    description: () => `Gain ${formatPercents(0.5)} more extra Replicanti Galaxies from Time Studies 225 and 226,
-      and from Effarig's Infinity`,
+    description: () => domainPresentation("normal-time-studies:060:description")(),
     effect: 1.5,
     unlocked: () => Ra.unlocks.unlockHardV.effectOrDefault(0) >= 3
   },

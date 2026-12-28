@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import Decimal from "break_infinity.js";
@@ -11,7 +13,7 @@ export const secretAchievements = [
   {
     id: 12,
     name: "Just in case",
-    get description() { return `Save ${formatInt(100)} times without refreshing.`; }
+    get description() { return domainPresentation("secret-achievements:001:description").apply(this, arguments); }
   },
   {
     id: 13,
@@ -31,10 +33,7 @@ export const secretAchievements = [
   {
     id: 16,
     name: "Do you enjoy pain?",
-    get description() {
-      return `Use a "painful" notation for ${formatInt(10)} real-time minutes
-      after doing an Eternity.`;
-    },
+    get description() { return domainPresentation("secret-achievements:002:description").apply(this, arguments); },
     checkRequirement: () => AchievementTimers.pain
       .check(PlayerProgress.eternityUnlocked() && Notations.current.isPainful, 600),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
@@ -47,9 +46,7 @@ export const secretAchievements = [
   {
     id: 18,
     name: "Do you feel lucky? Well do ya punk?",
-    get description() {
-      return `You have a ${formatInt(1)}/${formatInt(1e5)} chance of getting this achievement every second.`;
-    }
+    get description() { return domainPresentation("secret-achievements:003:description").apply(this, arguments); }
   },
   {
     id: 21,
@@ -59,7 +56,7 @@ export const secretAchievements = [
   {
     id: 22,
     name: "Deep fried",
-    get description() { return `Buy ${formatInt(1e5)} Antimatter Galaxies in total while using emoji notation.`; },
+    get description() { return domainPresentation("secret-achievements:004:description").apply(this, arguments); },
     checkRequirement: () => player.requirementChecks.permanent.emojiGalaxies >= 1e5,
     checkEvent: GAME_EVENT.GALAXY_RESET_AFTER
   },
@@ -81,10 +78,7 @@ export const secretAchievements = [
   {
     id: 26,
     name: "You're a failure",
-    get description() {
-      return `Fail Eternity Challenges ${formatInt(10)} times without refreshing.
-      What are you doing with your life...`;
-    },
+    get description() { return domainPresentation("secret-achievements:005:description").apply(this, arguments); },
     checkRequirement: (function() {
       let count = 0;
       return () => ++count >= 10;
@@ -106,14 +100,12 @@ export const secretAchievements = [
   {
     id: 31,
     name: "You should download some more RAM",
-    get description() { return `Set your update rate to ${formatInt(200)}ms.`; }
+    get description() { return domainPresentation("secret-achievements:006:description").apply(this, arguments); }
   },
   {
     id: 32,
     name: "Less than or equal to 0.001",
-    get description() {
-      return `Get a fastest infinity or eternity time of less than or equal to ${format(0.001, 3, 3)} seconds.`;
-    },
+    get description() { return domainPresentation("secret-achievements:007:description").apply(this, arguments); },
     checkRequirement: () =>
       Time.bestInfinity.totalMilliseconds <= 1 ||
       Time.bestEternity.totalMilliseconds <= 1,
@@ -132,7 +124,7 @@ export const secretAchievements = [
   {
     id: 35,
     name: "Should we tell them about buy max...",
-    get description() { return `Buy single Tickspeed upgrades ${formatInt(1e5)} times.`; },
+    get description() { return domainPresentation("secret-achievements:008:description").apply(this, arguments); },
     checkRequirement: () => player.requirementChecks.permanent.singleTickspeed >= 1e5,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },
@@ -171,7 +163,7 @@ export const secretAchievements = [
   {
     id: 44,
     name: "Are you statisfied now?",
-    get description() { return `Stare intently at the statistics tab for ${formatInt(15)} real-time minutes.`; },
+    get description() { return domainPresentation("secret-achievements:009:description").apply(this, arguments); },
     checkRequirement: () => AchievementTimers.stats.check(Tab.statistics.isOpen, 900),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },

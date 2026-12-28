@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -28,12 +30,7 @@ export const dilationUpgrades = {
     initialCost: 1e4,
     increment: 10,
     description: () =>
-      ((SingularityMilestone.dilatedTimeFromSingularities.canBeApplied || Achievement(187).canBeApplied)
-        ? `${formatX(2 * Effects.product(
-          SingularityMilestone.dilatedTimeFromSingularities,
-          Achievement(187)
-        ), 2, 2)} Dilated Time gain`
-        : "Double Dilated Time gain"),
+      (domainPresentation("dilation-upgrades:001:description")()),
     effect: bought => {
       const base = 2 * Effects.product(
         SingularityMilestone.dilatedTimeFromSingularities,
@@ -41,12 +38,8 @@ export const dilationUpgrades = {
       );
       return Decimal.pow(base, bought);
     },
-    formatEffect: value => {
-      const nonInteger = SingularityMilestone.dilatedTimeFromSingularities.canBeApplied ||
-        Achievement(187).canBeApplied;
-      return formatX(value, 2, nonInteger ? 2 : 0);
-    },
-    formatCost: value => format(value, 2),
+    formatEffect: value => { return domainPresentation("dilation-upgrades:002:formatEffect")(value); },
+    formatCost: value => domainPresentation("dilation-upgrades:003:formatCost")(value),
     purchaseCap: Number.MAX_VALUE
   }),
   galaxyThreshold: rebuyable({
@@ -59,74 +52,53 @@ export const dilationUpgrades = {
         : "Reset Dilated Time and Tachyon Galaxies, but lower their threshold"),
     // The 38th purchase is at 1e80, and is the last purchase.
     effect: bought => (bought < 38 ? Math.pow(0.8, bought) : 0),
-    formatEffect: effect => {
-      if (effect === 0) return `${formatX(getTachyonGalaxyMult(effect), 4, 4)}`;
-      const nextEffect = effect === Math.pow(0.8, 37) ? 0 : 0.8 * effect;
-      return `${formatX(getTachyonGalaxyMult(effect), 4, 4)} ➜
-        Next: ${formatX(getTachyonGalaxyMult(nextEffect), 4, 4)}`;
-    },
-    formatCost: value => format(value, 2),
+    formatEffect: effect => { return domainPresentation("dilation-upgrades:004:formatEffect")(effect); },
+    formatCost: value => domainPresentation("dilation-upgrades:005:formatCost")(value),
     purchaseCap: 38
   }),
   tachyonGain: rebuyable({
     id: 3,
     initialCost: 1e7,
     increment: 20,
-    description: () => {
-      if (Pelle.isDoomed) return `Multiply the amount of Tachyon Particles gained by ${formatInt(1)}`;
-      if (Enslaved.isRunning) return `Multiply the amount of Tachyon Particles gained
-      by ${Math.pow(3, Enslaved.tachyonNerf).toFixed(2)}`;
-      return "Triple the amount of Tachyon Particles gained";
-    },
+    description: () => { return domainPresentation("dilation-upgrades:006:description")(); },
     effect: bought => {
       if (Pelle.isDoomed) return DC.D1.pow(bought);
       return DC.D3.pow(bought);
     },
-    formatEffect: value => formatX(value, 2),
-    formatCost: value => format(value, 2),
+    formatEffect: value => domainPresentation("dilation-upgrades:007:formatEffect")(value),
+    formatCost: value => domainPresentation("dilation-upgrades:008:formatCost")(value),
     purchaseCap: Number.MAX_VALUE
   }),
   doubleGalaxies: {
     id: 4,
     cost: 5e6,
-    description: () => `Gain twice as many Tachyon Galaxies, up to ${formatInt(500)} base Galaxies`,
+    description: () => domainPresentation("dilation-upgrades:009:description")(),
     effect: 2
   },
   tdMultReplicanti: {
     id: 5,
     cost: 1e9,
-    description: () => {
-      const rep10 = replicantiMult().pLog10();
-      let multiplier = "0.1";
-      if (rep10 > 9000) {
-        const ratio = DilationUpgrade.tdMultReplicanti.effectValue.pLog10() / rep10;
-        if (ratio < 0.095) {
-          multiplier = ratio.toFixed(2);
-        }
-      }
-      return `Time Dimensions are affected by Replicanti multiplier ${formatPow(multiplier, 1, 3)}, reduced
-        effect above ${formatX(DC.E9000)}`;
-    },
+    description: () => { return domainPresentation("dilation-upgrades:010:description")(); },
     effect: () => {
       let rep10 = replicantiMult().pLog10() * 0.1;
       rep10 = rep10 > 9000 ? 9000 + 0.5 * (rep10 - 9000) : rep10;
       return Decimal.pow10(rep10);
     },
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("dilation-upgrades:011:formatEffect")(value)
   },
   ndMultDT: {
     id: 6,
     cost: 5e7,
     description: "Antimatter Dimension multiplier based on Dilated Time, unaffected by Time Dilation",
     effect: () => Currency.dilatedTime.value.pow(308).clampMin(1),
-    formatEffect: value => formatX(value, 2, 1)
+    formatEffect: value => domainPresentation("dilation-upgrades:012:formatEffect")(value)
   },
   ipMultDT: {
     id: 7,
     cost: 2e12,
     description: "Gain a multiplier to Infinity Points based on Dilated Time",
     effect: () => Currency.dilatedTime.value.pow(1000).clampMin(1),
-    formatEffect: value => formatX(value, 2, 1),
+    formatEffect: value => domainPresentation("dilation-upgrades:013:formatEffect")(value),
     cap: () => Effarig.eternityCap
   },
   timeStudySplit: {
@@ -137,7 +109,7 @@ export const dilationUpgrades = {
   dilationPenalty: {
     id: 9,
     cost: 1e11,
-    description: () => `Reduce the Dilation penalty (${formatPow(1.05, 2, 2)} after reduction)`,
+    description: () => domainPresentation("dilation-upgrades:014:description")(),
     effect: 1.05,
   },
   ttGenerator: {
@@ -145,17 +117,17 @@ export const dilationUpgrades = {
     cost: 1e15,
     description: "Generate Time Theorems based on Tachyon Particles",
     effect: () => Currency.tachyonParticles.value.div(20000),
-    formatEffect: value => `${format(value, 2, 1)}/sec`
+    formatEffect: value => domainPresentation("dilation-upgrades:015:formatEffect")(value)
   },
   dtGainPelle: rebuyable({
     id: 11,
     initialCost: 1e14,
     increment: 100,
     pelleOnly: true,
-    description: () => `${formatX(5)} Dilated Time gain`,
+    description: () => domainPresentation("dilation-upgrades:016:description")(),
     effect: bought => Decimal.pow(5, bought),
-    formatEffect: value => formatX(value, 2),
-    formatCost: value => format(value, 2),
+    formatEffect: value => domainPresentation("dilation-upgrades:017:formatEffect")(value),
+    formatCost: value => domainPresentation("dilation-upgrades:018:formatCost")(value),
     purchaseCap: Number.MAX_VALUE
   }),
   galaxyMultiplier: rebuyable({
@@ -165,8 +137,8 @@ export const dilationUpgrades = {
     pelleOnly: true,
     description: "Multiply Tachyon Galaxies gained, applies after TG doubling upgrade",
     effect: bought => bought + 1,
-    formatEffect: value => `${formatX(value, 2)} ➜ ${formatX(value + 1, 2)}`,
-    formatCost: value => format(value, 2),
+    formatEffect: value => domainPresentation("dilation-upgrades:019:formatEffect")(value),
+    formatCost: value => domainPresentation("dilation-upgrades:020:formatCost")(value),
     purchaseCap: Number.MAX_VALUE
   }),
   tickspeedPower: rebuyable({
@@ -176,8 +148,8 @@ export const dilationUpgrades = {
     pelleOnly: true,
     description: "Gain a power to Tickspeed",
     effect: bought => 1 + bought * 0.03,
-    formatEffect: value => `${formatPow(value, 2, 2)} ➜ ${formatPow(value + 0.03, 2, 2)}`,
-    formatCost: value => format(value, 2),
+    formatEffect: value => domainPresentation("dilation-upgrades:021:formatEffect")(value),
+    formatCost: value => domainPresentation("dilation-upgrades:022:formatCost")(value),
     purchaseCap: Number.MAX_VALUE
   }),
   galaxyThresholdPelle: {
@@ -193,6 +165,6 @@ export const dilationUpgrades = {
     pelleOnly: true,
     description: () => `Gain more Dilated Time based on current EP`,
     effect: () => 1e9 ** Math.min((Math.max(player.eternityPoints.log10() - 1500, 0) / 2500) ** 1.2, 1),
-    formatEffect: value => formatX(value, 2, 2)
+    formatEffect: value => domainPresentation("dilation-upgrades:023:formatEffect")(value)
   },
 };

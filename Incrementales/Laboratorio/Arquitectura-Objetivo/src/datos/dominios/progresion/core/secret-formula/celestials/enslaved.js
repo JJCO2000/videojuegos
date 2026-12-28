@@ -1,17 +1,17 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 export const enslaved = {
   // These entries will be unlocked in no particular order
   progress: {
     hintsUnlocked: {
       id: 0,
       hint: "The Nameless Ones want to help, but the help takes a while.",
-      condition: () => `Spent more than ${formatInt(5)} real-time hours inside the Reality without completing it;
-        time outside the Reality counts for ${formatPercents(0.4)} as much. The timer starts once the
-        Reality is unlocked, but accumulates continuously.`,
+      condition: () => domainPresentation("enslaved:001:condition")(),
     },
     ec1: {
       id: 1,
       hint: "That's odd, the Automatic Eternity Challenge perk seems to be having some trouble working properly.",
-      condition: () => `Gained more than ${formatInt(5)} completions of Eternity Challenge 1 at once`,
+      condition: () => domainPresentation("enslaved:002:condition")(),
     },
     feelEternity: {
       id: 2,
@@ -22,8 +22,7 @@ export const enslaved = {
       id: 3,
       hint: `Some Challenges are harder, but also boost something in exchange. I wonder if there's a Challenge
         that's just strictly better than normal here.`,
-      condition: () => `Entered Eternity Challenge 6 again after completing it ${formatInt(5)} times in order
-        to use its cheaper Replicanti Galaxies`,
+      condition: () => domainPresentation("enslaved:003:condition")(),
     },
     c10: {
       id: 4,
@@ -33,7 +32,7 @@ export const enslaved = {
     secretStudy: {
       id: 5,
       hint: "Time Study 12? What's that?",
-      condition: () => `Clicked the secret Time Study and gained an extra ${formatInt(100)} Time Theorems`,
+      condition: () => domainPresentation("enslaved:004:condition")(),
     },
     storedTime: {
       id: 6,

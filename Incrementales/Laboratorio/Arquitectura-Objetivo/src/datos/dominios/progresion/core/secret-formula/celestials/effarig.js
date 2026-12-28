@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { DC } from "../../../../../generales/core/constants.js";
 
 export const effarigUnlocks = {
@@ -40,12 +42,7 @@ export const effarigUnlocks = {
   infinity: {
     id: 4,
     label: "Infinity",
-    get description() {
-      return ` Replicanti cap is multiplied by a value based on Infinities
-        Infinities increase your max Replicanti Galaxies
-        Base Infinity Point gain is capped at ${format(DC.E200)} in Effarig's Reality
-        Each type of Infinity Point multiplier is capped at ${format(DC.E50)} in Effarig's Reality`;
-    },
+    get description() { return domainPresentation("effarig:001:description").apply(this, arguments); },
   },
   eternity: {
     id: 5,
