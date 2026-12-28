@@ -1,0 +1,53 @@
+name: Incrementales - P0.2 diagnostico de compilacion
+on:
+  push:
+    branches: [p02/diagnostico-compilacion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Versiones y contratos estaticos
+        run: |
+          node --version
+          npm --version
+          node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Instalacion exacta sin scripts
+        id: install
+        shell: bash
+        run: |
+          set +e
+          npm ci --ignore-scripts --no-audit --no-fund > "$RUNNER_TEMP/p02-npm.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/p02-npm.log"
+          if [ "$status" -ne 0 ] && grep -q 'ERESOLVE' "$RUNNER_TEMP/p02-npm.log"; then
+            echo 'Instalacion normal rechazada por peers. Segundo intento diagnostico con --legacy-peer-deps; no se altera el lockfile.'
+            npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+            status=$?
+          fi
+          exit "$status"
+      - name: Integridad de manifiestos
+        if: always()
+        run: git diff --exit-code -- package.json package-lock.json
+      - name: Preflight de dependencias y recursos
+        if: always()
+        run: |
+          node build/preflight.cjs
+      - name: Compilacion de diagnostico sin publicar
+        if: always() && steps.install.outcome == 'success'
+        run: env -u FIREBASE_CONFIG npm run build:release
+      - name: Eliminar salida local si existe (no se publica ni se sube artefacto)
+        if: always()
+        run: rm -rf -- dist
