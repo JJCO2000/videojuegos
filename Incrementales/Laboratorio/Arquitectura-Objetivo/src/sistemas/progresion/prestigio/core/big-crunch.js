@@ -1,8 +1,8 @@
 import { DC } from "../../../../datos/generales/core/constants.js";
-import FullScreenAnimationHandler from "../../../../interfaz/proyecciones/core/full-screen-animation-handler.js";
+import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 export function bigCrunchAnimation() {
-  FullScreenAnimationHandler.display("a-implode", 2);
+  PrestigePresentation.play("bigCrunch");
 }
 
 function handleChallengeCompletion() {
@@ -38,7 +38,7 @@ export function manualBigCrunchResetRequest() {
 
 export function bigCrunchResetRequest(disableAnimation = false) {
   if (!Player.canCrunch) return;
-  if (!disableAnimation && player.options.animations.bigCrunch && !FullScreenAnimationHandler.isDisplaying) {
+  if (!disableAnimation && player.options.animations.bigCrunch && !PrestigePresentation.isDisplaying) {
     bigCrunchAnimation();
     setTimeout(bigCrunchReset, 1000);
   } else {

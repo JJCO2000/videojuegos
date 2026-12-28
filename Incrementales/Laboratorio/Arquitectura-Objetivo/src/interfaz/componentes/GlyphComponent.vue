@@ -1,5 +1,5 @@
 <script>
-import { GlyphInfo } from "./modals/options/SelectGlyphInfoDropdown.vue";
+import { GlyphInfo } from "@/datos/dominios/produccion/glyph-info-preferences.js";
 
 import GlyphTooltip from "@/interfaz/componentes/GlyphTooltip.vue";
 

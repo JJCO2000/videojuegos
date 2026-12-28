@@ -3,11 +3,10 @@ import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { RebuyableMechanicState } from "../../../../../economia/compras/core/game-mechanics/rebuyable.js";
 import { SetPurchasableMechanicState } from "../../../../../../datos/generales/core/utils.js";
 
-import { Quotes } from "../../../../../../interfaz/proyecciones/core/celestials/quotes.js";
+import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 
-import wordShift from "../../../../../../interfaz/proyecciones/core/word-shift.js";
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
-import zalgo from "../../../../../../interfaz/proyecciones/core/celestials/pelle/zalgo.js";
 
 
 const disabledMechanicUnlocks = {
@@ -121,7 +120,7 @@ export const Pelle = {
   },
 
   get displayName() {
-    return Date.now() % 4000 > 500 ? "Pelle" : wordShift.randomCrossWords("Pelle");
+    return Date.now() % 4000 > 500 ? "Pelle" : TextPresentation.randomCrossWords("Pelle");
   },
 
   get isUnlocked() {
@@ -242,7 +241,7 @@ export const Pelle = {
           (based on current EP)`;
       case "replication":
         return `Replication speed ${formatX(10 ** 53 ** (PelleRifts.vacuum.percentage), 2)} \
-        (based on ${wordShift.wordCycle(PelleRifts.vacuum.name)})`;
+        (based on ${TextPresentation.wordCycle(PelleRifts.vacuum.name)})`;
       case "dilation":
         return `Dilated Time gain ${formatX(Decimal.pow(player.dilation.totalTachyonGalaxies, 1.5).max(1), 2)}
           (based on Tachyon Galaxies)`;
@@ -351,7 +350,7 @@ export const Pelle = {
         str += from[idx];
       }
     }
-    return zalgo(str, Math.floor(stage ** 2 * 7));
+    return TextPresentation.distort(str, Math.floor(stage ** 2 * 7));
   },
 
   endTabNames: "End Is Nigh Destruction Is Imminent Help Us Good Bye Forever".split(" "),

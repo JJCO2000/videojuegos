@@ -5,7 +5,6 @@ import "./extensions";
 
 import "../../../adaptadores/plataforma/core/crash.js";
 import "../../../motor/tiempo/core/timespan.js";
-import "../../../interfaz/proyecciones/core/format.js";
 import "./constants";
 import "../../../formulas/generales/core/math.js";
 import "../../../adaptadores/plataforma/core/async-utils.js";

@@ -1,5 +1,5 @@
 import { DC } from "../../../../../generales/core/constants.js";
-import wordShift from "../../../../../../interfaz/proyecciones/core/word-shift.js";
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 export const pelleRifts = {
   vacuum: {
@@ -39,7 +39,7 @@ export const pelleRifts = {
       {
         resource: "vacuum",
         requirement: 0.4,
-        description: () => `${wordShift.wordCycle(PelleRifts.vacuum.name)} also affects EP gain`,
+        description: () => `${TextPresentation.wordCycle(PelleRifts.vacuum.name)} also affects EP gain`,
         effect: () => Decimal.pow(4, PelleRifts.vacuum.totalFill.log10() / 2 / 308 + 3),
         formatEffect: x => `EP gain ${formatX(x, 2, 2)}`
       },
@@ -125,7 +125,7 @@ export const pelleRifts = {
       {
         resource: "chaos",
         requirement: 0.09,
-        description: () => `${wordShift.wordCycle(PelleRifts.decay.name)} \
+        description: () => `${TextPresentation.wordCycle(PelleRifts.decay.name)} \
         effect is always maxed and milestones always active`
       },
       {

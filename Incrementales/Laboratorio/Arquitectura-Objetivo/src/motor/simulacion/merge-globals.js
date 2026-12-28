@@ -18,6 +18,9 @@ function mergeIntoGlobal(object) {
 import * as Utils from "../../datos/generales/core/utils.js";
 mergeIntoGlobal(Utils);
 
+import "@/interfaz/proyecciones/core/format.js";
+import "@/interfaz/proyecciones/core/presentation-adapters.js";
+
 import * as GameDB from "../../datos/generales/core/secret-formula/index.js";
 mergeIntoGlobal(GameDB);
 

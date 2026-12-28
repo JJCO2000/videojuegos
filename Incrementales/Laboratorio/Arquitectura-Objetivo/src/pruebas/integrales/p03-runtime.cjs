@@ -226,6 +226,39 @@ async function scenario(browser,id,title,fn) {
     throw Error("Study setter");
    return {constantsCleared:true,scriptSelectionValid:true,studyPreferenceValidated:true};
   }));
+  await scenario(browser,"I11","P1.1f: composición celestial, propietarios y proyección real",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const data=GameDatabase.celestials;
+   if(!Object.keys(data.navigation).length||!Object.keys(data.navSigils).length||
+      !Object.keys(data.quotes.teresa).length||typeof format!=="function")throw Error("Composition incomplete");
+   player.celestials.teresa.quoteBits=0;Quote.clearAll();
+   const q=Quotes.teresa.all[0];
+   if(!q||Teresa.quotes!==Quotes.teresa||!q.totalLines)throw Error("Quote owner missing");
+   q.show();q.show();
+   if(player.celestials.teresa.quoteBits!==(1<<q.id)||ui.view.quotes.current!==q||ui.view.quotes.queue.length)
+     throw Error("Quote unlock or deduplication");
+   if(q.line(0)!==q.line(0)||typeof q.line(0).line!=="string")throw Error("Quote line projection");
+   Quote.clearAll();
+   if(typeof Pelle.transitionText("A","B",0)!=="string")throw Error("Text adapter");
+   return {composition:true,quoteDeduplicated:true,lineProjection:true,textAdapter:true};
+  }));
+  await scenario(browser,"I12","P1.1i: animación de prestigio y reset diferido real",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();
+    player.options.animations.bigCrunch=true;
+    player.antimatter=new Decimal(Decimal.NUMBER_MAX_VALUE);
+    player.records.thisInfinity.maxAM=new Decimal(Decimal.NUMBER_MAX_VALUE);
+    if(!Player.canCrunch)throw Error("Prestige not available");
+    const before=Currency.infinityPoints.value.toString();
+    bigCrunchResetRequest();
+    if(Currency.infinityPoints.value.toString()!==before||!document.body.style.animation.includes("a-implode"))
+     throw Error("Prestige adapter or immediate reward");
+    return before;
+   });
+   await page.waitForFunction(before=>Currency.infinityPoints.value.gt(before),before,{timeout:10000});
+   const result=await page.evaluate(()=>({points:Currency.infinityPoints.value.toString(),reset:true}));
+   return {animationStarted:true,rewardDeferred:true,...result};
+  });
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

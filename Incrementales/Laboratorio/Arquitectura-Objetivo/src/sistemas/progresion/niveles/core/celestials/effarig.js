@@ -3,7 +3,7 @@ import { GameDatabase } from "../../../../../datos/generales/core/secret-formula
 
 import { DC } from "../../../../../datos/generales/core/constants.js";
 
-import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
+import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 
 export const EFFARIG_STAGES = {
   INFINITY: 1,

@@ -1,6 +1,6 @@
 import { STANDARD_DIMENSION_COUNT, DARK_MATTER_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
-import { AutomatorPanels } from "@/interfaz/componentes/tabs/automator/AutomatorDocs.vue";
-import { GlyphInfo } from "@/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue";
+import { AutomatorPanels } from "@/datos/dominios/automatizacion/paneles-automator.js";
+import { GlyphInfo } from "@/datos/dominios/produccion/glyph-info-preferences.js";
 
 import { AUTOMATOR_MODE, AUTOMATOR_TYPE } from "../../../sistemas/automatizacion/ejecucion/core/automator/automator-backend.js";
 import { DC } from "../../../datos/generales/core/constants.js";

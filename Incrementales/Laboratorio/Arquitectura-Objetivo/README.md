@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1f–i — desacoplamiento directo núcleo–interfaz](../../Investigacion/Auditorias/P1.1-Informe-Desacoplamiento.md): cierre de 22 inversiones y regresiones.
 - [P1.1e — cierre del inventario de escrituras](../../Investigacion/Auditorias/P1.1-Informe-Cierre-Escrituras.md): 31 pendientes tratados, regresión y matriz de dependencias.
 - [P1.1d — matriz de autoridad de escrituras](../../Investigacion/Auditorias/P1.1-Informe-Matriz-Autoridad.md): 212 sitios clasificados, 8 corregidos y pendientes explícitos.
 - [Recursos visuales y auditivos](src/recursos/README.md): catálogo, subdirectorios e inventario de faltantes.
@@ -16,7 +17,7 @@ Copia de estudio clasificada por subsistema; la fase inicial incorporó 739 arch
 - ../Antimatter-Dimensions/: copia de estudio original intacta.
 - ../../Benchmarking/Antimatter-Dimensions/: referencia congelada intacta.
 
-La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1e: 46 contratos, 10 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. La arquitectura no certifica SSOT global. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
+La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1f–i: 52 contratos, 12 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. Retiradas 22 inversiones directas núcleo→UI; quedan 31 enlaces de composición, una integración protegida y acoplamiento implícito entre subsistemas. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
 
 ## Verificación
 Desde Arquitectura-Objetivo: node --test src/pruebas/contratos/*.test.cjs. Los contratos aislados no ejecutan una partida ni certifican la precisión completa de Decimal. Consultar los informes de auditoría en ../../Investigacion/Auditorias/.

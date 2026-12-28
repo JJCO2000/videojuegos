@@ -1,10 +1,10 @@
 import { RebuyableMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
-import FullScreenAnimationHandler from "../../../../interfaz/proyecciones/core/full-screen-animation-handler.js";
+import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { SpeedrunMilestones } from "../../../../motor/estado/core/speedrun.js";
 
 export function animateAndDilate() {
-  FullScreenAnimationHandler.display("a-dilate", 2);
+  PrestigePresentation.play("dilate");
   setTimeout(() => {
     startDilatedEternity();
     if (Pelle.isDoomed) PelleStrikes.dilation.trigger();
@@ -13,7 +13,7 @@ export function animateAndDilate() {
 
 // eslint-disable-next-line no-empty-function
 export function animateAndUndilate(callback) {
-  FullScreenAnimationHandler.display("a-undilate", 2);
+  PrestigePresentation.play("undilate");
   setTimeout(() => {
     eternity(false, false, { switchingDilation: true });
     if (callback) callback();
@@ -22,7 +22,7 @@ export function animateAndUndilate(callback) {
 
 export function startDilatedEternityRequest() {
   if (!PlayerProgress.dilationUnlocked() || (Pelle.isDoomed && !Pelle.canDilateInPelle)) return;
-  const playAnimation = player.options.animations.dilation && !FullScreenAnimationHandler.isDisplaying;
+  const playAnimation = player.options.animations.dilation && !PrestigePresentation.isDisplaying;
   if (player.dilation.active) {
     if (player.options.confirmations.dilation) {
       Modal.exitDilation.show();

@@ -20,6 +20,7 @@ export * from "../../../interfaz/proyecciones/core/tutorial.js";
 export * from "../../../sistemas/progresion/prestigio/core/new-game.js";
 
 export * from "../../../interfaz/proyecciones/core/celestials/quotes.js";
+export { Quotes } from "../../../sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 export * from "../../../sistemas/progresion/niveles/core/celestials/teresa.js";
 export * from "../../../sistemas/progresion/niveles/core/celestials/effarig.js";
 export * from "../../../sistemas/progresion/niveles/core/celestials/enslaved.js";

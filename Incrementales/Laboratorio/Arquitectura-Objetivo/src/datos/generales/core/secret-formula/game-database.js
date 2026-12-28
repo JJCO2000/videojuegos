@@ -4,6 +4,7 @@ import { achievements } from "../../../dominios/progresion/core/secret-formula/a
 import { awayProgressTypes } from "../../../../interfaz/proyecciones/core/secret-formula/away-progress-types.js";
 import { catchupResources } from "../../../../interfaz/proyecciones/core/secret-formula/catchup-resources.js";
 import { celestials } from "../../../dominios/progresion/core/secret-formula/celestials/index.js";
+import { celestialPresentationData } from "@/interfaz/proyecciones/core/secret-formula/celestials/presentation-data.js";
 import { challenges } from "../../../dominios/progresion/core/secret-formula/challenges/index.js";
 import { changelog } from "../../../../interfaz/proyecciones/core/secret-formula/changelog.js";
 import { confirmationTypes } from "../../../../interfaz/proyecciones/core/secret-formula/confirmation-types.js";
@@ -25,7 +26,7 @@ export const GameDatabase = {
   achievements,
   awayProgressTypes,
   catchupResources,
-  celestials,
+  celestials: { ...celestials, ...celestialPresentationData },
   challenges,
   changelog,
   confirmationTypes,

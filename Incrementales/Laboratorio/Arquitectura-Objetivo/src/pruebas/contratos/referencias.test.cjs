@@ -18,7 +18,8 @@ const allowed=new Map([
  ['src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js',[globals,'src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js']]
 ]);
 const extraPreviewConsumer=preview+'StudyStringPreview.vue';
-const targets=new Set([...map.values(),...owners,previewOwner]);
+const phase=JSON.parse(fs.readFileSync(path.join(__dirname,"referencias-p11f.json"),"utf8"));
+const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -36,7 +37,7 @@ function refs(f,s){
  }visit(ast);return result.sort((a,b)=>a.offset-b.offset).map(r=>r.value);
 }
 test('P0.1: all original internal references preserve their exact destination; SSOT owners resolve',()=>{
- assert.equal(map.size,739);let files=0,legacy=0,extra=0,rerouted=0,previewAdded=0;
+ assert.equal(map.size,739);let files=0,legacy=0,extra=0,rerouted=0,previewAdded=0,phaseCount=0;
  for(const [o,d] of map){
   if(!o.startsWith('src/')||! /\.(js|vue)$/.test(o))continue;
   files++;
@@ -48,11 +49,16 @@ test('P0.1: all original internal references preserve their exact destination; S
   if(d===extraPreviewConsumer){
    assert.equal(actual.filter(a=>a===previewOwner).length,1);previewAdded++;
    assert.deepEqual(actual.filter(a=>a!==previewOwner),expected,d);
+  }else if(phase.reroutedFiles[d]){
+   // Reconcile the precise pre-refactor destinations with the frozen baseline, then the reviewed new list.
+   assert.deepEqual(phase.reroutedFiles[d].before,expected,d+" pre-P1.1f");
+   assert.deepEqual(actual,phase.reroutedFiles[d].after,d+" P1.1f");
+   phaseCount++;
   }else assert.deepEqual(actual,expected,d);
   legacy+=old.length;extra+=now.length-actual.length;
  }
- assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);assert.equal(rerouted,4);assert.equal(previewAdded,1);
- for(const owner of owners)assert(fs.existsSync(path.join(root,owner)));
+ assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);assert.equal(rerouted,4);assert.equal(previewAdded,1);assert.equal(phaseCount,Object.keys(phase.reroutedFiles).length);
+ for(const owner of [...owners,...phase.newModules])assert(fs.existsSync(path.join(root,owner)));
 });
 
 

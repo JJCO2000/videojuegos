@@ -1,0 +1,25 @@
+import { TextPresentation, PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
+import wordShift from "./word-shift.js";
+import zalgo from "./celestials/pelle/zalgo.js";
+import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
+
+TextPresentation.register({
+  wordCycle: (...args) => wordShift.wordCycle(...args),
+  randomCrossWords: (...args) => wordShift.randomCrossWords(...args),
+  distort: (...args) => zalgo(...args)
+});
+
+const animations = {
+  bigCrunch: ["a-implode", 2],
+  dilate: ["a-dilate", 2],
+  undilate: ["a-undilate", 2],
+  eternity: ["a-eternify", 3]
+};
+PrestigePresentation.register({
+  isDisplaying: () => FullScreenAnimationHandler.isDisplaying,
+  play(kind) {
+    const animation = animations[kind];
+    if (!animation) throw new Error("Unknown prestige animation");
+    FullScreenAnimationHandler.display(...animation);
+  }
+});

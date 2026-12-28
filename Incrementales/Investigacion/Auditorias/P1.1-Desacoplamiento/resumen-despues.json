@@ -1,0 +1,60 @@
+{
+  "base": "cb852ff7fde7e45d507303049628ee9d5cec5d46",
+  "candidate": "6fa65320376e14db1a1ff1b2b2b5baa3c67e099e",
+  "ci": {
+    "run": 52205368920,
+    "job": 161436523058,
+    "contracts": {
+      "passed": 52,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 12,
+      "failed": 0,
+      "pageErrors": 0,
+      "blockedExternal": 30,
+      "blockedMedia": 15
+    },
+    "diagnostic": {
+      "omitted": 13,
+      "publicStyles": 14,
+      "sourceRestored": true
+    }
+  },
+  "static": {
+    "analyzedFiles": {
+      "before": 693,
+      "after": 700
+    },
+    "literalModuleEdges": {
+      "before": 1362,
+      "after": 1374
+    },
+    "coreToUI": {
+      "before": 51,
+      "removed": 22,
+      "addedComposition": 3,
+      "after": 32,
+      "composition": 31,
+      "protectedOnline": 1
+    },
+    "fileSCC": {
+      "before": 0,
+      "after": 0
+    },
+    "aggregateSubsystemSCC": 19,
+    "unresolved": 0,
+    "parseErrors": 0,
+    "uiWriteCandidates": {
+      "before": 178,
+      "after": 177
+    },
+    "facadeCandidates": 127
+  },
+  "limits": [
+    "diagnostic build only",
+    "no complete offline package certification",
+    "not global SSOT or headless operation certification",
+    "aggregate subsystem SCC and global coupling remain"
+  ]
+}

@@ -1,0 +1,42 @@
+// Presentation contracts owned by the application, implemented at the UI boundary.
+// A single registration is required before use; no silent fallback or duplicated animation state.
+function createPort(name, methods) {
+  let adapter;
+  return {
+    register(implementation) {
+      if (adapter) throw new Error(`${name} already registered`);
+      if (!methods.every(method => typeof implementation[method] === "function")) {
+        throw new Error(`Invalid ${name} adapter`);
+      }
+      adapter = implementation;
+    },
+    call(method, ...args) {
+      if (!adapter) throw new Error(`${name} not registered`);
+      if (!methods.includes(method)) throw new Error(`Unknown ${name} operation`);
+      return adapter[method](...args);
+    }
+  };
+}
+
+const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort"]);
+const quotes = createPort("QuotePresentation", ["createLine", "present"]);
+const transitions = createPort("PrestigePresentation", ["isDisplaying", "play"]);
+
+export const TextPresentation = {
+  register: implementation => text.register(implementation),
+  wordCycle: (...args) => text.call("wordCycle", ...args),
+  randomCrossWords: (...args) => text.call("randomCrossWords", ...args),
+  distort: (...args) => text.call("distort", ...args)
+};
+
+export const QuotePresentation = {
+  register: implementation => quotes.register(implementation),
+  createLine: (...args) => quotes.call("createLine", ...args),
+  present: quote => quotes.call("present", quote)
+};
+
+export const PrestigePresentation = {
+  register: implementation => transitions.register(implementation),
+  get isDisplaying() { return transitions.call("isDisplaying"); },
+  play: kind => transitions.call("play", kind)
+};
