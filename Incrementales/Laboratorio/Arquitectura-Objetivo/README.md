@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1l — certificación final y cierre](../../Investigacion/Auditorias/P1.1-Informe-Certificacion-Final-Presentacion.md): 66 contratos y 17 integrales aprobados; 847 tratados, 6 canalizados, 9 protegidos.
 - [P1.1l — autoridad funcional (corte 4)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Funcional-Presentacion.md): 6 referencias canalizadas a P1.1m/n; certificación final pendiente.
 - [P1.1l — presentación manual (corte 3)](../../Investigacion/Auditorias/P1.1-Informe-Presentacion-Manual.md): 21 referencias tratadas; 36→15 sitios restantes; fase abierta.
 - [P1.1l — catálogo de presentación (corte 2)](../../Investigacion/Auditorias/P1.1-Informe-Catalogo-Presentacion.md): 700 callbacks trasladados; 862→36 sitios de datos a proyección; fase abierta.
@@ -23,7 +24,7 @@ Copia de estudio clasificada por subsistema; la fase inicial incorporó 739 arch
 - ../Antimatter-Dimensions/: copia de estudio original intacta.
 - ../../Benchmarking/Antimatter-Dimensions/: referencia congelada intacta.
 
-La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1l corte 3: 66 contratos, 17 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. Retiradas 22 inversiones directas núcleo→UI; quedan 31 enlaces de composición, una integración protegida y acoplamiento implícito entre subsistemas. P1.1j: 15,650 candidatos globales tras P1.1j, SCC ampliada de 23 subsistemas; 353 accesos a Decimal retirados sin alterar fórmulas. P1.1k: 15,242 candidatos globales, 408 lecturas GAME_EVENT sustituidas por imports del contrato neutral; 61 lecturas protegidas y alias conservados. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
+La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1l certificación final: 66 contratos, 17 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. Retiradas 22 inversiones directas núcleo→UI; quedan 31 enlaces de composición, una integración protegida y acoplamiento implícito entre subsistemas. P1.1j: 15,650 candidatos globales tras P1.1j, SCC ampliada de 23 subsistemas; 353 accesos a Decimal retirados sin alterar fórmulas. P1.1k: 15,242 candidatos globales, 408 lecturas GAME_EVENT sustituidas por imports del contrato neutral; 61 lecturas protegidas y alias conservados. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
 
 ## Verificación
 Desde Arquitectura-Objetivo: node --test src/pruebas/contratos/*.test.cjs. Los contratos aislados no ejecutan una partida ni certifican la precisión completa de Decimal. Consultar los informes de auditoría en ../../Investigacion/Auditorias/.
@@ -34,4 +35,6 @@ P1.1l corte 2: 700 callbacks trasladados a 31 catálogos, 862→36 sitios de dat
 
 P1.1l corte 3: 21 referencias manuales tratadas, 36→15 (847/862 acumuladas). Restan 6 funcionales y 9 comerciales protegidas; 15,199 candidatos globales, SCC estática de 19 y ampliada de 22. Ver informe del corte 3. No se certifica SSOT global.
 
-P1.1l corte 4: las 6 referencias funcionales restantes quedan clasificadas y canalizadas con IDs AF-01–06 (2 a P1.1m, 4 a P1.1n). No se modifica runtime; siguen 6 deudas funcionales y 9 compras protegidas en el grafo. Ver informe de autoridad funcional. Falta certificación final de P1.1l.
+P1.1l corte 4: las 6 referencias funcionales restantes quedan clasificadas y canalizadas con IDs AF-01–06 (2 a P1.1m, 4 a P1.1n). No se modifica runtime; siguen 6 deudas funcionales y 9 compras protegidas en el grafo. Ver informe de autoridad funcional. Certificación final registrada en el informe de cierre.
+
+P1.1l cerrada en su alcance (CI 52247702508): 66/66 contratos, 17/17 integrales y 0 errores de página. 847/862 tratados; 6 canalizados a P1.1m/n y 9 compras protegidas, que permanecen en el grafo. P1.1m/n y P1.2 siguen abiertas; no se afirma SSOT global ni build normal completo.
