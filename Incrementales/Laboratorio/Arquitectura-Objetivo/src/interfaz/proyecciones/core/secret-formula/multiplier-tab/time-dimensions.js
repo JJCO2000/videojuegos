@@ -1,8 +1,8 @@
 import Decimal from "break_infinity.js";
 
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
-import { DC } from "../../../../../../datos/generales/core/constants.js";
-import { PlayerProgress } from "../../../../../../motor/estado/core/player-progress.js";
+import { DC } from "@/datos/generales/core/constants.js";
+import { PlayerProgress } from "@/motor/estado/core/player-progress.js";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";

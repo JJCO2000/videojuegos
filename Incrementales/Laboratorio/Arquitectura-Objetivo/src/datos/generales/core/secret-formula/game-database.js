@@ -1,4 +1,4 @@
-import { multiplierTabTree, multiplierTabValues } from "../../../../formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js";
+import { multiplierTabTree, multiplierTabValues } from "@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js";
 
 import { achievements } from "../../../dominios/progresion/core/secret-formula/achievements/index.js";
 import { awayProgressTypes } from "../../../../interfaz/proyecciones/core/secret-formula/away-progress-types.js";

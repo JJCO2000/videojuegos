@@ -1,6 +1,7 @@
 import Decimal from "break_infinity.js";
+import { globalGalaxyStrengthEffects } from "@/sistemas/produccion/multiplicadores/core/galaxy-strength.js";
 
-import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { DC } from "@/datos/generales/core/constants.js";
 
 export const MultiplierTabHelper = {
   // Helper method for counting enabled dimensions
@@ -22,18 +23,7 @@ export const MultiplierTabHelper = {
 
   // Helper method for galaxy strength multipliers affecting all galaxy types (this is used a large number of times)
   globalGalaxyMult() {
-    return Effects.product(
-      InfinityUpgrade.galaxyBoost,
-      InfinityUpgrade.galaxyBoost.chargedEffect,
-      BreakInfinityUpgrade.galaxyBoost,
-      TimeStudy(212),
-      TimeStudy(232),
-      Achievement(86),
-      Achievement(178),
-      InfinityChallenge(5).reward,
-      PelleUpgrade.galaxyPower,
-      PelleRifts.decay.milestones[1]
-    ) * Pelle.specialGlyphEffect.power;
+    return globalGalaxyStrengthEffects() * Pelle.specialGlyphEffect.power;
   },
 
   // Helper method for galaxies and tickspeed, broken up as contributions of tickspeed*log(perGalaxy) and galaxyCount to

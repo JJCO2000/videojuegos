@@ -1,3 +1,5 @@
+import { multiplierTabValues } from "@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js";
+
 import Vue from "vue";
 
 import { DC } from "@/datos/generales/core/constants.js";
@@ -6,7 +8,7 @@ export class BreakdownEntryInfo {
   constructor(key) {
     this.key = key;
     const keyArgs = this.key.split("_");
-    const dbEntry = GameDatabase.multiplierTabValues[keyArgs[0]][keyArgs[1]];
+    const dbEntry = multiplierTabValues[keyArgs[0]][keyArgs[1]];
     const args = keyArgs.length >= 3
       ? keyArgs.slice(2).map(a => (a.match("^\\d+$") ? Number(a) : a))
       : [];

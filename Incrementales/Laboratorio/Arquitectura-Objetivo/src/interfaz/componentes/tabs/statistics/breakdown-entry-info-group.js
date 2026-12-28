@@ -1,3 +1,5 @@
+import { multiplierTabTree } from "@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js";
+
 import { createEntryInfo } from "./breakdown-entry-info";
 
 export class BreakdownEntryInfoGroup {
@@ -26,7 +28,7 @@ export function getResourceEntryInfoGroups(key) {
   if (cached !== undefined) {
     return cached;
   }
-  const treeGroups = GameDatabase.multiplierTabTree[key];
+  const treeGroups = multiplierTabTree[key];
   const groups = treeGroups === undefined
     ? []
     : treeGroups.map(keys => new BreakdownEntryInfoGroup(keys));

@@ -1,0 +1,376 @@
+{
+  "oldDir": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/",
+  "newDir": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/",
+  "factor": "src/sistemas/produccion/multiplicadores/core/galaxy-strength.js",
+  "projectionEntry": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js",
+  "factorConsumers": [
+    "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+    "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/galaxies.js",
+    "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/helper-functions.js"
+  ],
+  "projectionConsumers": [
+    "src/interfaz/componentes/tabs/statistics/MultiplierBreakdownTab.vue",
+    "src/interfaz/componentes/tabs/statistics/breakdown-entry-info.js",
+    "src/interfaz/componentes/tabs/statistics/breakdown-entry-info-group.js"
+  ],
+  "entries": [
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+      "previousBlob": "547fda45ec046a0cba1813b9bf41d1a6dcaadb7e",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../datos/dominios/progresion/logros-multiplicador-comun.js\"",
+          "new": "\"@/datos/dominios/progresion/logros-multiplicador-comun.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../multiplicador-por-compras.js\"",
+          "new": "\"@/formulas/dominios/produccion/multiplicador-por-compras.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/antimatter.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter.js",
+      "previousBlob": "e9562b89ac8e42ce4fa7a88cc8924d287230ee8b",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/dilated-time.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/dilated-time.js",
+      "previousBlob": "f2bd51b4d54d3dbe34b45d4a8a3625fe365ad7df",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/eternities.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternities.js",
+      "previousBlob": "10debeb11d0273c4e83fe353e4e2ddad7f3d8f89",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/eternity-points.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternity-points.js",
+      "previousBlob": "e43990494c7c66051bdb492786b0d35797eec89e",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/galaxies.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/galaxies.js",
+      "previousBlob": "69775fc89846ad2c3dbdd5b19d9fdaf8a341643d",
+      "changes": [
+        {
+          "old": "import Decimal from \"break_infinity.js\";",
+          "new": "import Decimal from \"break_infinity.js\";\nimport { effectiveReplicantiGalaxies, tachyonGalaxyStrength } from \"@/sistemas/produccion/multiplicadores/core/galaxy-strength.js\";",
+          "count": 1
+        },
+        {
+          "old": "      let rg = Replicanti.galaxies.bought;\n      rg *= (1 + Effects.sum(TimeStudy(132), TimeStudy(133)));\n      rg += Replicanti.galaxies.extra;\n      rg += Math.min(Replicanti.galaxies.bought, ReplicantiUpgrade.galaxies.value) *\n          Effects.sum(EternityChallenge(8).reward);",
+          "new": "      const rg = effectiveReplicantiGalaxies();",
+          "count": 2
+        },
+        {
+          "old": "(1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue)",
+          "new": "tachyonGalaxyStrength()",
+          "count": 1
+        },
+        {
+          "old": "const mult = 1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue;",
+          "new": "const mult = tachyonGalaxyStrength();",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/gamespeed.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/gamespeed.js",
+      "previousBlob": "4b1ea638e92c45fbe6bfc477ce52d3c4b270fedf",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/general.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/general.js",
+      "previousBlob": "65977673617e5e78ce363fc093bb85ca95fbeb09",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/helper-functions.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/helper-functions.js",
+      "previousBlob": "3ab8ecf3c772054a531820ee9e52956ffaeaa950",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "import Decimal from \"break_infinity.js\";",
+          "new": "import Decimal from \"break_infinity.js\";\nimport { globalGalaxyStrengthEffects } from \"@/sistemas/produccion/multiplicadores/core/galaxy-strength.js\";",
+          "count": 1
+        },
+        {
+          "old": "return Effects.product(\n      InfinityUpgrade.galaxyBoost,\n      InfinityUpgrade.galaxyBoost.chargedEffect,\n      BreakInfinityUpgrade.galaxyBoost,\n      TimeStudy(212),\n      TimeStudy(232),\n      Achievement(86),\n      Achievement(178),\n      InfinityChallenge(5).reward,\n      PelleUpgrade.galaxyPower,\n      PelleRifts.decay.milestones[1]\n    ) * Pelle.specialGlyphEffect.power;",
+          "new": "return globalGalaxyStrengthEffects() * Pelle.specialGlyphEffect.power;",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/icons.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/icons.js",
+      "previousBlob": "b284c6140ecefa316bdbc198d4e626ede36d03d7",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js",
+      "previousBlob": "d35ef71761a634a5156f5c3f2ffd6cfde4227fe3",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/infinities.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinities.js",
+      "previousBlob": "13882d10de0fecaa4c4a49724b6ba648fbf84fdd",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+      "previousBlob": "d7cb083dca2b5aa62796df81e5195a811cec3fbd",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/infinity-points.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-points.js",
+      "previousBlob": "b32284cc23ceeb7150172e0b62ba7d29f86b4e6d",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/replicanti.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/replicanti.js",
+      "previousBlob": "707af18d22ef56e4c3b5f77d19932a0b65e53bfb",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/tachyon-particles.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tachyon-particles.js",
+      "previousBlob": "57b40dc25327537f856f57e9f6905cfb675a92f8",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/tickspeed.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tickspeed.js",
+      "previousBlob": "ac9ee0f93040a7631f0aaf6518016673becac36d",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/time-dimensions.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js",
+      "previousBlob": "a6968bd6d21c2569adc885842c82b91b36520444",
+      "changes": [
+        {
+          "old": "\"../../../../../../datos/generales/core/constants.js\"",
+          "new": "\"@/datos/generales/core/constants.js\"",
+          "count": 1
+        },
+        {
+          "old": "\"../../../../../../motor/estado/core/player-progress.js\"",
+          "new": "\"@/motor/estado/core/player-progress.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/tree.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tree.js",
+      "previousBlob": "86eacdc92f7f3edfb83dc3b60a22c263f2e6d185",
+      "changes": []
+    },
+    {
+      "from": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/values.js",
+      "to": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/values.js",
+      "previousBlob": "4626cc9d9b0e8f877a47f5379f272df1935843ff",
+      "changes": []
+    },
+    {
+      "from": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "to": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "previousBlob": "e4c8b48052e50b30896f953f9c645f36a8ce5b03",
+      "changes": [
+        {
+          "old": "import { DC } from \"../../../../datos/generales/core/constants.js\";",
+          "new": "import { effectiveReplicantiGalaxies, globalGalaxyStrengthEffects, tachyonGalaxyStrength } from \"@/sistemas/produccion/multiplicadores/core/galaxy-strength.js\";\n\nimport { DC } from \"../../../../datos/generales/core/constants.js\";",
+          "count": 1
+        },
+        {
+          "old": "  // Note that this already includes the \"50% more\" active path effect\n  let replicantiGalaxies = Replicanti.galaxies.bought;\n  replicantiGalaxies *= (1 + Effects.sum(\n    TimeStudy(132),\n    TimeStudy(133)\n  ));\n  // \"extra\" galaxies unaffected by the passive/idle boosts come from studies 225/226 and Effarig Infinity\n  replicantiGalaxies += Replicanti.galaxies.extra;\n  const nonActivePathReplicantiGalaxies = Math.min(Replicanti.galaxies.bought,\n    ReplicantiUpgrade.galaxies.value);\n  // Effects.sum is intentional here - if EC8 is not completed,\n  // this value should not be contributed to total replicanti galaxies\n  replicantiGalaxies += nonActivePathReplicantiGalaxies * Effects.sum(EternityChallenge(8).reward);\n",
+          "new": "  const replicantiGalaxies = effectiveReplicantiGalaxies();\n",
+          "count": 1
+        },
+        {
+          "old": "freeGalaxies *= 1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue;",
+          "new": "freeGalaxies *= tachyonGalaxyStrength();",
+          "count": 1
+        },
+        {
+          "old": "const effects = Effects.product(\n    InfinityUpgrade.galaxyBoost,\n    InfinityUpgrade.galaxyBoost.chargedEffect,\n    BreakInfinityUpgrade.galaxyBoost,\n    TimeStudy(212),\n    TimeStudy(232),\n    Achievement(86),\n    Achievement(178),\n    InfinityChallenge(5).reward,\n    PelleUpgrade.galaxyPower,\n    PelleRifts.decay.milestones[1]\n  );",
+          "new": "const effects = globalGalaxyStrengthEffects();",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/datos/generales/core/secret-formula/game-database.js",
+      "to": "src/datos/generales/core/secret-formula/game-database.js",
+      "previousBlob": "b513862a6d2c9aa7789b5b5a8720e1ab66f862f1",
+      "changes": [
+        {
+          "old": "\"../../../../formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js\"",
+          "new": "\"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/interfaz/componentes/tabs/statistics/MultiplierBreakdownTab.vue",
+      "to": "src/interfaz/componentes/tabs/statistics/MultiplierBreakdownTab.vue",
+      "previousBlob": "9199d02604297c68d410c1b1c5d02159e4086c25",
+      "changes": [
+        {
+          "old": "<script>\n",
+          "new": "<script>\nimport { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\n",
+          "count": 1
+        },
+        {
+          "old": "GameDatabase.multiplierTabValues",
+          "new": "multiplierTabValues",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "from": "src/interfaz/componentes/tabs/statistics/breakdown-entry-info.js",
+      "to": "src/interfaz/componentes/tabs/statistics/breakdown-entry-info.js",
+      "previousBlob": "42025f7b3e1c3537d77116b2443f672cbbf1c979",
+      "changes": [
+        {
+          "old": "import Vue from \"vue\";\n",
+          "new": "import { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport Vue from \"vue\";\n",
+          "count": 1
+        },
+        {
+          "old": "GameDatabase.multiplierTabValues",
+          "new": "multiplierTabValues",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "from": "src/interfaz/componentes/tabs/statistics/breakdown-entry-info-group.js",
+      "to": "src/interfaz/componentes/tabs/statistics/breakdown-entry-info-group.js",
+      "previousBlob": "cf8a85afd4521f41785b7de57f7295e18a94aecc",
+      "changes": [
+        {
+          "old": "import { createEntryInfo } from \"./breakdown-entry-info\";\n",
+          "new": "import { multiplierTabTree } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport { createEntryInfo } from \"./breakdown-entry-info\";\n",
+          "count": 1
+        },
+        {
+          "old": "GameDatabase.multiplierTabTree",
+          "new": "multiplierTabTree",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

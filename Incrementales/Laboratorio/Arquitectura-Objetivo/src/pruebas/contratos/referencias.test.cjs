@@ -21,7 +21,9 @@ const extraPreviewConsumer=preview+'StudyStringPreview.vue';
 const phase=JSON.parse(fs.readFileSync(path.join(__dirname,"referencias-p11f.json"),"utf8"));
 const eventPhase=require("./contratos-eventos.json"),eventOwner=eventPhase.owner;
 const eventConsumers=new Set(eventPhase.consumers.map(e=>e.path));
-const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner]);
+const {manifest:projection,relocated}=require("./revertir-proyecciones.cjs");
+const factorConsumers=new Set(projection.factorConsumers),projectionConsumers=new Set(projection.projectionConsumers);
+const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -48,7 +50,10 @@ test('P0.1: all original internal references preserve their exact destination; S
   const eventImports=now.filter(a=>a===eventOwner).length;
   assert.equal(eventImports,eventConsumers.has(d)?1:0,d+" event contract");
   eventCount+=eventImports;
-  const priorNow=now.filter(a=>a!==eventOwner);
+  assert.equal(now.filter(a=>a===projection.factor).length,factorConsumers.has(d)?1:0,d+" factor owner");
+  const projectionExtra=projectionConsumers.has(d)?1:0;
+  if(projectionExtra)assert.equal(now.filter(a=>a===projection.projectionEntry).length,1,d);
+  const priorNow=now.filter(a=>a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});
@@ -57,15 +62,15 @@ test('P0.1: all original internal references preserve their exact destination; S
    assert.deepEqual(actual.filter(a=>a!==previewOwner),expected,d);
   }else if(phase.reroutedFiles[d]){
    // Reconcile the precise pre-refactor destinations with the frozen baseline, then the reviewed new list.
-   assert.deepEqual(phase.reroutedFiles[d].before,expected,d+" pre-P1.1f");
-   assert.deepEqual(actual,phase.reroutedFiles[d].after,d+" P1.1f");
+   assert.deepEqual(phase.reroutedFiles[d].before.map(relocated),expected,d+" pre-P1.1f");
+   assert.deepEqual(actual,phase.reroutedFiles[d].after.map(relocated),d+" P1.1f");
    phaseCount++;
   }else assert.deepEqual(actual,expected,d);
   legacy+=old.length;extra+=priorNow.length-actual.length;
  }
  assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);assert.equal(rerouted,4);assert.equal(previewAdded,1);assert.equal(phaseCount,Object.keys(phase.reroutedFiles).length);
  assert.equal(eventCount,eventConsumers.size);
- for(const owner of [...owners,...phase.newModules,eventOwner])assert(fs.existsSync(path.join(root,owner)));
+ for(const owner of [...owners,...phase.newModules,eventOwner,projection.factor])assert(fs.existsSync(path.join(root,owner)));
 });
 
 

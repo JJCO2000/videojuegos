@@ -10,7 +10,7 @@ const pairs={
  id:['src/core/dimensions/infinity-dimension.js','src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js'],
  td:['src/core/dimensions/time-dimension.js','src/sistemas/produccion/unidades/core/dimensions/time-dimension.js'],
  ad:['src/core/dimensions/antimatter-dimension.js','src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js'],
- view:['src/core/secret-formula/multiplier-tab/antimatter-dimensions.js','src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/antimatter-dimensions.js'],
+ view:['src/core/secret-formula/multiplier-tab/antimatter-dimensions.js','src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js'],
  enslaved:['src/core/celestials/enslaved.js','src/sistemas/progresion/niveles/core/celestials/enslaved.js']
 };
 const owners=['src/datos/dominios/produccion/costos-dimensiones-base.js','src/datos/dominios/progresion/logros-multiplicador-comun.js','src/formulas/dominios/produccion/multiplicador-por-compras.js'];

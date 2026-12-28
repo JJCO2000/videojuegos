@@ -1,4 +1,6 @@
 <script>
+import { multiplierTabValues } from "@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js";
+
 import { createEntryInfo } from "./breakdown-entry-info";
 import MultiplierBreakdownEntry from "./MultiplierBreakdownEntry";
 
@@ -36,7 +38,7 @@ export default {
       return createEntryInfo(`${this.currentKey}_total`);
     },
     resourceSymbols() {
-      return GameDatabase.multiplierTabValues[this.currentKey].total.overlay;
+      return multiplierTabValues[this.currentKey].total.overlay;
     }
   },
   methods: {
@@ -47,7 +49,7 @@ export default {
       })).filter(opt => opt.isActive);
     },
     checkActiveKey(key) {
-      const act = GameDatabase.multiplierTabValues[key].total.isActive;
+      const act = multiplierTabValues[key].total.isActive;
       return typeof act === "function" ? act() : act;
     },
     accessProp(prop) {

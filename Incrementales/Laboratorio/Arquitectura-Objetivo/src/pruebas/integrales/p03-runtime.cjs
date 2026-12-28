@@ -284,6 +284,18 @@ async function scenario(browser,id,title,fn) {
    if(seen.length!==2)throw Error("Listener removal");
    return {identifiers:53,logicBeforeUI:true,argumentsPreserved:true,listenersRemoved:true};
   }));
+  await scenario(browser,"I15","P1.1l: desglose real de galaxias y producción con propietarios compartidos",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   player.galaxies=3;player.replicanti.galaxies=2;player.replicanti.boughtGalaxyCap=4;player.dilation.totalTachyonGalaxies=4;
+   const g=GameDatabase.multiplierTabValues.galaxies;
+   const parts=[g.antimatter.multValue(),g.replicanti.multValue(),g.tachyon.multValue()].map(d=>d.log10());
+   const total=effectiveBaseGalaxies();
+   if(!parts.every(Number.isFinite)||Math.abs(parts.reduce((a,b)=>a+b,0)-total)>1e-8||!Object.keys(GameDatabase.multiplierTabTree).length)
+    throw Error("Galaxy projection and effective count mismatch");
+   const tick=getTickSpeedMultiplier();
+   if(!tick.gt(0)||!g.antimatter.displayOverride().length)throw Error("Projection or tickspeed invalid");
+   return {parts,total,tickspeed:tick.toString(),projection:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

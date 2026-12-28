@@ -1,4 +1,4 @@
-import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { DC } from "@/datos/generales/core/constants.js";
 
 import { MultiplierTabIcons } from "./icons";
 
