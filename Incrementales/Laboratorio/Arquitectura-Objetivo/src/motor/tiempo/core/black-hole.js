@@ -328,6 +328,7 @@ export function BlackHole(id) {
 export const BlackHoles = {
   // In seconds
   ACCELERATION_TIME: 5,
+  MAX_INVERSION_EXPONENT: 300,
   /**
    * @return {BlackHoleState[]}
    */
@@ -371,6 +372,22 @@ export const BlackHoles = {
     const pauseType = player.blackHolePause ? (BlackHoles.areNegative ? "inverted" : "paused") : "unpaused";
     const automaticString = automatic ? "automatically " : "";
     GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);
+  },
+
+  get isInversionStrengthLocked() {
+    return ImaginaryUpgrade(24).isLockingMechanics && Ra.isRunning &&
+      player.requirementChecks.reality.slowestBH <= 1e-300;
+  },
+
+  setInversionStrength(value) {
+    if (!V.isFlipped || !this.arePermanent || this.isInversionStrengthLocked) return false;
+    if (!Number.isInteger(value) || value < 0 || value > this.MAX_INVERSION_EXPONENT) return false;
+    player.blackHoleNegative = Math.pow(10, -value);
+    player.requirementChecks.reality.slowestBH = Math.max(
+      player.requirementChecks.reality.slowestBH,
+      player.blackHoleNegative
+    );
+    return true;
   },
 
   get unpauseAccelerationFactor() {

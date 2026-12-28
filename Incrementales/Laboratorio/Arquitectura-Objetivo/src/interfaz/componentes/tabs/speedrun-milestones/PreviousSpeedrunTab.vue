@@ -25,8 +25,7 @@ export default {
       const allRuns = [];
       for (const key of keys) {
         const run = player.speedrun.previousRuns[key];
-        run.id = Number(key);
-        allRuns.push(run);
+        allRuns.push({ ...run, id: Number(key) });
       }
       return allRuns;
     },

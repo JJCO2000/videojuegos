@@ -15,7 +15,7 @@ export default {
       isLaitela: false,
       negativeSlider: 0,
       negativeBHDivisor: 1,
-      maxNegativeBlackHole: 300,
+      maxNegativeBlackHole: BlackHoles.MAX_INVERSION_EXPONENT,
       isDisabled: false,
     };
   },
@@ -37,16 +37,10 @@ export default {
       this.isLaitela = Laitela.isRunning;
       this.negativeSlider = -Math.log10(player.blackHoleNegative);
       this.negativeBHDivisor = Math.pow(10, this.negativeSlider);
-      const maxInversion = player.requirementChecks.reality.slowestBH <= 1e-300;
-      this.isDisabled = ImaginaryUpgrade(24).isLockingMechanics && Ra.isRunning && maxInversion;
+      this.isDisabled = BlackHoles.isInversionStrengthLocked;
     },
     adjustSliderNegative(value) {
-      this.negativeSlider = value;
-      player.blackHoleNegative = Math.pow(10, -this.negativeSlider);
-      player.requirementChecks.reality.slowestBH = Math.max(
-        player.requirementChecks.reality.slowestBH,
-        player.blackHoleNegative
-      );
+      if (BlackHoles.setInversionStrength(value)) this.negativeSlider = value;
     },
     sliderProps(negative) {
       return {
