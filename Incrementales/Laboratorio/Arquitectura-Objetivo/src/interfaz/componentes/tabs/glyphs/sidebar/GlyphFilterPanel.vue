@@ -121,7 +121,6 @@ export default {
     },
     setMode(m) {
       AutoGlyphProcessor.scoreMode = m;
-      player.reality.hasCheckedFilter = false;
     },
     setRarityThreshold(id, value) {
       AutoGlyphProcessor.types[id].rarity = value;
@@ -130,7 +129,7 @@ export default {
       const inputValue = event.target.value;
       if (!isNaN(inputValue)) {
         this.effectCount = Math.clamp(inputValue, 0, 8);
-        player.reality.glyphs.filter.simple = this.effectCount;
+        AutoGlyphProcessor.setSimpleEffectCount(this.effectCount);
       }
     },
     filterMode(index) {
@@ -173,9 +172,7 @@ export default {
       return CosmeticGlyphTypes[type].currentSymbol.symbol;
     },
     toggleAutoReality() {
-      player.options.autoRealityForFilter = !player.options.autoRealityForFilter;
-      this.autoRealityForFilter = player.options.autoRealityForFilter;
-      player.reality.hasCheckedFilter = false;
+      this.autoRealityForFilter = AutoGlyphProcessor.toggleAutoRealityForFilter();
     },
     exportFilterSettings() {
       const filter = player.reality.glyphs.filter;

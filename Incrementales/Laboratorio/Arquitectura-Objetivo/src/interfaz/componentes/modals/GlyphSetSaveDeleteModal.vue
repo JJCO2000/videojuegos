@@ -24,8 +24,7 @@ export default {
       this.glyphSet = Glyphs.copyForRecords(player.reality.glyphs.sets[this.glyphSetId].glyphs);
     },
     handleYesClick() {
-      player.reality.glyphs.sets[this.glyphSetId].glyphs = [];
-      EventHub.dispatch(GAME_EVENT.GLYPH_SET_SAVE_CHANGE);
+      Glyphs.deletePreset(this.glyphSetId);
     },
   },
 };

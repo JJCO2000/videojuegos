@@ -2,13 +2,13 @@ export const GameIntervals = (function() {
   const interval = (handler, timeout) => {
     let id = -1;
     return {
-      start() {
+      start(timeoutOverride) {
         // This starts the interval if it isn't already started,
         // and throws an error if it is.
         if (this.isStarted) {
           throw new Error("An already started interval cannot be started again.");
         } else {
-          id = setInterval(handler, typeof timeout === "function" ? timeout() : timeout);
+          id = setInterval(handler, timeoutOverride ?? (typeof timeout === "function" ? timeout() : timeout));
         }
       },
       get isStarted() {
@@ -20,9 +20,9 @@ export const GameIntervals = (function() {
         clearInterval(id);
         id = -1;
       },
-      restart() {
+      restart(timeoutOverride) {
         this.stop();
-        this.start();
+        this.start(timeoutOverride);
       }
     };
   };

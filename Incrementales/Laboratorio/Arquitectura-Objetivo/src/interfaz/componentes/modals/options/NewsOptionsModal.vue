@@ -54,9 +54,6 @@ export default {
     },
   },
   watch: {
-    type(newValue) {
-      player.options.news.type = newValue;
-    },
     repeatBuffer(newValue) {
       player.options.news.repeatBuffer = parseInt(newValue, 10);
     },

@@ -152,7 +152,7 @@ export const AutomatorTextUI = {
       // things which we specifically only want to do on manual typing changes
       if (event.origin !== "setValue") {
         AutomatorBackend.saveScript(scriptID, scriptText);
-        AutomatorData.redoBuffer = [];
+        AutomatorData.clearRedoData();
       }
 
       AutomatorData.recalculateErrors();
