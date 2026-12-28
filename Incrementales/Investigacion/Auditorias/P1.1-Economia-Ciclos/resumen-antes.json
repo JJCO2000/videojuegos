@@ -1,0 +1,63 @@
+{
+  "acorn": "8.19.0",
+  "files": 692,
+  "vueWithoutScript": 0,
+  "moduleReferences": 1361,
+  "uniqueModuleEdges": 1361,
+  "externalReferences": 59,
+  "unresolved": 0,
+  "nonliteralDynamic": 0,
+  "parseErrors": 0,
+  "moduleCycles": [
+    8,
+    3
+  ],
+  "subCycles": [
+    21
+  ],
+  "coreToUIReferences": 51,
+  "uiFiles": 465,
+  "uiWriteSites": 217,
+  "uiWriteFiles": 82,
+  "uiDirect": 204,
+  "uiAliasCandidates": 13,
+  "uiCategories": {
+    "preferencia": 98,
+    "otro-state-revisar": 29,
+    "progreso/configuracion-de-dominio": 90
+  },
+  "facadeCandidates": 132,
+  "templateCandidates": 0,
+  "globalFacadeReferenceSites": 1870,
+  "layerEdges": {
+    "adaptadores -> adaptadores": 34,
+    "adaptadores -> datos": 4,
+    "adaptadores -> sistemas": 2,
+    "adaptadores -> interfaz": 2,
+    "datos -> datos": 71,
+    "datos -> interfaz": 19,
+    "datos -> adaptadores": 5,
+    "datos -> formulas": 2,
+    "datos -> motor": 2,
+    "datos -> sistemas": 1,
+    "formulas -> datos": 18,
+    "formulas -> formulas": 42,
+    "formulas -> motor": 7,
+    "interfaz -> datos": 29,
+    "interfaz -> adaptadores": 19,
+    "interfaz -> interfaz": 795,
+    "interfaz -> sistemas": 8,
+    "interfaz -> motor": 1,
+    "motor -> datos": 11,
+    "motor -> interfaz": 20,
+    "motor -> sistemas": 55,
+    "motor -> motor": 15,
+    "motor -> adaptadores": 11,
+    "sistemas -> sistemas": 122,
+    "sistemas -> datos": 48,
+    "sistemas -> motor": 4,
+    "sistemas -> formulas": 1,
+    "sistemas -> adaptadores": 1,
+    "sistemas -> interfaz": 12
+  }
+}

@@ -28,15 +28,13 @@ export default {
         .map(cfg => [realityGlyphEffectLevelThresholds[cfg.bitmaskIndex - minRealityEffectIndex], cfg.id]);
     },
     createRealityGlyph() {
-      if (GameCache.glyphInventorySpace.value === 0) {
+      const result = Glyphs.createRealityGlyph();
+      if (result === "no-space") {
         Modal.message.show("No available inventory space; Sacrifice some Glyphs to free up space.",
           { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
-        return;
+      } else if (result === "created") {
+        this.emitClose();
       }
-      Glyphs.addToInventory(GlyphGenerator.realityGlyph(this.realityGlyphLevel));
-      AlchemyResource.reality.amount = 0;
-      player.reality.glyphs.createdRealityGlyph = true;
-      this.emitClose();
     },
     formatGlyphEffect(effect) {
       if (this.realityGlyphLevel < effect[0]) return `(Requires Glyph level ${formatInt(effect[0])})`;

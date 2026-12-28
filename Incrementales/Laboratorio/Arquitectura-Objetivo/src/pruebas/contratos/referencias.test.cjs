@@ -7,7 +7,18 @@ const key=Object.keys(process.binding('natives')).find(k=>k.endsWith('/acorn/dis
 const mod=new Module(key);mod._compile(process.binding('natives')[key],key+'.js');const acorn=mod.exports;
 const map=new Map([...fs.readFileSync(path.join(root,'MAPA-DE-INCORPORACION.md'),'utf8').matchAll(/^\| `([^`]+)` \| `([^`]+)` \|$/gm)].map(m=>[m[1],m[2]]));
 const owners=new Set(['src/datos/dominios/produccion/costos-dimensiones-base.js','src/datos/dominios/progresion/logros-multiplicador-comun.js','src/formulas/dominios/produccion/multiplicador-por-compras.js','src/datos/dominios/produccion/cardinalidad-dimensiones.js']);
-const targets=new Set([...map.values(),...owners]);
+// P1.1c: narrow, reviewed exceptions to frozen dependency destinations.
+const preview='src/interfaz/componentes/modals/time-study-modal-preview/';
+const previewOwner=preview+'force-bought-state.js';
+const globals='src/motor/simulacion/core/globals.js';
+const allowed=new Map([
+ [preview+'PseudoTimeStudyButton.vue',[preview+'StudyStringPreview.vue',previewOwner]],
+ [preview+'PseudoTimeStudyConnection.vue',[preview+'StudyStringPreview.vue',previewOwner]],
+ ['src/interfaz/componentes/tabs/black-hole/BlackHoleChargingSliders.vue',[globals,'src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js']],
+ ['src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js',[globals,'src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js']]
+]);
+const extraPreviewConsumer=preview+'StudyStringPreview.vue';
+const targets=new Set([...map.values(),...owners,previewOwner]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -25,14 +36,37 @@ function refs(f,s){
  }visit(ast);return result.sort((a,b)=>a.offset-b.offset).map(r=>r.value);
 }
 test('P0.1: all original internal references preserve their exact destination; SSOT owners resolve',()=>{
- assert.equal(map.size,739);let files=0,legacy=0,extra=0;
+ assert.equal(map.size,739);let files=0,legacy=0,extra=0,rerouted=0,previewAdded=0;
  for(const [o,d] of map){
   if(!o.startsWith('src/')||! /\.(js|vue)$/.test(o))continue;
   files++;
   const old=refs(o,fs.readFileSync(path.join(bench,o),'utf8')).map(s=>{const a=resolve(o,s,map);assert(a,o+' '+s);return map.get(a);});
   const now=refs(d,fs.readFileSync(path.join(root,d),'utf8')).map(s=>{const a=resolve(d,s,targets);assert(a,d+' '+s);assert(fs.existsSync(path.join(root,a)),a);return a;});
-  const actual=now.filter(a=>!owners.has(a));assert.deepEqual(actual,old,d);legacy+=old.length;extra+=now.length-actual.length;
+  const actual=now.filter(a=>!owners.has(a));
+  const exception=allowed.get(d);
+  const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});
+  if(d===extraPreviewConsumer){
+   assert.equal(actual.filter(a=>a===previewOwner).length,1);previewAdded++;
+   assert.deepEqual(actual.filter(a=>a!==previewOwner),expected,d);
+  }else assert.deepEqual(actual,expected,d);
+  legacy+=old.length;extra+=now.length-actual.length;
  }
- assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);
+ assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);assert.equal(rerouted,4);assert.equal(previewAdded,1);
  for(const owner of owners)assert(fs.existsSync(path.join(root,owner)));
+});
+
+
+test("P1.1c: no static module dependency cycles in mapped sources and explicit owners",()=>{
+ const graph=new Map();
+ for(const f of targets){
+  if(!f.startsWith("src/")||! /\.(js|vue)$/.test(f))continue;
+  graph.set(f,refs(f,fs.readFileSync(path.join(root,f),"utf8")).map(s=>resolve(f,s,targets)).filter(Boolean));
+ }
+ const active=new Set(),visited=new Set();
+ function visit(f){
+  assert(!active.has(f),"Static cycle: "+[...active,f].join(" -> "));
+  if(visited.has(f)||!graph.has(f))return;
+  active.add(f);for(const to of graph.get(f))visit(to);active.delete(f);visited.add(f);
+ }
+ for(const f of graph.keys())visit(f);
 });

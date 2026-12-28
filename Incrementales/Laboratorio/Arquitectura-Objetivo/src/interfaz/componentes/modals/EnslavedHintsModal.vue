@@ -79,12 +79,12 @@ export default {
       this.hints = Enslaved.hintCostIncreases;
     },
     giveRealityHint(available) {
-      if (available <= 0 || !Enslaved.spendTimeForHint()) return;
-      EnslavedProgress.all.filter(prog => !prog.hasHint).randomElement().unlock();
+      if (available <= 0) return;
+      Enslaved.purchaseRealityHint();
     },
     giveGlyphHint(available) {
-      if (available <= 0 || !Enslaved.spendTimeForHint()) return;
-      player.celestials.enslaved.glyphHintsGiven++;
+      if (available <= 0) return;
+      Enslaved.purchaseGlyphHint();
     }
   },
 

@@ -1,5 +1,5 @@
 <script>
-import { ForceBoughtState } from "./StudyStringPreview";
+import { ForceBoughtState } from "./force-bought-state.js";
 
 export default {
   name: "PseudoTimeStudyButton",

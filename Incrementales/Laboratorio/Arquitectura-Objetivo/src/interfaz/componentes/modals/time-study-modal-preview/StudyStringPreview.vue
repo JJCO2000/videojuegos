@@ -4,23 +4,7 @@ import PseudoTimeStudyConnection from "./PseudoTimeStudyConnection";
 
 import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "@/interfaz/componentes/tabs/time-studies/time-study-tree-layout.js";
 
-export const ForceBoughtState = {
-  notBought: 0,
-  unspecified: 1,
-  bought: 2,
-
-  getState(forceState, currentState) {
-    switch (forceState) {
-      case this.notBought:
-        return false;
-      case this.unspecified:
-        return currentState;
-      case this.bought:
-        return true;
-    }
-    return currentState;
-  }
-};
+import { ForceBoughtState } from "./force-bought-state.js";
 
 export default {
   name: "TimeStudiesTab",

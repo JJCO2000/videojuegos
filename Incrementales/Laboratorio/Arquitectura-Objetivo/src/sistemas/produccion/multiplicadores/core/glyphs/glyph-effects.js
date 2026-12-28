@@ -1,4 +1,4 @@
-import { Pelle } from "../../../../../motor/simulacion/core/globals.js";
+import { Pelle } from "@/sistemas/progresion/niveles/core/celestials/pelle/pelle.js";
 
 import { GlyphCombiner } from "@/datos/generales/core/secret-formula/index.js";
 

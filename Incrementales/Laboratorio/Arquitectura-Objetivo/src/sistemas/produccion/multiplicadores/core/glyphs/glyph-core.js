@@ -416,6 +416,16 @@ export const Glyphs = {
     this.validate();
     EventHub.dispatch(GAME_EVENT.GLYPHS_CHANGED);
   },
+  createRealityGlyph() {
+    if (Pelle.isDoomed || AlchemyResource.reality.effectValue === 0) return "unavailable";
+    if (GameCache.glyphInventorySpace.value === 0 || this.findFreeIndex(false) < 0) return "no-space";
+    const glyph = GlyphGenerator.realityGlyph(AlchemyResource.reality.effectValue);
+    this.addToInventory(glyph);
+    if (!this.inventoryList.includes(glyph)) return "no-space";
+    AlchemyResource.reality.amount = 0;
+    player.reality.glyphs.createdRealityGlyph = true;
+    return "created";
+  },
   addToInventory(glyph, requestedInventoryIndex, isExistingGlyph = false) {
     this.validate();
     if (!isExistingGlyph) glyph.id = GlyphGenerator.makeID();

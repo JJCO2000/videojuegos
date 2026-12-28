@@ -13,7 +13,7 @@ export default {
     };
   },
   computed: {
-    enslavedTT: () => 100,
+    enslavedTT: () => Enslaved.secretStudyReward,
     styleObject() {
       return {
         top: `${this.setup.top}rem`,
@@ -37,10 +37,7 @@ export default {
       this.isVisible = Enslaved.isRunning && player.celestials.enslaved.hasSecretStudy;
     },
     handleClick() {
-      if (!Enslaved.isRunning || player.celestials.enslaved.hasSecretStudy) return;
-      player.celestials.enslaved.hasSecretStudy = true;
-      EnslavedProgress.secretStudy.giveProgress();
-      Currency.timeTheorems.add(this.enslavedTT);
+      Enslaved.claimSecretStudy();
     },
   }
 };
