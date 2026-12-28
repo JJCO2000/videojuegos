@@ -182,6 +182,29 @@ export const AutomatorData = {
   scriptIndex() {
     return player.reality.automator.state.editorScript;
   },
+  // The persisted editor selection has one owner. Keep the real script ID, not a string key.
+  selectEditorScript(id) {
+    const script = player.reality.automator.scripts[id];
+    if (!script) return false;
+    if (this.scriptIndex() !== script.id) player.reality.automator.state.editorScript = script.id;
+    return true;
+  },
+  ensureEditorScript() {
+    if (this.selectEditorScript(this.scriptIndex())) return this.scriptIndex();
+    const first = Object.values(player.reality.automator.scripts)[0];
+    if (!first) return this.scriptIndex();
+    this.selectEditorScript(first.id);
+    this.clearUndoData();
+    return this.scriptIndex();
+  },
+  replaceLineErrors(line, replacement = [], beforeLine = Infinity) {
+    const errors = Array.isArray(this.cachedErrors) ? this.cachedErrors : [];
+    const retained = errors.filter(error => error.startLine !== line && error.startLine < beforeLine);
+    this.cachedErrors = retained.concat(replacement).sort((a, b) => a.startLine - b.startLine);
+  },
+  clearRedoData() {
+    this.redoBuffer = [];
+  },
   currentScriptName() {
     return player.reality.automator.scripts[this.scriptIndex()].name;
   },
@@ -192,8 +215,8 @@ export const AutomatorData = {
   createNewScript(content, name) {
     const newScript = AutomatorScript.create(name, content);
     GameUI.notify.automator(`Imported Script "${name}"`);
-    player.reality.automator.state.editorScript = newScript.id;
-    AutomatorData.clearUndoData();
+    this.selectEditorScript(newScript.id);
+    this.clearUndoData();
     EventHub.dispatch(GAME_EVENT.AUTOMATOR_SAVE_CHANGED);
   },
   recalculateErrors() {
@@ -249,7 +272,7 @@ export const AutomatorData = {
   // This must be called every time the current script or editor mode are changed
   clearUndoData() {
     this.undoBuffer = [];
-    this.redoBuffer = [];
+    this.clearRedoData();
     this.charsSinceLastUndoState = 0;
   },
   // We only save an undo state every so often based on the number of characters that have been modified
@@ -504,7 +527,7 @@ export const AutomatorBackend = {
     return constants;
   },
 
-  // All modifications to constants should go these four methods in order to properly update both the constant prop and
+  // All modifications to constants should go through these methods in order to properly update both the constant prop and
   // the sorting order prop while keeping them consistent with each other
   addConstant(constantName, value) {
     if (Object.keys(player.reality.automator.constants).length >= AutomatorData.MAX_ALLOWED_CONSTANT_COUNT) return;
@@ -533,6 +556,13 @@ export const AutomatorBackend = {
     delete player.reality.automator.constants[constantName];
     const index = player.reality.automator.constantSortOrder.indexOf(constantName);
     if (index > -1) player.reality.automator.constantSortOrder.splice(index, 1);
+    EventHub.dispatch(GAME_EVENT.AUTOMATOR_CONSTANT_CHANGED);
+  },
+
+  clearConstants() {
+    player.reality.automator.constants = {};
+    player.reality.automator.constantSortOrder = [];
+    AutomatorData.needsRecompile = true;
     EventHub.dispatch(GAME_EVENT.AUTOMATOR_CONSTANT_CHANGED);
   },
 
@@ -911,20 +941,26 @@ export const AutomatorBackend = {
   // Note that deleting scripts leaves gaps in the automator script indexing since automator scripts can't be
   // dynamically re-indexed while the automator is running without causing a stutter from recompiling scripts.
   deleteScript(id) {
+    const scriptID = Number(id);
+    const runningScriptID = this.state.topLevelScript;
+    const scripts = player.reality.automator.scripts;
+    if (!Object.prototype.hasOwnProperty.call(scripts, scriptID) || !this.findScript(scriptID)) return false;
+    id = scriptID;
     // We need to delete scripts from two places - in the savefile and compiled AutomatorScript Objects
-    const saveId = Object.values(player.reality.automator.scripts).findIndex(s => s.id === id);
+    const saveId = Object.values(scripts).findIndex(s => s.id === id);
     delete player.reality.automator.scripts[parseInt(Object.keys(player.reality.automator.scripts)[saveId], 10)];
     const idx = this._scripts.findIndex(e => e.id === id);
     this._scripts.splice(idx, 1);
-    if (this._scripts.length === 0) {
-      this._createDefaultScript();
-      this.clearEditor();
-    }
-    if (id === this.state.topLevelScript) {
-      this.stop();
-      this.state.topLevelScript = this._scripts[0].id;
-    }
+    const needsDefault = this._scripts.length === 0;
+    if (id === runningScriptID) this.stop();
+    if (needsDefault) this._createDefaultScript();
+    if (id === runningScriptID) this.state.topLevelScript = this._scripts[0].id;
+    const nextID = this.isOn && runningScriptID !== id ? runningScriptID : Object.values(scripts)[0].id;
+    AutomatorData.selectEditorScript(nextID);
+    AutomatorData.clearUndoData();
+    if (needsDefault) this.clearEditor();
     EventHub.dispatch(GAME_EVENT.AUTOMATOR_SAVE_CHANGED);
+    return true;
   },
 
   toggleRepeat() {
@@ -989,12 +1025,17 @@ export const AutomatorBackend = {
     this.reset(this.stack._data[0].commands);
   },
 
-  changeModes(scriptID) {
+  changeModes(scriptID, { preserveText = false } = {}) {
     Tutorial.moveOn(TUTORIAL_STATE.AUTOMATOR);
     if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {
-      // This saves the script after converting it.
-      BlockAutomator.parseTextFromBlocks();
+      // When recovering an unparseable saved block script, its text is authoritative. Never
+      // overwrite it with stale or empty editor blocks during the fallback.
+      if (!preserveText) BlockAutomator.parseTextFromBlocks();
       player.reality.automator.type = AUTOMATOR_TYPE.TEXT;
+      if (preserveText) {
+        this.findScript(scriptID)?.compile();
+        AutomatorData.needsRecompile = true;
+      }
     } else {
       const toConvert = AutomatorTextUI.editor.getDoc().getValue();
       // Needs to be called to update the lines prop in the BlockAutomator object

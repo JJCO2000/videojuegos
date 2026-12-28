@@ -61,10 +61,7 @@ export default {
       return `Glyph Preset #${id + 1}${name}`;
     },
     saveGlyphSet(id) {
-      if (!this.hasEquipped || player.reality.glyphs.sets[id].glyphs.length) return;
-      player.reality.glyphs.sets[id].glyphs = Glyphs.active.compact();
-      this.refreshGlyphSets();
-      EventHub.dispatch(GAME_EVENT.GLYPH_SET_SAVE_CHANGE);
+      Glyphs.savePreset(id);
     },
     // A proper full solution to this turns out to contain an NP-hard problem as a subproblem, so instead we do
     // something which should work in most cases - we match greedily when it won't obviously lead to an incomplete
@@ -157,13 +154,11 @@ export default {
       if (!player.reality.glyphs.sets[id].glyphs.length) return;
       if (player.options.confirmations.deleteGlyphSetSave) Modal.glyphSetSaveDelete.show({ glyphSetId: id });
       else {
-        player.reality.glyphs.sets[id].glyphs = [];
-        this.refreshGlyphSets();
-        EventHub.dispatch(GAME_EVENT.GLYPH_SET_SAVE_CHANGE);
+        Glyphs.deletePreset(id);
       }
     },
     nicknameBlur(event) {
-      player.reality.glyphs.sets[event.target.id].name = event.target.value.slice(0, 20);
+      if (!Glyphs.renamePreset(event.target.id, event.target.value)) return;
       this.names[event.target.id] = player.reality.glyphs.sets[event.target.id].name;
       this.refreshGlyphSets();
     },

@@ -17,8 +17,7 @@ export default {
       if (this.constantCount === 0) this.emitClose();
     },
     deleteConstants() {
-      player.reality.automator.constants = {};
-      player.reality.automator.constantSortOrder = [];
+      AutomatorBackend.clearConstants();
     }
   }
 };

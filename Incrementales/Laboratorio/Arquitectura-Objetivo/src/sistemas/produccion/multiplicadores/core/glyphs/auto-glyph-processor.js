@@ -1,9 +1,62 @@
 export const AutoGlyphProcessor = {
+  resetWeights() {
+    return GlyphWeightSettings.reset();
+  },
+  adjustWeight(which, value, savedWeights) {
+    return GlyphWeightSettings.adjust(which, value, savedWeights);
+  },
   get scoreMode() {
     return player.reality.glyphs.filter.select;
   },
   set scoreMode(value) {
     player.reality.glyphs.filter.select = value;
+    this.invalidateFilterCheck();
+  },
+  invalidateFilterCheck() {
+    player.reality.hasCheckedFilter = false;
+  },
+  setSimpleEffectCount(value) {
+    if (!Number.isFinite(value) || value < 0 || value > 8) return false;
+    player.reality.glyphs.filter.simple = value;
+    this.invalidateFilterCheck();
+    return true;
+  },
+  toggleAutoRealityForFilter() {
+    player.options.autoRealityForFilter = !player.options.autoRealityForFilter;
+    this.invalidateFilterCheck();
+    return player.options.autoRealityForFilter;
+  },
+  parseFilterSettings(decoded) {
+    if (typeof decoded !== "string" || !/^[0-9,.|/-]+$/u.test(decoded)) return null;
+    const keys = ALCHEMY_BASIC_GLYPH_TYPES.filter(Boolean);
+    const parts = decoded.split("|");
+    if (parts.length !== 3 + keys.length) return null;
+    const num = text => text !== "" && Number.isFinite(Number(text)) ? Number(text) : NaN;
+    const [select, simple, trash] = parts.slice(0, 3).map(num);
+    if (!Object.values(AUTO_GLYPH_SCORE).includes(select) ||
+      !Object.values(AUTO_GLYPH_REJECT).includes(trash) || !Number.isFinite(simple) || simple < 0 || simple > 8) {
+      return null;
+    }
+    const types = {};
+    for (let i = 0; i < keys.length; i++) {
+      const type = keys[i];
+      const raw = parts[i + 3].split(",");
+      if (raw.length !== 5) return null;
+      const [rarity, score, effectCount, specifiedMask] = raw.slice(0, 4).map(num);
+      const effectScores = raw[4].split("/").map(num);
+      if (![rarity, score, effectCount, specifiedMask, ...effectScores].every(Number.isFinite) ||
+        rarity < 0 || rarity > 100 || effectCount < 0 || effectCount > 8 ||
+        !Number.isInteger(specifiedMask) || effectScores.length !== this.types[type]?.effectScores.length) return null;
+      types[type] = { rarity, score, effectCount, specifiedMask, effectScores };
+    }
+    return { select, simple, trash, types };
+  },
+  importFilterSettings(decoded) {
+    const settings = this.parseFilterSettings(decoded);
+    if (!settings) return false;
+    player.reality.glyphs.filter = settings;
+    this.invalidateFilterCheck();
+    return true;
   },
   get sacMode() {
     return player.reality.glyphs.filter.trash;
@@ -202,6 +255,77 @@ export const AutoGlyphProcessor = {
   }
 };
 
+// This function takes an array of data (3 elements), which add up to an integer, but
+// may not be whole numbers themselves, and tries to round them so that the sum is the same
+// and so that the difference from the original is small. It does this by finding the one
+// that's closest to an integer, rounding it, and then distributing that error to the others.
+function roundPreservingSum(data) {
+  for (let idx = 0; idx < data.length; ++idx) {
+    // Find the thing that's not an integer but is closest to an integer:
+    let closest = -1;
+    let closestDistance = 1000;
+    let nonIntegers = 0;
+    for (let s = 0; s < data.length; ++s) {
+      const dist = Math.abs(data[s] - Math.round(data[s]));
+      if (dist !== 0) {
+        ++nonIntegers;
+        if (dist < closestDistance) {
+          closest = s;
+          closestDistance = dist;
+        }
+      }
+    }
+    // Everything is an integer
+    if (closest === -1) break;
+    let err = data[closest] - Math.round(data[closest]);
+    data[closest] = Math.round(data[closest]);
+    if (nonIntegers === 1) {
+      // Shouldn't happen, but a divide by 0 would be bad
+      break;
+    }
+    err /= (nonIntegers - 1);
+    for (let s = 0; s < data.length; ++s) {
+      if (data[s] !== Math.round(data[s])) {
+        // Closest is covered by this
+        data[s] += err;
+      }
+    }
+  }
+}
+
+const GLYPH_WEIGHT_KEYS = ["ep", "repl", "dt", "eternities"];
+
+const GlyphWeightSettings = {
+  reset() {
+    if (player.celestials.effarig.autoAdjustGlyphWeights) return false;
+    const weights = player.celestials.effarig.glyphWeights;
+    for (const key of GLYPH_WEIGHT_KEYS) weights[key] = 25;
+    return true;
+  },
+
+  adjust(which, value, savedWeights) {
+    if (player.celestials.effarig.autoAdjustGlyphWeights || !GLYPH_WEIGHT_KEYS.includes(which) ||
+      !Number.isInteger(value) || value < 0 || value > 100) return false;
+    const weights = player.celestials.effarig.glyphWeights;
+    if (weights[which] === value) return true;
+    const otherKeys = GLYPH_WEIGHT_KEYS.filter(key => key !== which);
+    const restSum = otherKeys.reduce((sum, key) => sum + weights[key], 0);
+    const next = { ...weights, [which]: value };
+    if (restSum + value > 100) {
+      const savedRestSum = otherKeys.reduce((sum, key) => sum + savedWeights[key], 0);
+      if (!Number.isFinite(savedRestSum) || savedRestSum <= 0) return false;
+      const reduceRatio = (100 - value) / savedRestSum;
+      const newWeights = otherKeys.map(key => savedWeights[key] * reduceRatio);
+      roundPreservingSum(newWeights);
+      otherKeys.forEach((key, i) => { next[key] = newWeights[i]; });
+    }
+    if (!GLYPH_WEIGHT_KEYS.every(key => Number.isInteger(next[key]) && next[key] >= 0 && next[key] <= 100) ||
+      GLYPH_WEIGHT_KEYS.reduce((sum, key) => sum + next[key], 0) > 100) return false;
+    for (const key of GLYPH_WEIGHT_KEYS) weights[key] = next[key];
+    return true;
+  }
+};
+
 export function autoAdjustGlyphWeights() {
   const sources = getGlyphLevelSources();
   const f = x => Math.pow(Math.clampMin(1, Math.log(5 * x)), 3 / 2);
@@ -212,7 +336,7 @@ export function autoAdjustGlyphWeights() {
   // weights by flooring and then taking guesses on which ones would give the largest boost when adding the lost
   // amounts. This isn't necessarily the best integer weighting, but gives a result that's quite literally within
   // 99.97% of the non-integer optimal settings and prevents the total from exceeding 100.
-  const weightKeys = ["ep", "repl", "dt", "eternities"];
+  const weightKeys = GLYPH_WEIGHT_KEYS;
   const weights = [];
   for (const key of weightKeys) {
     weights.push({

@@ -185,6 +185,47 @@ async function scenario(browser,id,title,fn) {
      throw Error("Reality glyph purchase mismatch");
    return {secretStudyOnce:true,lockedGoalNoDebit:true,lockedGeneratorRejected:true,glyphCreatedWithCurrentLevel:level};
   }));
+  await scenario(browser,"I09","P1.1e: propietario real de presets, filtros y pesos",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const glyph={type:"power",level:10,strength:1,effects:1,id:987,idx:0};
+   player.reality.glyphs.active=[glyph];Glyphs.active=[glyph];
+   const sets=player.reality.glyphs.sets;
+   if(!Glyphs.savePreset(0)||Glyphs.savePreset(0))throw Error("Preset save/overwrite");
+   glyph.level=20;
+   if(sets[0].glyphs[0].level!==10||sets[1].glyphs.length)throw Error("Preset alias");
+   if(!Glyphs.renamePreset(0,"test")||sets[0].name!=="test"||sets[1].name==="test")throw Error("Preset name");
+   if(!Glyphs.deletePreset(0)||sets[0].glyphs.length||glyph.level!==20)throw Error("Preset delete");
+   const effarig=player.celestials.effarig;
+   effarig.autoAdjustGlyphWeights=false;
+   if(!AutoGlyphProcessor.resetWeights()||!AutoGlyphProcessor.adjustWeight("ep",70,{...effarig.glyphWeights,ep:0})||
+    Object.values(effarig.glyphWeights).reduce((a,b)=>a+b,0)!==100)throw Error("Weight ownership");
+   const filter=player.reality.glyphs.filter;
+   const typeData=ALCHEMY_BASIC_GLYPH_TYPES.map(t=>{
+    const x=filter.types[t];return [x.rarity,x.score,x.effectCount,x.specifiedMask,x.effectScores.join("/")].join(",");
+   }).join("|");
+   const raw=[filter.select,4,filter.trash,typeData].join("|");
+   player.reality.hasCheckedFilter=true;
+   if(AutoGlyphProcessor.importFilterSettings("1|4|0")||!AutoGlyphProcessor.importFilterSettings(raw)||
+    player.reality.glyphs.filter.simple!==4||player.reality.hasCheckedFilter)throw Error("Filter import");
+   return {presetSnapshot:true,weightSum:100,filterValidated:true};
+  }));
+  await scenario(browser,"I10","P1.1e: autoridad real de Automator y selección de estudios",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   AutomatorBackend.addConstant("test","1");
+   AutomatorBackend.clearConstants();
+   if(Object.keys(player.reality.automator.constants).length||player.reality.automator.constantSortOrder.length)
+    throw Error("Constant pair not cleared");
+   const script=AutomatorBackend.newScript();
+   if(!AutomatorData.selectEditorScript(script.id)||AutomatorData.scriptIndex()!==script.id||
+    AutomatorData.selectEditorScript(99999))throw Error("Editor selection");
+   if(!AutomatorBackend.deleteScript(script.id)||player.reality.automator.scripts[script.id]||
+    !player.reality.automator.scripts[AutomatorData.scriptIndex()])throw Error("Script delete/selection");
+   TimeStudy.preferredPaths.dimension.path=[1,3,77];
+   TimeStudy.preferredPaths.pace.path=99;
+   if(TimeStudy.preferredPaths.dimension.path.join(",")!=="1,3"||TimeStudy.preferredPaths.pace.path!==0)
+    throw Error("Study setter");
+   return {constantsCleared:true,scriptSelectionValid:true,studyPreferenceValidated:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

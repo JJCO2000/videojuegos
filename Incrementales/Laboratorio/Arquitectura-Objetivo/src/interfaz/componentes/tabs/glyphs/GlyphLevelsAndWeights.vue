@@ -178,8 +178,7 @@ export default {
       };
     },
     resetWeights() {
-      this.glyphWeightFields.forEach(e => player.celestials.effarig.glyphWeights[e] = 25);
-      this.resetSavedWeights();
+      if (AutoGlyphProcessor.resetWeights()) this.resetSavedWeights();
     },
     adjustSlider(which, value) {
       if (this.weights[which] === value) return;
@@ -189,34 +188,7 @@ export default {
         this.savedWeights[which] = 0;
         this.lastAdjusted = which;
       }
-      const oldSum = this.weights.ep + this.weights.repl + this.weights.dt + this.weights.eternities;
-      const oldValue = this.weights[which];
-      const restSum = oldSum - oldValue;
-      if (restSum + value > 100) {
-        // We attempt to reduce other weights proportionally. But, we want to keep everything as
-        // integer values. So, a single increment will change just one other weight. In order for
-        // the sum to be 100:   100 == value + restSum * k   --->  k == (100-value)/restSum
-        // Except we use the saved values instead of the current ones:
-        const savedRestSum =
-          this.savedWeights.ep +
-          this.savedWeights.repl +
-          this.savedWeights.dt +
-          this.savedWeights.eternities;
-        const reduceRatio = (100 - value) / savedRestSum;
-        const newWeights = [];
-        this.glyphWeightFields.forEach(x => {
-          if (x !== which) {
-            newWeights.push(this.savedWeights[x] * reduceRatio);
-          }
-        });
-        roundPreservingSum(newWeights);
-        this.glyphWeightFields.forEach(x => {
-          if (x !== which) {
-            player.celestials.effarig.glyphWeights[x] = newWeights.shift();
-          }
-        });
-      }
-      player.celestials.effarig.glyphWeights[which] = value;
+      AutoGlyphProcessor.adjustWeight(which, value, this.savedWeights);
     },
     resetSavedWeights() {
       this.savedWeights = Object.assign({}, player.celestials.effarig.glyphWeights);
@@ -229,43 +201,6 @@ export default {
   }
 };
 
-// This function takes an array of data (3 elements), which add up to an integer, but
-// may not be whole numbers themselves, and tries to round them so that the sum is the same
-// and so that the difference from the original is small. It does this by finding the one
-// that's closest to an integer, rounding it, and then distributing that error to the others.
-function roundPreservingSum(data) {
-  for (let idx = 0; idx < data.length; ++idx) {
-    // Find the thing that's not an integer but is closest to an integer:
-    let closest = -1;
-    let closestDistance = 1000;
-    let nonIntegers = 0;
-    for (let s = 0; s < data.length; ++s) {
-      const dist = Math.abs(data[s] - Math.round(data[s]));
-      if (dist !== 0) {
-        ++nonIntegers;
-        if (dist < closestDistance) {
-          closest = s;
-          closestDistance = dist;
-        }
-      }
-    }
-    // Everything is an integer
-    if (closest === -1) break;
-    let err = data[closest] - Math.round(data[closest]);
-    data[closest] = Math.round(data[closest]);
-    if (nonIntegers === 1) {
-      // Shouldn't happen, but a divide by 0 would be bad
-      break;
-    }
-    err /= (nonIntegers - 1);
-    for (let s = 0; s < data.length; ++s) {
-      if (data[s] !== Math.round(data[s])) {
-        // Closest is covered by this
-        data[s] += err;
-      }
-    }
-  }
-}
 </script>
 
 <template>

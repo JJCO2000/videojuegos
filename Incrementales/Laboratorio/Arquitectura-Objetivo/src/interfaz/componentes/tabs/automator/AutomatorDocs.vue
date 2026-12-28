@@ -164,21 +164,14 @@ export default {
       }));
     },
     updateCurrentScriptID() {
+      this.currentScriptID = AutomatorData.ensureEditorScript();
       AutomatorData.recalculateErrors();
-      const storedScripts = player.reality.automator.scripts;
-      this.currentScriptID = player.reality.automator.state.editorScript;
-      // This shouldn't happen if things are loaded in the right order, but might as well be sure.
-      if (storedScripts[this.currentScriptID] === undefined) {
-        this.currentScriptID = Number(Object.keys(storedScripts)[0]);
-        player.reality.automator.state.editorScript = this.currentScriptID;
-        AutomatorData.clearUndoData();
-      }
 
       // This gets checked whenever the editor pane is foricibly changed to a different script, which may or may not
       // have block-parsable commands. It additionally also gets checked on new script creation, where we need to
       // suppress the error modal instead
       if (this.isBlock && BlockAutomator.hasUnparsableCommands(this.currentScript) && this.currentScript !== "") {
-        AutomatorBackend.changeModes(this.currentScriptID);
+        AutomatorBackend.changeModes(this.currentScriptID, { preserveText: true });
         Modal.message.show("Some script commands were unrecognizable - defaulting to text editor.");
       }
 

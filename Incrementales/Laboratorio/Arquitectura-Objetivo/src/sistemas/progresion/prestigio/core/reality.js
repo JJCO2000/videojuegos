@@ -7,6 +7,10 @@ export const GlyphSelection = {
   glyphs: [],
   realityProps: undefined,
 
+  prepareManualReality() {
+    this.realityProps = getRealityProps(false, false);
+  },
+
   get active() {
     return Modal.reality.isOpen;
   },

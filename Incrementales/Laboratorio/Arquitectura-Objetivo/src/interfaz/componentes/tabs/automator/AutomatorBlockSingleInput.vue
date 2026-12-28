@@ -159,12 +159,7 @@ export default {
     this.recalculateErrorCount();
     const newLineNum = BlockAutomator.lineNumber(BlockAutomator._idArray.indexOf(this.block.id) + 1);
     if (this.lineNumber !== newLineNum) {
-      const newErrors = [];
-      for (const error of AutomatorData.cachedErrors) {
-        if (error.startLine !== this.lineNumber) newErrors.push(error);
-      }
-      newErrors.sort((a, b) => a.startLine - b.startLine);
-      AutomatorData.cachedErrors = newErrors;
+      AutomatorData.replaceLineErrors(this.lineNumber);
       return;
     }
 
@@ -213,18 +208,12 @@ export default {
       // duplicates errors onto the last line of the script (which we explicitly ignore)
       const newErrors = [];
       const lastLine = BlockAutomator._idArray.filter(id => id).length;
-      for (const error of AutomatorData.cachedErrors) {
-        if (error.startLine !== this.lineNumber && error.startLine < lastLine) {
-          newErrors.push(error);
-        }
-      }
       if (validator.errors.length > 0) {
         const error = validator.errors[0];
         error.startLine = this.lineNumber;
         newErrors.push(error);
       }
-      newErrors.sort((a, b) => a.startLine - b.startLine);
-      AutomatorData.cachedErrors = newErrors;
+      AutomatorData.replaceLineErrors(this.lineNumber, newErrors, lastLine);
     },
     handleFocus(focusState) {
       this.suppressTooltip = !focusState;

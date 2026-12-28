@@ -18,40 +18,17 @@ export default {
   },
   computed: {
     inputIsValid() {
-      let decoded;
+      return this.parsedSettings !== null;
+    },
+    decodedSettings() {
       try {
-        decoded = GameSaveSerializer.decodeText(this.input, "glyph filter");
-        return decoded.length > 0 && decoded.match(/^[0-9,.|/-]*$/u) !== null;
+        return GameSaveSerializer.decodeText(this.input, "glyph filter");
       } catch {
-        return false;
+        return null;
       }
     },
     parsedSettings() {
-      if (!this.inputIsValid) return null;
-
-      const decoded = GameSaveSerializer.decodeText(this.input, "glyph filter");
-      const parts = decoded.split("|");
-      const typeInfo = {};
-      let partIndex = 3;
-      for (const type of ALCHEMY_BASIC_GLYPH_TYPES) {
-        if (!type) continue;
-        const subparts = parts[partIndex].split(",");
-        typeInfo[type] = {
-          rarity: Number(subparts[0]),
-          score: Number(subparts[1]),
-          effectCount: Number(subparts[2]),
-          specifiedMask: Number(subparts[3]),
-          effectScores: subparts[4].split("/").map(s => Number(s)),
-        };
-        partIndex++;
-      }
-
-      return {
-        select: Number(parts[0]),
-        simple: Number(parts[1]),
-        trash: Number(parts[2]),
-        types: typeInfo,
-      };
+      return AutoGlyphProcessor.parseFilterSettings(this.decodedSettings);
     },
     selectStr() {
       return this.changedValue(this.parsedSettings.select, this.currentSettings.select,
@@ -85,9 +62,7 @@ export default {
       return `${applyFn(oldVal)} ➜ ${applyFn(newVal)}`;
     },
     importFilter() {
-      if (this.parsedSettings === null) return;
-      this.emitClose();
-      player.reality.glyphs.filter = this.parsedSettings;
+      if (AutoGlyphProcessor.importFilterSettings(this.decodedSettings)) this.emitClose();
     },
   },
 };
@@ -109,7 +84,7 @@ export default {
       v-model="input"
       type="text"
       class="c-modal-input c-modal-import__input"
-      @keyup.enter="importSave"
+      @keyup.enter="importFilter"
       @keyup.esc="emitClose"
     >
     <div class="c-modal-import__save-info">

@@ -730,6 +730,28 @@ export const Glyphs = {
       AutomatorBackend.start(player.reality.automator.state.editorScript);
     }
   },
+  savePreset(id) {
+    const sets = player.reality.glyphs.sets;
+    const slot = sets[id];
+    if (!slot || slot.glyphs.length || !this.activeList.length) return false;
+    sets[id] = { ...slot, glyphs: this.active.filter(Boolean).map(glyph => ({ ...glyph })) };
+    EventHub.dispatch(GAME_EVENT.GLYPH_SET_SAVE_CHANGE);
+    return true;
+  },
+  deletePreset(id) {
+    const sets = player.reality.glyphs.sets;
+    const slot = sets[id];
+    if (!slot || !slot.glyphs.length) return false;
+    sets[id] = { ...slot, glyphs: [] };
+    EventHub.dispatch(GAME_EVENT.GLYPH_SET_SAVE_CHANGE);
+    return true;
+  },
+  renamePreset(id, name) {
+    const sets = player.reality.glyphs.sets;
+    if (!sets[id] || typeof name !== "string") return false;
+    sets[id] = { ...sets[id], name: name.slice(0, 20) };
+    return true;
+  },
   copyForRecords(glyphList) {
     // Sorting by effect ensures consistent ordering by type, based on how the effect bitmasks are structured
     return glyphList.map(g => ({

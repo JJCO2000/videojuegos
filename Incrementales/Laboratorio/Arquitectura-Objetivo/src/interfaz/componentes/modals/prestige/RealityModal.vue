@@ -81,7 +81,7 @@ export default {
   },
   created() {
     this.getGlyphs();
-    GlyphSelection.realityProps = getRealityProps(false, false);
+    GlyphSelection.prepareManualReality();
   },
   methods: {
     update() {

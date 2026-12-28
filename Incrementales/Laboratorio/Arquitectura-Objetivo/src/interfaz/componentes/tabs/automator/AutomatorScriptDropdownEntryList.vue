@@ -47,24 +47,17 @@ export default {
       this.canMakeNewScript = this.scriptCount < this.maxScriptCount;
     },
     changeScriptID(newID) {
-      this.currentScriptID = newID;
-      player.reality.automator.state.editorScript = newID;
+      if (!AutomatorData.selectEditorScript(newID)) return;
       this.updateCurrentScriptID();
     },
     createNewScript() {
       const newScript = AutomatorBackend.newScript();
-      player.reality.automator.state.editorScript = newScript.id;
+      AutomatorData.selectEditorScript(newScript.id);
       this.updateCurrentScriptID();
       this.$parent.$parent.rename();
     },
     updateCurrentScriptID() {
-      const storedScripts = player.reality.automator.scripts;
-      this.currentScriptID = player.reality.automator.state.editorScript;
-      // This shouldn't happen if things are loaded in the right order, but might as well be sure.
-      if (storedScripts[this.currentScriptID] === undefined) {
-        this.currentScriptID = Number(Object.keys(storedScripts)[0]);
-        player.reality.automator.state.editorScript = this.currentScriptID;
-      }
+      this.currentScriptID = AutomatorData.ensureEditorScript();
       if (this.isBlock) this.$nextTick(() => BlockAutomator.updateEditor(this.currentScript));
       this.$parent.openRequest = false;
       AutomatorData.clearUndoData();
