@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 import { timeBaseCost } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
 
@@ -44,7 +45,7 @@ export function fullResetTimeDimensions() {
 
 export function toggleAllTimeDims() {
   const areEnabled = Autobuyer.timeDimension(1).isActive;
-  for (let i = 1; i < 9; i++) {
+  for (let i = 1; i <= STANDARD_DIMENSION_COUNT; i++) {
     Autobuyer.timeDimension(i).isActive = !areEnabled;
   }
 }
@@ -83,12 +84,12 @@ export function buyMaxTimeDimension(tier, portionToSpend = 1, isMaxAll = false) 
 
 export function maxAllTimeDimensions() {
   // Try to buy single from the highest affordable new dimensions
-  for (let i = 8; i > 0 && TimeDimension(i).bought === 0; i--) {
+  for (let i = STANDARD_DIMENSION_COUNT; i > 0 && TimeDimension(i).bought === 0; i--) {
     buySingleTimeDimension(i, true);
   }
 
   // Buy everything costing less than 1% of initial EP
-  for (let i = 8; i > 0; i--) {
+  for (let i = STANDARD_DIMENSION_COUNT; i > 0; i--) {
     buyMaxTimeDimension(i, 0.01, true);
   }
 
@@ -133,7 +134,7 @@ export function timeDimensionCommonMultiplier() {
 }
 
 export function updateTimeDimensionCosts() {
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= STANDARD_DIMENSION_COUNT; i++) {
     const dim = TimeDimension(i);
     dim.cost = dim.nextCost(dim.bought);
   }
@@ -322,7 +323,7 @@ export const TimeDimensions = {
   },
 
   tick(diff) {
-    for (let tier = 8; tier > 1; tier--) {
+    for (let tier = STANDARD_DIMENSION_COUNT; tier > 1; tier--) {
       TimeDimension(tier).produceDimensions(TimeDimension(tier - 1), diff / 10);
     }
 

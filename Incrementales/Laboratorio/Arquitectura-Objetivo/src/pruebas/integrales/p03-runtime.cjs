@@ -131,6 +131,22 @@ async function scenario(browser,id,title,fn) {
       throw Error("Prestige reward or reset mismatch");
    return {infinityPoints:Currency.infinityPoints.value.toString(),infinities:Currency.infinities.value.toString(),reset:true};
   }));
+  await scenario(browser,"I06","P1.1: cardinalidad real de estado, accesores y automatizadores",async page=>page.evaluate(()=>{
+   const groups = [
+    ["antimatter",AntimatterDimensions.all,Autobuyer.antimatterDimension,player.auto.antimatterDims.all],
+    ["infinity",InfinityDimensions.all,Autobuyer.infinityDimension,player.auto.infinityDims.all],
+    ["time",TimeDimensions.all,Autobuyer.timeDimension,player.auto.timeDims.all]
+   ];
+   const result={};
+   for(const [key,all,auto,autoData] of groups){
+    const sizes=[player.dimensions[key].length,all.length,auto.entryCount,autoData.length];
+    if(sizes.some(n=>n!==8)||all.some((d,i)=>d.tier!==i+1))throw Error("Cardinality mismatch: "+key);
+    result[key]=sizes;
+   }
+   const dark=[player.celestials.laitela.dimensions.length,DarkMatterDimensions.all.length];
+   if(dark.some(n=>n!==4)||DarkMatterDimensions.all.some((d,i)=>d.tier!==i+1))throw Error("Dark Matter cardinality mismatch");
+   return {...result,dark};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

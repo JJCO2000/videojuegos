@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 export class DimensionState {
   constructor(getData, tier) {
     this._tier = tier;
@@ -44,7 +45,7 @@ export class DimensionState {
     dimension.amount = dimension.amount.plus(this.productionForDiff(diff));
   }
 
-  static get dimensionCount() { return 8; }
+  static get dimensionCount() { return STANDARD_DIMENSION_COUNT; }
 
   static createAccessor() {
     const index = Array.range(1, this.dimensionCount).map(tier => new this(tier));

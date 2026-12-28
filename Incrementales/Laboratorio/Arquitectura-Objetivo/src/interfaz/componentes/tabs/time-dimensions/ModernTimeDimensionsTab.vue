@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import NewTimeDimensionRow from "./ModernTimeDimensionRow";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
@@ -22,6 +23,7 @@ export default {
     };
   },
   computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT,
     costIncreases: () => TimeDimension(1).costIncreaseThresholds,
   },
   methods: {
@@ -84,7 +86,7 @@ export default {
     <div>You are getting {{ format(shardsPerSecond, 2, 0) }} {{ incomeType }} per second.</div>
     <div class="l-dimensions-container">
       <NewTimeDimensionRow
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
         :are-autobuyers-unlocked="areAutobuyersUnlocked"

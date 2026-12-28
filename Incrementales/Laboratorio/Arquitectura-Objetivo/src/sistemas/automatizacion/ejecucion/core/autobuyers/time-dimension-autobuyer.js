@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { IntervaledAutobuyerState } from "./autobuyer";
 
 export class TimeDimensionAutobuyerState extends IntervaledAutobuyerState {
@@ -50,7 +51,7 @@ export class TimeDimensionAutobuyerState extends IntervaledAutobuyerState {
     }
   }
 
-  static get entryCount() { return 8; }
+  static get entryCount() { return STANDARD_DIMENSION_COUNT; }
   static get autobuyerGroupName() { return "Time Dimension"; }
   static get isActive() { return player.auto.timeDims.isActive; }
   static set isActive(value) { player.auto.timeDims.isActive = value; }

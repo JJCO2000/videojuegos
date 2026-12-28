@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 import { infinityBaseCostNumber } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
 
@@ -31,7 +32,7 @@ export function infinityDimensionCommonMultiplier() {
 
 export function toggleAllInfDims() {
   const areEnabled = Autobuyer.infinityDimension(1).isActive;
-  for (let i = 1; i < 9; i++) {
+  for (let i = 1; i <= STANDARD_DIMENSION_COUNT; i++) {
     Autobuyer.infinityDimension(i).isActive = !areEnabled;
   }
 }
@@ -370,7 +371,7 @@ export const InfinityDimensions = {
   },
 
   tick(diff) {
-    for (let tier = 8; tier > 1; tier--) {
+    for (let tier = STANDARD_DIMENSION_COUNT; tier > 1; tier--) {
       InfinityDimension(tier).produceDimensions(InfinityDimension(tier - 1), diff / 10);
     }
 

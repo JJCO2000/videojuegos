@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import InfinityDimensionRow from "./ModernInfinityDimensionRow";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
@@ -32,6 +33,7 @@ export default {
     };
   },
   computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT,
     tesseractCountString() {
       const extra = this.extraTesseracts > 0 ? ` + ${format(this.extraTesseracts, 2, 2)}` : "";
       return `${formatInt(this.boughtTesseracts)}${extra}`;
@@ -151,7 +153,7 @@ export default {
     </b>
     <div class="l-dimensions-container">
       <InfinityDimensionRow
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
       />

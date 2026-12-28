@@ -6,7 +6,7 @@ const bench=process.env.BENCHMARK_SOURCE||path.resolve(__dirname,'../../../../..
 const key=Object.keys(process.binding('natives')).find(k=>k.endsWith('/acorn/dist/acorn'));assert(key);
 const mod=new Module(key);mod._compile(process.binding('natives')[key],key+'.js');const acorn=mod.exports;
 const map=new Map([...fs.readFileSync(path.join(root,'MAPA-DE-INCORPORACION.md'),'utf8').matchAll(/^\| `([^`]+)` \| `([^`]+)` \|$/gm)].map(m=>[m[1],m[2]]));
-const owners=new Set(['src/datos/dominios/produccion/costos-dimensiones-base.js','src/datos/dominios/progresion/logros-multiplicador-comun.js','src/formulas/dominios/produccion/multiplicador-por-compras.js']);
+const owners=new Set(['src/datos/dominios/produccion/costos-dimensiones-base.js','src/datos/dominios/progresion/logros-multiplicador-comun.js','src/formulas/dominios/produccion/multiplicador-por-compras.js','src/datos/dominios/produccion/cardinalidad-dimensiones.js']);
 const targets=new Set([...map.values(),...owners]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
@@ -33,6 +33,6 @@ test('P0.1: all original internal references preserve their exact destination; S
   const now=refs(d,fs.readFileSync(path.join(root,d),'utf8')).map(s=>{const a=resolve(d,s,targets);assert(a,d+' '+s);assert(fs.existsSync(path.join(root,a)),a);return a;});
   const actual=now.filter(a=>!owners.has(a));assert.deepEqual(actual,old,d);legacy+=old.length;extra+=now.length-actual.length;
  }
- assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,7);
+ assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);
  for(const owner of owners)assert(fs.existsSync(path.join(root,owner)));
 });

@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
 
 import { credits } from "@/interfaz/proyecciones/core/secret-formula/credits.js";
@@ -297,11 +298,11 @@ you can buy whatever quantity gets you to that Dimension's next Dimension multip
 then second, and so on until the 8th Antimatter Dimension, and then buy max Tickspeed Upgrades.
 <br>
 <br>
-<b>Dimension base prices:</b> ${Array.range(1, 8)
+<b>Dimension base prices:</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(AntimatterDimension(tier)._baseCost, 2, 2))
     .join(", ")}
 <br>
-<b>Base per ${formatInt(10)} bought dimension price increases:</b> ${Array.range(1, 8)
+<b>Base per ${formatInt(10)} bought dimension price increases:</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
   .map(tier => format(AntimatterDimension(tier)._baseCostMultiplier, 2, 2))
   .join(", ")}
 <br>
@@ -587,19 +588,19 @@ Every crunch, your produced Infinity Dimensions are reset to the amount you purc
 of Infinity Dimensions does not carry between crunches, all the multipliers you got from purchasing them do.
 <br>
 <br>
-<b>Infinity Dimension unlock thresholds (antimatter):</b> ${Array.range(1, 8)
+<b>Infinity Dimension unlock thresholds (antimatter):</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => formatPostBreak(InfinityDimension(tier)._unlockRequirement))
     .join(", ")}
 <br>
-<b>Infinity Dimension purchase multipliers:</b> ${Array.range(1, 8)
+<b>Infinity Dimension purchase multipliers:</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(InfinityDimension(tier)._powerMultiplier))
     .join(", ")}
 <br>
-<b>Infinity Dimension base prices (IP):</b> ${Array.range(1, 8)
+<b>Infinity Dimension base prices (IP):</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(InfinityDimension(tier)._baseCost))
     .join(", ")}
 <br>
-<b>Infinity Dimension price increases:</b> ${Array.range(1, 8)
+<b>Infinity Dimension price increases:</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(InfinityDimension(tier)._costMultiplier))
     .join(", ")}
 <br>
@@ -735,11 +736,11 @@ jump when they reach those thresholds, and only apply to the first four dimensio
 ${format(TimeDimension(1)._costIncreaseThresholds[2])} EP each dimension purchase counts as four purchases for the
 purpose of cost increases, causing the price to rise much more steeply.
 <br>
-<b>Time Dimension base prices (EP):</b> ${Array.range(1, 8)
+<b>Time Dimension base prices (EP):</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(TimeDimension(tier)._baseCost))
     .join(", ")}
 <br>
-<b>Time Dimension base price increases:</b> ${Array.range(1, 8)
+<b>Time Dimension base price increases:</b> ${Array.range(1, STANDARD_DIMENSION_COUNT)
     .map(tier => format(TimeDimension(tier)._costMultiplier))
     .join(", ")}
 <br>
