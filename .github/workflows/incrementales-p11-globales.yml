@@ -1,0 +1,44 @@
+name: Incrementales - P1.1j auditoria lexical y regresion
+on:
+  push:
+    branches: [p11/auditoria-globales]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Repetir grafo estatico previo a instalar dependencias
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11j-static"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Auditoria lexica y grafo ampliado
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11j-global" "$RUNNER_TEMP/p11j-static/grafo.json"
+      - name: Conservar matrices reproducibles
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p11j-matrices
+          path: ${{ runner.temp }}/p11j-global/
+          retention-days: 30
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pruebas del runtime con recursos excluidos y red externa bloqueada
+        run: P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauracion de fuente
+        if: always()
+        run: git diff --exit-code -- . ../../..
