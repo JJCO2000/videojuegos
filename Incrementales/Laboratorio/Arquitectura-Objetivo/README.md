@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1l — autoridad funcional (corte 4)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Funcional-Presentacion.md): 6 referencias canalizadas a P1.1m/n; certificación final pendiente.
 - [P1.1l — presentación manual (corte 3)](../../Investigacion/Auditorias/P1.1-Informe-Presentacion-Manual.md): 21 referencias tratadas; 36→15 sitios restantes; fase abierta.
 - [P1.1l — catálogo de presentación (corte 2)](../../Investigacion/Auditorias/P1.1-Informe-Catalogo-Presentacion.md): 700 callbacks trasladados; 862→36 sitios de datos a proyección; fase abierta.
 - [P1.1l — fórmulas y presentación (corte 1)](../../Investigacion/Auditorias/P1.1-Informe-Formulas-Presentacion.md): 20 proyecciones reclasificadas, 3 factores compartidos, P1.1l aún abierta.
@@ -32,3 +33,5 @@ P1.1l corte 1: 15,205 candidatos globales, SCC agregada estática de 19 (recuent
 P1.1l corte 2: 700 callbacks trasladados a 31 catálogos, 862→36 sitios de datos/dominios a UI/proyecciones; 15,205 globales sin reducción neta, SCC estática de 19 y ampliada de 22 subsistemas. Quedan 21 referencias de formato, 6 funcionales y 9 protegidas. SSOT global no certificada.
 
 P1.1l corte 3: 21 referencias manuales tratadas, 36→15 (847/862 acumuladas). Restan 6 funcionales y 9 comerciales protegidas; 15,199 candidatos globales, SCC estática de 19 y ampliada de 22. Ver informe del corte 3. No se certifica SSOT global.
+
+P1.1l corte 4: las 6 referencias funcionales restantes quedan clasificadas y canalizadas con IDs AF-01–06 (2 a P1.1m, 4 a P1.1n). No se modifica runtime; siguen 6 deudas funcionales y 9 compras protegidas en el grafo. Ver informe de autoridad funcional. Falta certificación final de P1.1l.
