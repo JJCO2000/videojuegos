@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import AutomatorBlockEditor from "./AutomatorBlockEditor";
 import AutomatorControls from "./AutomatorControls";
 import AutomatorTextEditor from "./AutomatorTextEditor";

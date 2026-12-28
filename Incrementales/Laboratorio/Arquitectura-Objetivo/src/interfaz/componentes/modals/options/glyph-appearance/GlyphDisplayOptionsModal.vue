@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import SelectGlyphInfoDropdown from ".././SelectGlyphInfoDropdown";
 import { GlyphInfo } from "@/datos/dominios/produccion/glyph-info-preferences.js";
 

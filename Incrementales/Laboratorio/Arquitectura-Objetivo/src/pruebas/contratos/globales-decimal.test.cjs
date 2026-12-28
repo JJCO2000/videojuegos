@@ -1,6 +1,8 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const root=path.resolve(__dirname,"../../..");
 const entries=require("./globales-decimal.json");
+const eventFiles=new Set(require("./contratos-eventos.json").consumers.map(e=>e.path));
+const eventPrefix=Buffer.from('import { GAME_EVENT } from "@/datos/generales/core/game-events.js";\n\n');
 const prefix='import Decimal from "break_infinity.js";\n\n';
 const blob=bytes=>crypto.createHash("sha1").update(Buffer.from("blob "+bytes.length+"\0")).update(bytes).digest("hex");
 test("GLOBAL-01: only explicit Decimal import added; exact prior blob preserved in each selected file",()=>{
@@ -9,7 +11,8 @@ test("GLOBAL-01: only explicit Decimal import added; exact prior blob preserved 
  assert.equal(new Set(entries.map(e=>e.path)).size,entries.length);
  for(const e of entries){
   assert(/^src\/(datos|formulas)\//.test(e.path)&&!/(shop-purchases|progress-checker)\.js$/.test(e.path));
-  const now=fs.readFileSync(path.join(root,e.path));
+  let now=fs.readFileSync(path.join(root,e.path));
+  if(eventFiles.has(e.path)){assert(now.subarray(0,eventPrefix.length).equals(eventPrefix),e.path);now=now.subarray(eventPrefix.length);}
   assert.equal(now.subarray(0,Buffer.byteLength(prefix)).toString(),prefix,e.path);
   assert.equal(blob(now.subarray(Buffer.byteLength(prefix))),e.previousBlob,e.path);
  }

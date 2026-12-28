@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { BitUpgradeState } from "../../../../../../datos/generales/core/utils.js";
 
 class PelleStrikeState extends BitUpgradeState {

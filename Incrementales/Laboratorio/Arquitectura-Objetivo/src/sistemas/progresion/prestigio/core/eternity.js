@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { GameMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
 import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";

@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
 import GlyphCustomizationSingleType from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSingleType.vue";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";

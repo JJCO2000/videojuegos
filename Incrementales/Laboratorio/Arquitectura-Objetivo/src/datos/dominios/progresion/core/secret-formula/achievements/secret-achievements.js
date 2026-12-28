@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import Decimal from "break_infinity.js";
 
 export const secretAchievements = [

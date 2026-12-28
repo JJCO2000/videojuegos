@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { Currency } from "../../../../../economia/recursos/core/currency.js";
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { RebuyableMechanicState } from "../../../../../economia/compras/core/game-mechanics/rebuyable.js";

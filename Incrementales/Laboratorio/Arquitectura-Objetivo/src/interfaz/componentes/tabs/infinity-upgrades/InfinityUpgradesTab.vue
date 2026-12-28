@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import InfinityUpgradeButton from "@/interfaz/componentes/InfinityUpgradeButton.vue";
 import IpMultiplierButton from "./IpMultiplierButton";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";

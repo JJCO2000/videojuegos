@@ -1,0 +1,51 @@
+name: Incrementales - P1.1k contratos de eventos y regresion
+on:
+  push:
+    branches: [p11/contratos-eventos]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Repetir grafo estatico previo a instalar dependencias
+        run: |
+          git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/p11k-prev" HEAD^
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$RUNNER_TEMP/p11k-prev/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11k-static-before"
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11k-static-after"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Auditoria lexica y grafo ampliado
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11k-before" "$RUNNER_TEMP/p11k-static-before/grafo.json" "$RUNNER_TEMP/p11k-prev/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11k-after" "$RUNNER_TEMP/p11k-static-after/grafo.json"
+          node -e 'const a=require(process.argv[1]),b=require(process.argv[2]),g=require(process.argv[3]);const assert=require("node:assert/strict"); assert.equal(a.implicitReferences-b.implicitReferences,408); assert.equal(a.staticEdges+82,b.staticEdges); assert.equal(b.topSymbols.find(x=>x[0]==="GAME_EVENT")?.[1]??62,62); assert.equal(g.summary.moduleCycles.length,0); assert.equal(g.summary.coreToUIReferences,32); console.log("P11K_EVENT_REDUCTION_OK 408");' "$RUNNER_TEMP/p11k-before/resumen-globales.json" "$RUNNER_TEMP/p11k-after/resumen-globales.json" "$RUNNER_TEMP/p11k-static-after/grafo.json"
+      - name: Conservar matrices reproducibles
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p11k-matrices
+          path: |
+            ${{ runner.temp }}/p11k-after/
+            ${{ runner.temp }}/p11k-before/
+          retention-days: 30
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pruebas del runtime con recursos excluidos y red externa bloqueada
+        run: P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauracion de fuente
+        if: always()
+        run: git diff --exit-code -- . ../../..

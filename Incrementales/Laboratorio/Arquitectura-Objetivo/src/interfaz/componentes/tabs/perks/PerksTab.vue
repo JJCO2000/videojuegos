@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { DataSet, Network } from "vis-network";
 
 import { PERK_FAMILY } from "@/datos/generales/core/secret-formula/index.js";

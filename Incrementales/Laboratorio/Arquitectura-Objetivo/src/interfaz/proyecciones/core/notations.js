@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import * as ADNotations from "@antimatter-dimensions/notations";
 
 export const Notation = (function() {

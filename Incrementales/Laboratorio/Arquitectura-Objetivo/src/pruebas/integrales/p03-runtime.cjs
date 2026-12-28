@@ -267,6 +267,23 @@ async function scenario(browser,id,title,fn) {
      throw Error("Decimal constructor or extensions diverged");
    return {sameConstructor:true,copyFrom:d.toString(),sharedReducers:true};
   }));
+  await scenario(browser,"I14","P1.1k: catálogo real de eventos, orden lógico y entrega UI diferida",async page=>page.evaluate(async()=>{
+   GameIntervals.stop();
+   if(Object.keys(GAME_EVENT).length!==53||Object.entries(GAME_EVENT).some(([k,v])=>k!==v)||window.GAME_EVENT!==GAME_EVENT)
+     throw Error("Event contract identifiers");
+   const event="P11K_CONTRACT_PROBE",target={},seen=[];
+   EventHub.logic.on(event,args=>seen.push(["logic",...args]),target);
+   EventHub.ui.on(event,args=>seen.push(["ui",...args]),target);
+   try{
+    EventHub.dispatch(event,7,"x");
+    if(JSON.stringify(seen)!==JSON.stringify([["logic",7,"x"]]))throw Error("Logic not synchronous");
+    await GameUI.flushPromise;
+    if(JSON.stringify(seen)!==JSON.stringify([["logic",7,"x"],["ui",7,"x"]]))throw Error("UI delivery order/arguments");
+   }finally{EventHub.logic.offAll(target);EventHub.ui.offAll(target);}
+   EventHub.dispatch(event,8);await GameUI.flushPromise;
+   if(seen.length!==2)throw Error("Listener removal");
+   return {identifiers:53,logicBeforeUI:true,argumentsPreserved:true,listenersRemoved:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

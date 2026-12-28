@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 import S12GameEntries from "./S12GameEntries";
 

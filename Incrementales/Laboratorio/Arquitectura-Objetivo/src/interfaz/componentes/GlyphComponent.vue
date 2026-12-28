@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { GlyphInfo } from "@/datos/dominios/produccion/glyph-info-preferences.js";
 
 import GlyphTooltip from "@/interfaz/componentes/GlyphTooltip.vue";

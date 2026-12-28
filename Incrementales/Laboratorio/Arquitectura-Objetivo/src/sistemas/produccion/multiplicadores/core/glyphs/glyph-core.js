@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/index.js";
 
 export const orderedEffectList = ["powerpow", "infinitypow", "replicationpow", "timepow",
