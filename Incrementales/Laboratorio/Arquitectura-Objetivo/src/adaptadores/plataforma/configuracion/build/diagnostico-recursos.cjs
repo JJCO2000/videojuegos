@@ -70,6 +70,13 @@ try {
   }
   assert(styles > 0, "No public styles checked");
   console.log("CATALOG_DIAGNOSTIC_OK omitted=" + actions.length + " publicStyles=" + styles);
+  if (process.argv.includes("--runtime-check")) {
+    const probe = spawnSync(process.execPath, [path.join(paths.src, "pruebas/integrales/p03-runtime.cjs")], {
+      cwd: paths.configDir, env, stdio: "inherit", timeout: 240000
+    });
+    if (probe.error) throw probe.error;
+    assert.equal(probe.status, 0, "P0.3 browser integration did not pass");
+  }
 } finally {
   for (const [file, original] of originals) fs.writeFileSync(file, original);
   fs.writeFileSync(paths.supportedBrowsers, browserSource);
