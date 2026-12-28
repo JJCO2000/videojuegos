@@ -33,6 +33,6 @@ test('P0.1: all original internal references preserve their exact destination; S
   const now=refs(d,fs.readFileSync(path.join(root,d),'utf8')).map(s=>{const a=resolve(d,s,targets);assert(a,d+' '+s);assert(fs.existsSync(path.join(root,a)),a);return a;});
   const actual=now.filter(a=>!owners.has(a));assert.deepEqual(actual,old,d);legacy+=old.length;extra+=now.length-actual.length;
  }
- assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,27);
+ assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);
  for(const owner of owners)assert(fs.existsSync(path.join(root,owner)));
 });

@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
 import { antimatterPurchaseMultiplier } from "../../../multiplicador-por-compras.js";
@@ -123,8 +124,8 @@ export const AD = {
         ...COMMON_AD_ACHIEVEMENT_IDS.map(id => Achievement(id))
       );
 
-      const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         if (tier === 1) {
           dimMults[tier] = dimMults[tier].timesEffectsOf(
             Achievement(28),
@@ -162,8 +163,8 @@ export const AD = {
         InfinityUpgrade.thisInfinityTimeMult,
       );
 
-      const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         if (tier === 1) {
           dimMults[tier] = dimMults[tier].timesEffectsOf(
             InfinityUpgrade.unspentIPMult,
@@ -186,8 +187,8 @@ export const AD = {
       const allPow = InfinityUpgrade.totalTimeMult.chargedEffect.effectOrDefault(1) *
           InfinityUpgrade.thisInfinityTimeMult.chargedEffect.effectOrDefault(1);
 
-      const dimPow = Array.repeat(1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimPow = Array.repeat(1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         dimPow[tier] = AntimatterDimension(tier).infinityUpgrade.chargedEffect.effectOrDefault(1);
       }
 
@@ -234,8 +235,8 @@ export const AD = {
         InfinityChallenge(3).reward,
       );
 
-      const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         dimMults[tier] = dimMults[tier].timesEffectsOf(
           tier > 1 && tier < 8 ? InfinityChallenge(8).reward : null
         );
@@ -262,8 +263,8 @@ export const AD = {
         TimeStudy(193),
       );
 
-      const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         // We don't want to double-count the base effect that TS31 boosts
         const infinitiedMult = DC.D1.timesEffectsOf(
           AntimatterDimension(tier).infinityUpgrade,
@@ -366,9 +367,9 @@ export const AD = {
     displayOverride: dim => {
       const formatFn = num => (num.gte(1) ? formatX(num, 2, 2) : `/${format(num.reciprocal(), 2, 2)}`);
 
-      let dimMults = Array.repeat(DC.D1, 9);
+      let dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
       if (NormalChallenge(2).isRunning) {
-        dimMults = Array.repeat(new Decimal(player.chall2Pow), 9);
+        dimMults = Array.repeat(new Decimal(player.chall2Pow), STANDARD_DIMENSION_COUNT + 1);
       }
       if (NormalChallenge(3).isRunning) {
         dimMults[1] = dimMults[1].times(player.chall3Pow);
@@ -389,10 +390,10 @@ export const AD = {
     },
     // This and displayOverride contain largely the same code
     multValue: dim => {
-      let dimMults = Array.repeat(DC.D1, 9);
+      let dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
       // Do not change this to an else-if, as NC2/NC3 need to be enterable simultaneously in IC1
       if (NormalChallenge(2).isRunning) {
-        dimMults = Array.repeat(new Decimal(player.chall2Pow), 9);
+        dimMults = Array.repeat(new Decimal(player.chall2Pow), STANDARD_DIMENSION_COUNT + 1);
       }
       if (NormalChallenge(3).isRunning) {
         dimMults[1] = dimMults[1].times(player.chall3Pow);
@@ -429,17 +430,17 @@ export const AD = {
   nerfIC: {
     name: dim => (dim ? `Infinity Challenge Nerf (AD ${dim})` : "Infinity Challenge Nerf"),
     multValue: dim => {
-      let dimMults = Array.repeat(DC.D1, 9);
+      let dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
       if (InfinityChallenge(4).isRunning) {
-        for (let tier = 1; tier <= 8; tier++) {
+        for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
           if (player.postC4Tier !== tier) {
             dimMults[tier] = dimMults[tier].pow(1 - InfinityChallenge(4).effectValue).reciprocal();
           }
         }
       } else if (InfinityChallenge(6).isRunning) {
-        dimMults = Array.repeat(DC.D1.dividedByEffectOf(InfinityChallenge(6)), 9);
+        dimMults = Array.repeat(DC.D1.dividedByEffectOf(InfinityChallenge(6)), STANDARD_DIMENSION_COUNT + 1);
       } else if (InfinityChallenge(8).isRunning) {
-        dimMults = Array.repeat(DC.D1.timesEffectsOf(InfinityChallenge(8)), 9);
+        dimMults = Array.repeat(DC.D1.timesEffectsOf(InfinityChallenge(8)), STANDARD_DIMENSION_COUNT + 1);
       }
 
       if (dim) return dimMults[dim];

@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { PlayerProgress } from "../../../../../../motor/estado/core/player-progress.js";
 
@@ -121,8 +122,8 @@ export const TD = {
         TimeStudy(301),
       );
 
-      const dimMults = Array.repeat(DC.D1, 9);
-      for (let tier = 1; tier <= 8; tier++) {
+      const dimMults = Array.repeat(DC.D1, STANDARD_DIMENSION_COUNT + 1);
+      for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
         dimMults[tier] = dimMults[tier].timesEffectsOf(
           tier === 1 ? TimeStudy(11) : null,
           tier === 3 ? TimeStudy(73) : null,

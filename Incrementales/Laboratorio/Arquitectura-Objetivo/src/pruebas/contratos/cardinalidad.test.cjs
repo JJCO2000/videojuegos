@@ -101,3 +101,30 @@ test("P1.1-04 hypothetical smaller counts propagate in structural fragments only
     for(const f of views)assert.equal(viewCount(f,values),f.includes("DarkMatter")?special:standard);
   }
 });
+
+test("P1.1-05 multiplier projection arrays and loops preserve sentinel and legacy size", () => {
+  for (const family of ["antimatter", "time"]) {
+    const file = "src/core/secret-formula/multiplier-tab/" + family + "-dimensions.js";
+    function structural(current, values) {
+      const s = read(file,current), c = context(current,values), result={loops:[],arrays:[]};
+      function visit(n) {
+        if(!n||typeof n!=="object")return;
+        if(n.type==="ForStatement"&&n.test?.operator==="<="&&n.test.left?.name==="tier"&&
+          (current?n.test.right.name==="STANDARD_DIMENSION_COUNT":n.test.right.value===8))
+          result.loops.push(vm.runInContext(snippet(s,n.test.right),c));
+        if(n.type==="CallExpression"&&n.callee.object?.name==="Array"&&n.callee.property?.name==="repeat") {
+          const a=n.arguments[1];
+          if(current?a?.left?.name==="STANDARD_DIMENSION_COUNT":a?.value===9)
+            result.arrays.push(vm.runInContext(snippet(s,a),c));
+        }
+        for(const v of Object.values(n)){if(Array.isArray(v))v.forEach(visit);else if(v?.type)visit(v);}
+      }
+      visit(ast(s));return result;
+    }
+    const old=structural(false), now=structural(true), smaller=structural(true,[6,4]);
+    assert.equal(old.loops.length,family==="antimatter"?6:1);
+    assert.equal(old.arrays.length,family==="antimatter"?12:1);
+    assert.deepEqual(now,old);
+    assert(smaller.loops.every(n=>n===6)&&smaller.arrays.every(n=>n===7));
+  }
+});
