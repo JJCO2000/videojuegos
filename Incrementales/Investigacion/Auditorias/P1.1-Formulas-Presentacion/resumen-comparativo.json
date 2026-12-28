@@ -1,0 +1,163 @@
+{
+  "before": {
+    "files": 701,
+    "staticEdges": 1456,
+    "implicitReferences": 15242,
+    "implicitPairs": 3722,
+    "combinedModuleSccSizes": [
+      605
+    ],
+    "kind": {
+      "CONSUMO_UI": 5449,
+      "ENTRE_CAPAS_REVISAR": 2781,
+      "INVERSION_DATOS_FORMULAS": 2749,
+      "INTERDOMINIO": 1625,
+      "INTRASUBSISTEMA": 1274,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ]
+  },
+  "after": {
+    "files": 702,
+    "staticEdges": 1462,
+    "implicitReferences": 15205,
+    "implicitPairs": 3715,
+    "combinedModuleSccSizes": [
+      606
+    ],
+    "kind": {
+      "CONSUMO_UI": 6158,
+      "ENTRE_CAPAS_REVISAR": 2781,
+      "INVERSION_DATOS_FORMULAS": 1948,
+      "INTERDOMINIO": 1625,
+      "INTRASUBSISTEMA": 1329,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ]
+  },
+  "base": "946566e3222ab237531447bdaf98821376d489ed",
+  "candidate": "5005ba70b6f9ce7ea9234ad002f83f8bcfe776a2",
+  "run": 52241428364,
+  "verified": {
+    "contracts": 60,
+    "browserScenarios": 15,
+    "pageErrors": 0,
+    "diagnosticMissing": 13,
+    "staticModuleCycles": 0,
+    "staticUnresolved": 0,
+    "coreToUIBefore": 32,
+    "coreToUIAfter": 33,
+    "remainingDataToProjectionSites": 862,
+    "remainingDataToProjectionFiles": 33
+  }
+}

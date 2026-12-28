@@ -1,4 +1,5 @@
 import Decimal from "break_infinity.js";
+import { effectiveReplicantiGalaxies, tachyonGalaxyStrength } from "@/sistemas/produccion/multiplicadores/core/galaxy-strength.js";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
@@ -22,20 +23,12 @@ export const galaxies = {
     name: "Replicanti Galaxies",
     displayOverride: () => {
       const num = Replicanti.galaxies.total;
-      let rg = Replicanti.galaxies.bought;
-      rg *= (1 + Effects.sum(TimeStudy(132), TimeStudy(133)));
-      rg += Replicanti.galaxies.extra;
-      rg += Math.min(Replicanti.galaxies.bought, ReplicantiUpgrade.galaxies.value) *
-          Effects.sum(EternityChallenge(8).reward);
+      const rg = effectiveReplicantiGalaxies();
       const mult = rg / Math.clampMin(num, 1) * MultiplierTabHelper.globalGalaxyMult();
       return `${formatInt(num)}, ${formatX(mult, 2, 2)} strength`;
     },
     multValue: () => {
-      let rg = Replicanti.galaxies.bought;
-      rg *= (1 + Effects.sum(TimeStudy(132), TimeStudy(133)));
-      rg += Replicanti.galaxies.extra;
-      rg += Math.min(Replicanti.galaxies.bought, ReplicantiUpgrade.galaxies.value) *
-          Effects.sum(EternityChallenge(8).reward);
+      const rg = effectiveReplicantiGalaxies();
       return Decimal.pow10(rg);
     },
     isActive: () => Replicanti.areUnlocked,
@@ -46,12 +39,12 @@ export const galaxies = {
     displayOverride: () => {
       const num = player.dilation.totalTachyonGalaxies;
       const mult = MultiplierTabHelper.globalGalaxyMult() *
-          (1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue);
+          tachyonGalaxyStrength();
       return `${formatInt(num)}, ${formatX(mult, 2, 2)} strength`;
     },
     multValue: () => {
       const num = player.dilation.totalTachyonGalaxies;
-      const mult = 1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue;
+      const mult = tachyonGalaxyStrength();
       return Decimal.pow10(num * mult);
     },
     isActive: () => player.dilation.totalTachyonGalaxies > 0,

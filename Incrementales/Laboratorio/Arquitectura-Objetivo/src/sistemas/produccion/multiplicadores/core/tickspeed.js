@@ -1,21 +1,11 @@
+import { effectiveReplicantiGalaxies, globalGalaxyStrengthEffects, tachyonGalaxyStrength } from "@/sistemas/produccion/multiplicadores/core/galaxy-strength.js";
+
 import { DC } from "../../../../datos/generales/core/constants.js";
 
 export function effectiveBaseGalaxies() {
-  // Note that this already includes the "50% more" active path effect
-  let replicantiGalaxies = Replicanti.galaxies.bought;
-  replicantiGalaxies *= (1 + Effects.sum(
-    TimeStudy(132),
-    TimeStudy(133)
-  ));
-  // "extra" galaxies unaffected by the passive/idle boosts come from studies 225/226 and Effarig Infinity
-  replicantiGalaxies += Replicanti.galaxies.extra;
-  const nonActivePathReplicantiGalaxies = Math.min(Replicanti.galaxies.bought,
-    ReplicantiUpgrade.galaxies.value);
-  // Effects.sum is intentional here - if EC8 is not completed,
-  // this value should not be contributed to total replicanti galaxies
-  replicantiGalaxies += nonActivePathReplicantiGalaxies * Effects.sum(EternityChallenge(8).reward);
+  const replicantiGalaxies = effectiveReplicantiGalaxies();
   let freeGalaxies = player.dilation.totalTachyonGalaxies;
-  freeGalaxies *= 1 + Math.max(0, Replicanti.amount.log10() / 1e6) * AlchemyResource.alternation.effectValue;
+  freeGalaxies *= tachyonGalaxyStrength();
   return Math.max(player.galaxies + GalaxyGenerator.galaxies + replicantiGalaxies + freeGalaxies, 0);
 }
 
@@ -23,18 +13,7 @@ export function getTickSpeedMultiplier() {
   if (InfinityChallenge(3).isRunning) return DC.D1;
   if (Ra.isRunning) return DC.C1D1_1245;
   let galaxies = effectiveBaseGalaxies();
-  const effects = Effects.product(
-    InfinityUpgrade.galaxyBoost,
-    InfinityUpgrade.galaxyBoost.chargedEffect,
-    BreakInfinityUpgrade.galaxyBoost,
-    TimeStudy(212),
-    TimeStudy(232),
-    Achievement(86),
-    Achievement(178),
-    InfinityChallenge(5).reward,
-    PelleUpgrade.galaxyPower,
-    PelleRifts.decay.milestones[1]
-  );
+  const effects = globalGalaxyStrengthEffects();
   if (galaxies < 3) {
     // Magic numbers are to retain balancing from before while displaying
     // them now as positive multipliers rather than negative percentages

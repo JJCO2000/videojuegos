@@ -1,6 +1,6 @@
 import Decimal from "break_infinity.js";
 
-import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { DC } from "@/datos/generales/core/constants.js";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
