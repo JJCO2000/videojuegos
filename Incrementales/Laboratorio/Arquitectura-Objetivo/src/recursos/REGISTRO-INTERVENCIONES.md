@@ -12,3 +12,5 @@ Fecha local: 2026-12-27. Ámbito: Arquitectura-Objetivo. Las instantáneas Bench
 
 ## Estado por recurso
 La **fuente única de detalle** es catalogo.json. Cada entrada vincula su ruta histórica y todas las referencias detectadas, su estado, y una casilla destinoPropio pendiente de decisión. Este registro describe las intervenciones, sin duplicar listados de recursos. Las rutas dinámicas, CSS públicos, HTML, y llamadas de audio muestran que los 13 faltantes iniciales no eran exhaustivos. Para nuevos cambios añadir fecha, archivo, motivo, resultado, recursos afectados y evidencia verificable; actualizar únicamente la entrada canónica correspondiente.
+
+- Primera verificación CI por catálogo (run 52195020088): 16/16 contratos, 41 dependencias coincidentes, 13 omisiones declaradas y Webpack exitosa; la prueba de copia exacta falló en stylesheets/fontawesome/css/all.css. Las fuentes se restauraron. Se añadió info.minimized=true a la configuración de CopyWebpackPlugin para conservar el archivo público sin una posible minificación posterior. La nueva verificación debe comprobar los bytes; no se da por aprobada anticipadamente.

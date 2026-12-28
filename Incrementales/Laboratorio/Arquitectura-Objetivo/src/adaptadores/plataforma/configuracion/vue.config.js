@@ -17,7 +17,8 @@ module.exports = {
   chainWebpack(config) {
     const CopyPlugin = require("copy-webpack-plugin");
     config.plugin("public-classified").use(CopyPlugin, [{
-      patterns: [{ from: paths.publicDir, to: ".", globOptions: { ignore: ["**/index.html"] } }]
+      // Public files are copied byte-for-byte; skip bundler minimization of these static assets.
+      patterns: [{ from: paths.publicDir, to: ".", globOptions: { ignore: ["**/index.html"] }, info: { minimized: true } }]
     }]);
   },
   configureWebpack: {
