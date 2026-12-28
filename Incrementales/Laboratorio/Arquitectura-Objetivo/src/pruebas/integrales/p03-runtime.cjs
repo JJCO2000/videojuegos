@@ -147,6 +147,21 @@ async function scenario(browser,id,title,fn) {
    if(dark.some(n=>n!==4)||DarkMatterDimensions.all.some((d,i)=>d.tier!==i+1))throw Error("Dark Matter cardinality mismatch");
    return {...result,dark};
   }));
+  await scenario(browser,"I07","P1.1: autoridad real de pausa y política automática",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   player.blackHole[0].unlocked=true;
+   player.blackHolePause=false;
+   player.blackHoleNegative=1;
+   Enslaved.setAutoRelease(true);
+   BlackHoles.togglePause();
+   if(!BlackHoles.arePaused||player.celestials.enslaved.isAutoReleasing)throw Error("Manual pause state mismatch");
+   BlackHoles.togglePause();
+   if(BlackHoles.arePaused||player.celestials.enslaved.isAutoReleasing)throw Error("Unpause restored auto-release unexpectedly");
+   Enslaved.setAutoRelease(true);
+   BlackHoles.togglePause(true);
+   if(!BlackHoles.arePaused||!player.celestials.enslaved.isAutoReleasing)throw Error("Offline automatic pause policy changed");
+   return {manualStopsRelease:true,unpausePreservesRelease:true,automaticPreservesRelease:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

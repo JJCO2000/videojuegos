@@ -35,12 +35,11 @@ export default {
       return this.dischargeText.length > 15;
     },
   },
-  watch: {
-    isAutoReleasing(newValue) {
-      player.celestials.enslaved.isAutoReleasing = newValue;
-    }
-  },
   methods: {
+    setAutoRelease(enabled) {
+      Enslaved.setAutoRelease(enabled);
+      this.isAutoReleasing = player.celestials.enslaved.isAutoReleasing;
+    },
     update() {
       // Technically not entirely accurate (you can still invert within Laitela), but it's cleaner to just hide it all
       // because Laitela disables everything else and it technically still displays as pulsing even if it isn't
@@ -122,7 +121,8 @@ export default {
     </span>
     <span v-if="canAutoRelease">
       <PrimaryToggleButton
-        v-model="isAutoReleasing"
+        :value="isAutoReleasing"
+        @input="setAutoRelease"
         class="o-primary-btn--buy-max c-primary-btn--black-hole-header"
         label="Pulse:"
       />

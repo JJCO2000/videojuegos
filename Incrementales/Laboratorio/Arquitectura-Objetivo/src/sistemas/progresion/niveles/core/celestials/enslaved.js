@@ -87,6 +87,9 @@ export const Enslaved = {
     const addedCap = Ra.unlocks.improvedStoredTime.effects.realTimeCap.effectOrDefault(0);
     return 1000 * 3600 * 8 + addedCap;
   },
+  setAutoRelease(enabled) {
+    player.celestials.enslaved.isAutoReleasing = enabled;
+  },
   get isAutoReleasing() {
     return player.celestials.enslaved.isAutoReleasing && !BlackHoles.areNegative && !Pelle.isDisabled("blackhole");
   },
