@@ -97,7 +97,6 @@ export default {
     },
     adjustSliderValue(value) {
       this.blobSnowflakes = value;
-      player.options.blobSnowflakes = this.blobSnowflakes;
     }
   }
 };

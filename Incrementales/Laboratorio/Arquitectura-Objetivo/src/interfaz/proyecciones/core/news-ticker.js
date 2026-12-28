@@ -32,8 +32,8 @@ export const NewsHandler = {
     const number = parseInt(groups[2], 10);
     const bitArray = player.news.seen[type];
 
-    if (!bitArray || this.BITS_PER_MASK * bitArray.length < number) return false;
-    return (bitArray[Math.floor(number / this.BITS_PER_MASK)] |= 1 << (number % this.BITS_PER_MASK)) !== 0;
+    if (!bitArray || this.BITS_PER_MASK * bitArray.length <= number) return false;
+    return (bitArray[Math.floor(number / this.BITS_PER_MASK)] & (1 << (number % this.BITS_PER_MASK))) !== 0;
   },
 
   get uniqueTickersSeen() {

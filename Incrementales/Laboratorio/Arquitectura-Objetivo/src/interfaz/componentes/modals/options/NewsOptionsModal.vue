@@ -81,15 +81,12 @@ export default {
     },
     adjustSliderValueRepeatBuffer(value) {
       this.repeatBuffer = value;
-      player.options.repeatBuffer = this.repeatBuffer;
     },
     adjustSliderValueAIChance(value) {
       this.AIChance = value;
-      player.options.AIChance = this.AIChance;
     },
     adjustSliderValueSpeed(value) {
       this.speed = value;
-      player.options.speed = this.speed;
     }
   }
 };
