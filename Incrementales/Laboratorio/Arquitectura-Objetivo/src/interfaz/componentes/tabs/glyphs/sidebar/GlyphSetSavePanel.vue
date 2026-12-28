@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
 import ToggleButton from "@/interfaz/componentes/ToggleButton.vue";
 

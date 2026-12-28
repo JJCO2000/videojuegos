@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 const GLYPH_NAMES = {
   companion: {
     adjective: "Huggable",

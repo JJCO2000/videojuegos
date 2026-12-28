@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "./time-study-tree-layout";
 
 import DilationTimeStudy from "./DilationTimeStudy";

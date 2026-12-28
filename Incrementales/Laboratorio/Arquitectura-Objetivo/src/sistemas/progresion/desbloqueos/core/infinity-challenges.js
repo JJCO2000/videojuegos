@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { GameMechanicState } from "./game-mechanics";
 
 export function tryCompleteInfinityChallenges() {

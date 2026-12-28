@@ -110,7 +110,7 @@ test("LAYER-06 prestige delay and business statements preserved except presentat
  for(const [file,old] of [["big-crunch.js","big-crunch.js"],["dilation.js","dilation.js"],["eternity.js","eternity.js"]]){
   const current=load("src/sistemas/progresion/prestigio/core/"+file);
   const prior=legacy("src/core/"+old);
-  const clean=f=>f.s.replace(/\r\n/g,"\n").replace(/^import .*;\n/gm,"").replaceAll("FullScreenAnimationHandler.isDisplaying","PrestigePresentation.isDisplaying")
+  const clean=f=>f.s.replace(/\r\n/g,"\n").replace('import { GAME_EVENT } from "@/datos/generales/core/game-events.js";\n\n', "").replace(/^import .*;\n/gm,"").replaceAll("FullScreenAnimationHandler.isDisplaying","PrestigePresentation.isDisplaying")
     .replace('FullScreenAnimationHandler.display("a-implode", 2)','PrestigePresentation.play("bigCrunch")')
     .replace('FullScreenAnimationHandler.display("a-dilate", 2)','PrestigePresentation.play("dilate")')
     .replace('FullScreenAnimationHandler.display("a-undilate", 2)','PrestigePresentation.play("undilate")')

@@ -1,0 +1,570 @@
+{
+  "owner": "src/datos/generales/core/game-events.js",
+  "hub": "src/motor/comandos/core/event-hub.js",
+  "ids": 53,
+  "totalSitesBefore": 470,
+  "removedReads": 408,
+  "protectedReads": 61,
+  "compatibilityPublications": 1,
+  "consumers": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/achievements/normal-achievements.js",
+      "previousBlob": "df6831aa630b48cf998eb1e37a4df0fcd6e68469",
+      "reads": 163,
+      "mode": "js"
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js",
+      "previousBlob": "2ff2a18a47afec0d80eb0072e00fbf04c7576aea",
+      "reads": 9,
+      "mode": "js"
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/reality/imaginary-upgrades.js",
+      "previousBlob": "e48b44aff34905f7136e5da8ba503df3e49bcd77",
+      "reads": 15,
+      "mode": "js"
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/reality/reality-upgrades.js",
+      "previousBlob": "450c22e505ff11e4d9d98465ea1a846871287a10",
+      "reads": 22,
+      "mode": "js"
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/speedrun-milestones.js",
+      "previousBlob": "921a019ab23c3c6e548582274346706cbda7384a",
+      "reads": 21,
+      "mode": "js"
+    },
+    {
+      "path": "src/interfaz/componentes/GlyphComponent.vue",
+      "previousBlob": "5665e70d7ceb96b773c6141a5958e7c5492aebad",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/GlyphSetName.vue",
+      "previousBlob": "86d676b784090861df488805b56d8b5796dca5df",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/GlyphSetPreview.vue",
+      "previousBlob": "eec40de490b25beb7c1074db7ed7bbb16c7392d4",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/MessageModal.vue",
+      "previousBlob": "7c3e98e06b8f7f81ebe2788c5c9b0f89761f194e",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/ModalWrapper.vue",
+      "previousBlob": "b10a5ca4c3887dec5d2762878d2746447bdfb583",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/ModalWrapperChoice.vue",
+      "previousBlob": "20223a47e14ab52ac29e23977eded3594e000b07",
+      "reads": 4,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/PopupModal.vue",
+      "previousBlob": "8ea4d1fc0d28656982249e58eca925c4ed8eff10",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/RealityGlyphCreationModal.vue",
+      "previousBlob": "89c9d63d4081870ee4c7ea701df0a6b9f1cc252c",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/UndoGlyphModal.vue",
+      "previousBlob": "177c91529dea4af2b74bf669e3de4aa0ba15f79d",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/celestial-quotes/CelestialQuoteHistoryDisplay.vue",
+      "previousBlob": "dc2c8ed50bf30a03c1ba063b8fb5c398fbce7de6",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/celestial-quotes/templates/CelestialQuoteLineBasicInteractable.vue",
+      "previousBlob": "c88c3899d288d6488e87b402de49999222703be1",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/challenges/EternityChallengeStartModal.vue",
+      "previousBlob": "a00738e55f79597351900583e3cd9cfe14db7a18",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/challenges/InfinityChallengeStartModal.vue",
+      "previousBlob": "076e30bc88594ab4099695bd4acc90a5847eca85",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/challenges/NormalChallengeStartModal.vue",
+      "previousBlob": "4da027e42d05753942a8927ca3ed838c89d002f1",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue",
+      "previousBlob": "4930df0b719bd93b84c36aca2ec94b98854f515c",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue",
+      "previousBlob": "a9f45b48d76a0eba83c743101b2badf88d1ae560",
+      "reads": 4,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSlidingWindow.vue",
+      "previousBlob": "241d188c023082aed1ef75b41cf3f74e18b82004",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/options/glyph-appearance/GlyphDisplayOptionsModal.vue",
+      "previousBlob": "76c8c598fd8d2832b8a65cab668b2dc2698a62ec",
+      "reads": 8,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/options/glyph-appearance/SingleGlyphAppearanceModal.vue",
+      "previousBlob": "306f6c8143230d7b69482a658ddf876ab25cfae7",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/prestige/AntimatterGalaxyModal.vue",
+      "previousBlob": "df1309c5c06d3cd22159810a1626d46d6bdf9df0",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/secret-themes/S12GamesModal.vue",
+      "previousBlob": "cf18cf5bff5d0fbd08ef02c2b02f37da3c6eb29d",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorDataTransferPage.vue",
+      "previousBlob": "dedd81d971fc9ff3b9bb57298b6b467f2bbcc579",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorDefinePage.vue",
+      "previousBlob": "5569cf6ce6641796e9475068a3d86a5888179081",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorDocs.vue",
+      "previousBlob": "0abdeb3e17a9dd1715422bbe1156ac36266ac9e1",
+      "reads": 3,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorEditor.vue",
+      "previousBlob": "1c33d0390a8920d70862c962235a9e1ad7db65b8",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorModeSwitch.vue",
+      "previousBlob": "73bf2bbdb7ec1ddf33ec6655f1ec9c470508c440",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorScriptDropdownEntryList.vue",
+      "previousBlob": "9f07b883e0e949b3af06d6fd0fb9913843d55742",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+      "previousBlob": "3b6a4c7bc19e06f074d4386c05082d04e379b0f6",
+      "reads": 3,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/CurrentGlyphEffect.vue",
+      "previousBlob": "9874d1e60081f657869ee682df3d8ba2ae9be52a",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/CurrentGlyphEffects.vue",
+      "previousBlob": "da8bc5e07a4baf38b7e190b03076d928f69019f7",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/EquippedGlyphs.vue",
+      "previousBlob": "8f5e7e885aff7a374c7cc3703d28c4cfc837eb7a",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/GlyphInventory.vue",
+      "previousBlob": "2d352f5f4959c4d790bf29a4a98cd825227db424",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/GlyphPeek.vue",
+      "previousBlob": "625482f702cf7e1d9577ab9e22c02af1fc53de00",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/RealityReminder.vue",
+      "previousBlob": "a780d3a553e8b3a7b50898fe11b79c05d93d65ea",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/SacrificedGlyphs.vue",
+      "previousBlob": "14b00071ef9f3b68d6e4d14fffc75eac8dd8f080",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/SingleGlyphCustomzationPanel.vue",
+      "previousBlob": "598cdce01d71d01a34ef0ad4b47ab1153c8ceeaa",
+      "reads": 3,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/TypeSacrifice.vue",
+      "previousBlob": "5111c69e79f40b7b6e4069f95181c09c387d6039",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/sidebar/GlyphSetSavePanel.vue",
+      "previousBlob": "37f9d8b28ca48ae332a199a659e743f78b21d057",
+      "reads": 2,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/infinity-upgrades/InfinityUpgradesTab.vue",
+      "previousBlob": "a1630ca323701bbfe488e130d52952faa7adf323",
+      "reads": 3,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+      "previousBlob": "b6a8c778d1f00d3accfbc81f8c71c8c7619b0d9c",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/time-studies/TimeStudiesTab.vue",
+      "previousBlob": "6ac780c30a76491f4c81ede08869109e0f2e75b2",
+      "reads": 1,
+      "mode": "vue"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/notations.js",
+      "previousBlob": "7d16b67bb6713a0afff71fa6ab7480c0c8fcd05e",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/secret-formula/tab-notifications.js",
+      "previousBlob": "003ee1593e8b44e7ef0b6cad523ca78664e93d97",
+      "reads": 12,
+      "mode": "js"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/tabs.js",
+      "previousBlob": "7e8b144cfa24280f2f09974860e8a97b51e1d807",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/motor/comandos/core/event-hub.js",
+      "previousBlob": "0c2fe1423069cbd5f68e1fe943d0ff1737ddbecf",
+      "reads": 1,
+      "mode": "hub"
+    },
+    {
+      "path": "src/motor/estado/core/cache.js",
+      "previousBlob": "21a79bf0c343f718b3afdd9eb7bc344ac899d90e",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/motor/tiempo/core/black-hole.js",
+      "previousBlob": "b86264b13eeb0f94ecd7f707ae0a0effa81135a1",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js",
+      "previousBlob": "8e992c4c2ebc78d4a869ac4db0a52353486b94af",
+      "reads": 7,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "previousBlob": "150a4f7b3d847b3f8ef10356f870385720f886c2",
+      "reads": 8,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "previousBlob": "0dfade642a8cd846568f09622fa74889b7558499",
+      "reads": 3,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "previousBlob": "c5b257e701fca32b5d0cd006b95561e8a0fbc507",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "previousBlob": "3a7d5a861749f3abb5ca204cb46207082fcc89e4",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "previousBlob": "4725ce7432c1071add38505f6d343632d3e7bed9",
+      "reads": 20,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "previousBlob": "d9b4c54883eae30f9a14d5bb208aa502835c05d3",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js",
+      "previousBlob": "4d5b0a7ede0c6d8814c909b554ca044cdd24ffaf",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "previousBlob": "1af78bb77a2f65d5e2f916ee0d87382f10da44a7",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "previousBlob": "9019b40bd0f9779c3d4608a2d3bf0f12eb9dac5c",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "previousBlob": "f09cfb9dd3e4c41915f126180bba933eb4aa0c01",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "previousBlob": "aecb5a9b73df4c23a5d2be3d9d94b38b34242b91",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "previousBlob": "d1e5ac491aae0480ad114b66ea51e4832bac9f68",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+      "previousBlob": "a156222ac45ba20ef8380a3f5c9823614ac5c432",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "previousBlob": "c0c05bebd53458812917391529cb85c2bdefa5ac",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "previousBlob": "9e34beb6dcde00d6b1d0958567b243fcf998082c",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "previousBlob": "77db206fced53021252c49d22c1f337aabbae3c9",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "previousBlob": "0fce74c19022168c0f33549319abea8f7f25d3bb",
+      "reads": 3,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "previousBlob": "6e28a1df04bdbc8eb13c0c5e2fbc3be12e71f15a",
+      "reads": 3,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+      "previousBlob": "2a87b1bb3aa2380cf13cf954e440692aeacf79cb",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "previousBlob": "71dc436f94322356aa639310838ca5621281a2fd",
+      "reads": 4,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js",
+      "previousBlob": "5f376b8a287d4e13fbf4c5fc142f89775323c13f",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "previousBlob": "94f229082de94f1c1582925a68dc652cc0bda665",
+      "reads": 5,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "previousBlob": "9efb74cd6637676f7b3a48ad986f33631b8fb117",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "previousBlob": "fd995d0eee2ee55aebe45a2d7a4c9634126e6537",
+      "reads": 1,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "previousBlob": "7505b6857867899e65d861abdb431dde576849f6",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "previousBlob": "52f530c4e96fde9773daa30d4755b32683d5f3cb",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "previousBlob": "3aa03efaa3f0d9dcbb480418ec4fe170465b6521",
+      "reads": 2,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "previousBlob": "fc9b50f2f7e08c5579948860e79a1f9dca088130",
+      "reads": 3,
+      "mode": "js"
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "previousBlob": "be9ba556ad8087ea1ed1a12d50c167ea128b0850",
+      "reads": 2,
+      "mode": "js"
+    }
+  ],
+  "protected": [
+    {
+      "path": "src/adaptadores/persistencia/core/storage/storage.js",
+      "previousBlob": "791ce1099b630ac315eab5c19626ccabb6525b42",
+      "reads": 2
+    },
+    {
+      "path": "src/adaptadores/plataforma/core/devtools.js",
+      "previousBlob": "a4abf54afb3f77e5313758303b36859e067a2155",
+      "reads": 2
+    },
+    {
+      "path": "src/interfaz/acciones/core/hotkeys.js",
+      "previousBlob": "682fbe0b9e2a423cad07f97f392b86c522cebbe5",
+      "reads": 10
+    },
+    {
+      "path": "src/interfaz/componentes/modals/cloud/CloudInvalidDataModal.vue",
+      "previousBlob": "99b89ebcecd742f00df4ec57a0e91a60e9679115",
+      "reads": 2
+    },
+    {
+      "path": "src/interfaz/componentes/modals/cloud/CloudLoadConflictModal.vue",
+      "previousBlob": "b4924107868f0cbf920f1286cd2aa00fdc30cbd3",
+      "reads": 1
+    },
+    {
+      "path": "src/interfaz/componentes/modals/cloud/CloudSaveConflictModal.vue",
+      "previousBlob": "b380e4f659b8925270aeefcf3b0cf31fa7309bab",
+      "reads": 2
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/modal.js",
+      "previousBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "reads": 25
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/ui.js",
+      "previousBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "reads": 4
+    },
+    {
+      "path": "src/motor/simulacion/game.js",
+      "previousBlob": "1240d6fe9c6380f543c2a5734548be810ffdc454",
+      "reads": 5
+    },
+    {
+      "path": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+      "previousBlob": "6a4a83f569d6af29a1d52e6a43180396532ed291",
+      "reads": 2
+    },
+    {
+      "path": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+      "previousBlob": "0695bdaac03c6c42192a0c2d3b66bc67dd399327",
+      "reads": 1
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+      "previousBlob": "1bb92b3f3b4d55c1d13040cf610cd44a008db0c8",
+      "reads": 2
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js",
+      "previousBlob": "9dd411d63557761082ca3377020c62b0e35a9a44",
+      "reads": 3
+    }
+  ]
+}

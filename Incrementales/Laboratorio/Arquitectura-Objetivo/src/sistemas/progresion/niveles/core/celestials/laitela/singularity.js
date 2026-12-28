@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
 
 import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";

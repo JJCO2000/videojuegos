@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1k — contratos compartidos de eventos](../../Investigacion/Auditorias/P1.1-Informe-Eventos.md): 53 identidades canónicas, 408 lecturas globales retiradas y excepción protegida.
 - [P1.1j — globales implícitos y acoplamiento ampliado](../../Investigacion/Auditorias/P1.1-Informe-Globales.md): inventario reproducible, 353 accesos globales retirados y pendientes por subsistema.
 - [P1.1f–i — desacoplamiento directo núcleo–interfaz](../../Investigacion/Auditorias/P1.1-Informe-Desacoplamiento.md): cierre de 22 inversiones y regresiones.
 - [P1.1e — cierre del inventario de escrituras](../../Investigacion/Auditorias/P1.1-Informe-Cierre-Escrituras.md): 31 pendientes tratados, regresión y matriz de dependencias.
@@ -18,7 +19,7 @@ Copia de estudio clasificada por subsistema; la fase inicial incorporó 739 arch
 - ../Antimatter-Dimensions/: copia de estudio original intacta.
 - ../../Benchmarking/Antimatter-Dimensions/: referencia congelada intacta.
 
-La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1j: 54 contratos, 13 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. Retiradas 22 inversiones directas núcleo→UI; quedan 31 enlaces de composición, una integración protegida y acoplamiento implícito entre subsistemas. P1.1j: 15,650 candidatos globales restantes, SCC ampliada de 23 subsistemas; 353 accesos a Decimal retirados sin alterar fórmulas. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
+La compilación diagnóstica y la ejecución real de laboratorio en GitHub Actions son satisfactorias dentro de su alcance (13 omisiones temporales; P1.1k: 57 contratos, 14 escenarios). La compilación completa normal, el paquete offline autocontenido y la SSOT global no están certificados. El catálogo registra faltantes y decisiones futuras sin reproducir recursos. Retiradas 22 inversiones directas núcleo→UI; quedan 31 enlaces de composición, una integración protegida y acoplamiento implícito entre subsistemas. P1.1j: 15,650 candidatos globales tras P1.1j, SCC ampliada de 23 subsistemas; 353 accesos a Decimal retirados sin alterar fórmulas. P1.1k: 15,242 candidatos globales, 408 lecturas GAME_EVENT sustituidas por imports del contrato neutral; 61 lecturas protegidas y alias conservados. La cardinalidad estructural compartida tiene propietario canónico; la generalización de entidades, las excepciones de progresión y la autoridad de transiciones siguen pendientes.
 
 ## Verificación
 Desde Arquitectura-Objetivo: node --test src/pruebas/contratos/*.test.cjs. Los contratos aislados no ejecutan una partida ni certifican la precisión completa de Decimal. Consultar los informes de auditoría en ../../Investigacion/Auditorias/.

@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { blockifyTextAutomator } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
 export default {

@@ -19,7 +19,9 @@ const allowed=new Map([
 ]);
 const extraPreviewConsumer=preview+'StudyStringPreview.vue';
 const phase=JSON.parse(fs.readFileSync(path.join(__dirname,"referencias-p11f.json"),"utf8"));
-const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules]);
+const eventPhase=require("./contratos-eventos.json"),eventOwner=eventPhase.owner;
+const eventConsumers=new Set(eventPhase.consumers.map(e=>e.path));
+const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -37,13 +39,17 @@ function refs(f,s){
  }visit(ast);return result.sort((a,b)=>a.offset-b.offset).map(r=>r.value);
 }
 test('P0.1: all original internal references preserve their exact destination; SSOT owners resolve',()=>{
- assert.equal(map.size,739);let files=0,legacy=0,extra=0,rerouted=0,previewAdded=0,phaseCount=0;
+ assert.equal(map.size,739);let files=0,legacy=0,extra=0,rerouted=0,previewAdded=0,phaseCount=0,eventCount=0;
  for(const [o,d] of map){
   if(!o.startsWith('src/')||! /\.(js|vue)$/.test(o))continue;
   files++;
   const old=refs(o,fs.readFileSync(path.join(bench,o),'utf8')).map(s=>{const a=resolve(o,s,map);assert(a,o+' '+s);return map.get(a);});
   const now=refs(d,fs.readFileSync(path.join(root,d),'utf8')).map(s=>{const a=resolve(d,s,targets);assert(a,d+' '+s);assert(fs.existsSync(path.join(root,a)),a);return a;});
-  const actual=now.filter(a=>!owners.has(a));
+  const eventImports=now.filter(a=>a===eventOwner).length;
+  assert.equal(eventImports,eventConsumers.has(d)?1:0,d+" event contract");
+  eventCount+=eventImports;
+  const priorNow=now.filter(a=>a!==eventOwner);
+  const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});
   if(d===extraPreviewConsumer){
@@ -55,10 +61,11 @@ test('P0.1: all original internal references preserve their exact destination; S
    assert.deepEqual(actual,phase.reroutedFiles[d].after,d+" P1.1f");
    phaseCount++;
   }else assert.deepEqual(actual,expected,d);
-  legacy+=old.length;extra+=now.length-actual.length;
+  legacy+=old.length;extra+=priorNow.length-actual.length;
  }
  assert.equal(files,679);assert.equal(legacy,1326);assert.equal(extra,29);assert.equal(rerouted,4);assert.equal(previewAdded,1);assert.equal(phaseCount,Object.keys(phase.reroutedFiles).length);
- for(const owner of [...owners,...phase.newModules])assert(fs.existsSync(path.join(root,owner)));
+ assert.equal(eventCount,eventConsumers.size);
+ for(const owner of [...owners,...phase.newModules,eventOwner])assert(fs.existsSync(path.join(root,owner)));
 });
 
 

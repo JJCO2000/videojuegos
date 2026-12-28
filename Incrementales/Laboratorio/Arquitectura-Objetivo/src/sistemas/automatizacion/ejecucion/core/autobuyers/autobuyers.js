@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { AnnihilationAutobuyerState } from "./annihilation-autobuyer";
 import { AntimatterDimensionAutobuyerState } from "./antimatter-dimension-autobuyer";
 import { BigCrunchAutobuyerState } from "./big-crunch-autobuyer";

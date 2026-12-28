@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
 
 class RealityUpgradeState extends BitPurchasableMechanicState {

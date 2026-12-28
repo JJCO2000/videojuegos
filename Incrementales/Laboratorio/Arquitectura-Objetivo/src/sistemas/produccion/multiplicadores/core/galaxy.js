@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 export const GALAXY_TYPE = {
   NORMAL: 0,
   DISTANT: 1,

@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { AutomatorPanels } from "@/datos/dominios/automatizacion/paneles-automator.js";
 
 import { AUTOMATOR_TYPE } from "@/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js";

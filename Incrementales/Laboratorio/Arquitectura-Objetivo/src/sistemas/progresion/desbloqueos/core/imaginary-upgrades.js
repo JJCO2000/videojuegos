@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
 import { DC } from "../../../../datos/generales/core/constants.js";
 

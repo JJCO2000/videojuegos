@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { RebuyableMechanicState } from "../../../../../economia/compras/core/game-mechanics/rebuyable.js";
 
 import { PelleRifts } from "./rifts";

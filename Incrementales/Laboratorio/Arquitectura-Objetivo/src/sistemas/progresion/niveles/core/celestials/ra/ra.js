@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { BitUpgradeState, GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
 import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 

@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 class SubtabState {
   constructor(parent, config) {
     this._parent = parent;

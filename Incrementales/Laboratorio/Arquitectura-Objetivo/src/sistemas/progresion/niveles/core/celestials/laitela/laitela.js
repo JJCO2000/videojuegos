@@ -1,3 +1,5 @@
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 

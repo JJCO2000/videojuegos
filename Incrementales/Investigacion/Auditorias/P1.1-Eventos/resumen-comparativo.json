@@ -1,0 +1,400 @@
+{
+  "base": "0e4627d6d66ae620bfc0e3007378239f1fafaa97",
+  "candidate": "7858a9044b3a1a0fbec6da120ae73b6881b5f9c0",
+  "before": {
+    "files": 700,
+    "parsed": 700,
+    "errors": [],
+    "staticEdges": 1374,
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "implicitReferences": 15650,
+    "implicitFiles": 575,
+    "implicitSymbols": 427,
+    "registeredCandidateSymbols": 523,
+    "status": {
+      "OWNER_CANDIDATE": 15596,
+      "UNRESOLVED_CANDIDATE": 52,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "phase": {
+      "deferred": 14703,
+      "eager-candidate": 947
+    },
+    "kind": {
+      "CONSUMO_UI": 5538,
+      "INVERSION_DATOS_FORMULAS": 2979,
+      "ENTRE_CAPAS_REVISAR": 2869,
+      "INTERDOMINIO": 1625,
+      "INTRASUBSISTEMA": 1275,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "implicitPairs": 3757,
+    "additionalPairs": 3730,
+    "combinedModuleSccSizes": [
+      605
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ],
+    "dynamicGlobalSites": 2,
+    "topSymbols": [
+      [
+        "player",
+        2603
+      ],
+      [
+        "Decimal",
+        683
+      ],
+      [
+        "format",
+        607
+      ],
+      [
+        "formatInt",
+        606
+      ],
+      [
+        "Currency",
+        556
+      ],
+      [
+        "GAME_EVENT",
+        470
+      ],
+      [
+        "Pelle",
+        391
+      ],
+      [
+        "formatX",
+        350
+      ],
+      [
+        "PlayerProgress",
+        314
+      ],
+      [
+        "Ra",
+        271
+      ],
+      [
+        "TimeStudy",
+        245
+      ],
+      [
+        "Glyphs",
+        228
+      ],
+      [
+        "Achievement",
+        223
+      ],
+      [
+        "Enslaved",
+        222
+      ],
+      [
+        "EternityChallenge",
+        221
+      ],
+      [
+        "EventHub",
+        163
+      ],
+      [
+        "Modal",
+        151
+      ],
+      [
+        "GameDatabase",
+        151
+      ],
+      [
+        "GameUI",
+        143
+      ],
+      [
+        "Player",
+        141
+      ]
+    ],
+    "decimalLowerScope": {
+      "sites": 16,
+      "files": 2,
+      "byFile": {
+        "src/datos/dominios/progresion/core/secret-formula/progress-checker.js": 15,
+        "src/datos/dominios/economia/core/secret-formula/shop-purchases.js": 1
+      }
+    }
+  },
+  "after": {
+    "files": 701,
+    "parsed": 701,
+    "errors": [],
+    "staticEdges": 1456,
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "implicitReferences": 15242,
+    "implicitFiles": 575,
+    "implicitSymbols": 427,
+    "registeredCandidateSymbols": 523,
+    "status": {
+      "OWNER_CANDIDATE": 15188,
+      "UNRESOLVED_CANDIDATE": 52,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "phase": {
+      "deferred": 14563,
+      "eager-candidate": 679
+    },
+    "kind": {
+      "CONSUMO_UI": 5449,
+      "ENTRE_CAPAS_REVISAR": 2781,
+      "INVERSION_DATOS_FORMULAS": 2749,
+      "INTERDOMINIO": 1625,
+      "INTRASUBSISTEMA": 1274,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "implicitPairs": 3722,
+    "additionalPairs": 3695,
+    "combinedModuleSccSizes": [
+      605
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/dominios",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ],
+    "dynamicGlobalSites": 2,
+    "topSymbols": [
+      [
+        "player",
+        2603
+      ],
+      [
+        "Decimal",
+        683
+      ],
+      [
+        "format",
+        607
+      ],
+      [
+        "formatInt",
+        606
+      ],
+      [
+        "Currency",
+        556
+      ],
+      [
+        "Pelle",
+        391
+      ],
+      [
+        "formatX",
+        350
+      ],
+      [
+        "PlayerProgress",
+        314
+      ],
+      [
+        "Ra",
+        271
+      ],
+      [
+        "TimeStudy",
+        245
+      ],
+      [
+        "Glyphs",
+        228
+      ],
+      [
+        "Achievement",
+        223
+      ],
+      [
+        "Enslaved",
+        222
+      ],
+      [
+        "EternityChallenge",
+        221
+      ],
+      [
+        "EventHub",
+        163
+      ],
+      [
+        "Modal",
+        151
+      ],
+      [
+        "GameDatabase",
+        151
+      ],
+      [
+        "GameUI",
+        143
+      ],
+      [
+        "Player",
+        141
+      ],
+      [
+        "Laitela",
+        139
+      ]
+    ],
+    "decimalLowerScope": {
+      "sites": 16,
+      "files": 2,
+      "byFile": {
+        "src/datos/dominios/progresion/core/secret-formula/progress-checker.js": 15,
+        "src/datos/dominios/economia/core/secret-formula/shop-purchases.js": 1
+      }
+    }
+  },
+  "events": {
+    "ids": 53,
+    "legacyReads": 469,
+    "explicit": 408,
+    "protectedReads": 61,
+    "compatibilityPublication": 1,
+    "sourceFilesModified": 82,
+    "newOwner": 1,
+    "protectedFiles": 13,
+    "roleCandidates": {
+      "dispatch": 107,
+      "subscription": 77,
+      "checkEvent": 225,
+      "other": 60
+    }
+  },
+  "archive": {
+    "file": "matrices-antes-despues.zip",
+    "sha256": "1e23dbdf12781872934234fb9a3d653b7e65be8b9eae31c763995bb6c9ce005a",
+    "gitBlob": "67e05eef09c1ac0a9b39c4e9b289d18323e83a02"
+  },
+  "tests": {
+    "initialRun": 52239128272,
+    "initialFailure": "LAYER-06 extra blank line from authorized event import; test comparator adjusted narrowly",
+    "finalRun": 52239286062,
+    "job": 161544806758,
+    "contracts": 57,
+    "browser": 14,
+    "pageErrors": 0,
+    "blockedExternal": 34,
+    "blockedMedia": 17,
+    "diagnosticOmissions": 13,
+    "publicStyles": 14,
+    "sourceRestored": true
+  }
+}

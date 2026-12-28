@@ -1,0 +1,14 @@
+archivo	lecturas_globales_conservadas	sha_anterior	motivo
+src/adaptadores/persistencia/core/storage/storage.js	2	791ce1099b630ac315eab5c19626ccabb6525b42	Adaptador protegido de persistencia/plataforma y nube
+src/adaptadores/plataforma/core/devtools.js	2	a4abf54afb3f77e5313758303b36859e067a2155	Adaptador protegido de persistencia/plataforma y nube
+src/interfaz/acciones/core/hotkeys.js	10	682fbe0b9e2a423cad07f97f392b86c522cebbe5	Integración de plataforma
+src/interfaz/componentes/modals/cloud/CloudInvalidDataModal.vue	2	99b89ebcecd742f00df4ec57a0e91a60e9679115	Interfaz de nube
+src/interfaz/componentes/modals/cloud/CloudLoadConflictModal.vue	1	b4924107868f0cbf920f1286cd2aa00fdc30cbd3	Interfaz de nube
+src/interfaz/componentes/modals/cloud/CloudSaveConflictModal.vue	2	b380e4f659b8925270aeefcf3b0cf31fa7309bab	Interfaz de nube
+src/interfaz/proyecciones/core/modal.js	25	6d6a9244920830362599027789e1a703d8e626bd	Coordinación de conflictos de nube
+src/interfaz/proyecciones/core/ui.js	4	79b7b19a75e9a715d0498d2e0318a9ca2d8d1217	Integración de telemetría
+src/motor/simulacion/game.js	5	1240d6fe9c6380f543c2a5734548be810ffdc454	Composición de plataforma, compras, nube y simulación
+src/sistemas/produccion/multiplicadores/core/replicanti.js	2	6a4a83f569d6af29a1d52e6a43180396532ed291	Archivo con lectura de multiplicadores de compras
+src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	1	0695bdaac03c6c42192a0c2d3b66bc67dd399327	Archivo con lectura de multiplicadores de compras
+src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	2	1bb92b3f3b4d55c1d13040cf610cd44a008db0c8	Integración de logros Steam
+src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js	3	9dd411d63557761082ca3377020c62b0e35a9a44	Archivo con lectura de multiplicadores de compras

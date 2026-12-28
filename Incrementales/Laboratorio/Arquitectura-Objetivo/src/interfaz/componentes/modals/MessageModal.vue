@@ -1,4 +1,6 @@
 <script>
+import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+
 import ModalCloseButton from "@/interfaz/componentes/modals/ModalCloseButton.vue";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
