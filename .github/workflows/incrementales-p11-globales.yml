@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '22'
@@ -25,12 +26,20 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Auditoria lexica y grafo ampliado
         run: |
+          node -e 'for (const e of require(process.argv[1])) console.log(e.path)' "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/globales-decimal.json" | while IFS= read -r file; do
+            mkdir -p "$RUNNER_TEMP/p11j-overlay/$(dirname "$file")"
+            git -C "$GITHUB_WORKSPACE" show "HEAD^:Incrementales/Laboratorio/Arquitectura-Objetivo/$file" > "$RUNNER_TEMP/p11j-overlay/$file"
+          done
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11j-before" "$RUNNER_TEMP/p11j-static/grafo.json" "$RUNNER_TEMP/p11j-overlay"
           node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11j-global" "$RUNNER_TEMP/p11j-static/grafo.json"
+          node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);const assert=require("node:assert/strict"); assert.equal(a.decimalLowerScope.sites-b.decimalLowerScope.sites,353); assert.equal(b.decimalLowerScope.sites,16); assert.equal(a.implicitReferences-b.implicitReferences,353); assert.equal(a.staticEdges,b.staticEdges); console.log("P11J_DECIMAL_REDUCTION_OK 353");' "$RUNNER_TEMP/p11j-before/resumen-globales.json" "$RUNNER_TEMP/p11j-global/resumen-globales.json"
       - name: Conservar matrices reproducibles
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: p11j-matrices
-          path: ${{ runner.temp }}/p11j-global/
+          path: |
+            ${{ runner.temp }}/p11j-global/
+            ${{ runner.temp }}/p11j-before/
           retention-days: 30
       - run: git diff --exit-code -- package.json package-lock.json
       - name: Instalar navegador de prueba aislado

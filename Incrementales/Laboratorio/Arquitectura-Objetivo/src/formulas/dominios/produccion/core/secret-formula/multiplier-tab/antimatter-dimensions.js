@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";

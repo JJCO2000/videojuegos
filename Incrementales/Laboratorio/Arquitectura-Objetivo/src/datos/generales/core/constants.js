@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 window.PRESTIGE_EVENT = {
   DIMENSION_BOOST: 0,
   ANTIMATTER_GALAXY: 1,

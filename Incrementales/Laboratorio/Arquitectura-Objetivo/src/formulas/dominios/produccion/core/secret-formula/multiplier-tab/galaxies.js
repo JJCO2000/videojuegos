@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";
 

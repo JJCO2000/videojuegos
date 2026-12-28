@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { log as lngamma } from "gamma";
 
 import { DC } from "../../../datos/generales/core/constants.js";

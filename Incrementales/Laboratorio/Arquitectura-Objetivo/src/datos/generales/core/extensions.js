@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 Array.prototype.distinct = function() {
     return this.filter(function (value, index, self) {

@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 // Numeric input validation shared by UI and automation; no presentation formatting.
 export const AutobuyerInputParsers = {
   decimal: input => {

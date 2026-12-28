@@ -5,6 +5,7 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { createRequire } = require("node:module");
 const root = path.resolve(process.argv[2]);
+const overlay = process.argv[5] ? path.resolve(process.argv[5]) : null;
 const out = path.resolve(process.argv[3]);
 const graph = JSON.parse(fs.readFileSync(process.argv[4], "utf8"));
 const req = createRequire(path.join(root, "src/adaptadores/plataforma/configuracion/package.json"));
@@ -50,6 +51,7 @@ function collect(ast, offset=0) {
     },
     ReferencedIdentifier(p){
       if(p.parentPath.isExportSpecifier()||p.scope.getBinding(p.node.name))return;
+      if(p.node.name==="arguments" && p.findParent(a=>a.isFunction() && !a.isArrowFunctionExpression()))return;
       if(p.parentPath.isUpdateExpression() || (p.parentPath.isAssignmentExpression() && p.parent.left===p.node))return;
       add(p,p.node.name,"bare",directAccess(p));
     },
@@ -89,7 +91,8 @@ assert(fixture.exports.some(x=>x.name==="local"));
 assert.equal(fixture.refs.find(x=>x.name==="outside").phase,"deferred");
 const analyses=new Map(), errors=[], noScript=[];
 for(const file of files){
-  let src=fs.readFileSync(path.join(root,file),"utf8"),off=0;
+  const original=overlay&&path.join(overlay,file);
+  let src=fs.readFileSync(original&&fs.existsSync(original)?original:path.join(root,file),"utf8"),off=0;
   if(file.endsWith(".vue")){
     const m=/<script\b[^>]*>([\s\S]*?)<\/script>/i.exec(src);
     if(!m){noScript.push(file);continue;}
@@ -135,6 +138,7 @@ for(const name of merge.merges){
   namespaces.push({name,target,exports:rows.length});
   for(const r of rows)record(providers,r.name,r.file,"bootstrap-export");
 }
+const standalone=f=>f.startsWith("src/interfaz/componentes/public/");
 const composition=new Set([bootstrap,"src/motor/simulacion/core/globals.js","src/motor/simulacion/main.js","src/motor/simulacion/shims.js","src/datos/generales/core/secret-formula/game-database.js"]);
 const protectedPath=f=>f.startsWith("src/adaptadores/");
 function classify(from,to){
@@ -151,15 +155,15 @@ const refs=[],symbolStats=new Map(),implicitPairs=new Map(),staticPairs=new Map(
 const inc=(map,k,n=1)=>map.set(k,(map.get(k)||0)+n);
 for(const [a,b] of graph.edges){const from=files[a],to=files[b];staticPairs.set(from+"\t"+to,{from,to,kind:classify(from,to)});}
 for(const [file,a] of analyses)for(const r of a.refs){
-  const matches=[...(providers.get(r.name)?.keys()??[])].sort();
+  const matches=[...(providers.get(r.name)?.keys()??[])].filter(p=>standalone(p)===standalone(file)).sort();
   // A read of a browser/Node standard name is not game coupling, unless repo explicitly publishes it.
   const status=matches.length===1?"OWNER_CANDIDATE":matches.length>1?"MULTIPLE_PUBLICATION_SITES":builtins.has(r.name)?"STANDARD":directExports.has(r.name)?"EXPORT_NOT_REGISTERED_CANDIDATE":"UNRESOLVED_CANDIDATE";
   if(status==="STANDARD")continue;
   const owner=matches.length===1?matches[0]:"";
-  const kind=owner?classify(file,owner):status;
+  const kind=standalone(file)?"CONTEXTO_PUBLICO_AISLADO":r.form==="window"&&r.access==="write"&&matches.includes(file)?"PUBLICACION_GLOBAL":owner?classify(file,owner):status;
   const row={file,...r,status,owner,kind,candidates:matches.length?matches:[...(directExports.get(r.name)?.keys()??[])].sort()};
   refs.push(row);inc(symbolStats,r.name);
-  if(owner&&owner!==file){const k=file+"\t"+owner; if(!implicitPairs.has(k))implicitPairs.set(k,{from:file,to:owner,kind,count:0});implicitPairs.get(k).count++;}
+  if(owner&&owner!==file&&!standalone(file)&&kind!=="PUBLICACION_GLOBAL"){const k=file+"\t"+owner; if(!implicitPairs.has(k))implicitPairs.set(k,{from:file,to:owner,kind,count:0});implicitPairs.get(k).count++;}
 }
 function scc(nodes,pairs,aggregate=false){
   const adj=new Map([...nodes].map(x=>[x,new Set()]));
@@ -173,7 +177,8 @@ const countBy=(rows,fn)=>Object.fromEntries([...rows.reduce((m,r)=>(inc(m,fn(r))
 const subMap=new Map();for(const e of stat){const k=sub(e.from)+" -> "+sub(e.to);if(sub(e.from)!==sub(e.to)){if(!subMap.has(k))subMap.set(k,{static:0,implicit:0,sites:0});subMap.get(k).static++;}}
 for(const e of imp){const k=sub(e.from)+" -> "+sub(e.to);if(sub(e.from)!==sub(e.to)){if(!subMap.has(k))subMap.set(k,{static:0,implicit:0,sites:0});const row=subMap.get(k);row.implicit++;row.sites+=e.count;}}
 const groups=scc(subs,stat,true),expanded=scc(subs,combined,true),modulesExpanded=scc(files,combined);
-const summary={files:files.length,parsed:analyses.size,noScript:noScript.length,errors,staticEdges:stat.length,staticScc:groups,implicitReferences:refs.length,implicitFiles:new Set(refs.map(x=>x.file)).size,implicitSymbols:symbolStats.size,registeredCandidateSymbols:providers.size,status:countBy(refs,x=>x.status),phase:countBy(refs,x=>x.phase),kind:countBy(refs,x=>x.kind),implicitPairs:imp.length,additionalPairs:imp.filter(x=>!staticPairs.has(x.from+"\t"+x.to)).length,combinedModuleSccSizes:modulesExpanded.map(x=>x.length),combinedSubsystemScc:expanded,namespaceMerges:namespaces,dynamicGlobalSites:dynamic.length,topSymbols:[...symbolStats].sort((a,b)=>b[1]-a[1]).slice(0,20),unknownTop:Object.entries(countBy(refs.filter(x=>x.status==="UNRESOLVED_CANDIDATE"),x=>x.name)).slice(0,25),topImplicitSubsystems:[...subMap].sort((a,b)=>b[1].sites-a[1].sites).slice(0,25),criticalExamples:refs.filter(x=>["INVERSION_DATOS_FORMULAS","INVERSION_UI"].includes(x.kind)&&x.phase==="eager-candidate").slice(0,35).map(({file,line,name,owner,kind})=>({file,line,name,owner,kind}))};
+const decimalScope=refs.filter(r=>r.name==="Decimal"&&["datos","formulas"].includes(zone(r.file)));
+const summary={decimalLowerScope:{sites:decimalScope.length,files:new Set(decimalScope.map(r=>r.file)).size,byFile:countBy(decimalScope,r=>r.file)},files:files.length,parsed:analyses.size,noScript:noScript.length,errors,staticEdges:stat.length,staticScc:groups,implicitReferences:refs.length,implicitFiles:new Set(refs.map(x=>x.file)).size,implicitSymbols:symbolStats.size,registeredCandidateSymbols:providers.size,status:countBy(refs,x=>x.status),phase:countBy(refs,x=>x.phase),kind:countBy(refs,x=>x.kind),implicitPairs:imp.length,additionalPairs:imp.filter(x=>!staticPairs.has(x.from+"\t"+x.to)).length,combinedModuleSccSizes:modulesExpanded.map(x=>x.length),combinedSubsystemScc:expanded,namespaceMerges:namespaces,dynamicGlobalSites:dynamic.length,topSymbols:[...symbolStats].sort((a,b)=>b[1]-a[1]).slice(0,20),unknownTop:Object.entries(countBy(refs.filter(x=>x.status==="UNRESOLVED_CANDIDATE"),x=>x.name)).slice(0,25),topImplicitSubsystems:[...subMap].sort((a,b)=>b[1].sites-a[1].sites).slice(0,25),criticalExamples:refs.filter(x=>["INVERSION_DATOS_FORMULAS","INVERSION_UI"].includes(x.kind)&&x.phase==="eager-candidate").slice(0,35).map(({file,line,name,owner,kind})=>({file,line,name,owner,kind}))};
 const tsv=(rows)=>rows.map(r=>r.map(x=>String(x??"").replace(/[\t\r\n]/g," ")).join("\t")).join("\n")+"\n";
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,"resumen-globales.json"),JSON.stringify(summary,null,2)+"\n");

@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 // Used for UI purposes to give different theming for different kinds of upgrades
 export const LAITELA_UPGRADE_DIRECTION = {
   SELF_BOOST: 0,

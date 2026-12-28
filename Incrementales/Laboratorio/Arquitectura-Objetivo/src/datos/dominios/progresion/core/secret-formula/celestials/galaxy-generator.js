@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 const formatCost = c => format(c, 2);
 
 const rebuyable = config => {

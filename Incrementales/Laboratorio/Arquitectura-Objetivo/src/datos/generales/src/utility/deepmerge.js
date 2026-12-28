@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 // Deepmerge library modified for Antimatter Dimensions usage (mainly Decimal integration)
 // Source: https://github.com/TehShrike/deepmerge
 

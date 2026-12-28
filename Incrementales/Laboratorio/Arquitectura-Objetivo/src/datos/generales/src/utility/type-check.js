@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 export function isNumber(value) {
   return typeof value === "number";
 }
