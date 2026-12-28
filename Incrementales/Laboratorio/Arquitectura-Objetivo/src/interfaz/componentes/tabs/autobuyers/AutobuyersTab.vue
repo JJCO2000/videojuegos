@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import AutobuyerToggles from "./AutobuyerToggles";
 import BigCrunchAutobuyerBox from "./BigCrunchAutobuyerBox";
 import DimensionAutobuyerBox from "./DimensionAutobuyerBox";
@@ -33,6 +34,7 @@ export default {
     };
   },
   computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT,
     // It only makes sense to show this if the player has seen gamespeed-altering effects, but we should keep it there
     // permanently as soon as they have
     hasSeenGamespeedAlteringEffects() {
@@ -91,7 +93,7 @@ export default {
     <TickspeedAutobuyerBox v-if="!hasContinuum" />
     <template v-if="displayADAutobuyersIndividually">
       <DimensionAutobuyerBox
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
       />

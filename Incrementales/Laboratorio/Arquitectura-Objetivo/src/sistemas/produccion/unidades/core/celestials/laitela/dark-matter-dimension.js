@@ -1,3 +1,4 @@
+import { DARK_MATTER_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { DimensionState } from "../../dimensions/dimension";
 
@@ -220,7 +221,7 @@ export class DarkMatterDimensionState extends DimensionState {
     while (this.buyInterval());
   }
 
-  static get dimensionCount() { return 4; }
+  static get dimensionCount() { return DARK_MATTER_DIMENSION_COUNT; }
 
   reset() {
     this.data.amount = DC.D1;
@@ -247,7 +248,7 @@ export const DarkMatterDimensions = {
 
   tick(realDiff) {
     if (!Laitela.isUnlocked) return;
-    for (let tier = 4; tier >= 1; tier--) {
+    for (let tier = DARK_MATTER_DIMENSION_COUNT; tier >= 1; tier--) {
       const dim = DarkMatterDimension(tier);
       if (!dim.isUnlocked) continue;
       dim.timeSinceLastUpdate += realDiff;

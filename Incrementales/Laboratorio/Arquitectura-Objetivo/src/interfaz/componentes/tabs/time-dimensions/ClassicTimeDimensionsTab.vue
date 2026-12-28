@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 import TimeDimensionRow from "./ClassicTimeDimensionRow";
 
@@ -22,6 +23,7 @@ export default {
     };
   },
   computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT,
     costIncreases: () => TimeDimension(1).costIncreaseThresholds,
   },
   methods: {
@@ -86,7 +88,7 @@ export default {
     </div>
     <div class="l-dimensions-container">
       <TimeDimensionRow
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
         :are-autobuyers-unlocked="areAutobuyersUnlocked"

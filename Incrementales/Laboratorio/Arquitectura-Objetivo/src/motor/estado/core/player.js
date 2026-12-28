@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT, DARK_MATTER_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { AutomatorPanels } from "@/interfaz/componentes/tabs/automator/AutomatorDocs.vue";
 import { GlyphInfo } from "@/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue";
 
@@ -12,19 +13,19 @@ import { GlyphTypes } from "../../../sistemas/produccion/multiplicadores/core/gl
 window.player = {
   antimatter: DC.E1,
   dimensions: {
-    antimatter: Array.range(0, 8).map(() => ({
+    antimatter: Array.range(0, STANDARD_DIMENSION_COUNT).map(() => ({
       bought: 0,
       costBumps: 0,
       amount: DC.D0
     })),
-    infinity: Array.range(0, 8).map(tier => ({
+    infinity: Array.range(0, STANDARD_DIMENSION_COUNT).map(tier => ({
       isUnlocked: false,
       bought: 0,
       amount: DC.D0,
       cost: infinityBaseCost(tier + 1, DC),
       baseAmount: 0
     })),
-    time: Array.range(0, 8).map(tier => ({
+    time: Array.range(0, STANDARD_DIMENSION_COUNT).map(tier => ({
       cost: timeBaseCost(tier + 1, DC),
       amount: DC.D0,
       bought: 0
@@ -121,7 +122,7 @@ window.player = {
       isActive: true
     },
     antimatterDims: {
-      all: Array.range(0, 8).map(tier => ({
+      all: Array.range(0, STANDARD_DIMENSION_COUNT).map(tier => ({
         isUnlocked: false,
         cost: 1,
         interval: [500, 600, 700, 800, 900, 1000, 1100, 1200][tier],
@@ -134,14 +135,14 @@ window.player = {
       isActive: true,
     },
     infinityDims: {
-      all: Array.range(0, 8).map(() => ({
+      all: Array.range(0, STANDARD_DIMENSION_COUNT).map(() => ({
         isActive: false,
         lastTick: 0,
       })),
       isActive: true,
     },
     timeDims: {
-      all: Array.range(0, 8).map(() => ({
+      all: Array.range(0, STANDARD_DIMENSION_COUNT).map(() => ({
         isActive: false,
         lastTick: 0,
       })),
@@ -666,7 +667,7 @@ window.player = {
       maxDarkMatter: DC.D0,
       run: false,
       quoteBits: 0,
-      dimensions: Array.range(0, 4).map(() =>
+      dimensions: Array.range(0, DARK_MATTER_DIMENSION_COUNT).map(() =>
         ({
           amount: DC.D0,
           intervalUpgrades: 0,

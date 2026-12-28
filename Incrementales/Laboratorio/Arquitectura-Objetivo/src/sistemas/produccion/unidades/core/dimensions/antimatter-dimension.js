@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
 import { antimatterPurchaseMultiplier } from "../../../../../formulas/dominios/produccion/multiplicador-por-compras.js";
@@ -46,7 +47,7 @@ export function antimatterDimensionCommonMultiplier() {
 }
 
 export function getDimensionFinalMultiplierUncached(tier) {
-  if (tier < 1 || tier > 8) throw new Error(`Invalid Antimatter Dimension tier ${tier}`);
+  if (tier < 1 || tier > STANDARD_DIMENSION_COUNT) throw new Error(`Invalid Antimatter Dimension tier ${tier}`);
   if (NormalChallenge(10).isRunning && tier > 6) return DC.D1;
   if (EternityChallenge(11).isRunning) {
     return Currency.infinityPower.value.pow(
@@ -262,7 +263,7 @@ export function maxAll() {
 
   player.requirementChecks.infinity.maxAll = true;
 
-  for (let tier = 1; tier < 9; tier++) {
+  for (let tier = 1; tier <= STANDARD_DIMENSION_COUNT; tier++) {
     buyMaxDimension(tier);
   }
 

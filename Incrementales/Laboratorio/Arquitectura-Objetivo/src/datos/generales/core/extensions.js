@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 Array.prototype.distinct = function() {
     return this.filter(function (value, index, self) {
         return self.indexOf(value) === index;
@@ -168,7 +169,7 @@ Array.prototype.mapToObject = function(keyFun, valueFun) {
 /**
  * @type {number[]}
  */
-Array.dimensionTiers = Array.range(1, 8);
+Array.dimensionTiers = Array.range(1, STANDARD_DIMENSION_COUNT);
 
 /**
  * @returns {number}

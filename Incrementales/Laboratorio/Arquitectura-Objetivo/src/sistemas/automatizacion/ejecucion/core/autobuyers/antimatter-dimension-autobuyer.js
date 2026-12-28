@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 
 import { UpgradeableAutobuyerState } from "./autobuyer";
@@ -150,7 +151,7 @@ export class AntimatterDimensionAutobuyerState extends UpgradeableAutobuyerState
     TabNotification.newAutobuyer.clearTrigger();
   }
 
-  static get entryCount() { return 8; }
+  static get entryCount() { return STANDARD_DIMENSION_COUNT; }
   static get autobuyerGroupName() { return "Antimatter Dimension"; }
 
   // These are toggled on and off from the group autobuyer checkbox

@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import AntimatterDimensionProgressBar from "./AntimatterDimensionProgressBar";
 import AntimatterDimensionRow from "./ClassicAntimatterDimensionRow";
 import AntimatterDimensionsTabHeader from "./ClassicAntimatterDimensionsTabHeader";
@@ -9,6 +10,9 @@ import TickspeedRow from "./TickspeedRow";
 
 export default {
   name: "ClassicAntimatterDimensionsTab",
+  computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT
+  },
   components: {
     PrimaryButton,
     AntimatterDimensionRow,
@@ -56,7 +60,7 @@ export default {
     <TickspeedRow />
     <div class="l-dimensions-container">
       <AntimatterDimensionRow
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
       />

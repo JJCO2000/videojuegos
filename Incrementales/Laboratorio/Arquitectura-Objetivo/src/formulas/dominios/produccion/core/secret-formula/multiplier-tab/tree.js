@@ -1,3 +1,4 @@
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 /* eslint-disable max-depth */
 /* eslint-disable camelcase */
 import { MultiplierTabHelper } from "./helper-functions";
@@ -28,9 +29,9 @@ for (const prop of dynamicGenProps) {
 
 // Used for individual dimension breakdowns of effects (eg. full achievement mult into its values on individual ADs)
 // Results in an array of ["key_1", "key_2", ... , "key_8"]
-function append8(key) {
+function appendDimensionTiers(key) {
   const props = [];
-  for (let dim = 1; dim <= 8; dim++) props.push(`${key}_${dim}`);
+  for (let dim = 1; dim <= STANDARD_DIMENSION_COUNT; dim++) props.push(`${key}_${dim}`);
   return props;
 }
 
@@ -52,15 +53,15 @@ export const multiplierTabTree = {
   ],
   AD_total: [
     getProps("AD"),
-    append8("AD_total")
+    appendDimensionTiers("AD_total")
   ],
   ID_total: [
     getProps("ID"),
-    append8("ID_total")
+    appendDimensionTiers("ID_total")
   ],
   TD_total: [
     getProps("TD"),
-    append8("TD_total")
+    appendDimensionTiers("TD_total")
   ],
   IP_total: [
     getProps("IP")
@@ -159,8 +160,8 @@ for (const dim of ["ID", "TD"]) {
 
 // Dynamically generate all values from existing values, but broken down by dimension
 for (const res of dimTypes) {
-  for (const prop of getProps(res)) multiplierTabTree[prop] = [append8(prop)];
-  for (let dim = 1; dim <= 8; dim++) multiplierTabTree[`${res}_total_${dim}`] = [getProps(res, dim)];
+  for (const prop of getProps(res)) multiplierTabTree[prop] = [appendDimensionTiers(prop)];
+  for (let dim = 1; dim <= STANDARD_DIMENSION_COUNT; dim++) multiplierTabTree[`${res}_total_${dim}`] = [getProps(res, dim)];
 }
 
 // A few dynamically-generated props are largely useless in terms of what they connect to, in that they have very few
@@ -180,7 +181,7 @@ for (const prop of removedProps) {
 // We need to handle infinity power multiplier a bit differently; previous steps of dynamic generation fill it with
 // 8 identical AD multipliers, but we want to replace it with ID mults and the conversion rate
 multiplierTabTree.AD_infinityPower = [["ID_total", "ID_powerConversion"]];
-for (let dim = 1; dim <= 8; dim++) {
+for (let dim = 1; dim <= STANDARD_DIMENSION_COUNT; dim++) {
   multiplierTabTree[`AD_infinityPower_${dim}`] = [["ID_total", "ID_powerConversion"]];
 }
 
@@ -206,7 +207,7 @@ for (const res of dimTypes) {
     if (!targetedEffects[eff][res]) continue;
     multiplierTabTree[`${res}_${eff}`] = [[]];
     for (const id of targetedEffects[eff][res]) {
-      for (let dim = 1; dim <= 8; dim++) {
+      for (let dim = 1; dim <= STANDARD_DIMENSION_COUNT; dim++) {
         const propStr = `${res}_${eff}_${dim}`;
         const dimStr = `${res}${dim}`;
         if (targetedEffects[eff].checkFn(id, dimStr)) {
@@ -233,7 +234,7 @@ for (const res of singleRes) {
 // Fill in eternity upgrade entries
 multiplierTabTree.ID_eternityUpgrade = [[`ID_eu1`, `ID_eu2`, `ID_eu3`]];
 multiplierTabTree.TD_eternityUpgrade = [[`TD_eu1`, `TD_eu2`]];
-for (let dim = 1; dim <= 8; dim++) {
+for (let dim = 1; dim <= STANDARD_DIMENSION_COUNT; dim++) {
   multiplierTabTree[`ID_eternityUpgrade_${dim}`] = [[`ID_eu1_${dim}`, `ID_eu2_${dim}`, `ID_eu3_${dim}`]];
   multiplierTabTree[`TD_eternityUpgrade_${dim}`] = [[`TD_eu1_${dim}`, `TD_eu2_${dim}`]];
 }

@@ -1,4 +1,5 @@
 <script>
+import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import AntimatterDimensionProgressBar from "./AntimatterDimensionProgressBar";
 import AntimatterDimensionRow from "@/interfaz/componentes/tabs/antimatter-dimensions/ModernAntimatterDimensionRow.vue";
 import AntimatterGalaxyRow from "@/interfaz/componentes/tabs/antimatter-dimensions/ModernAntimatterGalaxyRow.vue";
@@ -34,6 +35,7 @@ export default {
     };
   },
   computed: {
+    dimensionCount: () => STANDARD_DIMENSION_COUNT,
     sacrificeTooltip() {
       if (this.isFullyAutomated) {
         return "Sacrifice autobuyer is enabled and Achievement 118 is unlocked, so Sacrifice is now fully automated";
@@ -133,7 +135,7 @@ export default {
     <TickspeedRow />
     <div class="l-dimensions-container">
       <AntimatterDimensionRow
-        v-for="tier in 8"
+        v-for="tier in dimensionCount"
         :key="tier"
         :tier="tier"
       />
