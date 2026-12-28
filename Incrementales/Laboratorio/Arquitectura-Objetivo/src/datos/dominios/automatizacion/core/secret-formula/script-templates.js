@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { AutobuyerInputParsers } from "@/formulas/generales/core/autobuyer-input-parsers.js";
 
 export const automatorTemplates = {
@@ -79,23 +81,7 @@ export const automatorTemplates = {
         { name: "autoEterMode", type: "mode", prompt: "Eternity Autobuyer Mode" },
         { name: "autoEterValue", type: "decimal", prompt: "Eternity Autobuyer Threshold" },
       ],
-      warnings: () => {
-        const list = [];
-        if (!RealityUpgrade(10).isBought) {
-          list.push(`This script will be unable to properly set Autobuyer modes without at least ${formatInt(100)}
-            Eternities. Consider getting Reality Upgrade "${RealityUpgrade(10).name}" before using this at the start
-            of a Reality.`);
-        }
-        // Telemechanical Process (TD/5xEP autobuyers)
-        if (!RealityUpgrade(13).isBought) {
-          list.push(`This template may perform poorly without Reality Upgrade "${RealityUpgrade(13).name}"`);
-        }
-        if (!Perk.ttBuySingle.isBought) {
-          list.push(`This template may perform poorly without Perk "${Perk.ttBuySingle.label}" unless you can generate
-            Time Theorems without purchsing them`);
-        }
-        return list;
-      },
+      warnings: () => { return domainPresentation("script-templates:001:warnings")(); },
     },
     {
       name: "Grind Eternities",

@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -16,7 +18,7 @@ export const eternityChallenges = [
       description: "Time Dimension multiplier based on time spent this Eternity",
       effect: completions =>
         Decimal.pow(Math.max(player.records.thisEternity.time / 10, 0.9), 0.3 + (completions * 0.05)),
-      formatEffect: value => formatX(value, 2, 1)
+      formatEffect: value => domainPresentation("eternity-challenges:001:formatEffect")(value)
     },
     // These will get notation-formatted and scrambled between for the final goal
     scrambleText: ["1e2600", "1e201600"],
@@ -31,7 +33,7 @@ export const eternityChallenges = [
       description: "1st Infinity Dimension multiplier based on Infinity Power",
       effect: completions => Currency.infinityPower.value.pow(1.5 / (700 - completions * 100)).clampMin(1),
       cap: DC.E100,
-      formatEffect: value => formatX(value, 2, 1)
+      formatEffect: value => domainPresentation("eternity-challenges:002:formatEffect")(value)
     }
   },
   {
@@ -41,9 +43,9 @@ export const eternityChallenges = [
     pelleGoal: DC.E925,
     goalIncrease: DC.E75,
     reward: {
-      description: () => `Increase the multiplier for buying ${formatInt(10)} Antimatter Dimensions`,
+      description: () => domainPresentation("eternity-challenges:003:description")(),
       effect: completions => completions * 0.72,
-      formatEffect: value => `+${format(value, 2, 2)}`
+      formatEffect: value => domainPresentation("eternity-challenges:004:formatEffect")(value)
     }
   },
   {
@@ -54,28 +56,25 @@ export const eternityChallenges = [
     goalIncrease: DC.E550,
     restriction: completions => Math.max(16 - 4 * completions, 0),
     checkRestriction: restriction => Currency.infinities.lte(restriction),
-    formatRestriction: restriction => (restriction === 0
-      ? "without any Infinities"
-      : `in ${quantifyInt("Infinity", restriction)} or less`),
+    formatRestriction: restriction => (domainPresentation("eternity-challenges:005:formatRestriction")(restriction)),
     failedRestriction: "(Too many Infinities for more)",
     reward: {
       description: "Infinity Dimension multiplier based on unspent IP",
       effect: completions => Currency.infinityPoints.value.pow(0.003 + completions * 0.002),
       cap: DC.E200,
-      formatEffect: value => formatX(value, 2, 1)
+      formatEffect: value => domainPresentation("eternity-challenges:006:formatEffect")(value)
     }
   },
   {
     id: 5,
-    description: () => `Antimatter Galaxy cost increase scaling starts immediately (normally at ${formatInt(100)}
-      Galaxies). Dimension Boost costs scaling is massively increased.`,
+    description: () => domainPresentation("eternity-challenges:007:description")(),
     goal: DC.E750,
     pelleGoal: DC.E1400,
     goalIncrease: DC.E400,
     reward: {
       description: "Distant Galaxy cost scaling starts later",
       effect: completions => completions * 5,
-      formatEffect: value => `${formatInt(value)} AG later`
+      formatEffect: value => domainPresentation("eternity-challenges:008:formatEffect")(value)
     }
   },
   {
@@ -92,10 +91,7 @@ export const eternityChallenges = [
     reward: {
       description: "Further reduce Antimatter Dimension cost multiplier growth",
       effect: completions => completions * 0.2,
-      formatEffect: value => {
-        const total = Math.round(Player.dimensionMultDecrease + Effects.sum(EternityChallenge(6).reward)) - value;
-        return `-${format(value, 2, 1)} (${formatX(total, 2, 1)} total)`;
-      }
+      formatEffect: value => { return domainPresentation("eternity-challenges:009:formatEffect")(value); }
     },
     scrambleText: ["cannot gain Antimatter Galaxies normally", "c㏰'퐚 gai鸭 Anti꟢at랜erﻪﶓa⁍axie㮾 䂇orma㦂l"],
   },
@@ -111,13 +107,12 @@ export const eternityChallenges = [
     reward: {
       description: "1st Time Dimension produces 8th Infinity Dimensions",
       effect: completions => TimeDimension(1).productionPerSecond.pow(completions * 0.2).minus(1).clampMin(0),
-      formatEffect: value => `${format(value, 2, 1)} per second`
+      formatEffect: value => domainPresentation("eternity-challenges:010:formatEffect")(value)
     }
   },
   {
     id: 8,
-    description: () => `you can only upgrade Infinity Dimensions ${formatInt(50)} times and Replicanti
-      upgrades ${formatInt(40)} times. Infinity Dimension and Replicanti upgrade autobuyers are disabled.`,
+    description: () => domainPresentation("eternity-challenges:011:description")(),
     goal: DC.E1300,
     pelleGoal: DC.E2800,
     goalIncrease: DC.E900,
@@ -127,7 +122,7 @@ export const eternityChallenges = [
         const infinityPower = Math.log10(Currency.infinityPower.value.pLog10() + 1);
         return Math.max(0, Math.pow(infinityPower, 0.03 * completions) - 1);
       },
-      formatEffect: value => formatPercents(value, 2)
+      formatEffect: value => domainPresentation("eternity-challenges:012:formatEffect")(value)
     }
   },
   {
@@ -141,7 +136,7 @@ export const eternityChallenges = [
       description: "Infinity Dimension multiplier based on Time Shards",
       effect: completions => Currency.timeShards.value.pow(completions * 0.1).clampMin(1),
       cap: DC.E400,
-      formatEffect: value => formatX(value, 2, 1)
+      formatEffect: value => domainPresentation("eternity-challenges:013:formatEffect")(value)
     }
   },
   {
@@ -162,13 +157,7 @@ export const eternityChallenges = [
         const mult = Currency.infinitiesTotal.value.times(2.783e-6).pow(0.4 + 0.1 * completions).clampMin(1);
         return mult.powEffectOf(TimeStudy(31));
       },
-      formatEffect: value => {
-        // Since TS31 is already accounted for in the effect prop, we need to "undo" it to display the base value here
-        const mult = formatX(value, 2, 1);
-        return TimeStudy(31).canBeApplied
-          ? `${formatX(value.pow(1 / TimeStudy(31).effectValue), 2, 1)} (After TS31: ${mult})`
-          : mult;
-      }
+      formatEffect: value => { return domainPresentation("eternity-challenges:014:formatEffect")(value); }
     }
   },
   {
@@ -182,10 +171,7 @@ export const eternityChallenges = [
     reward: {
       description: "Further reduce Tickspeed cost multiplier growth",
       effect: completions => completions * 0.07,
-      formatEffect: value => {
-        const total = Math.round(Player.tickSpeedMultDecrease + Effects.sum(EternityChallenge(11).reward)) - value;
-        return `-${format(value, 2, 2)} (${formatX(total, 2, 2)} total)`;
-      }
+      formatEffect: value => { return domainPresentation("eternity-challenges:015:formatEffect")(value); }
     }
   },
   {
@@ -200,12 +186,12 @@ export const eternityChallenges = [
     goalIncrease: DC.E12000,
     restriction: completions => Math.max(10 - 2 * completions, 1) / 10,
     checkRestriction: restriction => Time.thisEternity.totalSeconds < restriction,
-    formatRestriction: restriction => `in ${quantify("in-game second", restriction, 0, 1)} or less.`,
+    formatRestriction: restriction => domainPresentation("eternity-challenges:016:formatRestriction")(restriction),
     failedRestriction: "(Too slow for more)",
     reward: {
       description: "Infinity Dimension cost multipliers are reduced",
       effect: completions => 1 - completions * 0.008,
-      formatEffect: value => `x${formatPow(value, 3, 3)}`
+      formatEffect: value => domainPresentation("eternity-challenges:017:formatEffect")(value)
     }
   }
 ];

@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { DC } from "../../../../../generales/core/constants.js";
 
 export const PERK_FAMILY = {
@@ -34,10 +36,7 @@ export const perks = {
     id: 0,
     label: "START",
     family: PERK_FAMILY.REALITY,
-    get description() {
-      return `Remove the achievement requirement from the Reality Study
-      and allow you to choose from ${formatInt(4)} different Glyphs on Reality.`;
-    },
+    get description() { return domainPresentation("perks:001:description").apply(this, arguments); },
     effect: 4,
     layoutPosList: [76596, 80200, 80600, 80200, 80188, 67769],
   },
@@ -45,9 +44,7 @@ export const perks = {
     id: 10,
     label: "SAM",
     family: PERK_FAMILY.ANTIMATTER,
-    get description() {
-      return `Start every reset with ${format(5e130)} antimatter.`;
-    },
+    get description() { return domainPresentation("perks:002:description").apply(this, arguments); },
     bumpCurrency: () => Currency.antimatter.bumpTo(5e130),
     effect: 5e130,
     layoutPosList: [76559, 80600, 80199, 80600, 82191, 75745],
@@ -56,9 +53,7 @@ export const perks = {
     id: 12,
     label: "SIP1",
     family: PERK_FAMILY.INFINITY,
-    get description() {
-      return `Start every Eternity and Reality with ${format(5e15)} Infinity Points.`;
-    },
+    get description() { return domainPresentation("perks:003:description").apply(this, arguments); },
     bumpCurrency: () => Currency.infinityPoints.bumpTo(5e15),
     effect: 5e15,
     layoutPosList: [74523, 80599, 79798, 80599, 82594, 91322],
@@ -67,9 +62,7 @@ export const perks = {
     id: 13,
     label: "SIP2",
     family: PERK_FAMILY.INFINITY,
-    get description() {
-      return `Start every Eternity and Reality with ${format(5e130)} Infinity Points.`;
-    },
+    get description() { return domainPresentation("perks:004:description").apply(this, arguments); },
     bumpCurrency: () => Currency.infinityPoints.bumpTo(5e130),
     effect: 5e130,
     layoutPosList: [62111, 80598, 79797, 80998, 82597, 91690],
@@ -78,22 +71,18 @@ export const perks = {
     id: 14,
     label: "SEP1",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `Start every Reality with ${formatInt(10)} Eternity Points.`;
-    },
+    get description() { return domainPresentation("perks:005:description").apply(this, arguments); },
     bumpCurrency: () => Currency.eternityPoints.bumpTo(10),
     effect: 10,
     automatorPoints: 5,
-    shortDescription: () => `Start with ${formatInt(10)} EP`,
+    shortDescription: () => domainPresentation("perks:006:shortDescription")(),
     layoutPosList: [88915, 80999, 79398, 80598, 82197, 103734],
   },
   startEP2: {
     id: 15,
     label: "SEP2",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `Start every Reality with ${format(5000)} Eternity Points.`;
-    },
+    get description() { return domainPresentation("perks:007:description").apply(this, arguments); },
     bumpCurrency: () => Currency.eternityPoints.bumpTo(5000),
     effect: 5000,
     layoutPosList: [92484, 81398, 78998, 80597, 82200, 102193],
@@ -102,25 +91,21 @@ export const perks = {
     id: 16,
     label: "SEP3",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `Start every Reality with ${format(5e9)} Eternity Points.`;
-    },
+    get description() { return domainPresentation("perks:008:description").apply(this, arguments); },
     bumpCurrency: () => Currency.eternityPoints.bumpTo(5e9),
     effect: 5e9,
     automatorPoints: 10,
-    shortDescription: () => `Start with ${format(5e9)} EP`,
+    shortDescription: () => domainPresentation("perks:009:shortDescription")(),
     layoutPosList: [96459, 81798, 78997, 80596, 82203, 106224],
   },
   startTP: {
     id: 17,
     label: "STP",
     family: PERK_FAMILY.DILATION,
-    get description() {
-      return `After unlocking Dilation, gain ${formatInt(10)} Tachyon Particles.`;
-    },
+    get description() { return domainPresentation("perks:010:description").apply(this, arguments); },
     effect: () => (Enslaved.isRunning ? 1 : 10),
     automatorPoints: 5,
-    shortDescription: () => `Start with ${formatInt(10)} TP`,
+    shortDescription: () => domainPresentation("perks:011:shortDescription")(),
     layoutPosList: [102120, 81399, 79399, 80197, 81800, 109376],
   },
   antimatterNoReset: {
@@ -135,11 +120,7 @@ export const perks = {
     id: 31,
     label: "PASS",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `Improve Time Study 122 to ${formatX(50)} Eternity Points and
-        Time Study 142 to ${formatX(DC.E50)} Infinity Points.
-        ${Pelle.isDoomed ? "" : `In addition, Time Study 132 also makes Replicanti ${format(3)} times faster.`}`;
-    },
+    get description() { return domainPresentation("perks:012:description").apply(this, arguments); },
     layoutPosList: [67054, 79400, 80999, 80202, 78594, 52589],
   },
   autounlockEU1: {
@@ -153,10 +134,7 @@ export const perks = {
     id: 41,
     label: "EU2",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `The second row of Eternity Upgrades is automatically purchased
-        at ${formatX(1e10)} times less than their original price.`;
-    },
+    get description() { return domainPresentation("perks:013:description").apply(this, arguments); },
     layoutPosList: [103008, 81001, 80202, 79400, 80594, 81867],
   },
   autounlockDilation1: {
@@ -195,10 +173,7 @@ export const perks = {
     id: 46,
     label: "REAL",
     family: PERK_FAMILY.REALITY,
-    get description() {
-      return `Auto-unlocks Reality once you have ${format(DC.E4000)} Eternity Points
-        and have unlocked Time Dimension 8.`;
-    },
+    get description() { return domainPresentation("perks:014:description").apply(this, arguments); },
     automatorPoints: 10,
     shortDescription: () => "Auto-unlock Reality",
     layoutPosList: [124343, 83000, 79000, 79795, 80212, 71046],
@@ -259,24 +234,17 @@ export const perks = {
     id: 60,
     label: "PEC1",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Auto-complete one Eternity Challenge every ${formatInt(60)} minutes (real-time).
-              ECs will be completed sequentially, requiring all previous
-              ECs to be fully completed before progressing to the next EC.`;
-    },
+    get description() { return domainPresentation("perks:015:description").apply(this, arguments); },
     effect: 60,
     automatorPoints: 5,
-    shortDescription: () => `Auto-complete ECs every ${formatInt(60)} minutes`,
+    shortDescription: () => domainPresentation("perks:016:shortDescription")(),
     layoutPosList: [90660, 79402, 81002, 79803, 79397, 46664],
   },
   autocompleteEC2: {
     id: 61,
     label: "PEC2",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Auto-complete one Eternity Challenge every ${formatInt(40)} minutes (real-time).
-        (${formatInt(20)} minute decrease)`;
-    },
+    get description() { return domainPresentation("perks:017:description").apply(this, arguments); },
     effect: 40,
     layoutPosList: [95485, 79002, 81402, 79804, 79400, 53486],
   },
@@ -284,13 +252,10 @@ export const perks = {
     id: 62,
     label: "PEC3",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Auto-complete one Eternity Challenge every ${formatInt(20)} minutes (real-time).
-        (${formatInt(20)} minute decrease)`;
-    },
+    get description() { return domainPresentation("perks:018:description").apply(this, arguments); },
     effect: 20,
     automatorPoints: 10,
-    shortDescription: () => `Auto-complete ECs every ${formatInt(20)} minutes`,
+    shortDescription: () => domainPresentation("perks:019:shortDescription")(),
     layoutPosList: [96311, 78602, 81401, 80204, 79403, 61903],
   },
   studyActiveEP: {
@@ -304,9 +269,7 @@ export const perks = {
     id: 71,
     label: "IDL",
     family: PERK_FAMILY.ETERNITY,
-    get description() {
-      return `Idle path multipliers start as if you have spent ${formatInt(15)} minutes in this Infinity/Eternity.`;
-    },
+    get description() { return domainPresentation("perks:020:description").apply(this, arguments); },
     effect: 15,
     layoutPosList: [80248, 79401, 81001, 79802, 78994, 56239],
   },
@@ -334,10 +297,7 @@ export const perks = {
     id: 80,
     label: "TP1",
     family: PERK_FAMILY.DILATION,
-    get description() {
-      return `When buying the 3rd rebuyable Dilation Upgrade,
-        multiply your current Tachyon Particle amount by ${formatFloat(1.5, 1)}.`;
-    },
+    get description() { return domainPresentation("perks:021:description").apply(this, arguments); },
     effect: 1.5,
     layoutPosList: [111739, 81799, 79800, 79797, 81403, 115434],
   },
@@ -345,10 +305,7 @@ export const perks = {
     id: 81,
     label: "TP2",
     family: PERK_FAMILY.DILATION,
-    get description() {
-      return `When buying the 3rd rebuyable Dilation Upgrade,
-        multiply your current Tachyon Particle amount by ${formatInt(2)}.`;
-    },
+    get description() { return domainPresentation("perks:022:description").apply(this, arguments); },
     effect: 2,
     layoutPosList: [103757, 82199, 79401, 80196, 81406, 117382],
   },
@@ -356,10 +313,7 @@ export const perks = {
     id: 82,
     label: "TP3",
     family: PERK_FAMILY.DILATION,
-    get description() {
-      return `When buying the 3rd rebuyable Dilation Upgrade,
-        multiply your current Tachyon Particle amount by ${formatFloat(2.5, 1)}.`;
-    },
+    get description() { return domainPresentation("perks:023:description").apply(this, arguments); },
     effect: 2.5,
     layoutPosList: [96175, 82599, 79400, 80195, 81409, 116540],
   },
@@ -367,13 +321,10 @@ export const perks = {
     id: 83,
     label: "TP4",
     family: PERK_FAMILY.DILATION,
-    get description() {
-      return `When buying the 3rd rebuyable Dilation Upgrade,
-        multiply your current Tachyon Particle amount by ${formatInt(3)}.`;
-    },
+    get description() { return domainPresentation("perks:024:description").apply(this, arguments); },
     effect: 3,
     automatorPoints: 10,
-    shortDescription: () => `${formatX(3)} TP upgrade applies retroactively`,
+    shortDescription: () => domainPresentation("perks:025:shortDescription")(),
     layoutPosList: [86984, 82598, 78999, 80595, 81412, 114103],
   },
   autobuyerDilation: {
@@ -389,9 +340,7 @@ export const perks = {
     id: 101,
     label: "IDAS",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Infinity Dimension autobuyers work ${formatX(3)} faster.`;
-    },
+    get description() { return domainPresentation("perks:026:description").apply(this, arguments); },
     effect: 1 / 3,
     automatorPoints: 5,
     shortDescription: () => "Faster ID Autobuyers",
@@ -401,9 +350,7 @@ export const perks = {
     id: 102,
     label: "REPAS",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Replicanti autobuyers work ${formatX(3)} faster.`;
-    },
+    get description() { return domainPresentation("perks:027:description").apply(this, arguments); },
     effect: 1 / 3,
     automatorPoints: 5,
     shortDescription: () => "Faster Replicanti Autobuyers",
@@ -413,9 +360,7 @@ export const perks = {
     id: 103,
     label: "DAS",
     family: PERK_FAMILY.AUTOMATION,
-    get description() {
-      return `Dilation Upgrade autobuyers work ${formatX(3)} faster.`;
-    },
+    get description() { return domainPresentation("perks:028:description").apply(this, arguments); },
     effect: 1 / 3,
     automatorPoints: 5,
     shortDescription: () => "Faster Dilation Autobuyers",
@@ -466,23 +411,17 @@ export const perks = {
     id: 201,
     label: "ACH1",
     family: PERK_FAMILY.ACHIEVEMENT,
-    get description() {
-      return `Reduce the Achievement timer to ${formatInt(20)} minutes per
-        Achievement (${formatInt(10)} minute decrease).`;
-    },
+    get description() { return domainPresentation("perks:029:description").apply(this, arguments); },
     effect: 10,
     automatorPoints: 5,
-    shortDescription: () => `Faster Achievements: every ${formatInt(20)} minutes`,
+    shortDescription: () => domainPresentation("perks:030:shortDescription")(),
     layoutPosList: [65386, 80201, 80601, 79801, 79791, 81371],
   },
   achievementGroup2: {
     id: 202,
     label: "ACH2",
     family: PERK_FAMILY.ACHIEVEMENT,
-    get description() {
-      return `Reduce the Achievement timer to ${formatInt(12)} minutes per
-        Achievement (${formatInt(8)} minute decrease).`;
-    },
+    get description() { return domainPresentation("perks:031:description").apply(this, arguments); },
     effect: 8,
     layoutPosList: [54976, 80202, 80602, 79401, 79794, 93780],
   },
@@ -490,10 +429,7 @@ export const perks = {
     id: 203,
     label: "ACH3",
     family: PERK_FAMILY.ACHIEVEMENT,
-    get description() {
-      return `Reduce the Achievement timer to ${formatInt(6)} minutes per
-        Achievement (${formatInt(6)} minute decrease).`;
-    },
+    get description() { return domainPresentation("perks:032:description").apply(this, arguments); },
     effect: 6,
     layoutPosList: [44168, 80602, 80603, 79402, 79797, 83005],
   },
@@ -501,10 +437,7 @@ export const perks = {
     id: 204,
     label: "ACH4",
     family: PERK_FAMILY.ACHIEVEMENT,
-    get description() {
-      return `Reduce the Achievement timer to ${formatInt(2)} minutes per
-        Achievement (${formatInt(4)} minute decrease).`;
-    },
+    get description() { return domainPresentation("perks:033:description").apply(this, arguments); },
     effect: 4,
     layoutPosList: [33760, 81002, 81003, 79403, 79800, 95422],
   },
@@ -512,10 +445,7 @@ export const perks = {
     id: 205,
     label: "ACHNR",
     family: PERK_FAMILY.ACHIEVEMENT,
-    get description() {
-      return `Immediately unlock the first ${formatInt(13)} rows of Achievements
-        and Reality no longer resets them.`;
-    },
+    get description() { return domainPresentation("perks:034:description").apply(this, arguments); },
     automatorPoints: 10,
     shortDescription: () => "Keep Achievements on Reality",
     layoutPosList: [23353, 81402, 81403, 79404, 79803, 84639],

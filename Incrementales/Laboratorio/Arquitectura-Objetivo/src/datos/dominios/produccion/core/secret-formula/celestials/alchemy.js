@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
@@ -14,7 +16,7 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 2,
     description: "provides a power to Antimatter Dimensions",
-    formatEffect: value => `Antimatter Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => domainPresentation("alchemy:001:formatEffect")(value)
   },
   "infinity": {
     id: ALCHEMY_RESOURCE.INFINITY,
@@ -26,7 +28,7 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 3,
     description: "provides a power to Infinity Dimensions",
-    formatEffect: value => `Infinity Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => domainPresentation("alchemy:002:formatEffect")(value)
   },
   "time": {
     id: ALCHEMY_RESOURCE.TIME,
@@ -38,7 +40,7 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 4,
     description: "provides a power to Time Dimensions",
-    formatEffect: value => `Time Dimension multipliers ${formatPow(value, 4, 4)}`
+    formatEffect: value => domainPresentation("alchemy:003:formatEffect")(value)
   },
   "replication": {
     id: ALCHEMY_RESOURCE.REPLICATION,
@@ -50,7 +52,7 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 5,
     description: `increases Replication speed`,
-    formatEffect: value => `Replication speed is increased by ${formatX(value, 2, 2)}`
+    formatEffect: value => domainPresentation("alchemy:004:formatEffect")(value)
   },
   "dilation": {
     id: ALCHEMY_RESOURCE.DILATION,
@@ -62,7 +64,7 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 6,
     description: "increases Dilated Time production",
-    formatEffect: value => `Dilated Time production is increased by ${formatX(value, 2, 2)}`
+    formatEffect: value => domainPresentation("alchemy:005:formatEffect")(value)
   },
 
   // T2 resources (combinations of pairs of T1 resources)
@@ -76,8 +78,7 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 8,
     description: "reduces Replicanti slowdown when above the cap",
-    formatEffect: value => `Replicanti interval increases slower ${formatX(1.2, 1, 1)} ➜
-      ${formatX(value, 4, 4)} per ${format(Number.MAX_VALUE, 2)}`,
+    formatEffect: value => domainPresentation("alchemy:006:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.TIME,
@@ -99,7 +100,7 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 9,
     description: "provides a power to Eternity generation",
-    formatEffect: value => `Eternity generation ${formatPow(value, 4, 4)}`,
+    formatEffect: value => domainPresentation("alchemy:007:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.TIME,
@@ -121,7 +122,7 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 10,
     description: "provides a large multiplier to all Dimensions",
-    formatEffect: value => `All Dimensions ${formatX(value)}`,
+    formatEffect: value => domainPresentation("alchemy:008:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.POWER,
@@ -143,8 +144,7 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 11,
     description: "provides an additional power for very large multipliers",
-    formatEffect: value => `All Antimatter Dimension multipliers are ${formatPow(1.05, 2, 2)}
-      if they are above ${format(value)} `,
+    formatEffect: value => domainPresentation("alchemy:009:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.POWER,
@@ -166,8 +166,7 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 12,
     description: "increases the strength of Tachyon Galaxies based on Replicanti",
-    formatEffect: value => `Tachyon Galaxies are ${formatPercents(value, 2, 2)} stronger
-      per ${format(DC.E1E6)} Replicanti`,
+    formatEffect: value => domainPresentation("alchemy:010:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.REPLICATION,
@@ -191,7 +190,7 @@ export const alchemyResources = {
     uiOrder: 1.5,
     unlockedAt: 7,
     description: "increases Relic Shard gain",
-    formatEffect: value => `Relic Shard gain is multiplied ${formatX(value, 2, 2)}`
+    formatEffect: value => domainPresentation("alchemy:011:formatEffect")(value)
   },
   "synergism": {
     id: ALCHEMY_RESOURCE.SYNERGISM,
@@ -206,10 +205,7 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 13,
     description: "increases the yield of Alchemy Reactions",
-    formatEffect(value) {
-      return `Alchemy Reaction efficiency ${formatPercents(0.3)} ➜ ${formatPercents(value, 2, 2)}
-        ${(!Achievement(175).isUnlocked && value >= 1) ? " (Capped)" : ""}`;
-    },
+    formatEffect(value) { return domainPresentation("alchemy:012:formatEffect").apply(this, arguments); },
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -235,9 +231,7 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 15,
     description: "provides a power to all Dimensions that permanently grows over time",
-    formatEffect: value => `All Dimensions ${formatPow(Ra.momentumValue, 4, 4)}, increasing by
-      ${format(0.005 * Achievement(175).effectOrDefault(1), 3, 3)}
-      per real-time hour after the resource is unlocked, up to a maximum of ${formatPow(value, 4, 4)}`,
+    formatEffect: value => domainPresentation("alchemy:013:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -263,8 +257,7 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 14,
     description: "gives all basic Alchemy Resources upon refinement",
-    formatEffect: value => `Refined Glyphs also give ${formatPercents(value, 2)} of their value ` +
-      "to all other base resources",
+    formatEffect: value => domainPresentation("alchemy:014:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -288,7 +281,7 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 18,
     description: "multiplies Infinity Points based on Replicanti",
-    formatEffect: value => `Infinity Points multiplied by Replicanti${formatPow(value, 2, 3)}`,
+    formatEffect: value => domainPresentation("alchemy:015:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.INFLATION,
@@ -310,7 +303,7 @@ export const alchemyResources = {
     uiOrder: 2,
     unlockedAt: 17,
     description: "multiplies Antimatter Dimensions based on Reality Machines",
-    formatEffect: value => `Multiply Antimatter Dimensions by Reality Machines${formatPow(value, 2, 2)}`,
+    formatEffect: value => domainPresentation("alchemy:016:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.DIMENSIONALITY,
@@ -332,7 +325,7 @@ export const alchemyResources = {
     uiOrder: 3,
     unlockedAt: 19,
     description: "passively generates Realities and Perk Points",
-    formatEffect: value => `Generate ${format(value, 2, 2)} Realities and Perk Points per second`,
+    formatEffect: value => domainPresentation("alchemy:017:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.INFINITY,
@@ -358,7 +351,7 @@ export const alchemyResources = {
     uiOrder: 1,
     unlockedAt: 20,
     description: "makes Tesseracts stronger",
-    formatEffect: value => `Tesseracts are +${formatPercents(value, 2, 2)} stronger`,
+    formatEffect: value => domainPresentation("alchemy:018:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.ETERNITY,
@@ -380,8 +373,7 @@ export const alchemyResources = {
     uiOrder: 5,
     unlockedAt: 16,
     description: "makes each Reality simulate more Realities",
-    formatEffect: value => `Each Reality simulates ${format(value, 2, 3)} additional Realities, giving all
-      the same rewards as if it was amplified`,
+    formatEffect: value => domainPresentation("alchemy:019:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.ALTERNATION,
@@ -404,8 +396,7 @@ export const alchemyResources = {
     uiOrder: 4,
     unlockedAt: 21,
     description: "makes each Alchemy Reaction have a chance to happen twice",
-    formatEffect: value => `Any Alchemy Reaction has a ${formatPercents(value, 2, 2)}
-      chance of triggering again`,
+    formatEffect: value => domainPresentation("alchemy:020:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EFFARIG,
@@ -432,7 +423,7 @@ export const alchemyResources = {
     tier: 5,
     unlockedAt: 25,
     description: "can be consumed to create Reality Glyphs",
-    formatEffect: value => `Consume all Reality Resource to create a level ${formatInt(value)} Reality Glyph`,
+    formatEffect: value => domainPresentation("alchemy:021:formatEffect")(value),
     reagents: [
       {
         resource: ALCHEMY_RESOURCE.EXPONENTIAL,

@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 export const ra = {
   pets: {
     teresa: {
@@ -52,8 +54,7 @@ export const ra = {
     },
     chargedInfinityUpgrades: {
       id: 1,
-      reward: () => `Unlock Charged Infinity Upgrades. You get one more maximum
-        Charged Infinity Upgrade every ${formatInt(2)} levels`,
+      reward: () => domainPresentation("ra:001:reward")(),
       effect: () => Math.min(12, Math.floor(Ra.pets.teresa.level / 2)),
       pet: "teresa",
       level: 2,
@@ -101,8 +102,7 @@ export const ra = {
     },
     extraGlyphChoicesAndRelicShardRarityAlwaysMax: {
       id: 7,
-      reward: () => `Get ${formatX(2)} Glyph choices and the bonus to Glyph rarity from Relic Shards
-        is always its maximum value`,
+      reward: () => domainPresentation("ra:002:reward")(),
       effect: 2,
       pet: "effarig",
       level: 1,
@@ -126,7 +126,7 @@ export const ra = {
     },
     glyphEffectCount: {
       id: 10,
-      reward: () => `Glyphs always have ${formatInt(4)} effects, and Effarig Glyphs can now have up to ${formatInt(7)}`,
+      reward: () => domainPresentation("ra:003:reward")(),
       pet: "effarig",
       level: 10,
       displayIcon: `<span class="fas fa-braille"></span>`
@@ -148,8 +148,7 @@ export const ra = {
     },
     maxGlyphRarityAndShardSacrificeBoost: {
       id: 13,
-      reward: () => `Glyphs are always generated with ${formatPercents(1)} rarity and
-        Glyph Sacrifice gain is raised to a power based on Relic Shards`,
+      reward: () => domainPresentation("ra:004:reward")(),
       effect: () => 1 + Effarig.maxRarityBoost / 100,
       pet: "effarig",
       level: 25,
@@ -185,8 +184,7 @@ export const ra = {
     },
     autoPulseTime: {
       id: 17,
-      reward: () => `Black Hole charging now only uses ${formatPercents(0.99)} of your game speed and you can
-        automatically discharge ${formatPercents(0.01)} of your stored game time every ${formatInt(5)} ticks.`,
+      reward: () => domainPresentation("ra:005:reward")(),
       pet: "enslaved",
       level: 10,
       displayIcon: `<span class="fas fa-expand-arrows-alt"></span>`,
@@ -232,8 +230,7 @@ export const ra = {
     },
     autoUnlockDilation: {
       id: 22,
-      reward: () => `In non-Celestial Realities, Time Dilation is unlocked automatically for free at
-        ${formatInt(TimeStudy.dilation.totalTimeTheoremRequirement)} Time Theorems`,
+      reward: () => domainPresentation("ra:006:reward")(),
       pet: "v",
       level: 2,
       displayIcon: `<span class="fas fa-fast-forward"></span>`
@@ -248,8 +245,7 @@ export const ra = {
     },
     unlockHardV: {
       id: 24,
-      reward: () => `Unlock Hard V-Achievements and unlock a Triad Study every ${formatInt(6)} levels.
-        Triad Studies are located at the bottom of the Time Studies page`,
+      reward: () => domainPresentation("ra:007:reward")(),
       effect: () => Math.floor(Ra.pets.v.level / 6),
       pet: "v",
       level: 6,
@@ -285,7 +281,7 @@ export const ra = {
     },
     achievementPower: {
       id: 27,
-      reward: () => `Achievement multiplier is raised ${formatPow(1.5, 1, 1)}`,
+      reward: () => domainPresentation("ra:008:reward")(),
       effect: 1.5,
       pet: "v",
       level: 25,

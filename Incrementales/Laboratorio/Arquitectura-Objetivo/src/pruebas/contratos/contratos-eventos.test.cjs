@@ -1,5 +1,6 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),vm=require("node:vm");
 const root=path.resolve(__dirname,"../../.."),m=require("./contratos-eventos.json");
+const {reverseCatalog}=require("./revertir-catalogo.cjs");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");};
 const mark='import { GAME_EVENT } from "@/datos/generales/core/game-events.js";',prefix=mark+"\n\n",vuePrefix="\n"+mark+"\n";
@@ -10,7 +11,7 @@ test("EVENT-01: all consumers preserve their exact previous blobs and protected 
  assert.equal(m.totalSitesBefore,m.removedReads+m.protectedReads+m.compatibilityPublications);
  assert.equal(new Set([...m.consumers,...m.protected].map(e=>e.path)).size,95);
  assert(match,"canonical event literal");
- for(const e of m.consumers){let old=strip(read(e.path),e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
+ for(const e of m.consumers){let old=strip(reverseCatalog(root,e.path),e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
   assert.equal(blob(old),e.previousBlob,e.path);}
  for(const e of m.protected)assert.equal(blob(read(e.path)),e.previousBlob,e.path);
 });

@@ -1,0 +1,571 @@
+{
+  "before": {
+    "files": 702,
+    "staticEdges": 1462,
+    "implicitReferences": 15205,
+    "implicitPairs": 3715,
+    "combinedModuleSccSizes": [
+      606
+    ],
+    "kind": {
+      "CONSUMO_UI": 6158,
+      "ENTRE_CAPAS_REVISAR": 2781,
+      "INVERSION_DATOS_FORMULAS": 1948,
+      "INTERDOMINIO": 1625,
+      "INTRASUBSISTEMA": 1329,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ],
+    "topImplicitSubsystems": [
+      [
+        "datos/dominios -> interfaz/proyecciones",
+        {
+          "static": 0,
+          "implicit": 41,
+          "sites": 862
+        }
+      ],
+      [
+        "interfaz/componentes -> interfaz/proyecciones",
+        {
+          "static": 13,
+          "implicit": 281,
+          "sites": 724
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 240,
+          "sites": 705
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/progresion/niveles",
+        {
+          "static": 1,
+          "implicit": 278,
+          "sites": 632
+        }
+      ],
+      [
+        "interfaz/proyecciones -> motor/estado",
+        {
+          "static": 7,
+          "implicit": 41,
+          "sites": 466
+        }
+      ],
+      [
+        "interfaz/proyecciones -> sistemas/progresion/niveles",
+        {
+          "static": 0,
+          "implicit": 126,
+          "sites": 456
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/produccion/multiplicadores",
+        {
+          "static": 0,
+          "implicit": 117,
+          "sites": 356
+        }
+      ],
+      [
+        "sistemas/progresion/prestigio -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 11,
+          "sites": 355
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/simulacion",
+        {
+          "static": 0,
+          "implicit": 110,
+          "sites": 337
+        }
+      ],
+      [
+        "interfaz/proyecciones -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 75,
+          "sites": 300
+        }
+      ],
+      [
+        "datos/dominios -> sistemas/progresion/niveles",
+        {
+          "static": 0,
+          "implicit": 69,
+          "sites": 281
+        }
+      ],
+      [
+        "sistemas/produccion/multiplicadores -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 16,
+          "sites": 255
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 128,
+          "sites": 254
+        }
+      ],
+      [
+        "interfaz/componentes -> datos/generales",
+        {
+          "static": 55,
+          "implicit": 80,
+          "sites": 244
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/automatizacion/ejecucion",
+        {
+          "static": 7,
+          "implicit": 62,
+          "sites": 230
+        }
+      ],
+      [
+        "datos/dominios -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 39,
+          "sites": 221
+        }
+      ],
+      [
+        "sistemas/progresion/desbloqueos -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 32,
+          "sites": 207
+        }
+      ],
+      [
+        "datos/dominios -> datos/generales",
+        {
+          "static": 24,
+          "implicit": 10,
+          "sites": 190
+        }
+      ],
+      [
+        "sistemas/produccion/multiplicadores -> sistemas/progresion/desbloqueos",
+        {
+          "static": 1,
+          "implicit": 54,
+          "sites": 180
+        }
+      ],
+      [
+        "sistemas/progresion/niveles -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 15,
+          "sites": 176
+        }
+      ],
+      [
+        "datos/dominios -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 56,
+          "sites": 171
+        }
+      ],
+      [
+        "sistemas/automatizacion/ejecucion -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 31,
+          "sites": 166
+        }
+      ],
+      [
+        "sistemas/produccion/unidades -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 21,
+          "sites": 165
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/tiempo",
+        {
+          "static": 0,
+          "implicit": 64,
+          "sites": 164
+        }
+      ],
+      [
+        "motor/simulacion -> motor/estado",
+        {
+          "static": 5,
+          "implicit": 4,
+          "sites": 132
+        }
+      ]
+    ]
+  },
+  "after": {
+    "files": 735,
+    "staticEdges": 1568,
+    "implicitReferences": 15205,
+    "implicitPairs": 3761,
+    "combinedModuleSccSizes": [
+      605
+    ],
+    "kind": {
+      "CONSUMO_UI": 6285,
+      "ENTRE_CAPAS_REVISAR": 2781,
+      "INTRASUBSISTEMA": 2155,
+      "INTERDOMINIO": 1625,
+      "INVERSION_DATOS_FORMULAS": 995,
+      "ADAPTADOR_PROTEGIDO_REVISAR": 830,
+      "INVERSION_UI": 359,
+      "PUBLICACION_GLOBAL": 120,
+      "CONTEXTO_PUBLICO_AISLADO": 31,
+      "UNRESOLVED_CANDIDATE": 22,
+      "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+      "MULTIPLE_PUBLICATION_SITES": 1
+    },
+    "staticScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles"
+      ]
+    ],
+    "combinedSubsystemScc": [
+      [
+        "adaptadores/persistencia",
+        "adaptadores/plataforma",
+        "adaptadores/servicios",
+        "datos/dominios",
+        "datos/generales",
+        "formulas/generales",
+        "interfaz/acciones",
+        "interfaz/componentes",
+        "interfaz/proyecciones",
+        "motor/comandos",
+        "motor/estado",
+        "motor/simulacion",
+        "motor/tiempo",
+        "sistemas/automatizacion/ejecucion",
+        "sistemas/automatizacion/politicas",
+        "sistemas/economia/compras",
+        "sistemas/economia/recursos",
+        "sistemas/produccion/multiplicadores",
+        "sistemas/produccion/unidades",
+        "sistemas/progresion/desbloqueos",
+        "sistemas/progresion/niveles",
+        "sistemas/progresion/prestigio"
+      ]
+    ],
+    "topImplicitSubsystems": [
+      [
+        "interfaz/componentes -> interfaz/proyecciones",
+        {
+          "static": 13,
+          "implicit": 281,
+          "sites": 724
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 240,
+          "sites": 705
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/progresion/niveles",
+        {
+          "static": 1,
+          "implicit": 278,
+          "sites": 632
+        }
+      ],
+      [
+        "interfaz/proyecciones -> motor/estado",
+        {
+          "static": 7,
+          "implicit": 50,
+          "sites": 489
+        }
+      ],
+      [
+        "interfaz/proyecciones -> sistemas/progresion/niveles",
+        {
+          "static": 0,
+          "implicit": 141,
+          "sites": 480
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/produccion/multiplicadores",
+        {
+          "static": 0,
+          "implicit": 117,
+          "sites": 356
+        }
+      ],
+      [
+        "sistemas/progresion/prestigio -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 11,
+          "sites": 355
+        }
+      ],
+      [
+        "interfaz/proyecciones -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 95,
+          "sites": 340
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/simulacion",
+        {
+          "static": 0,
+          "implicit": 110,
+          "sites": 337
+        }
+      ],
+      [
+        "datos/dominios -> sistemas/progresion/niveles",
+        {
+          "static": 0,
+          "implicit": 63,
+          "sites": 257
+        }
+      ],
+      [
+        "sistemas/produccion/multiplicadores -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 16,
+          "sites": 255
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 128,
+          "sites": 254
+        }
+      ],
+      [
+        "interfaz/componentes -> datos/generales",
+        {
+          "static": 55,
+          "implicit": 80,
+          "sites": 244
+        }
+      ],
+      [
+        "interfaz/componentes -> sistemas/automatizacion/ejecucion",
+        {
+          "static": 7,
+          "implicit": 62,
+          "sites": 230
+        }
+      ],
+      [
+        "sistemas/progresion/desbloqueos -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 32,
+          "sites": 207
+        }
+      ],
+      [
+        "datos/dominios -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 35,
+          "sites": 198
+        }
+      ],
+      [
+        "datos/dominios -> datos/generales",
+        {
+          "static": 24,
+          "implicit": 10,
+          "sites": 190
+        }
+      ],
+      [
+        "sistemas/produccion/multiplicadores -> sistemas/progresion/desbloqueos",
+        {
+          "static": 1,
+          "implicit": 54,
+          "sites": 180
+        }
+      ],
+      [
+        "sistemas/progresion/niveles -> motor/estado",
+        {
+          "static": 1,
+          "implicit": 15,
+          "sites": 176
+        }
+      ],
+      [
+        "sistemas/automatizacion/ejecucion -> motor/estado",
+        {
+          "static": 0,
+          "implicit": 31,
+          "sites": 166
+        }
+      ],
+      [
+        "sistemas/produccion/unidades -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 21,
+          "sites": 165
+        }
+      ],
+      [
+        "interfaz/componentes -> motor/tiempo",
+        {
+          "static": 0,
+          "implicit": 64,
+          "sites": 164
+        }
+      ],
+      [
+        "interfaz/proyecciones -> sistemas/produccion/multiplicadores",
+        {
+          "static": 2,
+          "implicit": 56,
+          "sites": 132
+        }
+      ],
+      [
+        "motor/simulacion -> motor/estado",
+        {
+          "static": 5,
+          "implicit": 4,
+          "sites": 132
+        }
+      ],
+      [
+        "datos/dominios -> sistemas/progresion/desbloqueos",
+        {
+          "static": 0,
+          "implicit": 47,
+          "sites": 131
+        }
+      ]
+    ]
+  },
+  "base": "5fb84f46bc2e5906e0a2861d957801b1a354c675",
+  "candidate": "23792c8d5e98ba6ab125837a08b02ba711284050",
+  "run": 52243533581,
+  "tests": {
+    "contracts": 63,
+    "browser": 16,
+    "pageErrors": 0,
+    "bridgeCases": 700
+  },
+  "remaining": {
+    "format": 21,
+    "functional": 6,
+    "protected": 9,
+    "files": 13
+  },
+  "static": {
+    "moduleCycles": 0,
+    "unresolved": 0,
+    "coreToUIBefore": 33,
+    "coreToUIAfter": 34
+  }
+}

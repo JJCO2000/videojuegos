@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 // Used for UI purposes to give different theming for different kinds of upgrades
@@ -16,7 +18,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Continuum percentage multiplier",
     effect: completions => completions * 0.03,
-    effectFormat: x => formatX(1 + x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:001:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   darkMatterMult: {
@@ -26,7 +28,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Dark Matter production multiplier",
     effect: completions => Math.pow(1.5, completions),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:002:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkEnergyMult: {
@@ -36,7 +38,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Dark Energy production multiplier",
     effect: completions => Math.pow(2, completions),
-    effectFormat: x => formatX(x, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:003:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkDimensionCostReduction: {
@@ -46,7 +48,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Dark Matter Dimension upgrades are cheaper",
     effect: completions => Math.pow(0.4, completions),
-    effectFormat: x => `/ ${format(1 / x, 2, 2)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:004:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   singularityMult: {
@@ -57,7 +59,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Singularity gain multiplier",
     effect: completions => Math.pow(2, completions),
-    effectFormat: x => formatX(x, 2, 0),
+    effectFormat: x => domainPresentation("singularity-milestones:005:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkDimensionIntervalReduction: {
@@ -67,7 +69,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Dark Matter Dimension interval decrease",
     effect: completions => Math.pow(0.6, completions),
-    effectFormat: x => `/ ${format(1 / x, 2, 2)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:006:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   improvedAscensionDM: {
@@ -77,7 +79,7 @@ export const singularityMilestones = {
     limit: Infinity,
     description: "Ascension affects Dark Matter production more",
     effect: completions => 100 * completions,
-    effectFormat: x => formatX(POWER_DM_PER_ASCENSION + x, 1, 0),
+    effectFormat: x => domainPresentation("singularity-milestones:007:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   // Limited
@@ -87,7 +89,7 @@ export const singularityMilestones = {
     limit: 8,
     description: "Dark Matter Dimensions Ascension increases the interval less",
     effect: completions => 1200 - 50 * completions,
-    effectFormat: x => `×${formatInt(x)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:008:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   autoCondense: {
@@ -96,7 +98,7 @@ export const singularityMilestones = {
     limit: 8,
     description: "Automatically condense Singularities when reaching a threshold above the cap",
     effect: completions => [Infinity, 1.3, 1.22, 1.15, 1.1, 1.06, 1.03, 1.01, 1][completions],
-    effectFormat: x => `Cap ${formatX(x, 2, 2)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:009:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkDimensionAutobuyers: {
@@ -123,7 +125,7 @@ export const singularityMilestones = {
     limit: 8,
     description: "Autobuyer speed for all DMD Autobuyers",
     effect: completions => [30, 20, 15, 10, 5, 3, 2, 1, 0][completions],
-    effectFormat: x => (x === 0 ? "Instant" : `${formatInt(x)}s`),
+    effectFormat: x => (domainPresentation("singularity-milestones:010:effectFormat")(x)),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   realityDEMultiplier: {
@@ -132,7 +134,7 @@ export const singularityMilestones = {
     limit: 6,
     description: "Dark Energy multiplier based on disabled Dimension count within Lai'tela",
     effect: completions => Math.pow(1 + 0.05 * completions, Laitela.difficultyTier),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:011:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   improvedSingularityCap: {
@@ -141,7 +143,7 @@ export const singularityMilestones = {
     limit: 4,
     description: "Increased Singularity gain per cap increase",
     effect: completions => 11 + completions,
-    effectFormat: x => `${formatX(x)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:012:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   intervalCostScalingReduction: {
@@ -150,7 +152,7 @@ export const singularityMilestones = {
     limit: 5,
     description: "DMD Interval cost scaling is better",
     effect: completions => 1 - 0.03 * completions,
-    effectFormat: x => `${formatPow(x, 2, 2)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:013:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   // Unique
@@ -160,7 +162,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Tesseracts boost Dark Matter and Dark Energy production",
     effect: () => Math.pow(1.1, Tesseracts.effectiveCount),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:014:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   multFromInfinitied: {
@@ -169,7 +171,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Infinities boost Dark Matter and Dark Energy production",
     effect: () => Math.clampMin(Currency.infinitiesTotal.value.pLog10() / 1000, 1),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:015:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   dilatedTimeFromSingularities: {
@@ -179,7 +181,7 @@ export const singularityMilestones = {
     description: "Singularities improve the repeatable Dilated Time multiplier upgrade",
     // Note that at ~2.15x this causes a runaway purely because of cost scaling
     effect: () => 1 + Math.clampMax(Math.log10(Currency.singularities.value) / 100, 0.35),
-    effectFormat: x => `${formatX(2)} ➜ ${formatX(2 * Math.clampMin(x, 1), 2, 2)}`,
+    effectFormat: x => domainPresentation("singularity-milestones:016:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   darkFromGlyphLevel: {
@@ -188,7 +190,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Boost Dark Matter and Dark Energy production based on highest Glyph level",
     effect: () => Math.pow(Math.clampMin((player.records.bestReality.glyphLevel - 15000) / 2000, 1), 0.5),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:017:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   gamespeedFromSingularities: {
@@ -197,7 +199,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Singularities boost game speed",
     effect: () => Math.clampMin(Math.pow(Math.log10(Currency.singularities.value), 3), 1),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:018:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   darkFromTheorems: {
@@ -206,7 +208,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Time Theorems boost Dark Matter and Dark Energy gain",
     effect: () => Math.sqrt(Math.clampMin((Currency.timeTheorems.value.log10() - 1000) / 50, 1)),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:019:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   dim4Generation: {
@@ -215,7 +217,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Annihilation mult. generates 4th DMD when Annihilation is available",
     effect: () => Laitela.darkMatterMult,
-    effectFormat: x => `${format(x, 2, 1)}/s`,
+    effectFormat: x => domainPresentation("singularity-milestones:020:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   darkFromDM4: {
@@ -224,7 +226,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "4th Dark Matter Dimension amount boosts Dark Matter and Dark Energy gain",
     effect: () => Math.clampMin(DarkMatterDimension(4).amount.pow(0.03).toNumber(), 1),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:021:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.SELF_BOOST,
   },
   annihilationAutobuyer: {
@@ -242,7 +244,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Singularities give a power effect to Time Theorem gain",
     effect: () => 1 + Math.log10(Currency.singularities.value + 1) / 70,
-    effectFormat: x => formatPow(x, 2, 3),
+    effectFormat: x => domainPresentation("singularity-milestones:022:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   darkFromGamespeed: {
@@ -251,7 +253,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Game speed boosts Dark Matter and Dark Energy production",
     effect: () => Math.clampMin(Math.log10(getGameSpeedupFactor() / 1e120) / 40, 1),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:023:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   glyphLevelFromSingularities: {
@@ -260,7 +262,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Singularities boost pre-instability Glyph level",
     effect: () => 1 + Math.clampMin((Math.log10(Currency.singularities.value) - 20) / 30, 0),
-    effectFormat: x => formatX(Math.clampMin(x, 1), 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:024:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   darkFromDilatedTime: {
@@ -269,7 +271,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Dilated Time boosts Dark Matter production",
     effect: () => Math.pow(1.6, Decimal.log10(Currency.dilatedTime.value.plus(1)) / 1000),
-    effectFormat: x => formatX(x, 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:025:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_LAITELA,
   },
   infinitiedPow: {
@@ -278,7 +280,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Infinities gain a power effect based on Singularities",
     effect: () => 1 + Math.log10(Currency.singularities.value + 1) / 300,
-    effectFormat: x => formatPow(x, 2, 3),
+    effectFormat: x => domainPresentation("singularity-milestones:026:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   },
   tesseractMultFromSingularities: {
@@ -287,7 +289,7 @@ export const singularityMilestones = {
     limit: 1,
     description: "Singularities increase effective Tesseract count",
     effect: () => 1 + Math.log10(Currency.singularities.value) / 80,
-    effectFormat: x => formatX(Math.clampMin(x, 1), 2, 2),
+    effectFormat: x => domainPresentation("singularity-milestones:027:effectFormat")(x),
     upgradeDirection: LAITELA_UPGRADE_DIRECTION.BOOSTS_MAIN,
   }
 };

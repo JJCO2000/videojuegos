@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import Decimal from "break_infinity.js";
 
 import { DC } from "../../../../../../generales/core/constants.js";
@@ -36,7 +38,7 @@ export const ecTimeStudies = [
       resource: "8th Antimatter Dimensions",
       current: () => AntimatterDimension(8).totalAmount,
       required: completions => new Decimal(17300 + Math.min(completions, 4) * 1250),
-      formatValue: value => formatInt(Math.floor(value.toNumber()))
+      formatValue: value => domainPresentation("ec-time-studies:001:formatValue")(value)
     }
   },
   {
@@ -48,7 +50,7 @@ export const ecTimeStudies = [
       resource: "Infinities",
       current: () => Currency.infinitiesTotal.value,
       required: completions => new Decimal(1e8 + Math.min(completions, 4) * 2.5e7),
-      formatValue: value => formatInt(Math.floor(value.toNumber()))
+      formatValue: value => domainPresentation("ec-time-studies:002:formatValue")(value)
     }
   },
   {
@@ -84,7 +86,7 @@ export const ecTimeStudies = [
       resource: "antimatter",
       current: () => Currency.antimatter.value,
       required: completions => DC.E300000.pow(Math.min(completions, 4)).times(DC.E500000),
-      formatValue: value => format(value)
+      formatValue: value => domainPresentation("ec-time-studies:003:formatValue")(value)
     }
   },
   {
@@ -96,7 +98,7 @@ export const ecTimeStudies = [
       resource: "Infinity Points",
       current: () => Currency.infinityPoints.value,
       required: completions => DC.E1000.pow(Math.min(completions, 4)).times(DC.E4000),
-      formatValue: value => format(value)
+      formatValue: value => domainPresentation("ec-time-studies:004:formatValue")(value)
     }
   },
   {
@@ -108,7 +110,7 @@ export const ecTimeStudies = [
       resource: "Infinity Power",
       current: () => Currency.infinityPower.value,
       required: completions => DC.E2000.pow(Math.min(completions, 4)).times(DC.E17500),
-      formatValue: value => format(value)
+      formatValue: value => domainPresentation("ec-time-studies:005:formatValue")(value)
     }
   },
   {
@@ -120,7 +122,7 @@ export const ecTimeStudies = [
       resource: "Eternity Points",
       current: () => Currency.eternityPoints.value,
       required: completions => DC.E20.pow(Math.min(completions, 4)).times(DC.E100),
-      formatValue: value => format(value)
+      formatValue: value => domainPresentation("ec-time-studies:006:formatValue")(value)
     }
   },
   {

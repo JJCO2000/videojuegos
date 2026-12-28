@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { automatorTemplates } from "../script-templates";
 
 export const automator = {
@@ -626,13 +628,13 @@ export const automator = {
     {
       name: "Reality Count",
       automatorPoints: () => 2 * Math.clampMax(Currency.realities.value, 50),
-      shortDescription: () => `+${formatInt(2)} per Reality, up to ${formatInt(50)} Realities`,
+      shortDescription: () => domainPresentation("automator:001:shortDescription")(),
       symbol: "Ϟ",
     },
     {
       name: "Black Hole",
       automatorPoints: () => (BlackHole(1).isUnlocked ? 10 : 0),
-      shortDescription: () => `Unlocking gives ${formatInt(10)} AP`,
+      shortDescription: () => domainPresentation("automator:002:shortDescription")(),
       symbol: "<i class='fas fa-circle'></i>",
     },
   ],

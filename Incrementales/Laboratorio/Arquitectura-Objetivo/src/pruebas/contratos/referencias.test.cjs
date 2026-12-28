@@ -23,7 +23,8 @@ const eventPhase=require("./contratos-eventos.json"),eventOwner=eventPhase.owner
 const eventConsumers=new Set(eventPhase.consumers.map(e=>e.path));
 const {manifest:projection,relocated}=require("./revertir-proyecciones.cjs");
 const factorConsumers=new Set(projection.factorConsumers),projectionConsumers=new Set(projection.projectionConsumers);
-const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor]);
+const catalog=require("./catalogo-presentacion.json"),catalogConsumers=new Set(catalog.files.map(e=>e.path)),catalogBootstrap="src/motor/simulacion/merge-globals.js";
+const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side)]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -53,7 +54,9 @@ test('P0.1: all original internal references preserve their exact destination; S
   assert.equal(now.filter(a=>a===projection.factor).length,factorConsumers.has(d)?1:0,d+" factor owner");
   const projectionExtra=projectionConsumers.has(d)?1:0;
   if(projectionExtra)assert.equal(now.filter(a=>a===projection.projectionEntry).length,1,d);
-  const priorNow=now.filter(a=>a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
+  assert.equal(now.filter(a=>a===catalog.port).length,catalogConsumers.has(d)?1:0,d+" catalog port");
+  assert.equal(now.filter(a=>a===catalog.entry).length,d===catalogBootstrap?1:0,d+" catalog assembly");
+  const priorNow=now.filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});

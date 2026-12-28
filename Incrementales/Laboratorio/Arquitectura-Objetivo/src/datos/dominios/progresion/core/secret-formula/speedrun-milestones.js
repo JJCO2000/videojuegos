@@ -1,3 +1,5 @@
+import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 export const speedrunMilestones = [
@@ -52,8 +54,8 @@ export const speedrunMilestones = [
   {
     id: 7,
     key: "upgrade5e11IP",
-    get name() { return `${format(5e11)} IP Upgrade`; },
-    description: () => `Purchase the ${formatPercents(0.5)} stronger Galaxies upgrade`,
+    get name() { return domainPresentation("speedrun-milestones:001:name").apply(this, arguments); },
+    description: () => domainPresentation("speedrun-milestones:002:description")(),
     checkRequirement: () => true,
     // This is checked within BreakInfinityUpgrade.onPurchased
   },
@@ -173,7 +175,7 @@ export const speedrunMilestones = [
     id: 22,
     key: "complete36VAchievement",
     name: "All basic V-Achievements",
-    description: () => `Complete ${formatInt(36)} V-Achievements`,
+    description: () => domainPresentation("speedrun-milestones:003:description")(),
     checkRequirement: () => true,
     // In order to avoid unnecessary overhead, this is checked within V.checkForUnlocks instead of every tick
   },
