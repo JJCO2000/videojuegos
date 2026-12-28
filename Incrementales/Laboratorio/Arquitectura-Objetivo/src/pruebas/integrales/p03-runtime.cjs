@@ -304,7 +304,7 @@ async function scenario(browser,id,title,fn) {
    const x=GameDatabase.eternity.timeStudies.ec[0];
    if(typeof a.description!=="string"||!a.description.includes(formatInt(50))||!b.description.includes(formatInt(99))||
      typeof b.checkRequirement!=="function"||typeof t.description!=="function"||typeof t.description()!=="string"||
-     x.formatValue!==formatInt)throw Error("Catalog presentation or legacy formatter identity");
+     x.secondary.formatValue!==formatInt)throw Error("Catalog presentation or legacy formatter identity");
    return {getter:true,callback:true,requirement:true,legacyIdentity:true};
   }));
  } finally {await browser.close();server.close();}
