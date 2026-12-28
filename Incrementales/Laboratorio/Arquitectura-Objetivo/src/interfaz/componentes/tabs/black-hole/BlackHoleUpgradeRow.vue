@@ -1,5 +1,5 @@
 <script>
-import BlackHoleUpgradeButton from "@/components/tabs/black-hole/BlackHoleUpgradeButton";
+import BlackHoleUpgradeButton from "@/interfaz/componentes/tabs/black-hole/BlackHoleUpgradeButton.vue";
 
 export default {
   name: "BlackHoleUpgradeRow",

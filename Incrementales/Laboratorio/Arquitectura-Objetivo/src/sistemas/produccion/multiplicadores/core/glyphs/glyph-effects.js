@@ -1,6 +1,6 @@
-import { Pelle } from "../globals";
+import { Pelle } from "../../../../../motor/simulacion/core/globals.js";
 
-import { GlyphCombiner } from "@/core/secret-formula";
+import { GlyphCombiner } from "@/datos/generales/core/secret-formula/index.js";
 
 class GlyphEffectState {
   constructor(id, props) {

@@ -1,10 +1,10 @@
 <script>
-import BackupEntry from "@/components/modals/options/BackupEntry";
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import PrimaryButton from "@/components/PrimaryButton";
+import BackupEntry from "@/interfaz/componentes/modals/options/BackupEntry.vue";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
-import { AutoBackupSlots } from "@/core/storage";
-import { STEAM } from "@/env";
+import { AutoBackupSlots } from "@/adaptadores/persistencia/core/storage/index.js";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 export default {
   name: "BackupWindowModal",

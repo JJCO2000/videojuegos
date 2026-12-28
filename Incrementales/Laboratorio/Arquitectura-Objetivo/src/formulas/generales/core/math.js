@@ -1,6 +1,6 @@
 import { log as lngamma } from "gamma";
 
-import { DC } from "./constants";
+import { DC } from "../../../datos/generales/core/constants.js";
 
 /* eslint-disable no-use-before-define */
 /* eslint-disable max-params */

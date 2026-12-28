@@ -1,5 +1,5 @@
 <script>
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 import S12GameEntries from "./S12GameEntries";
 
 import S12Games from "./s12-games";

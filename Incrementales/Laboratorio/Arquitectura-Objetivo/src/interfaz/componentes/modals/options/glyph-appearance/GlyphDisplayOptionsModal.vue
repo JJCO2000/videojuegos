@@ -1,10 +1,10 @@
 <script>
 import SelectGlyphInfoDropdown, { GlyphInfo } from ".././SelectGlyphInfoDropdown";
 
-import ExpandingControlBox from "@/components/ExpandingControlBox";
-import GlyphCustomization from "@/components/modals/options/glyph-appearance/GlyphCustomization";
-import ModalOptionsToggleButton from "@/components/ModalOptionsToggleButton";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
+import GlyphCustomization from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue";
+import ModalOptionsToggleButton from "@/interfaz/componentes/ModalOptionsToggleButton.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
 
 export default {
   name: "GlyphDisplayOptionsModal",

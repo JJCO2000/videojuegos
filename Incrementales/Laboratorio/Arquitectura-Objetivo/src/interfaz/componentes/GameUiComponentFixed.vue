@@ -1,17 +1,17 @@
 <script>
-import CelestialQuoteHistoryDisplay from "@/components/modals/celestial-quotes/CelestialQuoteHistoryDisplay";
-import CelestialQuoteModal from "@/components/modals/celestial-quotes/CelestialQuoteModal";
-import CreditsContainer from "@/components/tabs/celestial-pelle/CreditsContainer";
-import FadeAway from "@/components/tabs/celestial-pelle/FadeAway";
-import HowToPlay from "@/components/HowToPlay";
-import ModalProgressBar from "@/components/modals/ModalProgressBar";
-import ModernSidebar from "@/components/ui-modes/modern/ModernSidebar";
-import NewGame from "@/components/tabs/celestial-pelle/NewGame";
-import PopupModal from "@/components/modals/PopupModal";
-import SaveTimer from "@/components/SaveTimer";
-import SpectateGame from "@/components/SpectateGame";
-import SpeedrunStatus from "@/components/SpeedrunStatus";
-import TimeTheoremShop from "@/components/tabs/time-studies/tt-shop/TimeTheoremShop";
+import CelestialQuoteHistoryDisplay from "@/interfaz/componentes/modals/celestial-quotes/CelestialQuoteHistoryDisplay.vue";
+import CelestialQuoteModal from "@/interfaz/componentes/modals/celestial-quotes/CelestialQuoteModal.vue";
+import CreditsContainer from "@/interfaz/componentes/tabs/celestial-pelle/CreditsContainer.vue";
+import FadeAway from "@/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue";
+import HowToPlay from "@/interfaz/componentes/HowToPlay.vue";
+import ModalProgressBar from "@/interfaz/componentes/modals/ModalProgressBar.vue";
+import ModernSidebar from "@/interfaz/componentes/ui-modes/modern/ModernSidebar.vue";
+import NewGame from "@/interfaz/componentes/tabs/celestial-pelle/NewGame.vue";
+import PopupModal from "@/interfaz/componentes/modals/PopupModal.vue";
+import SaveTimer from "@/interfaz/componentes/SaveTimer.vue";
+import SpectateGame from "@/interfaz/componentes/SpectateGame.vue";
+import SpeedrunStatus from "@/interfaz/componentes/SpeedrunStatus.vue";
+import TimeTheoremShop from "@/interfaz/componentes/tabs/time-studies/tt-shop/TimeTheoremShop.vue";
 
 export default {
   name: "GameUiComponentFixed",

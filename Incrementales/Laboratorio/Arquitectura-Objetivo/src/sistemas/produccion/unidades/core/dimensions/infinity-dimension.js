@@ -1,4 +1,4 @@
-import { DC } from "../constants";
+import { DC } from "../../../../../datos/generales/core/constants.js";
 import { infinityBaseCostNumber } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
 
 import { DimensionState } from "./dimension";

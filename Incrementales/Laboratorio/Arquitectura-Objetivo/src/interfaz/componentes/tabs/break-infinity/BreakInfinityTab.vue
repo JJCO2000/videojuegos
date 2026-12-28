@@ -1,6 +1,6 @@
 <script>
 import BreakInfinityButton from "./BreakInfinityButton";
-import InfinityUpgradeButton from "@/components/InfinityUpgradeButton";
+import InfinityUpgradeButton from "@/interfaz/componentes/InfinityUpgradeButton.vue";
 
 export default {
   name: "BreakInfinityTab",

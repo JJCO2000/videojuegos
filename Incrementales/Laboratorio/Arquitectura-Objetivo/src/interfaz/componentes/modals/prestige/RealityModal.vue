@@ -1,7 +1,7 @@
 <script>
-import GlyphComponent from "@/components/GlyphComponent";
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
-import PrimaryButton from "@/components/PrimaryButton";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "RealityModal",

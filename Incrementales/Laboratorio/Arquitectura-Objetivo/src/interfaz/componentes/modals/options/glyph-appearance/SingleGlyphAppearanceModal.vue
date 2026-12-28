@@ -1,7 +1,7 @@
 <script>
-import GlyphCustomizationSingleType from "@/components/modals/options/glyph-appearance/GlyphCustomizationSingleType";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
-import PrimaryButton from "@/components/PrimaryButton";
+import GlyphCustomizationSingleType from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSingleType.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "SingleGlyphAppearanceModal",

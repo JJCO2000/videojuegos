@@ -1,4 +1,4 @@
-import { RebuyableMechanicState } from "../../game-mechanics/rebuyable";
+import { RebuyableMechanicState } from "../../../../../economia/compras/core/game-mechanics/rebuyable.js";
 
 import { PelleRifts } from "./rifts";
 

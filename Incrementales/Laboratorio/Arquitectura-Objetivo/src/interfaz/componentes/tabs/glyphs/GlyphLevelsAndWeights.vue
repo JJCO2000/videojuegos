@@ -1,6 +1,6 @@
 <script>
-import SliderComponent from "@/components/SliderComponent";
-import ToggleButton from "@/components/ToggleButton";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
+import ToggleButton from "@/interfaz/componentes/ToggleButton.vue";
 
 export default {
   name: "GlyphLevelsAndWeights",

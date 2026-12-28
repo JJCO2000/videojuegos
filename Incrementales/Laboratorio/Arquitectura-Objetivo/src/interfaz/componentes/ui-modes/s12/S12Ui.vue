@@ -6,10 +6,10 @@ import HeaderChallengeEffects from "../HeaderChallengeEffects";
 import HeaderPrestigeGroup from "../HeaderPrestigeGroup";
 import NewsTicker from "../NewsTicker";
 
-import BackgroundAnimations from "@/components/BackgroundAnimations";
-import GameUiComponentFixed from "@/components/GameUiComponentFixed";
+import BackgroundAnimations from "@/interfaz/componentes/BackgroundAnimations.vue";
+import GameUiComponentFixed from "@/interfaz/componentes/GameUiComponentFixed.vue";
 
-import GameSpeedDisplay from "@/components/GameSpeedDisplay";
+import GameSpeedDisplay from "@/interfaz/componentes/GameSpeedDisplay.vue";
 
 import { S12Windows } from "./windows";
 

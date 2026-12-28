@@ -1,5 +1,5 @@
 <script>
-import GlyphComponent from "@/components/GlyphComponent";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
 
 export default {
   name: "GlyphInventory",

@@ -1,5 +1,5 @@
 <script>
-import HiddenSubtabsButton from "@/components/modals/options/hidden-tabs/HiddenSubtabsButton";
+import HiddenSubtabsButton from "@/interfaz/componentes/modals/options/hidden-tabs/HiddenSubtabsButton.vue";
 
 export default {
   name: "HiddenTabGroup",

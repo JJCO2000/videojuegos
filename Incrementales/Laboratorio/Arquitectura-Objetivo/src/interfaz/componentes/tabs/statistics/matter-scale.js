@@ -1,4 +1,4 @@
-import { DC } from "@/core/constants";
+import { DC } from "@/datos/generales/core/constants.js";
 
 export const MatterScale = {
   proton: new Decimal("2.82e-45"),

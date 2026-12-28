@@ -1,6 +1,6 @@
 <script>
-import ButtonCycle from "@/components/ButtonCycle";
-import ToggleButton from "@/components/ToggleButton";
+import ButtonCycle from "@/interfaz/componentes/ButtonCycle.vue";
+import ToggleButton from "@/interfaz/componentes/ToggleButton.vue";
 
 export default {
   name: "GlyphAutosortButtonGroup",

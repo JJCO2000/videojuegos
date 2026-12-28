@@ -1,6 +1,6 @@
 <script>
-import GlyphSetPreview from "@/components/GlyphSetPreview";
-import ToggleButton from "@/components/ToggleButton";
+import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
+import ToggleButton from "@/interfaz/componentes/ToggleButton.vue";
 
 export default {
   name: "GlyphSetSavePanel",

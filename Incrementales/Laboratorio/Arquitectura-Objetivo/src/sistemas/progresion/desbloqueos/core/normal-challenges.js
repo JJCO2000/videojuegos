@@ -1,4 +1,4 @@
-import { DC } from "./constants";
+import { DC } from "../../../../datos/generales/core/constants.js";
 import { GameMechanicState } from "./game-mechanics";
 
 export function updateNormalAndInfinityChallenges(diff) {

@@ -1,5 +1,5 @@
 <script>
-import EffectDisplay from "@/components/EffectDisplay";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
 
 export default {
   name: "AlchemyResourceInfo",

@@ -11,4 +11,4 @@ export {
 } from "./compiler";
 
 export * from "./automator-backend";
-export * from "./automator-points";
+export * from "../../../politicas/core/automator/automator-points.js";

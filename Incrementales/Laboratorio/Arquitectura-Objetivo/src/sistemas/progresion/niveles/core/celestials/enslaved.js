@@ -1,7 +1,7 @@
-import { BitUpgradeState } from "../game-mechanics";
-import { GameDatabase } from "../secret-formula/game-database";
+import { BitUpgradeState } from "../../../desbloqueos/core/game-mechanics/index.js";
+import { GameDatabase } from "../../../../../datos/generales/core/secret-formula/game-database.js";
 
-import { Quotes } from "./quotes";
+import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
 const RUN_REQUIREMENTS = Object.freeze({ glyphLevel: 5000, glyphRarity: 100 });
 

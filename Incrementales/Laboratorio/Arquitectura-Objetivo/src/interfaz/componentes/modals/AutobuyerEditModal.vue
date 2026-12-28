@@ -1,10 +1,10 @@
 <script>
-import BigCrunchAutobuyerBox from "@/components/tabs/autobuyers/BigCrunchAutobuyerBox";
-import DimensionBoostAutobuyerBox from "@/components/tabs/autobuyers/DimensionBoostAutobuyerBox";
-import EternityAutobuyerBox from "@/components/tabs/autobuyers/EternityAutobuyerBox";
-import GalaxyAutobuyerBox from "@/components/tabs/autobuyers/GalaxyAutobuyerBox";
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import RealityAutobuyerBox from "@/components/tabs/autobuyers/RealityAutobuyerBox";
+import BigCrunchAutobuyerBox from "@/interfaz/componentes/tabs/autobuyers/BigCrunchAutobuyerBox.vue";
+import DimensionBoostAutobuyerBox from "@/interfaz/componentes/tabs/autobuyers/DimensionBoostAutobuyerBox.vue";
+import EternityAutobuyerBox from "@/interfaz/componentes/tabs/autobuyers/EternityAutobuyerBox.vue";
+import GalaxyAutobuyerBox from "@/interfaz/componentes/tabs/autobuyers/GalaxyAutobuyerBox.vue";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import RealityAutobuyerBox from "@/interfaz/componentes/tabs/autobuyers/RealityAutobuyerBox.vue";
 
 export default {
   name: "AutobuyerEditModal",

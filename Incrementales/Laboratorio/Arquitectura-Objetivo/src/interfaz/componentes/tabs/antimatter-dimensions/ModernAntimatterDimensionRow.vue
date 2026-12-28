@@ -1,5 +1,5 @@
 <script>
-import GenericDimensionRowText from "@/components/GenericDimensionRowText";
+import GenericDimensionRowText from "@/interfaz/componentes/GenericDimensionRowText.vue";
 
 export default {
   name: "ModernAntimatterDimensionRow",

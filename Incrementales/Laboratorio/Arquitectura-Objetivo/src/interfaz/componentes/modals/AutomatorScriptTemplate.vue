@@ -1,6 +1,6 @@
 <script>
-import { blockifyTextAutomator } from "@/core/automator";
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import { blockifyTextAutomator } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
 export default {
   name: "AutomatorScriptTemplate",

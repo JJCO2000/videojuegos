@@ -1,5 +1,5 @@
 <script>
-import { blockifyTextAutomator } from "@/core/automator";
+import { blockifyTextAutomator } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
 export default {
   name: "AutomatorModeSwitch",

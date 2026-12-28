@@ -1,7 +1,7 @@
 <script>
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
-import { BACKUP_SLOT_TYPE } from "@/core/storage";
+import { BACKUP_SLOT_TYPE } from "@/adaptadores/persistencia/core/storage/index.js";
 
 export default {
   name: "BackupEntry",

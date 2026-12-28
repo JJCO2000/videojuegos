@@ -1,6 +1,6 @@
 <script>
 import PreviousSpeedrunInfo from "./PreviousSpeedrunInfo";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 import SpeedrunMilestoneCompare from "./SpeedrunMilestoneCompare";
 
 export default {

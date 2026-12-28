@@ -1,8 +1,8 @@
 <script>
-import CosmeticSetDropdown from "@/components/modals/options/glyph-appearance/CosmeticSetDropdown";
-import ExpandingControlBox from "@/components/ExpandingControlBox";
-import GlyphComponent from "@/components/GlyphComponent";
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import CosmeticSetDropdown from "@/interfaz/componentes/modals/options/glyph-appearance/CosmeticSetDropdown.vue";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "CosmeticSetChoiceModal",

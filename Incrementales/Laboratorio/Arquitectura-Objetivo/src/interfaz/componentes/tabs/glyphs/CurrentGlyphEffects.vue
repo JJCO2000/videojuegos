@@ -1,6 +1,6 @@
 <script>
 import CurrentGlyphEffect from "./CurrentGlyphEffect";
-import GlyphSetName from "@/components/GlyphSetName";
+import GlyphSetName from "@/interfaz/componentes/GlyphSetName.vue";
 
 const glyphEffectsOrder =
   ["powerpow", "powermult", "powerdimboost", "powerbuy10",

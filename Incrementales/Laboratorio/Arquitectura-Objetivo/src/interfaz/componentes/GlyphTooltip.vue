@@ -1,5 +1,5 @@
 <script>
-import GlyphTooltipEffect from "@/components/GlyphTooltipEffect";
+import GlyphTooltipEffect from "@/interfaz/componentes/GlyphTooltipEffect.vue";
 
 export default {
   name: "GlyphTooltip",

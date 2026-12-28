@@ -1,6 +1,6 @@
 <script>
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
-import SaveInfoEntry from "@/components/modals/cloud/SaveInfoEntry";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
+import SaveInfoEntry from "@/interfaz/componentes/modals/cloud/SaveInfoEntry.vue";
 
 export default {
   name: "CloudSaveConflictModal",

@@ -3,7 +3,7 @@
 /* eslint-disable camelcase */
 import { createToken, Lexer } from "chevrotain";
 
-import { DC } from "../constants";
+import { DC } from "../../../../../datos/generales/core/constants.js";
 
 const createCategory = name => createToken({ name, pattern: Lexer.NA, longer_alt: Identifier });
 

@@ -1,6 +1,6 @@
 <script>
 import NewTimeDimensionRow from "./ModernTimeDimensionRow";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "NewTimeDimensionsTab",

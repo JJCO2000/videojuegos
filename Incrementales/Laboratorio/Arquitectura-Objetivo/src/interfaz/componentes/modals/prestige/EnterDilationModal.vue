@@ -1,7 +1,7 @@
 <script>
-import FullScreenAnimationHandler from "@/core/full-screen-animation-handler";
+import FullScreenAnimationHandler from "@/interfaz/proyecciones/core/full-screen-animation-handler.js";
 
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "EnterDilationModal",

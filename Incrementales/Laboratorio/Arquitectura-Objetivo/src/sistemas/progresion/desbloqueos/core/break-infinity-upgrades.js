@@ -1,5 +1,5 @@
 import { RebuyableMechanicState, SetPurchasableMechanicState } from "./game-mechanics";
-import { SpeedrunMilestones } from "./speedrun";
+import { SpeedrunMilestones } from "../../../../motor/estado/core/speedrun.js";
 
 export class BreakInfinityUpgradeState extends SetPurchasableMechanicState {
   get currency() {

@@ -1,6 +1,6 @@
 <script>
 import GlyphCustomizationSlidingWindow
-  from "@/components/modals/options/glyph-appearance/GlyphCustomizationSlidingWindow";
+  from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSlidingWindow.vue";
 
 export default {
   name: "GlyphCustomizationSingleType",

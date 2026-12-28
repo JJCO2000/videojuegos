@@ -2,7 +2,7 @@
 import { AlchemyCircleLayout } from "./alchemy-circle-layout";
 import AlchemyCircleNode from "./AlchemyCircleNode";
 import AlchemyResourceInfo from "./AlchemyResourceInfo";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "AlchemyTab",

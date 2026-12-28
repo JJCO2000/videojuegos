@@ -1,6 +1,6 @@
 <script>
-import PrimaryButton from "@/components/PrimaryButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "EPMultiplierButton",

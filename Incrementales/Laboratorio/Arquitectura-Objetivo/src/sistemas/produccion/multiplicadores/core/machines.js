@@ -1,4 +1,4 @@
-import { DC } from "./constants";
+import { DC } from "../../../../datos/generales/core/constants.js";
 
 export const MachineHandler = {
   get baseRMCap() { return DC.E1000; },

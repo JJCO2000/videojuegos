@@ -1,7 +1,7 @@
 <script>
-import { STEAM } from "@/env";
-import { SteamRuntime } from "@/steam";
-import Payments from "@/core/payments";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
+import Payments from "@/adaptadores/servicios/core/payments.js";
 
 export default {
   name: "StdStoreRow",

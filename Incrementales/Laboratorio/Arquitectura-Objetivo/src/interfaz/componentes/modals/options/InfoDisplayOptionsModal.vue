@@ -1,6 +1,6 @@
 <script>
-import ModalOptionsToggleButton from "@/components/ModalOptionsToggleButton";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
+import ModalOptionsToggleButton from "@/interfaz/componentes/ModalOptionsToggleButton.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
 
 export default {
   name: "InfoDisplayOptionsModal",

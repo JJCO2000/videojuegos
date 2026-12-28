@@ -1,6 +1,6 @@
 <script>
 import InfinityDimensionRow from "./ClassicInfinityDimensionRow";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "ClassicInfinityDimensionsTab",

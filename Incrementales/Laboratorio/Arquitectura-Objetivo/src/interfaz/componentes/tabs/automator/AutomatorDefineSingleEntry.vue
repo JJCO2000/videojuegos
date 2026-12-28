@@ -1,5 +1,5 @@
 <script>
-import { forbiddenConstantPatterns } from "@/core/automator";
+import { forbiddenConstantPatterns } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
 export default {
   name: "AutomatorDefineSingleEntry",

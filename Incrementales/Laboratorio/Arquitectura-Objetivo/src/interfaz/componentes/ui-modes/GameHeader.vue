@@ -4,7 +4,7 @@ import HeaderChallengeDisplay from "./HeaderChallengeDisplay";
 import HeaderChallengeEffects from "./HeaderChallengeEffects";
 import HeaderPrestigeGroup from "./HeaderPrestigeGroup";
 
-import GameSpeedDisplay from "@/components/GameSpeedDisplay";
+import GameSpeedDisplay from "@/interfaz/componentes/GameSpeedDisplay.vue";
 
 export default {
   name: "GameHeader",

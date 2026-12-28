@@ -1,8 +1,8 @@
 <script>
-import wordShift from "@/core/word-shift";
+import wordShift from "@/interfaz/proyecciones/core/word-shift.js";
 
-import EffectDisplay from "@/components/EffectDisplay";
-import HintText from "@/components/HintText";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
+import HintText from "@/interfaz/componentes/HintText.vue";
 
 export default {
   name: "NormalAchievement",

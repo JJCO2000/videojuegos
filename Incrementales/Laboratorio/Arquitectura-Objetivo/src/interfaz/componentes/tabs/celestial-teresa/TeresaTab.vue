@@ -1,9 +1,9 @@
 <script>
-import { DC } from "@/core/constants";
+import { DC } from "@/datos/generales/core/constants.js";
 
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
-import CustomizeableTooltip from "@/components/CustomizeableTooltip";
-import GlyphSetPreview from "@/components/GlyphSetPreview";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
+import CustomizeableTooltip from "@/interfaz/componentes/CustomizeableTooltip.vue";
+import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
 import PerkShopUpgradeButton from "./PerkShopUpgradeButton";
 
 export default {

@@ -1,6 +1,6 @@
 <script>
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
-import PrimaryButton from "@/components/PrimaryButton";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "SpeedrunModeModal",

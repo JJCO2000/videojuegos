@@ -1,10 +1,10 @@
 <script>
 import AntimatterDimensionProgressBar from "./AntimatterDimensionProgressBar";
-import AntimatterDimensionRow from "@/components/tabs/antimatter-dimensions/ModernAntimatterDimensionRow";
-import AntimatterGalaxyRow from "@/components/tabs/antimatter-dimensions/ModernAntimatterGalaxyRow";
-import DimensionBoostRow from "@/components/tabs/antimatter-dimensions/ModernDimensionBoostRow";
-import PrimaryButton from "@/components/PrimaryButton";
-import TickspeedRow from "@/components/tabs/antimatter-dimensions/TickspeedRow";
+import AntimatterDimensionRow from "@/interfaz/componentes/tabs/antimatter-dimensions/ModernAntimatterDimensionRow.vue";
+import AntimatterGalaxyRow from "@/interfaz/componentes/tabs/antimatter-dimensions/ModernAntimatterGalaxyRow.vue";
+import DimensionBoostRow from "@/interfaz/componentes/tabs/antimatter-dimensions/ModernDimensionBoostRow.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import TickspeedRow from "@/interfaz/componentes/tabs/antimatter-dimensions/TickspeedRow.vue";
 
 export default {
   name: "ModernAntimatterDimensionsTab",

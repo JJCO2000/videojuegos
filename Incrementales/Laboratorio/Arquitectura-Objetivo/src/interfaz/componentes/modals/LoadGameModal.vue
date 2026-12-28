@@ -1,6 +1,6 @@
 <script>
-import LoadGameEntry from "@/components/modals/LoadGameEntry";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
+import LoadGameEntry from "@/interfaz/componentes/modals/LoadGameEntry.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
 
 export default {
   name: "LoadGameModal",

@@ -1,8 +1,8 @@
 <script>
-import wordShift from "@/core/word-shift";
+import wordShift from "@/interfaz/proyecciones/core/word-shift.js";
 
 import ReplicantiUpgradeButton, { ReplicantiUpgradeButtonSetup } from "./ReplicantiUpgradeButton";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 import ReplicantiGainText from "./ReplicantiGainText";
 import ReplicantiGalaxyButton from "./ReplicantiGalaxyButton";
 

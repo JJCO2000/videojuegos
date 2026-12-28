@@ -1,11 +1,11 @@
-import { AutomatorPanels } from "@/components/tabs/automator/AutomatorDocs";
-import { GlyphInfo } from "@/components/modals/options/SelectGlyphInfoDropdown";
+import { AutomatorPanels } from "@/interfaz/componentes/tabs/automator/AutomatorDocs.vue";
+import { GlyphInfo } from "@/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue";
 
-import { AUTOMATOR_MODE, AUTOMATOR_TYPE } from "./automator/automator-backend";
-import { DC } from "./constants";
+import { AUTOMATOR_MODE, AUTOMATOR_TYPE } from "../../../sistemas/automatizacion/ejecucion/core/automator/automator-backend.js";
+import { DC } from "../../../datos/generales/core/constants.js";
 import { infinityBaseCost, timeBaseCost } from "../../../datos/dominios/produccion/costos-dimensiones-base.js";
-import { deepmergeAll } from "@/utility/deepmerge";
-import { GlyphTypes } from "./glyph-effects";
+import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";
+import { GlyphTypes } from "../../../sistemas/produccion/multiplicadores/core/glyph-effects.js";
 
 // This is actually reassigned when importing saves
 // eslint-disable-next-line prefer-const

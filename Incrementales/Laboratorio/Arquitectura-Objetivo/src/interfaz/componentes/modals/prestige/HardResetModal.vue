@@ -1,5 +1,5 @@
 <script>
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "HardResetModal",

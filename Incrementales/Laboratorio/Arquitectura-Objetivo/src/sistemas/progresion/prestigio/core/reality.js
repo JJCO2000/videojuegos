@@ -1,4 +1,4 @@
-import { DC } from "./constants";
+import { DC } from "../../../../datos/generales/core/constants.js";
 
 /**
  * Object that manages the selection of glyphs offered to the player

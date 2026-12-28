@@ -1,7 +1,7 @@
 <script>
-import InfinityUpgradeButton from "@/components/InfinityUpgradeButton";
+import InfinityUpgradeButton from "@/interfaz/componentes/InfinityUpgradeButton.vue";
 import IpMultiplierButton from "./IpMultiplierButton";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "InfinityUpgradesTab",

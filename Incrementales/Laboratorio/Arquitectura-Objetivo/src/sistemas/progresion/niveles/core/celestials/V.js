@@ -1,9 +1,9 @@
-import { BitUpgradeState, GameMechanicState } from "../game-mechanics";
-import { GameDatabase } from "../secret-formula/game-database";
+import { BitUpgradeState, GameMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
+import { GameDatabase } from "../../../../../datos/generales/core/secret-formula/game-database.js";
 
-import { SpeedrunMilestones } from "../speedrun";
+import { SpeedrunMilestones } from "../../../../../motor/estado/core/speedrun.js";
 
-import { Quotes } from "./quotes";
+import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
 /**
  * Information about how to format runUnlocks:

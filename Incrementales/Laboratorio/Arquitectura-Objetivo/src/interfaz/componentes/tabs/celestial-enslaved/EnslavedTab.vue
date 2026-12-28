@@ -1,8 +1,8 @@
 <script>
-import BlackHoleChargingSliders from "@/components/tabs/black-hole/BlackHoleChargingSliders";
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
-import PrimaryButton from "@/components/PrimaryButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import BlackHoleChargingSliders from "@/interfaz/componentes/tabs/black-hole/BlackHoleChargingSliders.vue";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "EnslavedTab",

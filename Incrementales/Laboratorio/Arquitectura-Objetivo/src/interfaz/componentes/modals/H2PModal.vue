@@ -1,5 +1,5 @@
 <script>
-import ModalCloseButton from "@/components/modals/ModalCloseButton";
+import ModalCloseButton from "@/interfaz/componentes/modals/ModalCloseButton.vue";
 
 export default {
   name: "H2PModal",

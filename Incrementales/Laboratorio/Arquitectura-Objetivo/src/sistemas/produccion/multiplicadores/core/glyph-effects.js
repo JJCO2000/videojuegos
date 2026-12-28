@@ -1,4 +1,4 @@
-import { GameDatabase } from "./secret-formula/game-database";
+import { GameDatabase } from "../../../../datos/generales/core/secret-formula/game-database.js";
 
 /**
  * Multiple glyph effects are combined into a summary object of this type.

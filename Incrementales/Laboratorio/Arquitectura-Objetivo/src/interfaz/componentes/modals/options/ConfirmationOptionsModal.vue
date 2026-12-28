@@ -1,6 +1,6 @@
 <script>
-import ConfirmationOptionsEntry from "@/components/modals/options/ConfirmationOptionsEntry";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
+import ConfirmationOptionsEntry from "@/interfaz/componentes/modals/options/ConfirmationOptionsEntry.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
 
 export default {
   name: "ConfirmationOptionsModal",

@@ -1,5 +1,5 @@
 <script>
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
 export default {
   name: "HotkeysModal",

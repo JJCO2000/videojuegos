@@ -1,6 +1,6 @@
 <script>
-import InformationModalButton from "@/components/modals/InformationModalButton";
-import ModalCloseButton from "@/components/modals/ModalCloseButton";
+import InformationModalButton from "@/interfaz/componentes/modals/InformationModalButton.vue";
+import ModalCloseButton from "@/interfaz/componentes/modals/ModalCloseButton.vue";
 
 export default {
   name: "InformationModal",

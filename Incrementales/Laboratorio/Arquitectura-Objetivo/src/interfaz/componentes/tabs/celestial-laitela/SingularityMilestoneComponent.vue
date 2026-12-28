@@ -1,5 +1,5 @@
 <script>
-import { LAITELA_UPGRADE_DIRECTION } from "@/core/secret-formula";
+import { LAITELA_UPGRADE_DIRECTION } from "@/datos/generales/core/secret-formula/index.js";
 
 export default {
   name: "SingularityMilestoneComponent",

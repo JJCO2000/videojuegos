@@ -1,7 +1,7 @@
-import { RebuyableMechanicState, SetPurchasableMechanicState } from "./game-mechanics";
-import { DC } from "./constants";
-import FullScreenAnimationHandler from "./full-screen-animation-handler";
-import { SpeedrunMilestones } from "./speedrun";
+import { RebuyableMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
+import { DC } from "../../../../datos/generales/core/constants.js";
+import FullScreenAnimationHandler from "../../../../interfaz/proyecciones/core/full-screen-animation-handler.js";
+import { SpeedrunMilestones } from "../../../../motor/estado/core/speedrun.js";
 
 export function animateAndDilate() {
   FullScreenAnimationHandler.display("a-dilate", 2);

@@ -1,8 +1,8 @@
 <script>
-import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
-import OptionsButton from "@/components/OptionsButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
-import SliderComponent from "@/components/SliderComponent";
+import OpenModalHotkeysButton from "@/interfaz/componentes/OpenModalHotkeysButton.vue";
+import OptionsButton from "@/interfaz/componentes/OptionsButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "OptionsGameplayTab",

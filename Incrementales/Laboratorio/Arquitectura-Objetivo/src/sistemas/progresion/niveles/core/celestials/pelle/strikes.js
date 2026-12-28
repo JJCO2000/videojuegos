@@ -1,4 +1,4 @@
-import { BitUpgradeState } from "../../utils";
+import { BitUpgradeState } from "../../../../../../datos/generales/core/utils.js";
 
 class PelleStrikeState extends BitUpgradeState {
   get bits() { return player.celestials.pelle.progressBits; }

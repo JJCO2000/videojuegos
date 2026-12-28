@@ -1,7 +1,7 @@
 <script>
 import { DataSet, Network } from "vis-network";
 
-import { PERK_FAMILY } from "@/core/secret-formula";
+import { PERK_FAMILY } from "@/datos/generales/core/secret-formula/index.js";
 import PerkPointLabel from "./PerkPointLabel";
 
 export default {

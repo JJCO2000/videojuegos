@@ -1,7 +1,7 @@
 <script>
-import GenericDimensionRowText from "@/components/GenericDimensionRowText";
-import PrimaryButton from "@/components/PrimaryButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import GenericDimensionRowText from "@/interfaz/componentes/GenericDimensionRowText.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "ModernTimeDimensionRow",

@@ -1,4 +1,4 @@
-import { GameMechanicState } from "../game-mechanics";
+import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/index.js";
 
 export const orderedEffectList = ["powerpow", "infinitypow", "replicationpow", "timepow",
   "dilationpow", "timeshardpow", "powermult", "powerdimboost", "powerbuy10",

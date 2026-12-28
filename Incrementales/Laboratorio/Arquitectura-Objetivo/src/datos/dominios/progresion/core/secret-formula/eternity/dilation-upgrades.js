@@ -1,4 +1,4 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../generales/core/constants.js";
 
 function rebuyableCost(initialCost, increment, id) {
   return Decimal.multiply(initialCost, Decimal.pow(increment, player.dilation.rebuyables[id]));

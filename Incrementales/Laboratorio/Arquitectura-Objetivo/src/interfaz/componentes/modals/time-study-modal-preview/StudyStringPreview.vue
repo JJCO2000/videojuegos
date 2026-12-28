@@ -2,7 +2,7 @@
 import PseudoTimeStudyButton from "./PseudoTimeStudyButton";
 import PseudoTimeStudyConnection from "./PseudoTimeStudyConnection";
 
-import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "@/components/tabs/time-studies/time-study-tree-layout";
+import { STUDY_TREE_LAYOUT_TYPE, TimeStudyTreeLayout } from "@/interfaz/componentes/tabs/time-studies/time-study-tree-layout.js";
 
 export const ForceBoughtState = {
   notBought: 0,

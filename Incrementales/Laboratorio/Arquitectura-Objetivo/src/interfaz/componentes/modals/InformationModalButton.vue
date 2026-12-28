@@ -1,5 +1,5 @@
 <script>
-import { openExternalLink } from "@/utility/open-external-link";
+import { openExternalLink } from "@/datos/generales/src/utility/open-external-link.js";
 
 export default {
   name: "InformationModalButton",

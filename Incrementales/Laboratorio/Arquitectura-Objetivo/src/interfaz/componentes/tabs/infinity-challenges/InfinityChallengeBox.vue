@@ -1,7 +1,7 @@
 <script>
-import ChallengeBox from "@/components/ChallengeBox";
-import DescriptionDisplay from "@/components/DescriptionDisplay";
-import EffectDisplay from "@/components/EffectDisplay";
+import ChallengeBox from "@/interfaz/componentes/ChallengeBox.vue";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
 
 export default {
   name: "InfinityChallengeBox",

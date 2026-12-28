@@ -1,7 +1,7 @@
 <script>
-import wordShift from "@/core/word-shift";
+import wordShift from "@/interfaz/proyecciones/core/word-shift.js";
 
-import { isFunction, isString } from "@/utility";
+import { isFunction, isString } from "@/datos/generales/src/utility/index.js";
 
 /* eslint-disable no-empty-function */
 export default {

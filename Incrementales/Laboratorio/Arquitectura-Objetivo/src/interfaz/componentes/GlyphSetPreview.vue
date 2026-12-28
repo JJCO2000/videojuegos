@@ -1,6 +1,6 @@
 <script>
-import GlyphComponent from "@/components/GlyphComponent";
-import GlyphSetName from "@/components/GlyphSetName";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import GlyphSetName from "@/interfaz/componentes/GlyphSetName.vue";
 
 export default {
   name: "GlyphSetPreview",

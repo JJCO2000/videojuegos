@@ -1,7 +1,7 @@
 <script>
-import CostDisplay from "@/components/CostDisplay";
-import DescriptionDisplay from "@/components/DescriptionDisplay";
-import EffectDisplay from "@/components/EffectDisplay";
+import CostDisplay from "@/interfaz/componentes/CostDisplay.vue";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
 
 export default {
   name: "EternityUpgradeButton",

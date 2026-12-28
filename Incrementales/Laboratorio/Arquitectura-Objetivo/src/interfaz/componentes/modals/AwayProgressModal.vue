@@ -1,6 +1,6 @@
 <script>
-import AwayProgressEntry from "@/components/modals/AwayProgressEntry";
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import AwayProgressEntry from "@/interfaz/componentes/modals/AwayProgressEntry.vue";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
 export default {
   name: "AwayProgressModal",

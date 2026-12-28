@@ -1,11 +1,11 @@
 <script>
 import AutosaveIntervalSlider from "./AutosaveIntervalSlider";
-import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
-import OptionsButton from "@/components/OptionsButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import OpenModalHotkeysButton from "@/interfaz/componentes/OpenModalHotkeysButton.vue";
+import OptionsButton from "@/interfaz/componentes/OptionsButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 import SaveFileName from "./SaveFileName";
 
-import { STEAM } from "@/env";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 export default {
   name: "OptionsSavingTab",

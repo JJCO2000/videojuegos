@@ -1,6 +1,6 @@
 <script>
-import ModalCloseButton from "@/components/modals/ModalCloseButton";
-import PrimaryButton from "@/components/PrimaryButton";
+import ModalCloseButton from "@/interfaz/componentes/modals/ModalCloseButton.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "MessageModal",

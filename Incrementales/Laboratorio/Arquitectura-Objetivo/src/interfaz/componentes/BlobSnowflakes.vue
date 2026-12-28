@@ -1,6 +1,6 @@
 <script>
-import BlobBackground from "@/components/BlobBackground";
-import BlobSnowflake from "@/components/BlobSnowflake";
+import BlobBackground from "@/interfaz/componentes/BlobBackground.vue";
+import BlobSnowflake from "@/interfaz/componentes/BlobSnowflake.vue";
 
 export default {
   name: "BlobSnowflakes",

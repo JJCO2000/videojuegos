@@ -1,7 +1,7 @@
-import { BitUpgradeState, RebuyableMechanicState } from "../game-mechanics";
-import { GameDatabase } from "../secret-formula/game-database";
+import { BitUpgradeState, RebuyableMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
+import { GameDatabase } from "../../../../../datos/generales/core/secret-formula/game-database.js";
 
-import { Quotes } from "./quotes";
+import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
 export const Teresa = {
   timePoured: 0,

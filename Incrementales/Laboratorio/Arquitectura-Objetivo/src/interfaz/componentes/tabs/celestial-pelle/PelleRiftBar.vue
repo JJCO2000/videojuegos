@@ -1,7 +1,7 @@
 <script>
-import wordShift from "@/core/word-shift";
+import wordShift from "@/interfaz/proyecciones/core/word-shift.js";
 
-import CustomizeableTooltip from "@/components/CustomizeableTooltip";
+import CustomizeableTooltip from "@/interfaz/componentes/CustomizeableTooltip.vue";
 
 export default {
   name: "PelleRiftBar",

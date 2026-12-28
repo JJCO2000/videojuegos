@@ -1,4 +1,4 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../generales/core/constants.js";
 
 export const normalAchievements = [
   {

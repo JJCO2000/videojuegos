@@ -6,7 +6,7 @@ import HeaderChallengeEffects from "../HeaderChallengeEffects";
 import HeaderPrestigeGroup from "../HeaderPrestigeGroup";
 import NewsTicker from "../NewsTicker";
 
-import GameSpeedDisplay from "@/components/GameSpeedDisplay";
+import GameSpeedDisplay from "@/interfaz/componentes/GameSpeedDisplay.vue";
 
 
 export default {

@@ -1,4 +1,4 @@
-import { DEV } from "@/env";
+import { DEV } from "@/adaptadores/plataforma/src/env.js";
 
 window.NotImplementedError = class NotImplementedError extends Error {
   constructor() {

@@ -1,7 +1,7 @@
 <script>
-import { Laitela } from "@/core/globals";
+import { Laitela } from "@/motor/simulacion/core/globals.js";
 
-import SliderComponent from "@/components/SliderComponent";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "BlackHoleChargingSliders",

@@ -1,7 +1,7 @@
 <script>
-import GlyphSetName from "@/components/GlyphSetName";
-import GlyphShowcasePanelEntry from "@/components/modals/GlyphShowcasePanelEntry";
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import GlyphSetName from "@/interfaz/componentes/GlyphSetName.vue";
+import GlyphShowcasePanelEntry from "@/interfaz/componentes/modals/GlyphShowcasePanelEntry.vue";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
 export default {
   name: "GlyphShowcasePanelModal",

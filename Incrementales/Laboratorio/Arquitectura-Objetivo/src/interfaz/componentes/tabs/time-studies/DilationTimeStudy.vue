@@ -1,5 +1,5 @@
 <script>
-import DescriptionDisplay from "@/components/DescriptionDisplay";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
 import TimeStudyButton from "./TimeStudyButton";
 
 export default {

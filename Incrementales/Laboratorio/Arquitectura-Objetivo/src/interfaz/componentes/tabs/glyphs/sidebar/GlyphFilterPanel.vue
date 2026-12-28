@@ -1,8 +1,8 @@
 <script>
 import AutoSacrificeAdvancedTab from "./AutoSacrificeAdvancedTab";
 import AutoSacrificeEffectTab from "./AutoSacrificeEffectTab";
-import GlyphComponent from "@/components/GlyphComponent";
-import SliderComponent from "@/components/SliderComponent";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "GlyphFilterPanel",

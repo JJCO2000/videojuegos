@@ -1,6 +1,6 @@
-import { GameMechanicState, SetPurchasableMechanicState } from "./game-mechanics";
-import { DC } from "./constants";
-import FullScreenAnimationHandler from "./full-screen-animation-handler";
+import { GameMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
+import { DC } from "../../../../datos/generales/core/constants.js";
+import FullScreenAnimationHandler from "../../../../interfaz/proyecciones/core/full-screen-animation-handler.js";
 
 function giveEternityRewards(auto) {
   player.records.bestEternity.time = Math.min(player.records.thisEternity.time, player.records.bestEternity.time);

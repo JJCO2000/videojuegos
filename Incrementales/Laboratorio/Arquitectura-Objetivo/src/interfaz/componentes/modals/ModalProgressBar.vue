@@ -1,5 +1,5 @@
 <script>
-import OfflineSpeedupButton from "@/components/OfflineSpeedupButton";
+import OfflineSpeedupButton from "@/interfaz/componentes/OfflineSpeedupButton.vue";
 
 export default {
   name: "ModalProgressBar",

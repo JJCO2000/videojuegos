@@ -1,5 +1,5 @@
 <script>
-import PlusMinusButton from "@/components/PlusMinusButton";
+import PlusMinusButton from "@/interfaz/componentes/PlusMinusButton.vue";
 
 /*
 * This is based on vue-slider-component

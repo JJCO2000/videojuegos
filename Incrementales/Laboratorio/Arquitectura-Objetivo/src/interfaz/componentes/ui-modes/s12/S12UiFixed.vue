@@ -1,12 +1,12 @@
 <script>
-import CelestialQuoteHistoryDisplay from "@/components/modals/celestial-quotes/CelestialQuoteHistoryDisplay";
-import CelestialQuoteModal from "@/components/modals/celestial-quotes/CelestialQuoteModal";
-import CreditsContainer from "@/components/tabs/celestial-pelle/CreditsContainer";
-import FadeAway from "@/components/tabs/celestial-pelle/FadeAway";
-import ModalProgressBar from "@/components/modals/ModalProgressBar";
-import NewGame from "@/components/tabs/celestial-pelle/NewGame";
-import PopupModal from "@/components/modals/PopupModal";
-import SpectateGame from "@/components/SpectateGame";
+import CelestialQuoteHistoryDisplay from "@/interfaz/componentes/modals/celestial-quotes/CelestialQuoteHistoryDisplay.vue";
+import CelestialQuoteModal from "@/interfaz/componentes/modals/celestial-quotes/CelestialQuoteModal.vue";
+import CreditsContainer from "@/interfaz/componentes/tabs/celestial-pelle/CreditsContainer.vue";
+import FadeAway from "@/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue";
+import ModalProgressBar from "@/interfaz/componentes/modals/ModalProgressBar.vue";
+import NewGame from "@/interfaz/componentes/tabs/celestial-pelle/NewGame.vue";
+import PopupModal from "@/interfaz/componentes/modals/PopupModal.vue";
+import SpectateGame from "@/interfaz/componentes/SpectateGame.vue";
 
 import S12Taskbar from "./S12Taskbar";
 

@@ -1,5 +1,5 @@
 <script>
-import CelestialQuoteLine from "@/components/modals/celestial-quotes/CelestialQuoteLine";
+import CelestialQuoteLine from "@/interfaz/componentes/modals/celestial-quotes/CelestialQuoteLine.vue";
 
 export default {
   name: "CelestialQuoteBasicInteractable",

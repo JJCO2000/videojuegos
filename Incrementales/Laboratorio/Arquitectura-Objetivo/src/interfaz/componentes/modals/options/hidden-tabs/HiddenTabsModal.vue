@@ -1,7 +1,7 @@
 <script>
-import HiddenTabGroup from "@/components/modals/options/hidden-tabs/HiddenTabGroup";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
-import PrimaryButton from "@/components/PrimaryButton";
+import HiddenTabGroup from "@/interfaz/componentes/modals/options/hidden-tabs/HiddenTabGroup.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "HiddenTabsModal",

@@ -1,5 +1,5 @@
 <script>
-import ResetModal from "@/components/modals/prestige/ResetModal";
+import ResetModal from "@/interfaz/componentes/modals/prestige/ResetModal.vue";
 
 export default {
   name: "BigCrunchModal",

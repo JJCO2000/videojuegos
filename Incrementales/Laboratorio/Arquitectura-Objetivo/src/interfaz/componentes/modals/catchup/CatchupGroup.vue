@@ -1,7 +1,7 @@
 <script>
-import { CatchupResources } from "@/core/storage/progress-checker";
+import { CatchupResources } from "@/adaptadores/persistencia/core/storage/progress-checker.js";
 
-import CatchupEntry from "@/components/modals/catchup/CatchupEntry";
+import CatchupEntry from "@/interfaz/componentes/modals/catchup/CatchupEntry.vue";
 
 export default {
   name: "CatchupGroup",

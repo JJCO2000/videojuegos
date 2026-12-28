@@ -1,5 +1,5 @@
 <script>
-import { validateLine } from "@/core/automator";
+import { validateLine } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
 export default {
   name: "AutomatorBlockSingleInput",

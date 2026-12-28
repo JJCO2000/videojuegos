@@ -1,4 +1,4 @@
-import { BitUpgradeState } from "../game-mechanics";
+import { BitUpgradeState } from "../../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
 import wordShift from "../word-shift";
 
 export const Quote = {

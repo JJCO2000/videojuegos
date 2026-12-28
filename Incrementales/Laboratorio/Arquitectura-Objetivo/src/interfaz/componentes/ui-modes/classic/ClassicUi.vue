@@ -6,8 +6,8 @@ import NewsTicker from "../NewsTicker";
 
 import ClassicSubtabBar from "./ClassicSubtabBar";
 import ClassicTabBar from "./ClassicTabBar";
-import EternityPointsHeader from "@/components/EternityPointsHeader";
-import InfinityPointsHeader from "@/components/InfinityPointsHeader";
+import EternityPointsHeader from "@/interfaz/componentes/EternityPointsHeader.vue";
+import InfinityPointsHeader from "@/interfaz/componentes/InfinityPointsHeader.vue";
 
 export default {
   name: "ClassicUi",

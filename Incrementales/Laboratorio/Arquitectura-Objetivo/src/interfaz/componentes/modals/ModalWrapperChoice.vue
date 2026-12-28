@@ -1,7 +1,7 @@
 <script>
-import ModalCloseButton from "@/components/modals/ModalCloseButton";
-import ModalConfirmationCheck from "@/components/modals/ModalConfirmationCheck";
-import PrimaryButton from "@/components/PrimaryButton";
+import ModalCloseButton from "@/interfaz/componentes/modals/ModalCloseButton.vue";
+import ModalConfirmationCheck from "@/interfaz/componentes/modals/ModalConfirmationCheck.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "ModalWrapperChoice",

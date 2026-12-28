@@ -1,5 +1,5 @@
 <script>
-import { AUTOMATOR_TYPE } from "@/core/automator/automator-backend";
+import { AUTOMATOR_TYPE } from "@/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js";
 import AutomatorBlocks from "./AutomatorBlocks";
 import AutomatorButton from "./AutomatorButton";
 import AutomatorDataTransferPage from "./AutomatorDataTransferPage";
@@ -10,7 +10,7 @@ import AutomatorDocsTemplateList from "./AutomatorDocsTemplateList";
 import AutomatorErrorPage from "./AutomatorErrorPage";
 import AutomatorEventLog from "./AutomatorEventLog";
 import AutomatorScriptDropdownEntryList from "./AutomatorScriptDropdownEntryList";
-import ExpandingControlBox from "@/components/ExpandingControlBox";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 
 export const AutomatorPanels = {
   INTRO_PAGE: 0,

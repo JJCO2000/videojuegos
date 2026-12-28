@@ -1,11 +1,11 @@
 <script>
-import ExpandingControlBox from "@/components/ExpandingControlBox";
-import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
-import OptionsButton from "@/components/OptionsButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
-import SelectNotationDropdown from "@/components/tabs/options-visual/SelectNotationDropdown";
-import SelectThemeDropdown from "@/components/tabs/options-visual/SelectThemeDropdown";
-import SelectSidebarDropdown from "@/components/tabs/options-visual/SelectSidebarDropdown";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
+import OpenModalHotkeysButton from "@/interfaz/componentes/OpenModalHotkeysButton.vue";
+import OptionsButton from "@/interfaz/componentes/OptionsButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
+import SelectNotationDropdown from "@/interfaz/componentes/tabs/options-visual/SelectNotationDropdown.vue";
+import SelectThemeDropdown from "@/interfaz/componentes/tabs/options-visual/SelectThemeDropdown.vue";
+import SelectSidebarDropdown from "@/interfaz/componentes/tabs/options-visual/SelectSidebarDropdown.vue";
 import UpdateRateSlider from "./UpdateRateSlider";
 
 export default {

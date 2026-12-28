@@ -1,5 +1,5 @@
 <script>
-import ExpandingControlBox from "@/components/ExpandingControlBox";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 
 export default {
   name: "PelleStrike",

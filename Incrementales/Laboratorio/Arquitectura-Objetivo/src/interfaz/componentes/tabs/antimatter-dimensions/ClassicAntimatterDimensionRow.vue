@@ -1,6 +1,6 @@
 <script>
-import GenericDimensionRowText from "@/components/GenericDimensionRowText";
-import PrimaryButton from "@/components/PrimaryButton";
+import GenericDimensionRowText from "@/interfaz/componentes/GenericDimensionRowText.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "ClassicAntimatterDimensionRow",

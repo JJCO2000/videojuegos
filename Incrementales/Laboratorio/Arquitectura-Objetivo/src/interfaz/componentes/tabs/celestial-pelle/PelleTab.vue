@@ -1,5 +1,5 @@
 <script>
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
 import GalaxyGeneratorPanel from "./PelleGalaxyGeneratorPanel";
 import PelleBarPanel from "./PelleBarPanel";
 import PelleUpgradePanel from "./PelleUpgradePanel";

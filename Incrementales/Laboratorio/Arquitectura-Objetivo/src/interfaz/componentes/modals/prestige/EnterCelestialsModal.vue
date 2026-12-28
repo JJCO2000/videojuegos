@@ -1,6 +1,6 @@
 <script>
-import EnterCelestialsRaPet from "@/components/modals/prestige/EnterCelestialsRaPet";
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import EnterCelestialsRaPet from "@/interfaz/componentes/modals/prestige/EnterCelestialsRaPet.vue";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "EnterCelestialsModal",

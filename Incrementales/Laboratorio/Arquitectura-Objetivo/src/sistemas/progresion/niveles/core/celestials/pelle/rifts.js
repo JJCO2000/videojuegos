@@ -1,4 +1,4 @@
-import { GameMechanicState } from "../../utils";
+import { GameMechanicState } from "../../../../../../datos/generales/core/utils.js";
 
 class RiftMilestoneState extends GameMechanicState {
 

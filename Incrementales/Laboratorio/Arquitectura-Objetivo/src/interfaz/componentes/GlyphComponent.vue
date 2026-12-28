@@ -1,7 +1,7 @@
 <script>
-import { GlyphInfo } from "../../src/components/modals/options/SelectGlyphInfoDropdown";
+import { GlyphInfo } from "./modals/options/SelectGlyphInfoDropdown.vue";
 
-import GlyphTooltip from "@/components/GlyphTooltip";
+import GlyphTooltip from "@/interfaz/componentes/GlyphTooltip.vue";
 
 // We generate the border effects with CSS gradients; for the sake of flexibility and for dynamically using
 // the glyph color instead of the fixed rarity color, the border patterns are stored below and then parsed

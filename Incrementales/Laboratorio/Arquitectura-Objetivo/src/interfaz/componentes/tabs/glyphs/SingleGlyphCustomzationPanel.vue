@@ -1,6 +1,6 @@
 <script>
-import GlyphComponent from "@/components/GlyphComponent";
-import PrimaryButton from "@/components/PrimaryButton";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "SingleGlyphCustomzationPanel",

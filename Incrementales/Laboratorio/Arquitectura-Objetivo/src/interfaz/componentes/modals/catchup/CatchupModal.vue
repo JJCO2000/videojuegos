@@ -1,8 +1,8 @@
 <script>
-import { GameProgress, ProgressChecker } from "@/core/storage/progress-checker";
+import { GameProgress, ProgressChecker } from "@/adaptadores/persistencia/core/storage/progress-checker.js";
 
-import CatchupGroup from "@/components/modals/catchup/CatchupGroup";
-import PrimaryButton from "@/components/PrimaryButton";
+import CatchupGroup from "@/interfaz/componentes/modals/catchup/CatchupGroup.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "CatchupModal",

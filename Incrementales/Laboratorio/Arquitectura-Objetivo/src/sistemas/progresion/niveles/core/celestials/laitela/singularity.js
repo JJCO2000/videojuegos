@@ -1,6 +1,6 @@
-import { GameMechanicState } from "../../game-mechanics";
+import { GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
 
-import { deepmergeAll } from "@/utility/deepmerge";
+import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";
 
 class SingularityMilestoneState extends GameMechanicState {
   constructor(config) {

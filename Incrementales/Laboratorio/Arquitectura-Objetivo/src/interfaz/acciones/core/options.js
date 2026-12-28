@@ -1,10 +1,10 @@
 import { sha512_256 } from "js-sha512";
 
-import { ElectronRuntime } from "@/steam";
+import { ElectronRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
-import { DEV } from "@/env";
+import { DEV } from "@/adaptadores/plataforma/src/env.js";
 
-import FullScreenAnimationHandler from "./full-screen-animation-handler";
+import FullScreenAnimationHandler from "../../proyecciones/core/full-screen-animation-handler.js";
 
 export class GameOptions {
 

@@ -1,5 +1,5 @@
-import { DC } from "../../constants";
-import wordShift from "../../word-shift";
+import { DC } from "../../../../../generales/core/constants.js";
+import wordShift from "../../../../../../interfaz/proyecciones/core/word-shift.js";
 
 export const pelleStrikes = {
   infinity: {

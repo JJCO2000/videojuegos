@@ -1,6 +1,6 @@
 <script>
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import PrimaryButton from "@/components/PrimaryButton";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 
 export default {
   name: "ModifySeedModal",

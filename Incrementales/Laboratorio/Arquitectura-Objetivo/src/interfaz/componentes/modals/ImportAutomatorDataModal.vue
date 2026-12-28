@@ -1,7 +1,7 @@
 <script>
-import { hasCompilationErrors } from "@/core/automator";
+import { hasCompilationErrors } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "ImportAutomatorDataModal",

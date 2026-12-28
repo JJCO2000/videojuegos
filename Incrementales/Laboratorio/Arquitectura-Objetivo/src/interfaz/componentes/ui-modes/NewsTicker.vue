@@ -1,6 +1,6 @@
 <script>
-import { openExternalLink } from "@/utility/open-external-link";
-import { STEAM } from "@/env";
+import { openExternalLink } from "@/datos/generales/src/utility/open-external-link.js";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 export default {
   name: "NewsTicker",

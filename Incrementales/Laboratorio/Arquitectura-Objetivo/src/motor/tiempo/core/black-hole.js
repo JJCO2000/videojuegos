@@ -1,5 +1,5 @@
-import { DC } from "./constants";
-import { SpeedrunMilestones } from "./speedrun";
+import { DC } from "../../../datos/generales/core/constants.js";
+import { SpeedrunMilestones } from "../../estado/core/speedrun.js";
 
 class BlackHoleUpgradeState {
   constructor(config) {

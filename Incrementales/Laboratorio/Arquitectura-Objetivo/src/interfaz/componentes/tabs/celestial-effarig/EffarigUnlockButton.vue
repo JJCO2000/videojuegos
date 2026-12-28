@@ -1,6 +1,6 @@
 <script>
-import CostDisplay from "@/components/CostDisplay";
-import DescriptionDisplay from "@/components/DescriptionDisplay";
+import CostDisplay from "@/interfaz/componentes/CostDisplay.vue";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
 
 export default {
   name: "EffarigUnlockButton",

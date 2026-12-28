@@ -1,5 +1,5 @@
 <script>
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 import TimeStudySaveLoadButton from "./TimeStudySaveLoadButton";
 import TimeTheoremBuyButton from "./TimeTheoremBuyButton";
 

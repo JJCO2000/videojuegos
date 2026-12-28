@@ -1,6 +1,6 @@
 <script>
 import NormalAchievementRow from "./NormalAchievementRow";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 import SwapAchievementImagesButton from "./SwapAchievementImagesButton";
 
 export default {

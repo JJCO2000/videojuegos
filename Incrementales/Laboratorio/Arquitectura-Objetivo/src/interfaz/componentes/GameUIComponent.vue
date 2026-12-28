@@ -1,13 +1,13 @@
 <script>
-import BackgroundAnimations from "@/components/BackgroundAnimations";
-import ClassicUi from "@/components/ui-modes/classic/ClassicUi";
-import GameUiComponentFixed from "@/components/GameUiComponentFixed";
-import ModernUi from "@/components/ui-modes/modern/ModernUi";
-import TabComponents from "@/components/tabs";
+import BackgroundAnimations from "@/interfaz/componentes/BackgroundAnimations.vue";
+import ClassicUi from "@/interfaz/componentes/ui-modes/classic/ClassicUi.vue";
+import GameUiComponentFixed from "@/interfaz/componentes/GameUiComponentFixed.vue";
+import ModernUi from "@/interfaz/componentes/ui-modes/modern/ModernUi.vue";
+import TabComponents from "@/interfaz/componentes/tabs/index.js";
 
-import S12DesktopIcons from "@/components/ui-modes/s12/DesktopIcons";
-import S12Ui from "@/components/ui-modes/s12/S12Ui";
-import S12UiFixed from "@/components/ui-modes/s12/S12UiFixed";
+import S12DesktopIcons from "@/interfaz/componentes/ui-modes/s12/DesktopIcons.vue";
+import S12Ui from "@/interfaz/componentes/ui-modes/s12/S12Ui.vue";
+import S12UiFixed from "@/interfaz/componentes/ui-modes/s12/S12UiFixed.vue";
 
 export default {
   name: "GameUIComponent",

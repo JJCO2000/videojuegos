@@ -3,12 +3,12 @@ import "vue-loading-overlay/dist/vue-loading.css";
 
 import Loading from "vue-loading-overlay";
 
-import Payments from "@/core/payments";
+import Payments from "@/adaptadores/servicios/core/payments.js";
 
-import { STEAM } from "@/env";
-import { SteamRuntime } from "@/steam";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 import ShopButton from "./ShopButton";
 
 export default {

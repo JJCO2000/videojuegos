@@ -1,5 +1,5 @@
-import { BitUpgradeState, GameMechanicState } from "../../game-mechanics";
-import { Quotes } from "../quotes";
+import { BitUpgradeState, GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
+import { Quotes } from "../../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
 class RaUnlockState extends BitUpgradeState {
   get bits() { return player.celestials.ra.unlockBits; }

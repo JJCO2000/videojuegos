@@ -1,7 +1,7 @@
 <script>
 import CurrentGlyphEffects from "./CurrentGlyphEffects";
 import EquippedGlyphs from "./EquippedGlyphs";
-import ExpandingControlBox from "@/components/ExpandingControlBox";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 import GlyphInventory from "./GlyphInventory";
 import GlyphLevelsAndWeights from "./GlyphLevelsAndWeights";
 import GlyphPeek from "./GlyphPeek";

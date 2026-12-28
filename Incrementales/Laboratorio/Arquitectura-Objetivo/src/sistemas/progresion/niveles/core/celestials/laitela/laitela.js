@@ -1,7 +1,7 @@
-import { DC } from "../../constants";
-import { Quotes } from "../quotes";
+import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { Quotes } from "../../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
-import { DarkMatterDimensions } from "./dark-matter-dimension";
+import { DarkMatterDimensions } from "../../../../../produccion/unidades/core/celestials/laitela/dark-matter-dimension.js";
 
 export const Laitela = {
   displayName: "Lai'tela",

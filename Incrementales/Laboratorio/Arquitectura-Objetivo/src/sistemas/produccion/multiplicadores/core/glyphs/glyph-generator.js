@@ -5,7 +5,7 @@
  * So, this interface is implemented by a real and fake RNG class; after creating one and
  * using it, call finalize on it to write the seed out.
  */
-import { deepmerge } from "@/utility/deepmerge";
+import { deepmerge } from "@/datos/generales/src/utility/deepmerge.js";
 
 class GlyphRNG {
   static get SECOND_GAUSSIAN_DEFAULT_VALUE() {

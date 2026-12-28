@@ -1,6 +1,6 @@
 <script>
-import ChallengeBox from "@/components/ChallengeBox";
-import DescriptionDisplay from "@/components/DescriptionDisplay";
+import ChallengeBox from "@/interfaz/componentes/ChallengeBox.vue";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
 
 export default {
   name: "NormalChallengeBox",

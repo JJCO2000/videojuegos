@@ -1,4 +1,4 @@
-import { DC } from "./constants";
+import { DC } from "../../../../datos/generales/core/constants.js";
 
 export class Sacrifice {
   // This is tied to the "buying an 8th dimension" achievement in order to hide it from new players before they reach

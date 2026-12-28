@@ -1,8 +1,8 @@
 <script>
-import wordShift from "@/core/word-shift";
+import wordShift from "@/interfaz/proyecciones/core/word-shift.js";
 
-import DescriptionDisplay from "@/components/DescriptionDisplay";
-import EffectDisplay from "@/components/EffectDisplay";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
 import EternityChallengeBoxWrapper from "./EternityChallengeBoxWrapper";
 
 export default {

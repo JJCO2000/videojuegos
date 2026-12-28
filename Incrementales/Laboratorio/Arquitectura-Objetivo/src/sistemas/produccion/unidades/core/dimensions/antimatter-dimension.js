@@ -1,4 +1,4 @@
-import { DC } from "../constants";
+import { DC } from "../../../../../datos/generales/core/constants.js";
 import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
 import { antimatterPurchaseMultiplier } from "../../../../../formulas/dominios/produccion/multiplicador-por-compras.js";
 

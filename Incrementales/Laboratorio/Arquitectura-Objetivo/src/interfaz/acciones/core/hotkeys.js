@@ -1,6 +1,6 @@
 import Mousetrap from "mousetrap";
 
-import { ElectronRuntime } from "@/steam";
+import { ElectronRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
 import { GameKeyboard } from "./keyboard";
 

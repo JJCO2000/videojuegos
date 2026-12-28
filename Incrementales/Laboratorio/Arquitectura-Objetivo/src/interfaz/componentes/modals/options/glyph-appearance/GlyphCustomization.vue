@@ -1,8 +1,8 @@
 <script>
-import GlyphComponent from "@/components/GlyphComponent";
-import GlyphCustomizationSingleType from "@/components/modals/options/glyph-appearance/GlyphCustomizationSingleType";
-import PrimaryButton from "@/components/PrimaryButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import GlyphComponent from "@/interfaz/componentes/GlyphComponent.vue";
+import GlyphCustomizationSingleType from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSingleType.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "GlyphCustomization",

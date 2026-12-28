@@ -1,9 +1,9 @@
-import { BitUpgradeState } from "../game-mechanics";
-import { GameDatabase } from "../secret-formula/game-database";
+import { BitUpgradeState } from "../../../desbloqueos/core/game-mechanics/index.js";
+import { GameDatabase } from "../../../../../datos/generales/core/secret-formula/game-database.js";
 
-import { DC } from "../constants";
+import { DC } from "../../../../../datos/generales/core/constants.js";
 
-import { Quotes } from "./quotes";
+import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
 export const EFFARIG_STAGES = {
   INFINITY: 1,

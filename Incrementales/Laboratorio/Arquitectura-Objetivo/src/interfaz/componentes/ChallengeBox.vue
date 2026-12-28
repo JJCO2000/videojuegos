@@ -1,5 +1,5 @@
 <script>
-import HintText from "@/components/HintText";
+import HintText from "@/interfaz/componentes/HintText.vue";
 
 export default {
   name: "ChallengeBox",

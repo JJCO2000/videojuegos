@@ -1,6 +1,6 @@
 import { GameMechanicState } from "../game-mechanics";
 
-import { SteamRuntime } from "@/steam";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
 class AchievementState extends GameMechanicState {
   constructor(config) {

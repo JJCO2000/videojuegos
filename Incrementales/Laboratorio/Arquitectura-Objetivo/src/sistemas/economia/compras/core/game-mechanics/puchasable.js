@@ -1,4 +1,4 @@
-import { GameMechanicState } from "./game-mechanic";
+import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/game-mechanic.js";
 
 /**
  * @abstract

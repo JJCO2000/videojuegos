@@ -1,5 +1,5 @@
 <script>
-import { DC } from "@/core/constants";
+import { DC } from "@/datos/generales/core/constants.js";
 
 import TypeSacrifice from "./TypeSacrifice";
 

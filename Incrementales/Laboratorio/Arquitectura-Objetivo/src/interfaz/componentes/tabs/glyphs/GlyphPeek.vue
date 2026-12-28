@@ -1,5 +1,5 @@
 <script>
-import GlyphSetPreview from "@/components/GlyphSetPreview";
+import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
 
 export default {
   name: "GlyphPeek",

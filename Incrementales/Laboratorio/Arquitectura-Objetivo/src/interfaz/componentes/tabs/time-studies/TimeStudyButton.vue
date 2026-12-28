@@ -1,5 +1,5 @@
 <script>
-import CostDisplay from "@/components/CostDisplay";
+import CostDisplay from "@/interfaz/componentes/CostDisplay.vue";
 
 export default {
   name: "TimeStudyButton",

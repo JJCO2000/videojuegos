@@ -1,6 +1,6 @@
 <script>
-import GlyphSetPreview from "@/components/GlyphSetPreview";
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
+import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
   name: "GlyphSetSaveDeleteModal",

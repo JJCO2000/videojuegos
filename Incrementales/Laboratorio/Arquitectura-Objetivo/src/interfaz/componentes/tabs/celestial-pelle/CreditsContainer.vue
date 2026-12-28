@@ -1,5 +1,5 @@
 <script>
-import CreditsDisplay from "@/components/CreditsDisplay";
+import CreditsDisplay from "@/interfaz/componentes/CreditsDisplay.vue";
 
 export default {
   name: "CreditsContainer",

@@ -1,6 +1,6 @@
 <script>
-import BlobSnowflakes from "@/components/BlobSnowflakes";
-import TachyonParticles from "@/components/tabs/time-dilation/TachyonParticles";
+import BlobSnowflakes from "@/interfaz/componentes/BlobSnowflakes.vue";
+import TachyonParticles from "@/interfaz/componentes/tabs/time-dilation/TachyonParticles.vue";
 
 export default {
   name: "BackgroundAnimations",

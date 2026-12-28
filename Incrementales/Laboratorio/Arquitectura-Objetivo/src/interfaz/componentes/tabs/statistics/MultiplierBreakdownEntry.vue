@@ -1,10 +1,10 @@
 <script>
-import { DC } from "@/core/constants";
+import { DC } from "@/datos/generales/core/constants.js";
 
 import { BreakdownEntryInfo } from "./breakdown-entry-info";
 import { getResourceEntryInfoGroups } from "./breakdown-entry-info-group";
 import { PercentageRollingAverage } from "./percentage-rolling-average";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 // A few props are special-cased because they're base values which can be less than 1, but we don't want to
 // show them as nerfs

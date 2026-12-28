@@ -1,10 +1,10 @@
 <script>
 import AnnihilationButton from "./AnnihilationButton";
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
 import DarkMatterDimensionGroup from "./DarkMatterDimensionGroup";
 import LaitelaAutobuyerPane from "./LaitelaAutobuyerPane";
 import LaitelaRunButton from "./LaitelaRunButton";
-import PrimaryButton from "@/components/PrimaryButton";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
 import SingularityMilestonePane from "./SingularityMilestonePane";
 import SingularityPane from "./SingularityPane";
 

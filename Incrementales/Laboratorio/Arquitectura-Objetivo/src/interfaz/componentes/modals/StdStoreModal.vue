@@ -1,7 +1,7 @@
 <script>
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import StdStoreRow from "@/components/modals/StdStoreRow";
-import { SteamRuntime } from "@/steam";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import StdStoreRow from "@/interfaz/componentes/modals/StdStoreRow.vue";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
 export default {
   name: "StdStoreModal",

@@ -1,6 +1,6 @@
 <script>
-import CreditsDisplay from "@/components/CreditsDisplay";
-import ModalWrapper from "@/components/modals/ModalWrapper";
+import CreditsDisplay from "@/interfaz/componentes/CreditsDisplay.vue";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
 export default {
   name: "CreditsModal",

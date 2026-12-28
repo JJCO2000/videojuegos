@@ -1,5 +1,5 @@
 <script>
-import ModalOptionsToggleButton from "@/components/ModalOptionsToggleButton";
+import ModalOptionsToggleButton from "@/interfaz/componentes/ModalOptionsToggleButton.vue";
 
 export default {
   name: "ConfirmationOptionsEntry",

@@ -1,13 +1,13 @@
-import { Currency } from "../../currency";
-import { DC } from "../../constants";
-import { RebuyableMechanicState } from "../../game-mechanics/rebuyable";
-import { SetPurchasableMechanicState } from "../../utils";
+import { Currency } from "../../../../../economia/recursos/core/currency.js";
+import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { RebuyableMechanicState } from "../../../../../economia/compras/core/game-mechanics/rebuyable.js";
+import { SetPurchasableMechanicState } from "../../../../../../datos/generales/core/utils.js";
 
-import { Quotes } from "../quotes";
+import { Quotes } from "../../../../../../interfaz/proyecciones/core/celestials/quotes.js";
 
-import wordShift from "../../word-shift";
+import wordShift from "../../../../../../interfaz/proyecciones/core/word-shift.js";
 
-import zalgo from "./zalgo";
+import zalgo from "../../../../../../interfaz/proyecciones/core/celestials/pelle/zalgo.js";
 
 
 const disabledMechanicUnlocks = {

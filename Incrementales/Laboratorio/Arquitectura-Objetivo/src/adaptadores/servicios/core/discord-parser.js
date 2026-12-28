@@ -1,4 +1,4 @@
-import { discordRichPresence } from "./secret-formula/discord-rich-presence";
+import { discordRichPresence } from "../../../interfaz/proyecciones/core/secret-formula/discord-rich-presence.js";
 
 export const RichPresenceInfo = {
   get gameStage() {

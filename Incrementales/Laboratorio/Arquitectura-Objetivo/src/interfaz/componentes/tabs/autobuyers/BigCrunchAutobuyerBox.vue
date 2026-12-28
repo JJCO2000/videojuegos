@@ -3,7 +3,7 @@ import AutobuyerBox from "./AutobuyerBox";
 import AutobuyerDropdownEntry from "./AutobuyerDropdownEntry";
 import AutobuyerInput from "./AutobuyerInput";
 import AutobuyerIntervalButton from "./AutobuyerIntervalButton";
-import ExpandingControlBox from "@/components/ExpandingControlBox";
+import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 
 export default {
   name: "BigCrunchAutobuyerBox",

@@ -1,6 +1,6 @@
 <script>
 import AlchemyResourceArc from "./AlchemyResourceArc";
-import HintText from "@/components/HintText";
+import HintText from "@/interfaz/componentes/HintText.vue";
 
 export default {
   name: "AlchemyCircleNode",

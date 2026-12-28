@@ -1,6 +1,6 @@
 <script>
-import ChallengeGrid from "@/components/ChallengeGrid";
-import ChallengeTabHeader from "@/components/ChallengeTabHeader";
+import ChallengeGrid from "@/interfaz/componentes/ChallengeGrid.vue";
+import ChallengeTabHeader from "@/interfaz/componentes/ChallengeTabHeader.vue";
 import NormalChallengeBox from "./NormalChallengeBox";
 
 export default {

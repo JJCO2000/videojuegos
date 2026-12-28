@@ -1,7 +1,7 @@
 <script>
-import ModalOptionsToggleButton from "@/components/ModalOptionsToggleButton";
-import ModalWrapperOptions from "@/components/modals/options/ModalWrapperOptions";
-import SliderComponent from "@/components/SliderComponent";
+import ModalOptionsToggleButton from "@/interfaz/componentes/ModalOptionsToggleButton.vue";
+import ModalWrapperOptions from "@/interfaz/componentes/modals/options/ModalWrapperOptions.vue";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "AnimationOptionsModal",

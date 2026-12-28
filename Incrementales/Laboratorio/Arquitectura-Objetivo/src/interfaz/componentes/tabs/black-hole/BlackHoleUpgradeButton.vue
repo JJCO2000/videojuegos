@@ -1,8 +1,8 @@
 <script>
-import CostDisplay from "@/components/CostDisplay";
-import DescriptionDisplay from "@/components/DescriptionDisplay";
-import EffectDisplay from "@/components/EffectDisplay";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import CostDisplay from "@/interfaz/componentes/CostDisplay.vue";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "BlackHoleUpgradeButton",

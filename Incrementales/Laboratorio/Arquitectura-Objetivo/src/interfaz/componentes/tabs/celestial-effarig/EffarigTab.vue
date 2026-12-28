@@ -1,5 +1,5 @@
 <script>
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
 import EffarigRunUnlockReward from "./EffarigRunUnlockReward";
 import EffarigUnlockButton from "./EffarigUnlockButton";
 

@@ -1,5 +1,5 @@
 <script>
-import { isDecimal, isFunction, isNumber } from "@/utility";
+import { isDecimal, isFunction, isNumber } from "@/datos/generales/src/utility/index.js";
 
 /* eslint-disable no-empty-function */
 export default {

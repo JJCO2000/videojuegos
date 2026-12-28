@@ -5,7 +5,7 @@ import DimensionAutobuyerBox from "./DimensionAutobuyerBox";
 import DimensionBoostAutobuyerBox from "./DimensionBoostAutobuyerBox";
 import EternityAutobuyerBox from "./EternityAutobuyerBox";
 import GalaxyAutobuyerBox from "./GalaxyAutobuyerBox";
-import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
+import OpenModalHotkeysButton from "@/interfaz/componentes/OpenModalHotkeysButton.vue";
 import RealityAutobuyerBox from "./RealityAutobuyerBox";
 import SimpleAutobuyersMultiBox from "./SimpleAutobuyersMultiBox";
 import TickspeedAutobuyerBox from "./TickspeedAutobuyerBox";

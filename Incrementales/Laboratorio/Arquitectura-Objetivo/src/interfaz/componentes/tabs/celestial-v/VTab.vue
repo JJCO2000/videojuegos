@@ -1,8 +1,8 @@
 <script>
-import CelestialQuoteHistory from "@/components/CelestialQuoteHistory";
-import GlyphSetPreview from "@/components/GlyphSetPreview";
-import PrimaryButton from "@/components/PrimaryButton";
-import { V_REDUCTION_MODE } from "@/core/secret-formula";
+import CelestialQuoteHistory from "@/interfaz/componentes/CelestialQuoteHistory.vue";
+import GlyphSetPreview from "@/interfaz/componentes/GlyphSetPreview.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import { V_REDUCTION_MODE } from "@/datos/generales/core/secret-formula/index.js";
 import VUnlockRequirement from "./VUnlockRequirement";
 
 export default {

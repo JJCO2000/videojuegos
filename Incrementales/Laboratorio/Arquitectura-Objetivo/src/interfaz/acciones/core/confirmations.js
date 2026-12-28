@@ -1,4 +1,4 @@
-import { GameDatabase } from "./secret-formula/game-database";
+import { GameDatabase } from "../../../datos/generales/core/secret-formula/game-database.js";
 
 class ConfirmationState {
   constructor(config) {

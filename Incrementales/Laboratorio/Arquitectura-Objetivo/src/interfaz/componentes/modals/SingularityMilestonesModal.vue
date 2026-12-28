@@ -1,6 +1,6 @@
 <script>
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import SingularityMilestoneComponent from "@/components/tabs/celestial-laitela/SingularityMilestoneComponent";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import SingularityMilestoneComponent from "@/interfaz/componentes/tabs/celestial-laitela/SingularityMilestoneComponent.vue";
 
 export default {
   name: "SingularityMilestonesModal",

@@ -1,5 +1,5 @@
 <script>
-import SliderComponent from "@/components/SliderComponent";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "AutosaveIntervalSlider",

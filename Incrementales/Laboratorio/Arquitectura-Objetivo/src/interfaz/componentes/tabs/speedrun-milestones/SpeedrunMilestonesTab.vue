@@ -1,5 +1,5 @@
 <script>
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 import SpeedrunMilestoneSingle from "./SpeedrunMilestoneSingle";
 
 export default {

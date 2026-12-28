@@ -1,5 +1,5 @@
 <script>
-import ChallengeGridCell from "@/components/ChallengeGridCell";
+import ChallengeGridCell from "@/interfaz/componentes/ChallengeGridCell.vue";
 
 export default {
   name: "ChallengeGrid",

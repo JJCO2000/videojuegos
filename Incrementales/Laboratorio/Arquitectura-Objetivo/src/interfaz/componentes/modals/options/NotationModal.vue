@@ -1,8 +1,8 @@
 <script>
 import * as ADNotations from "@antimatter-dimensions/notations";
 
-import ModalWrapper from "@/components/modals/ModalWrapper";
-import SliderComponent from "@/components/SliderComponent";
+import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
+import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 
 export default {
   name: "NotationModal",

@@ -1,7 +1,7 @@
 <script>
-import InfinityUpgradeButton from "@/components/InfinityUpgradeButton";
-import PrimaryButton from "@/components/PrimaryButton";
-import PrimaryToggleButton from "@/components/PrimaryToggleButton";
+import InfinityUpgradeButton from "@/interfaz/componentes/InfinityUpgradeButton.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import PrimaryToggleButton from "@/interfaz/componentes/PrimaryToggleButton.vue";
 
 export default {
   name: "IpMultiplierButton",

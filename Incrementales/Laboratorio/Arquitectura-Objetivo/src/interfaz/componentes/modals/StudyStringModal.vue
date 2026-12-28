@@ -1,9 +1,9 @@
 <script>
 import { sha512_256 } from "js-sha512";
 
-import ModalWrapperChoice from "@/components/modals/ModalWrapperChoice";
-import PrimaryButton from "@/components/PrimaryButton";
-import StudyStringLine from "@/components/modals/StudyStringLine";
+import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
+import PrimaryButton from "@/interfaz/componentes/PrimaryButton.vue";
+import StudyStringLine from "@/interfaz/componentes/modals/StudyStringLine.vue";
 
 import StudyStringPreview from "./time-study-modal-preview/StudyStringPreview";
 import StudyTreeInfo from "./StudyTreeInfo";

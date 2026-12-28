@@ -1,7 +1,7 @@
 <script>
-import DescriptionDisplay from "@/components/DescriptionDisplay";
-import EffectDisplay from "@/components/EffectDisplay";
-import HintText from "@/components/HintText";
+import DescriptionDisplay from "@/interfaz/componentes/DescriptionDisplay.vue";
+import EffectDisplay from "@/interfaz/componentes/EffectDisplay.vue";
+import HintText from "@/interfaz/componentes/HintText.vue";
 import TimeStudyButton from "./TimeStudyButton";
 
 export default {

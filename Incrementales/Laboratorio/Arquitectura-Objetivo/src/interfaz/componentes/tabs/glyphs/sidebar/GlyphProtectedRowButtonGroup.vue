@@ -1,5 +1,5 @@
 <script>
-import ToggleButton from "@/components/ToggleButton";
+import ToggleButton from "@/interfaz/componentes/ToggleButton.vue";
 
 export default {
   name: "GlyphProtectedRowButtonGroup",
