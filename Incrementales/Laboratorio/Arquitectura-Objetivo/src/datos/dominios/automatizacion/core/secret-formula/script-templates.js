@@ -1,4 +1,4 @@
-import { AutobuyerInputFunctions } from "@/components/tabs/autobuyers/AutobuyerInput";
+import { AutobuyerInputFunctions } from "@/interfaz/componentes/tabs/autobuyers/AutobuyerInput.vue";
 
 export const automatorTemplates = {
   /**

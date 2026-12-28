@@ -1,6 +1,6 @@
-import { DC } from "../constants";
+import { DC } from "../../../../datos/generales/core/constants.js";
 
-import { credits } from "@/core/secret-formula/credits";
+import { credits } from "@/interfaz/proyecciones/core/secret-formula/credits.js";
 
 export const h2p = {
   /**

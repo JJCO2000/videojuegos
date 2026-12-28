@@ -1,4 +1,4 @@
-import { DC } from "../../../constants";
+import { DC } from "../../../../../../generales/core/constants.js";
 
 const thisInfinityMult = thisInfinity => {
   // All "this inf time" or "best inf time" mults are * 10

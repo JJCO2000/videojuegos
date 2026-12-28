@@ -1,14 +1,14 @@
 // Stuff to be loaded into global before anything else
 
-import "./polyfill";
+import "../../../adaptadores/plataforma/core/polyfill.js";
 import "./extensions";
 
-import "./crash";
-import "./timespan";
-import "./format";
+import "../../../adaptadores/plataforma/core/crash.js";
+import "../../../motor/tiempo/core/timespan.js";
+import "../../../interfaz/proyecciones/core/format.js";
 import "./constants";
-import "./math";
-import "./async-utils";
-import "./event-hub";
+import "../../../formulas/generales/core/math.js";
+import "../../../adaptadores/plataforma/core/async-utils.js";
+import "../../../motor/comandos/core/event-hub.js";
 
-export * from "./game-mechanics";
+export * from "../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";

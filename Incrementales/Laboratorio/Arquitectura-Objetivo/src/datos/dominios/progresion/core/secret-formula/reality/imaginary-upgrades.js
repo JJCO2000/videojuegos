@@ -1,4 +1,4 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../generales/core/constants.js";
 
 const rebuyable = props => {
   props.cost = () => props.initialCost * Math.pow(props.costMult, player.reality.imaginaryRebuyables[props.id]);

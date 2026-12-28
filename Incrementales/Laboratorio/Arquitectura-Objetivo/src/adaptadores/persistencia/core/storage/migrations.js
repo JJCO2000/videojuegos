@@ -1,4 +1,4 @@
-import { deepmergeAll } from "@/utility/deepmerge";
+import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";
 
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 export const migrations = {

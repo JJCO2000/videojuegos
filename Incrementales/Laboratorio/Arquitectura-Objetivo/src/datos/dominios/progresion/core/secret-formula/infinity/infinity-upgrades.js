@@ -1,4 +1,4 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../generales/core/constants.js";
 
 function dimInfinityMult() {
   return Currency.infinitiesTotal.value.times(0.2).plus(1);

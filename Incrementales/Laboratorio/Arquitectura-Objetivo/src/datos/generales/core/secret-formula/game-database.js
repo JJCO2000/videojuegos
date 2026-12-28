@@ -1,25 +1,25 @@
-import { multiplierTabTree, multiplierTabValues } from "./multiplier-tab";
+import { multiplierTabTree, multiplierTabValues } from "../../../../formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js";
 
-import { achievements } from "./achievements";
-import { awayProgressTypes } from "./away-progress-types";
-import { catchupResources } from "./catchup-resources";
-import { celestials } from "./celestials";
-import { challenges } from "./challenges";
-import { changelog } from "./changelog";
-import { confirmationTypes } from "./confirmation-types";
-import { credits } from "./credits";
-import { discordRichPresence } from "./discord-rich-presence";
-import { eternity } from "./eternity";
-import { h2p } from "./h2p";
-import { infinity } from "./infinity";
-import { news } from "./news";
-import { progressStages } from "./progress-checker";
-import { reality } from "./reality";
-import { shopPurchases } from "./shop-purchases";
-import { sidebarResources } from "./sidebar-resources";
-import { speedrunMilestones } from "./speedrun-milestones";
-import { tabNotifications } from "./tab-notifications";
-import { tabs } from "./tabs";
+import { achievements } from "../../../dominios/progresion/core/secret-formula/achievements/index.js";
+import { awayProgressTypes } from "../../../../interfaz/proyecciones/core/secret-formula/away-progress-types.js";
+import { catchupResources } from "../../../../interfaz/proyecciones/core/secret-formula/catchup-resources.js";
+import { celestials } from "../../../dominios/progresion/core/secret-formula/celestials/index.js";
+import { challenges } from "../../../dominios/progresion/core/secret-formula/challenges/index.js";
+import { changelog } from "../../../../interfaz/proyecciones/core/secret-formula/changelog.js";
+import { confirmationTypes } from "../../../../interfaz/proyecciones/core/secret-formula/confirmation-types.js";
+import { credits } from "../../../../interfaz/proyecciones/core/secret-formula/credits.js";
+import { discordRichPresence } from "../../../../interfaz/proyecciones/core/secret-formula/discord-rich-presence.js";
+import { eternity } from "../../../dominios/progresion/core/secret-formula/eternity/index.js";
+import { h2p } from "../../../../interfaz/proyecciones/core/secret-formula/h2p.js";
+import { infinity } from "../../../dominios/progresion/core/secret-formula/infinity/index.js";
+import { news } from "../../../../interfaz/proyecciones/core/secret-formula/news.js";
+import { progressStages } from "../../../dominios/progresion/core/secret-formula/progress-checker.js";
+import { reality } from "../../../dominios/progresion/core/secret-formula/reality/index.js";
+import { shopPurchases } from "../../../dominios/economia/core/secret-formula/shop-purchases.js";
+import { sidebarResources } from "../../../../interfaz/proyecciones/core/secret-formula/sidebar-resources.js";
+import { speedrunMilestones } from "../../../dominios/progresion/core/secret-formula/speedrun-milestones.js";
+import { tabNotifications } from "../../../../interfaz/proyecciones/core/secret-formula/tab-notifications.js";
+import { tabs } from "../../../../interfaz/proyecciones/core/secret-formula/tabs.js";
 
 export const GameDatabase = {
   achievements,

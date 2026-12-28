@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 
-import { STEAM } from "@/env";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 /**
  * @template TModule

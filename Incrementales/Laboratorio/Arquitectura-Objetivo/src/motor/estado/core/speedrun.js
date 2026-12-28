@@ -1,5 +1,5 @@
-import { GameDatabase } from "./secret-formula/game-database";
-import { GameMechanicState } from "./game-mechanics";
+import { GameDatabase } from "../../../datos/generales/core/secret-formula/game-database.js";
+import { GameMechanicState } from "../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
 
 export const Speedrun = {
   officialFixedSeed: 69420,

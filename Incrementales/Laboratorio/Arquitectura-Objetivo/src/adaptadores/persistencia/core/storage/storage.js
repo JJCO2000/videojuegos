@@ -1,10 +1,10 @@
 import * as ADNotations from "@antimatter-dimensions/notations";
 
-import { DEV } from "@/env";
+import { DEV } from "@/adaptadores/plataforma/src/env.js";
 import { devMigrations } from "./dev-migrations";
 import { migrations } from "./migrations";
 
-import { deepmergeAll } from "@/utility/deepmerge";
+import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";
 
 export const BACKUP_SLOT_TYPE = {
   ONLINE: 0,

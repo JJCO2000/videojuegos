@@ -1,4 +1,4 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../generales/core/constants.js";
 
 function rebuyable(config) {
   const effectFunction = config.effect || (x => x);

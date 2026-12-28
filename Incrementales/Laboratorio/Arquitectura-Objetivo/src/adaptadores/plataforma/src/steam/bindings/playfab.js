@@ -1,4 +1,4 @@
-import { PlayFab } from "@/steam/bindings/PlayFabClientApi";
+import { PlayFab } from "@/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js";
 
 /**
  * @type {PlayFabClientModule.IPlayFabClient}

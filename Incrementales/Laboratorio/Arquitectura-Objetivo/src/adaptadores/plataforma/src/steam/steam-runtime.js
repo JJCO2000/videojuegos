@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import { RichPresenceInfo } from "@/core/discord-parser";
+import { RichPresenceInfo } from "@/adaptadores/servicios/core/discord-parser.js";
 
 import {
   hasPendingPurchaseConfirmations,
@@ -11,7 +11,7 @@ import {
 
 import * as Greenworks from "./bindings/greenworks";
 
-import { MAC, STEAM } from "@/env";
+import { MAC, STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 let isInitialized = false;
 let isActive = false;

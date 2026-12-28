@@ -1,15 +1,15 @@
 import TWEEN from "tween.js";
 
-import { ElectronRuntime, SteamRuntime } from "@/steam";
+import { ElectronRuntime, SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
-import { DC } from "./core/constants";
-import { deepmergeAll } from "@/utility/deepmerge";
-import { DEV } from "@/env";
-import { SpeedrunMilestones } from "./core/speedrun";
-import { Cloud } from "./core/storage";
-import { supportedBrowsers } from "./supported-browsers";
+import { DC } from "../../datos/generales/core/constants.js";
+import { deepmergeAll } from "@/datos/generales/src/utility/deepmerge.js";
+import { DEV } from "@/adaptadores/plataforma/src/env.js";
+import { SpeedrunMilestones } from "../estado/core/speedrun.js";
+import { Cloud } from "../../adaptadores/persistencia/core/storage/index.js";
+import { supportedBrowsers } from "../../adaptadores/plataforma/src/supported-browsers.js";
 
-import Payments from "./core/payments";
+import Payments from "../../adaptadores/servicios/core/payments.js";
 
 if (GlobalErrorHandler.handled) {
   throw new Error("Initialization failed");

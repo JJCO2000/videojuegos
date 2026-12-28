@@ -1,5 +1,5 @@
-import { DC } from "../../constants";
-import { PlayerProgress } from "../../player-progress";
+import { DC } from "../../../../../../datos/generales/core/constants.js";
+import { PlayerProgress } from "../../../../../../motor/estado/core/player-progress.js";
 
 import { MultiplierTabIcons } from "./icons";
 

@@ -1,4 +1,4 @@
-import { GameMechanicState } from "../game-mechanics";
+import { GameMechanicState } from "../../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
 
 class GameProgressState extends GameMechanicState {
   get id() {

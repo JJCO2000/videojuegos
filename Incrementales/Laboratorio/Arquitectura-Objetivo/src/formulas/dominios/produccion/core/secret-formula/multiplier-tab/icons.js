@@ -1,4 +1,4 @@
-import { reality } from "@/core/secret-formula/reality";
+import { reality } from "@/datos/dominios/progresion/core/secret-formula/reality/index.js";
 
 /**
  * Every entry in this object is a styling specification for bars within the multiplier tab.

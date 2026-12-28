@@ -14,12 +14,12 @@ import { get, getDatabase, ref, set } from "firebase/database";
 import { initializeApp } from "firebase/app";
 import { sha512_256 } from "js-sha512";
 
-import { STEAM } from "@/env";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
-import { decodeBase64Binary } from "./base64-binary";
+import { decodeBase64Binary } from "../../../persistencia/core/storage/base64-binary.js";
 import { firebaseConfig } from "./firebase-config";
-import { ProgressChecker } from "./progress-checker";
-import { SteamRuntime } from "@/steam";
+import { ProgressChecker } from "../../../persistencia/core/storage/progress-checker.js";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
 const hasFirebaseConfig = firebaseConfig.apiKey !== null;
 if (hasFirebaseConfig) {

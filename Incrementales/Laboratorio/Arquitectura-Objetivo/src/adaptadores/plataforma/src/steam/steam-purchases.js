@@ -1,5 +1,5 @@
-import { MAC } from "@/env";
-import { openExternalLink } from "@/utility/open-external-link";
+import { MAC } from "@/adaptadores/plataforma/src/env.js";
+import { openExternalLink } from "@/datos/generales/src/utility/open-external-link.js";
 import * as PlayFab from "./bindings/playfab";
 
 export async function loginPlayFabWithSteam(ticket, screenName) {

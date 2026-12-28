@@ -1,13 +1,13 @@
 import VTooltip from "v-tooltip";
 import VueGtag from "vue-gtag";
 
-import { DEV } from "@/env";
+import { DEV } from "@/adaptadores/plataforma/src/env.js";
 
-import { useLongPress, useRepeatingClick } from "./longpress";
+import { useLongPress, useRepeatingClick } from "../../acciones/core/longpress.js";
 import { notify } from "./notify";
 import { state } from "./ui.init";
 
-import GameUIComponent from "@/components/GameUIComponent";
+import GameUIComponent from "@/interfaz/componentes/GameUIComponent.vue";
 
 Vue.mixin({
   computed: {

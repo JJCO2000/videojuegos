@@ -1,7 +1,7 @@
-import { DC } from "../../constants";
+import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { COMMON_AD_ACHIEVEMENT_IDS } from "../../../../../../datos/dominios/progresion/logros-multiplicador-comun.js";
 import { antimatterPurchaseMultiplier } from "../../../multiplicador-por-compras.js";
-import { PlayerProgress } from "../../player-progress";
+import { PlayerProgress } from "../../../../../../motor/estado/core/player-progress.js";
 
 import { MultiplierTabHelper } from "./helper-functions";
 import { MultiplierTabIcons } from "./icons";

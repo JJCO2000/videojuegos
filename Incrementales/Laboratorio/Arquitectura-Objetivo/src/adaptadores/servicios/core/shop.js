@@ -1,5 +1,5 @@
-import { RebuyableMechanicState } from "./game-mechanics";
-import { SteamRuntime } from "@/steam";
+import { RebuyableMechanicState } from "../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
+import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
 
 import Payments from "./payments";
 

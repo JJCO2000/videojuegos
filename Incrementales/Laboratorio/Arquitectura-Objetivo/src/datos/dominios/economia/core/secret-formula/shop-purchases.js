@@ -1,4 +1,4 @@
-import { STEAM } from "@/env";
+import { STEAM } from "@/adaptadores/plataforma/src/env.js";
 
 // NOTE: IF ANY COSTS ARE CHANGED HERE, THEY ALSO NEED TO BE CHANGED ON THE BACKEND TOO
 export const shopPurchases = {
