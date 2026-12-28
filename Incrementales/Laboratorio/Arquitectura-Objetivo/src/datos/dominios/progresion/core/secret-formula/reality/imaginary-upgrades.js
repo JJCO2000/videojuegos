@@ -11,8 +11,8 @@ const rebuyable = props => {
   const { effect } = props;
   if (props.isDecimal) props.effect = () => Decimal.pow(effect, player.reality.imaginaryRebuyables[props.id]);
   else props.effect = () => effect * player.reality.imaginaryRebuyables[props.id];
-  if (!props.formatEffect) props.formatEffect = value => `+${format(value, 2, 2)}`;
-  props.formatCost = value => format(value, 2, 0);
+  if (!props.formatEffect) props.formatEffect = value => domainPresentation("imaginary-upgrades:manual:default-effect")(value);
+  props.formatCost = value => domainPresentation("common-formatters:cost-2-0")(value);
   return props;
 };
 

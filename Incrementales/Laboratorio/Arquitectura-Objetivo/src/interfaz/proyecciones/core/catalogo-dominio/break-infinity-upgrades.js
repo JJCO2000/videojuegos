@@ -61,3 +61,14 @@ registerDomainPresentation({
     formatEffect: value => `${format(value, 2, 1)} IP/min`
   }
 });
+
+registerDomainPresentation({
+  "break-infinity-upgrades:manual:default-effect": {
+    formatEffect: (value, config) => {
+        const afterECText = config.afterEC ? config.afterEC() : "";
+        return value === config.maxUpgrades
+          ? `Currently: ${formatX(10 - value)} ${afterECText}`
+          : `Currently: ${formatX(10 - value)} | Next: ${formatX(10 - value - 1)}`;
+      }
+  }
+});

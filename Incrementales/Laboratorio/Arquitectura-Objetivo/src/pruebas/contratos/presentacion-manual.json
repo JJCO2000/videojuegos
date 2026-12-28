@@ -1,0 +1,212 @@
+{
+  "common": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+  "files": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/galaxy-generator.js",
+      "previousBlob": "521b642bd1207d77b4489f566a7e349b8d7a832e",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:cost-2",
+          "prop": "formatCost",
+          "replacement": "c => domainPresentation(\"common-formatters:cost-2\")(c)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/pelle-upgrades.js",
+      "previousBlob": "ea051a4b60609236961d0ad4e18633308494bf9c",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:cost-2",
+          "prop": "formatCost",
+          "replacement": "c => domainPresentation(\"common-formatters:cost-2\")(c)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/infinity/break-infinity-upgrades.js",
+      "previousBlob": "4f94b36f27a4406c2ed2904acc0f4b066d7f25ac",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:cost-2-0",
+          "prop": "formatCost",
+          "replacement": "value => domainPresentation(\"common-formatters:cost-2-0\")(value)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        },
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/break-infinity-upgrades.js",
+          "id": "break-infinity-upgrades:manual:default-effect",
+          "prop": "formatEffect",
+          "replacement": "value => domainPresentation(\"break-infinity-upgrades:manual:default-effect\")(value, config)",
+          "oldPrefix": "value =>",
+          "newPrefix": "(value, config) =>",
+          "count": 1,
+          "sites": 3
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/reality/imaginary-upgrades.js",
+      "previousBlob": "fc31068f06a9593f5bd441d3d8b3ded0562d5e19",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:cost-2-0",
+          "prop": "formatCost",
+          "replacement": "value => domainPresentation(\"common-formatters:cost-2-0\")(value)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        },
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/imaginary-upgrades.js",
+          "id": "imaginary-upgrades:manual:default-effect",
+          "prop": "formatEffect",
+          "replacement": "value => domainPresentation(\"imaginary-upgrades:manual:default-effect\")(value)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/reality/reality-upgrades.js",
+      "previousBlob": "a8302b4b1904d3c957b713438cfc30d953e2e94a",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:cost-2-0",
+          "prop": "formatCost",
+          "replacement": "value => domainPresentation(\"common-formatters:cost-2-0\")(value)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        },
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/reality-upgrades.js",
+          "id": "reality-upgrades:manual:description",
+          "prop": "description",
+          "replacement": "() => domainPresentation(\"reality-upgrades:manual:description\")(props, effect)",
+          "oldPrefix": "() =>",
+          "newPrefix": "(props, effect) =>",
+          "count": 1,
+          "sites": 2
+        },
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/reality-upgrades.js",
+          "id": "reality-upgrades:manual:default-effect",
+          "prop": "formatEffect",
+          "replacement": "value => domainPresentation(\"reality-upgrades:manual:default-effect\")(value)",
+          "oldPrefix": "",
+          "newPrefix": "",
+          "count": 1,
+          "sites": 1
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/eternity/time-studies/ec-time-studies.js",
+      "previousBlob": "0b8232a72c2c06c05233976020b5dc61c0d8b25d",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+          "id": "common-formatters:integer-alias",
+          "prop": "formatValue",
+          "replacement": "formatValue: domainPresentation(\"common-formatters:integer-alias\")",
+          "oldPrefix": "formatValue: ",
+          "newPrefix": "",
+          "count": 4,
+          "sites": 4
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/challenges/eternity-challenges.js",
+      "previousBlob": "399acfa67eecea548399d78c1b8e10fa3eb7b202",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/eternity-challenges.js",
+          "id": "eternity-challenges:manual:10-description",
+          "prop": "description",
+          "replacement": "description: () => domainPresentation(\"eternity-challenges:manual:10-description\")(specialInfinityGlyphDisabledEffectText)",
+          "oldPrefix": "description: () =>",
+          "newPrefix": "(specialInfinityGlyphDisabledEffectText) =>",
+          "count": 1,
+          "sites": 2
+        },
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/eternity-challenges.js",
+          "id": "eternity-challenges:manual:12-description",
+          "prop": "description",
+          "replacement": "description: () => domainPresentation(\"eternity-challenges:manual:12-description\")(specialInfinityGlyphDisabledEffectText)",
+          "oldPrefix": "description: () =>",
+          "newPrefix": "(specialInfinityGlyphDisabledEffectText) =>",
+          "count": 1,
+          "sites": 2
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/eternity/time-studies/normal-time-studies.js",
+      "previousBlob": "4175568d2b5931a8fd2350b625ddbae814c1f42b",
+      "patches": [
+        {
+          "side": "src/interfaz/proyecciones/core/catalogo-dominio/normal-time-studies.js",
+          "id": "normal-time-studies:manual:142-description",
+          "prop": "description",
+          "replacement": "description: () => domainPresentation(\"normal-time-studies:manual:142-description\")(passiveIPMult)",
+          "oldPrefix": "description: () =>",
+          "newPrefix": "(passiveIPMult) =>",
+          "count": 1,
+          "sites": 1
+        }
+      ]
+    }
+  ],
+  "sidecars": [
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js",
+      "previousBlob": null
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/eternity-challenges.js",
+      "previousBlob": "3b7377d1adb8fedbc63211bc72a4cec7796767c9"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/normal-time-studies.js",
+      "previousBlob": "8ad4b1669d6d1e4620965ddc2d56e95884227f99"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/break-infinity-upgrades.js",
+      "previousBlob": "0e314bb2cb7a436dd76c168cd00f49c7fbd9c4da"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/imaginary-upgrades.js",
+      "previousBlob": "b1779d607d43ec325859d788a4d14bc85c502e21"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/catalogo-dominio/reality-upgrades.js",
+      "previousBlob": "86e09216df28a615ec0eb715513ef6a8a9697bb9"
+    }
+  ],
+  "sites": 21,
+  "remainingFunctional": 6,
+  "remainingCommercial": 9
+}

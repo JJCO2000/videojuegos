@@ -69,3 +69,21 @@ registerDomainPresentation({
     formatEffect: value => `x${formatPow(value, 3, 3)}`
   }
 });
+
+registerDomainPresentation({
+  "eternity-challenges:manual:10-description": {
+    description: (specialInfinityGlyphDisabledEffectText) => {
+      let description = `Time Dimensions and Infinity Dimensions are disabled. You gain an immense boost from
+        Infinities to Antimatter Dimensions (Infinities${formatPow(950)}). ${specialInfinityGlyphDisabledEffectText()}`;
+      EternityChallenge(10).applyEffect(v => description += ` Currently: ${formatX(v, 2, 1)}`);
+      return description;
+    }
+  },
+  "eternity-challenges:manual:12-description": {
+    description: (specialInfinityGlyphDisabledEffectText) => (PlayerProgress.realityUnlocked()
+      ? `the game runs ×${formatInt(1000)} slower; all other game speed effects are disabled. The goal must be reached
+        within a certain amount of time or you will fail the Challenge. ${specialInfinityGlyphDisabledEffectText()}`
+      : `the game runs ×${formatInt(1000)} slower. The goal must be reached
+        within a certain amount of time or you will fail the Challenge.`)
+  }
+});

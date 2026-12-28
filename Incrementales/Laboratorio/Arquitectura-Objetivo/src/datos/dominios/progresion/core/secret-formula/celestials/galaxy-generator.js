@@ -2,7 +2,7 @@ import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
 
 import Decimal from "break_infinity.js";
 
-const formatCost = c => format(c, 2);
+const formatCost = c => domainPresentation("common-formatters:cost-2")(c);
 
 const rebuyable = config => {
   const { id, description, cost, effect, formatEffect, currency, currencyLabel } = config;

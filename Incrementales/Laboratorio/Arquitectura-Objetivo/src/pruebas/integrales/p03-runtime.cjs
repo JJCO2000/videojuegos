@@ -307,6 +307,22 @@ async function scenario(browser,id,title,fn) {
      x.secondary.formatValue!==formatInt)throw Error("Catalog presentation or legacy formatter identity");
    return {getter:true,callback:true,requirement:true,legacyIdentity:true};
   }));
+  await scenario(browser,"I17","P1.1l: formatters compartidos, alias y cierres manuales",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const db=GameDatabase;
+   const aliases=db.eternity.timeStudies.ec.filter(x=>[1,2,5,6].includes(x.id));
+   if(aliases.length!==4||aliases.some(x=>x.secondary.formatValue!==formatInt))throw Error("Legacy formatter identity");
+   const t=db.eternity.timeStudies.normal.find(x=>x.id===142);
+   if(!t.description().includes(formatX(t.effect())))throw Error("Passive IP projection");
+   const upgrades=Object.values(db.infinity.breakUpgrades).filter(x=>x.rebuyable);
+   if(!upgrades.length||upgrades.some(x=>x.formatCost(123)!==format(123,2,0)))throw Error("Shared cost projection");
+   if(typeof db.challenges.eternity.find(x=>x.id===10).description()!=="string"||
+      typeof db.challenges.eternity.find(x=>x.id===12).description()!=="string")throw Error("Challenge projection");
+   const reality=db.reality.upgrades.find(x=>x.id===1),imaginary=db.reality.imaginaryUpgrades.find(x=>x.id===1);
+   if(reality.formatCost(123)!==format(123,2,0)||imaginary.formatCost(123)!==format(123,2,0)||
+      typeof reality.description()!=="string")throw Error("Reality/imaginary factory projection");
+   return {aliases:4,passiveIP:true,cost:true,challenges:true,factories:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
