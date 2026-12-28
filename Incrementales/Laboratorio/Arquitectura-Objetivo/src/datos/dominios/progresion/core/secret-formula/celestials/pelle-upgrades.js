@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 const formatCost = c => format(c, 2);
 // eslint-disable-next-line max-params
 const expWithIncreasedScale = (base1, base2, incScale, coeff, x) =>

@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { DC } from "../../../../../generales/core/constants.js";
 
 export const GlyphCombiner = Object.freeze({

@@ -259,6 +259,14 @@ async function scenario(browser,id,title,fn) {
    const result=await page.evaluate(()=>({points:Currency.infinityPoints.value.toString(),reset:true}));
    return {animationStarted:true,rewardDeferred:true,...result};
   });
+  await scenario(browser,"I13","P1.1j: identidad real de Decimal y extensiones compartidas",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const d=new Decimal(0);d.copyFrom(new Decimal(3));
+   if(!d.eq(3)||Currency.antimatter.value.constructor!==Decimal||!(player.antimatter instanceof Decimal)||
+     typeof Decimal.sumReducer!=="function"||typeof Decimal.prodReducer!=="function")
+     throw Error("Decimal constructor or extensions diverged");
+   return {sameConstructor:true,copyFrom:d.toString(),sharedReducers:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

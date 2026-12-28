@@ -1,0 +1,187 @@
+[
+  {
+    "path": "src/datos/dominios/produccion/core/secret-formula/celestials/alchemy.js",
+    "previousBlob": "6e58d73ebd899e4baeee1a4aac78c328c75fd704",
+    "sites": 4
+  },
+  {
+    "path": "src/datos/dominios/produccion/core/secret-formula/reality/glyph-effects.js",
+    "previousBlob": "6c3f82b1eb9b3d1eb0d20650d8a74793893c8e5f",
+    "sites": 7
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/achievements/normal-achievements.js",
+    "previousBlob": "bc2f9c77da0cfc1ccb148974a25f06a871219b2c",
+    "sites": 20
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js",
+    "previousBlob": "d676e2b997d4cf6e659c4784520cf32cde10d80f",
+    "sites": 1
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/celestials/galaxy-generator.js",
+    "previousBlob": "518ab1c0ebf3092acb1f59e306cd008f830e11e4",
+    "sites": 7
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/celestials/pelle-upgrades.js",
+    "previousBlob": "80fd7dfcb3f853dc5a44235c979cfc39473d68bc",
+    "sites": 3
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/celestials/rifts.js",
+    "previousBlob": "ca0a6ca95a4747a2a4afd03a0e95abeff13d2942",
+    "sites": 16
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/celestials/singularity-milestones.js",
+    "previousBlob": "644169fd43e64e40f93a5df90255aec3c2332c53",
+    "sites": 1
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/celestials/v.js",
+    "previousBlob": "062c39d08c457c0971044b7ac8b0a7e05c5627fe",
+    "sites": 7
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/challenges/eternity-challenges.js",
+    "previousBlob": "cec07164ae3cb08fb9efdc3f9f119ec7ade66ee8",
+    "sites": 2
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/challenges/infinity-challenges.js",
+    "previousBlob": "0ac424d2da1b6425a3ba2db1eeb15b2cf4591470",
+    "sites": 3
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/eternity/dilation-upgrades.js",
+    "previousBlob": "3bf75c435d83f7ec7b4874863621943aa77d6f71",
+    "sites": 5
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/eternity/eternity-upgrades.js",
+    "previousBlob": "291a951fb68ccadd2b3abe7e124837a4d2012deb",
+    "sites": 1
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/eternity/time-studies/ec-time-studies.js",
+    "previousBlob": "dde3583fe030f82458d8559119ae9752d791bfa9",
+    "sites": 3
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/eternity/time-studies/normal-time-studies.js",
+    "previousBlob": "f2b48fe90ed4e35a45165273745cb7f7e335b44d",
+    "sites": 6
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/infinity/break-infinity-upgrades.js",
+    "previousBlob": "c93c77e68894aab77f5c0b6e5d323171c837cea9",
+    "sites": 1
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/infinity/infinity-upgrades.js",
+    "previousBlob": "40f4c4b2edafa42d9b32ea003658bb1a9005dc1e",
+    "sites": 1
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/reality/imaginary-upgrades.js",
+    "previousBlob": "7a269d3e30f04af6c6ac56a241bacdc3f654bdb6",
+    "sites": 2
+  },
+  {
+    "path": "src/datos/dominios/progresion/core/secret-formula/reality/reality-upgrades.js",
+    "previousBlob": "f904dc180db968edab2cb22bf43337a16c7da967",
+    "sites": 2
+  },
+  {
+    "path": "src/datos/generales/core/constants.js",
+    "previousBlob": "577982634209853a2bf3499f73cd9bc6140f9d45",
+    "sites": 164
+  },
+  {
+    "path": "src/datos/generales/core/extensions.js",
+    "previousBlob": "b6a58270d5081d76b6cc948d7de1f2b3fcc2c87d",
+    "sites": 12
+  },
+  {
+    "path": "src/datos/generales/src/utility/deepmerge.js",
+    "previousBlob": "868d305692942a36bb38eb499374ad103f1b2018",
+    "sites": 8
+  },
+  {
+    "path": "src/datos/generales/src/utility/type-check.js",
+    "previousBlob": "a6c5703448a9a32f9585d4723c625c029d22fae8",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+    "previousBlob": "11d154e7aa61d88ac0fd4222ef73929cff5f154e",
+    "sites": 11
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/antimatter.js",
+    "previousBlob": "a30aedd4a3e98472860448f7b0811506fb590ae1",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/dilated-time.js",
+    "previousBlob": "28f76ed6da06388a076793b8b40a27d48886468b",
+    "sites": 2
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/galaxies.js",
+    "previousBlob": "196bfc905cf2219f1335bca7ab22d03fe40fb60f",
+    "sites": 3
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/general.js",
+    "previousBlob": "3edf8fdb83f2f978aa64b2afb38dc32a1d25200d",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/helper-functions.js",
+    "previousBlob": "c11e991b4834f4bface9f343929fc92956496229",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+    "previousBlob": "2349a22550e914583854c5810b2f4bcffb45c209",
+    "sites": 17
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/infinity-points.js",
+    "previousBlob": "cc01644d8f51980bdc8fe7cf901e410347575ee7",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/replicanti.js",
+    "previousBlob": "9bdbb46ef69740d88a7c07b916d3b808f0659678",
+    "sites": 1
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/tachyon-particles.js",
+    "previousBlob": "d416f12b7d8e7d00e63a872caca7d4fa6c07a536",
+    "sites": 4
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/tickspeed.js",
+    "previousBlob": "49ee80cf5422a93735e1754b305d992f3cdac844",
+    "sites": 5
+  },
+  {
+    "path": "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/time-dimensions.js",
+    "previousBlob": "23a97ba2de7fd8f1997adc9ef7a641efd7cd3b64",
+    "sites": 15
+  },
+  {
+    "path": "src/formulas/generales/core/autobuyer-input-parsers.js",
+    "previousBlob": "ab45bbe449c272b05d77928a4b9814555b847a2b",
+    "sites": 3
+  },
+  {
+    "path": "src/formulas/generales/core/math.js",
+    "previousBlob": "c42225cae0cf547ad3b123505cd860a8e2e50af2",
+    "sites": 11
+  }
+]

@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { DC } from "../../../../../generales/core/constants.js";
 import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 

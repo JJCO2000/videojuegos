@@ -1,3 +1,5 @@
+import Decimal from "break_infinity.js";
+
 import { DC } from "../../../../../../datos/generales/core/constants.js";
 import { PlayerProgress } from "../../../../../../motor/estado/core/player-progress.js";
 
