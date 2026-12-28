@@ -327,14 +327,14 @@
       "previousBlob": "9199d02604297c68d410c1b1c5d02159e4086c25",
       "changes": [
         {
-          "old": "<script>\n",
-          "new": "<script>\nimport { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\n",
-          "count": 1
-        },
-        {
           "old": "GameDatabase.multiplierTabValues",
           "new": "multiplierTabValues",
           "count": 2
+        },
+        {
+          "old": "<script>\n",
+          "new": "<script>\nimport { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\n",
+          "count": 1
         }
       ]
     },
@@ -344,13 +344,13 @@
       "previousBlob": "42025f7b3e1c3537d77116b2443f672cbbf1c979",
       "changes": [
         {
-          "old": "import Vue from \"vue\";\n",
-          "new": "import { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport Vue from \"vue\";\n",
+          "old": "GameDatabase.multiplierTabValues",
+          "new": "multiplierTabValues",
           "count": 1
         },
         {
-          "old": "GameDatabase.multiplierTabValues",
-          "new": "multiplierTabValues",
+          "old": "import Vue from \"vue\";\n",
+          "new": "import { multiplierTabValues } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport Vue from \"vue\";\n",
           "count": 1
         }
       ]
@@ -361,13 +361,13 @@
       "previousBlob": "cf8a85afd4521f41785b7de57f7295e18a94aecc",
       "changes": [
         {
-          "old": "import { createEntryInfo } from \"./breakdown-entry-info\";\n",
-          "new": "import { multiplierTabTree } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport { createEntryInfo } from \"./breakdown-entry-info\";\n",
+          "old": "GameDatabase.multiplierTabTree",
+          "new": "multiplierTabTree",
           "count": 1
         },
         {
-          "old": "GameDatabase.multiplierTabTree",
-          "new": "multiplierTabTree",
+          "old": "import { createEntryInfo } from \"./breakdown-entry-info\";\n",
+          "new": "import { multiplierTabTree } from \"@/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js\";\n\nimport { createEntryInfo } from \"./breakdown-entry-info\";\n",
           "count": 1
         }
       ]

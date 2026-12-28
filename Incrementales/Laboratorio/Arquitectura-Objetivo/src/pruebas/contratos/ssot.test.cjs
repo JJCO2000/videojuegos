@@ -118,7 +118,7 @@ test('SSOT-08: new imports resolve to their sole owner; no syntax errors in modi
   const s=get(k,true);
   for(const n of ast(s).body){
    if(n.type==='ImportDeclaration'&&owners.some(x=>x.endsWith(n.source.value.split('/').at(-1)))){
-    const local=path.resolve(path.dirname(path.join(root,pairs[k][1])),n.source.value);
+    const local=n.source.value.startsWith('@/') ? path.join(root,'src',n.source.value.slice(2)) : path.resolve(path.dirname(path.join(root,pairs[k][1])),n.source.value);
     assert(fs.existsSync(local));assert(owners.includes(path.relative(root,local)));matched.add(path.relative(root,local));
    }
   }
