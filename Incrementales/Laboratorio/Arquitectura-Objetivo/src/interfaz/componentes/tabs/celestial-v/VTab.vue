@@ -128,13 +128,7 @@ export default {
       return this.runRecords[hex.id] > 0 || hex.completions > 0;
     },
     reduceGoals(hex) {
-      if (!Currency.perkPoints.purchase(hex.reductionCost)) return;
-      const steps = hex.config.reductionStepSize ? hex.config.reductionStepSize : 1;
-      player.celestials.v.goalReductionSteps[hex.id] += steps;
-      for (const unlock of VRunUnlocks.all) {
-        unlock.tryComplete();
-      }
-      V.checkForUnlocks();
+      V.reduceGoal(hex.id);
     },
     reductionTooltip(hex) {
       return `Spend ${quantify("Perk Point", hex.reductionCost, 2, 0)}

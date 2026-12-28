@@ -1,5 +1,5 @@
 <script>
-import { Laitela } from "@/motor/simulacion/core/globals.js";
+import { Laitela } from "@/sistemas/progresion/niveles/core/celestials/laitela/laitela.js";
 
 import SliderComponent from "@/interfaz/componentes/SliderComponent.vue";
 

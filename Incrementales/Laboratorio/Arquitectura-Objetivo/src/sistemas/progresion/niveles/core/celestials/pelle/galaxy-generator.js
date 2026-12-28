@@ -7,6 +7,17 @@ export const GalaxyGenerator = {
   // are refilling and the single glyph slot (which was lost during the drain) becomes available again
   hasReturnedGlyphSlot: false,
 
+  get canAccess() {
+    return PelleRifts.recursion.milestones[2].canBeApplied || this.spentGalaxies > 0;
+  },
+
+  unlock() {
+    if (Pelle.hasGalaxyGenerator || !this.canAccess) return false;
+    player.celestials.pelle.galaxyGenerator.unlocked = true;
+    Pelle.quotes.galaxyGeneratorUnlock.show();
+    return true;
+  },
+
   get generationCaps() {
     return PelleRifts.all
       .map(x => ({ rift: x.config.key, cap: x.config.galaxyGeneratorThreshold }))

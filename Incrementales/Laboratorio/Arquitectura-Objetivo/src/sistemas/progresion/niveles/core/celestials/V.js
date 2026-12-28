@@ -156,6 +156,18 @@ export const V = {
   displayName: "V",
   possessiveName: "V's",
   spaceTheorems: 0,
+  reduceGoal(id) {
+    const hex = VRunUnlock(id);
+    if (!hex || !VUnlocks.shardReduction.isUnlocked || !hex.canBeReduced) return false;
+    if (!Currency.perkPoints.purchase(hex.reductionCost)) return false;
+    const steps = hex.config.reductionStepSize ? hex.config.reductionStepSize : 1;
+    player.celestials.v.goalReductionSteps[hex.id] += steps;
+    for (const unlock of VRunUnlocks.all) {
+      unlock.tryComplete();
+    }
+    this.checkForUnlocks();
+    return true;
+  },
   checkForUnlocks() {
     for (const unl of VUnlocks.all) {
       if (unl === VUnlocks.vAchievementUnlock) continue;

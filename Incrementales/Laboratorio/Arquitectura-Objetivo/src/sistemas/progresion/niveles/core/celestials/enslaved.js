@@ -226,6 +226,26 @@ export const Enslaved = {
     const hintTime = player.celestials.enslaved.zeroHintTime - Date.now();
     return Math.clampMin(hintTime / TimeSpan.fromDays(1).totalMilliseconds, 0);
   },
+  get secretStudyReward() { return 100; },
+  claimSecretStudy() {
+    if (!this.isRunning || player.celestials.enslaved.hasSecretStudy) return false;
+    player.celestials.enslaved.hasSecretStudy = true;
+    EnslavedProgress.secretStudy.giveProgress();
+    Currency.timeTheorems.add(this.secretStudyReward);
+    return true;
+  },
+  purchaseRealityHint() {
+    const available = EnslavedProgress.all.filter(prog => !prog.hasHint);
+    if (available.length === 0 || !this.spendTimeForHint()) return false;
+    available.randomElement().unlock();
+    return true;
+  },
+  purchaseGlyphHint() {
+    if (player.celestials.enslaved.glyphHintsGiven >= GameDatabase.celestials.enslaved.glyphHints.length ||
+      !this.spendTimeForHint()) return false;
+    player.celestials.enslaved.glyphHintsGiven++;
+    return true;
+  },
   spendTimeForHint() {
     if (player.celestials.enslaved.stored < this.nextHintCost) return false;
     player.celestials.enslaved.stored -= this.nextHintCost;

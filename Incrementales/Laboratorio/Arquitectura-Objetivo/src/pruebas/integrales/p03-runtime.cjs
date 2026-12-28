@@ -162,6 +162,29 @@ async function scenario(browser,id,title,fn) {
    if(!BlackHoles.arePaused||!player.celestials.enslaved.isAutoReleasing)throw Error("Offline automatic pause policy changed");
    return {manualStopsRelease:true,unpausePreservesRelease:true,automaticPreservesRelease:true};
   }));
+  await scenario(browser,"I08","P1.1: comandos reales de economía y progresión",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const before=Currency.timeTheorems.value;
+   if(Enslaved.claimSecretStudy())throw Error("Study granted outside run");
+   player.celestials.enslaved.run=true;
+   if(!Enslaved.claimSecretStudy()||!Currency.timeTheorems.value.eq(before.plus(Enslaved.secretStudyReward))||
+     Enslaved.claimSecretStudy()||!Currency.timeTheorems.value.eq(before.plus(Enslaved.secretStudyReward)))
+     throw Error("Study grant/deduplication mismatch");
+   player.celestials.enslaved.run=false;
+   const points=Currency.perkPoints.value;
+   if(V.reduceGoal(0)||Currency.perkPoints.value!==points)throw Error("Locked goal charged");
+   if(GalaxyGenerator.unlock()||Pelle.hasGalaxyGenerator)throw Error("Unavailable galaxy generator unlocked");
+   AlchemyResource.reality.amount=0;
+   if(Glyphs.createRealityGlyph()!=="unavailable")throw Error("Unavailable glyph created");
+   const count=Glyphs.inventoryList.length;
+   AlchemyResource.reality.amount=4000;
+   const level=AlchemyResource.reality.effectValue;
+   if(Glyphs.createRealityGlyph()!=="created"||Glyphs.inventoryList.length!==count+1||
+     AlchemyResource.reality.amount!==0||!player.reality.glyphs.createdRealityGlyph||
+     !Glyphs.inventoryList.some(g=>g.type==="reality"&&g.level===level))
+     throw Error("Reality glyph purchase mismatch");
+   return {secretStudyOnce:true,lockedGoalNoDebit:true,lockedGeneratorRejected:true,glyphCreatedWithCurrentLevel:level};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
