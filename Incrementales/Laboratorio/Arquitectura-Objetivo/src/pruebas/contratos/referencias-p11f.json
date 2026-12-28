@@ -1,0 +1,563 @@
+{
+  "newModules": [
+    "src/datos/dominios/automatizacion/paneles-automator.js",
+    "src/datos/dominios/produccion/glyph-info-preferences.js",
+    "src/formulas/generales/core/autobuyer-input-parsers.js",
+    "src/interfaz/proyecciones/core/presentation-adapters.js",
+    "src/interfaz/proyecciones/core/secret-formula/celestials/presentation-data.js",
+    "src/motor/comandos/core/presentation-ports.js",
+    "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+  ],
+  "reroutedFiles": {
+    "src/datos/dominios/automatizacion/core/secret-formula/script-templates.js": {
+      "before": [
+        "src/interfaz/componentes/tabs/autobuyers/AutobuyerInput.vue"
+      ],
+      "after": [
+        "src/formulas/generales/core/autobuyer-input-parsers.js"
+      ]
+    },
+    "src/datos/dominios/progresion/core/secret-formula/celestials/index.js": {
+      "before": [
+        "src/interfaz/proyecciones/core/secret-formula/celestials/navigation-sigils/final-sigil.js",
+        "src/interfaz/proyecciones/core/secret-formula/celestials/navigation-sigils/galaxy-icon.js",
+        "src/datos/dominios/produccion/core/secret-formula/celestials/alchemy.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/enslaved.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/galaxy-generator.js",
+        "src/interfaz/proyecciones/core/secret-formula/celestials/navigation.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/pelle-upgrades.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/perk-shop.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/ra.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/rifts.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/singularity-milestones.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/strikes.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/teresa.js",
+        "src/interfaz/proyecciones/core/secret-formula/celestials/quotes/index.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/v.js"
+      ],
+      "after": [
+        "src/datos/dominios/produccion/core/secret-formula/celestials/alchemy.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/enslaved.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/galaxy-generator.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/pelle-upgrades.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/perk-shop.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/ra.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/rifts.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/singularity-milestones.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/strikes.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/teresa.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/v.js"
+      ]
+    },
+    "src/datos/dominios/progresion/core/secret-formula/celestials/rifts.js": {
+      "before": [
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/word-shift.js"
+      ],
+      "after": [
+        "src/datos/generales/core/constants.js",
+        "src/motor/comandos/core/presentation-ports.js"
+      ]
+    },
+    "src/datos/dominios/progresion/core/secret-formula/celestials/strikes.js": {
+      "before": [
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/word-shift.js"
+      ],
+      "after": [
+        "src/datos/generales/core/constants.js",
+        "src/motor/comandos/core/presentation-ports.js"
+      ]
+    },
+    "src/datos/generales/core/secret-formula/game-database.js": {
+      "before": [
+        "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js",
+        "src/datos/dominios/progresion/core/secret-formula/achievements/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/away-progress-types.js",
+        "src/interfaz/proyecciones/core/secret-formula/catchup-resources.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/index.js",
+        "src/datos/dominios/progresion/core/secret-formula/challenges/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/changelog.js",
+        "src/interfaz/proyecciones/core/secret-formula/confirmation-types.js",
+        "src/interfaz/proyecciones/core/secret-formula/credits.js",
+        "src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js",
+        "src/datos/dominios/progresion/core/secret-formula/eternity/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/h2p.js",
+        "src/datos/dominios/progresion/core/secret-formula/infinity/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/news.js",
+        "src/datos/dominios/progresion/core/secret-formula/progress-checker.js",
+        "src/datos/dominios/progresion/core/secret-formula/reality/index.js",
+        "src/datos/dominios/economia/core/secret-formula/shop-purchases.js",
+        "src/interfaz/proyecciones/core/secret-formula/sidebar-resources.js",
+        "src/datos/dominios/progresion/core/secret-formula/speedrun-milestones.js",
+        "src/interfaz/proyecciones/core/secret-formula/tab-notifications.js",
+        "src/interfaz/proyecciones/core/secret-formula/tabs.js"
+      ],
+      "after": [
+        "src/formulas/dominios/produccion/core/secret-formula/multiplier-tab/index.js",
+        "src/datos/dominios/progresion/core/secret-formula/achievements/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/away-progress-types.js",
+        "src/interfaz/proyecciones/core/secret-formula/catchup-resources.js",
+        "src/datos/dominios/progresion/core/secret-formula/celestials/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/celestials/presentation-data.js",
+        "src/datos/dominios/progresion/core/secret-formula/challenges/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/changelog.js",
+        "src/interfaz/proyecciones/core/secret-formula/confirmation-types.js",
+        "src/interfaz/proyecciones/core/secret-formula/credits.js",
+        "src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js",
+        "src/datos/dominios/progresion/core/secret-formula/eternity/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/h2p.js",
+        "src/datos/dominios/progresion/core/secret-formula/infinity/index.js",
+        "src/interfaz/proyecciones/core/secret-formula/news.js",
+        "src/datos/dominios/progresion/core/secret-formula/progress-checker.js",
+        "src/datos/dominios/progresion/core/secret-formula/reality/index.js",
+        "src/datos/dominios/economia/core/secret-formula/shop-purchases.js",
+        "src/interfaz/proyecciones/core/secret-formula/sidebar-resources.js",
+        "src/datos/dominios/progresion/core/secret-formula/speedrun-milestones.js",
+        "src/interfaz/proyecciones/core/secret-formula/tab-notifications.js",
+        "src/interfaz/proyecciones/core/secret-formula/tabs.js"
+      ]
+    },
+    "src/datos/generales/core/utils.js": {
+      "before": [
+        "src/adaptadores/plataforma/core/polyfill.js",
+        "src/datos/generales/core/extensions.js",
+        "src/adaptadores/plataforma/core/crash.js",
+        "src/motor/tiempo/core/timespan.js",
+        "src/interfaz/proyecciones/core/format.js",
+        "src/datos/generales/core/constants.js",
+        "src/formulas/generales/core/math.js",
+        "src/adaptadores/plataforma/core/async-utils.js",
+        "src/motor/comandos/core/event-hub.js",
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js"
+      ],
+      "after": [
+        "src/adaptadores/plataforma/core/polyfill.js",
+        "src/datos/generales/core/extensions.js",
+        "src/adaptadores/plataforma/core/crash.js",
+        "src/motor/tiempo/core/timespan.js",
+        "src/datos/generales/core/constants.js",
+        "src/formulas/generales/core/math.js",
+        "src/adaptadores/plataforma/core/async-utils.js",
+        "src/motor/comandos/core/event-hub.js",
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js"
+      ]
+    },
+    "src/interfaz/componentes/GlyphComponent.vue": {
+      "before": [
+        "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue",
+        "src/interfaz/componentes/GlyphTooltip.vue"
+      ],
+      "after": [
+        "src/datos/dominios/produccion/glyph-info-preferences.js",
+        "src/interfaz/componentes/GlyphTooltip.vue"
+      ]
+    },
+    "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue": {
+      "before": [],
+      "after": [
+        "src/datos/dominios/produccion/glyph-info-preferences.js"
+      ]
+    },
+    "src/interfaz/componentes/modals/options/glyph-appearance/GlyphDisplayOptionsModal.vue": {
+      "before": [
+        "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue",
+        "src/interfaz/componentes/ExpandingControlBox.vue",
+        "src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue",
+        "src/interfaz/componentes/ModalOptionsToggleButton.vue",
+        "src/interfaz/componentes/modals/options/ModalWrapperOptions.vue"
+      ],
+      "after": [
+        "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue",
+        "src/datos/dominios/produccion/glyph-info-preferences.js",
+        "src/interfaz/componentes/ExpandingControlBox.vue",
+        "src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue",
+        "src/interfaz/componentes/ModalOptionsToggleButton.vue",
+        "src/interfaz/componentes/modals/options/ModalWrapperOptions.vue"
+      ]
+    },
+    "src/interfaz/componentes/tabs/autobuyers/AutobuyerInput.vue": {
+      "before": [],
+      "after": [
+        "src/formulas/generales/core/autobuyer-input-parsers.js"
+      ]
+    },
+    "src/interfaz/componentes/tabs/automator/AutomatorDocs.vue": {
+      "before": [
+        "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorButton.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDataTransferPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDefinePage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsCommandList.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsIntroPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsTemplateList.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorErrorPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorEventLog.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorScriptDropdownEntryList.vue",
+        "src/interfaz/componentes/ExpandingControlBox.vue"
+      ],
+      "after": [
+        "src/datos/dominios/automatizacion/paneles-automator.js",
+        "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorButton.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDataTransferPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDefinePage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsCommandList.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsIntroPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorDocsTemplateList.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorErrorPage.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorEventLog.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorScriptDropdownEntryList.vue",
+        "src/interfaz/componentes/ExpandingControlBox.vue"
+      ]
+    },
+    "src/interfaz/proyecciones/core/celestials/quotes.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/interfaz/proyecciones/core/word-shift.js"
+      ],
+      "after": [
+        "src/motor/comandos/core/presentation-ports.js",
+        "src/interfaz/proyecciones/core/word-shift.js"
+      ]
+    },
+    "src/motor/estado/core/player.js": {
+      "before": [
+        "src/interfaz/componentes/tabs/automator/AutomatorDocs.vue",
+        "src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue",
+        "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "src/datos/generales/core/constants.js",
+        "src/datos/generales/src/utility/deepmerge.js",
+        "src/sistemas/produccion/multiplicadores/core/glyph-effects.js"
+      ],
+      "after": [
+        "src/datos/dominios/automatizacion/paneles-automator.js",
+        "src/datos/dominios/produccion/glyph-info-preferences.js",
+        "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "src/datos/generales/core/constants.js",
+        "src/datos/generales/src/utility/deepmerge.js",
+        "src/sistemas/produccion/multiplicadores/core/glyph-effects.js"
+      ]
+    },
+    "src/motor/simulacion/core/globals.js": {
+      "before": [
+        "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+        "src/motor/estado/core/player.js",
+        "src/adaptadores/plataforma/core/performance-stats.js",
+        "src/sistemas/economia/recursos/core/currency.js",
+        "src/motor/estado/core/cache.js",
+        "src/motor/tiempo/core/intervals.js",
+        "src/interfaz/acciones/core/keyboard.js",
+        "src/interfaz/acciones/core/hotkeys.js",
+        "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "src/motor/tiempo/core/away-progress.js",
+        "src/interfaz/acciones/core/confirmations.js",
+        "src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js",
+        "src/adaptadores/persistencia/core/storage/index.js",
+        "src/interfaz/proyecciones/core/notations.js",
+        "src/interfaz/proyecciones/core/tutorial.js",
+        "src/sistemas/progresion/prestigio/core/new-game.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js",
+        "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+        "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js",
+        "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+        "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js",
+        "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "src/sistemas/automatizacion/ejecucion/core/automator/index.js",
+        "src/motor/estado/core/player-progress.js",
+        "src/interfaz/proyecciones/core/modal.js",
+        "src/interfaz/proyecciones/core/themes.js",
+        "src/interfaz/acciones/core/options.js",
+        "src/interfaz/proyecciones/core/ui.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/achievement-timer.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-generator.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/auto-glyph-processor.js",
+        "src/motor/tiempo/core/time.js",
+        "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+        "src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
+        "src/sistemas/progresion/desbloqueos/core/time-studies/index.js",
+        "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "src/sistemas/progresion/prestigio/core/eternity.js",
+        "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "src/sistemas/progresion/prestigio/core/reality.js",
+        "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+        "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/perks.js",
+        "src/sistemas/progresion/prestigio/core/dilation.js",
+        "src/motor/tiempo/core/black-hole.js",
+        "src/sistemas/produccion/multiplicadores/core/machines.js",
+        "src/adaptadores/plataforma/core/devtools.js",
+        "src/interfaz/proyecciones/core/news-ticker.js",
+        "src/adaptadores/servicios/core/shop.js",
+        "src/interfaz/proyecciones/core/tabs.js",
+        "src/interfaz/proyecciones/core/tab-notifications.js",
+        "src/motor/estado/core/speedrun.js",
+        "src/sistemas/automatizacion/politicas/core/automator/script-templates.js"
+      ],
+      "after": [
+        "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+        "src/motor/estado/core/player.js",
+        "src/adaptadores/plataforma/core/performance-stats.js",
+        "src/sistemas/economia/recursos/core/currency.js",
+        "src/motor/estado/core/cache.js",
+        "src/motor/tiempo/core/intervals.js",
+        "src/interfaz/acciones/core/keyboard.js",
+        "src/interfaz/acciones/core/hotkeys.js",
+        "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "src/motor/tiempo/core/away-progress.js",
+        "src/interfaz/acciones/core/confirmations.js",
+        "src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js",
+        "src/adaptadores/persistencia/core/storage/index.js",
+        "src/interfaz/proyecciones/core/notations.js",
+        "src/interfaz/proyecciones/core/tutorial.js",
+        "src/sistemas/progresion/prestigio/core/new-game.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js",
+        "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+        "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js",
+        "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+        "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js",
+        "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js",
+        "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "src/sistemas/automatizacion/ejecucion/core/automator/index.js",
+        "src/motor/estado/core/player-progress.js",
+        "src/interfaz/proyecciones/core/modal.js",
+        "src/interfaz/proyecciones/core/themes.js",
+        "src/interfaz/acciones/core/options.js",
+        "src/interfaz/proyecciones/core/ui.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js",
+        "src/sistemas/progresion/desbloqueos/core/achievements/achievement-timer.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-generator.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "src/sistemas/produccion/multiplicadores/core/glyphs/auto-glyph-processor.js",
+        "src/motor/tiempo/core/time.js",
+        "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+        "src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
+        "src/sistemas/progresion/desbloqueos/core/time-studies/index.js",
+        "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "src/sistemas/progresion/prestigio/core/eternity.js",
+        "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "src/sistemas/progresion/prestigio/core/reality.js",
+        "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+        "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "src/sistemas/progresion/desbloqueos/core/perks.js",
+        "src/sistemas/progresion/prestigio/core/dilation.js",
+        "src/motor/tiempo/core/black-hole.js",
+        "src/sistemas/produccion/multiplicadores/core/machines.js",
+        "src/adaptadores/plataforma/core/devtools.js",
+        "src/interfaz/proyecciones/core/news-ticker.js",
+        "src/adaptadores/servicios/core/shop.js",
+        "src/interfaz/proyecciones/core/tabs.js",
+        "src/interfaz/proyecciones/core/tab-notifications.js",
+        "src/motor/estado/core/speedrun.js",
+        "src/sistemas/automatizacion/politicas/core/automator/script-templates.js"
+      ]
+    },
+    "src/motor/simulacion/merge-globals.js": {
+      "before": [
+        "src/datos/generales/core/utils.js",
+        "src/datos/generales/core/secret-formula/index.js",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+        "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+        "src/motor/simulacion/core/globals.js",
+        "src/motor/simulacion/game.js"
+      ],
+      "after": [
+        "src/datos/generales/core/utils.js",
+        "src/interfaz/proyecciones/core/format.js",
+        "src/interfaz/proyecciones/core/presentation-adapters.js",
+        "src/datos/generales/core/secret-formula/index.js",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+        "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+        "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+        "src/motor/simulacion/core/globals.js",
+        "src/motor/simulacion/game.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/V.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/motor/estado/core/speedrun.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/motor/estado/core/speedrun.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/effarig.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/datos/generales/core/constants.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js": {
+      "before": [
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js",
+        "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js"
+      ],
+      "after": [
+        "src/datos/generales/core/constants.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js",
+        "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js": {
+      "before": [
+        "src/sistemas/economia/recursos/core/currency.js",
+        "src/datos/generales/core/constants.js",
+        "src/sistemas/economia/compras/core/game-mechanics/rebuyable.js",
+        "src/datos/generales/core/utils.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js",
+        "src/interfaz/proyecciones/core/word-shift.js",
+        "src/interfaz/proyecciones/core/celestials/pelle/zalgo.js"
+      ],
+      "after": [
+        "src/sistemas/economia/recursos/core/currency.js",
+        "src/datos/generales/core/constants.js",
+        "src/sistemas/economia/compras/core/game-mechanics/rebuyable.js",
+        "src/datos/generales/core/utils.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js",
+        "src/motor/comandos/core/presentation-ports.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/ra/ra.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/teresa.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/interfaz/proyecciones/core/celestials/quotes.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/secret-formula/game-database.js",
+        "src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": {
+      "before": [
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/full-screen-animation-handler.js"
+      ],
+      "after": [
+        "src/datos/generales/core/constants.js",
+        "src/motor/comandos/core/presentation-ports.js"
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/dilation.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/full-screen-animation-handler.js",
+        "src/motor/estado/core/speedrun.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/constants.js",
+        "src/motor/comandos/core/presentation-ports.js",
+        "src/motor/estado/core/speedrun.js"
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/eternity.js": {
+      "before": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/constants.js",
+        "src/interfaz/proyecciones/core/full-screen-animation-handler.js"
+      ],
+      "after": [
+        "src/sistemas/progresion/desbloqueos/core/game-mechanics/index.js",
+        "src/datos/generales/core/constants.js",
+        "src/motor/comandos/core/presentation-ports.js"
+      ]
+    }
+  }
+}

@@ -1,4 +1,6 @@
 <script>
+import { AutomatorPanels } from "@/datos/dominios/automatizacion/paneles-automator.js";
+
 import { AUTOMATOR_TYPE } from "@/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js";
 import AutomatorBlocks from "./AutomatorBlocks";
 import AutomatorButton from "./AutomatorButton";
@@ -12,16 +14,6 @@ import AutomatorEventLog from "./AutomatorEventLog";
 import AutomatorScriptDropdownEntryList from "./AutomatorScriptDropdownEntryList";
 import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 
-export const AutomatorPanels = {
-  INTRO_PAGE: 0,
-  COMMANDS: 1,
-  ERRORS: 2,
-  EVENTS: 3,
-  DATA_TRANSFER: 4,
-  CONSTANTS: 5,
-  TEMPLATES: 6,
-  BLOCKS: 7
-};
 
 export default {
   name: "AutomatorDocs",

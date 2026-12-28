@@ -1,5 +1,5 @@
 import { DC } from "../../../../../../datos/generales/core/constants.js";
-import { Quotes } from "../../../../../../interfaz/proyecciones/core/celestials/quotes.js";
+import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 
 import { DarkMatterDimensions } from "../../../../../produccion/unidades/core/celestials/laitela/dark-matter-dimension.js";
 

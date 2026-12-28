@@ -3,7 +3,7 @@ import { GameDatabase } from "../../../../../datos/generales/core/secret-formula
 
 import { SpeedrunMilestones } from "../../../../../motor/estado/core/speedrun.js";
 
-import { Quotes } from "../../../../../interfaz/proyecciones/core/celestials/quotes.js";
+import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 
 /**
  * Information about how to format runUnlocks:

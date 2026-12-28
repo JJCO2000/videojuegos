@@ -1,4 +1,4 @@
-import { AutobuyerInputFunctions } from "@/interfaz/componentes/tabs/autobuyers/AutobuyerInput.vue";
+import { AutobuyerInputParsers } from "@/formulas/generales/core/autobuyer-input-parsers.js";
 
 export const automatorTemplates = {
   /**
@@ -27,13 +27,13 @@ export const automatorTemplates = {
     },
     {
       name: "integer",
-      isValidString: str => AutobuyerInputFunctions.int.tryParse(str),
+      isValidString: str => AutobuyerInputParsers.int(str),
       map: x => Math.round(parseInt(x, 10)),
     },
     {
       name: "decimal",
-      isValidString: str => AutobuyerInputFunctions.decimal.tryParse(str),
-      map: x => AutobuyerInputFunctions.decimal.tryParse(x),
+      isValidString: str => AutobuyerInputParsers.decimal(str),
+      map: x => AutobuyerInputParsers.decimal(x),
     },
     {
       name: "boolean",

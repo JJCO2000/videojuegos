@@ -1,5 +1,6 @@
 <script>
-import SelectGlyphInfoDropdown, { GlyphInfo } from ".././SelectGlyphInfoDropdown";
+import SelectGlyphInfoDropdown from ".././SelectGlyphInfoDropdown";
+import { GlyphInfo } from "@/datos/dominios/produccion/glyph-info-preferences.js";
 
 import ExpandingControlBox from "@/interfaz/componentes/ExpandingControlBox.vue";
 import GlyphCustomization from "@/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue";

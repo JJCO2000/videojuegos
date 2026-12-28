@@ -1,6 +1,6 @@
 import { GameMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
-import FullScreenAnimationHandler from "../../../../interfaz/proyecciones/core/full-screen-animation-handler.js";
+import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 function giveEternityRewards(auto) {
   player.records.bestEternity.time = Math.min(player.records.thisEternity.time, player.records.bestEternity.time);
@@ -55,7 +55,7 @@ function giveEternityRewards(auto) {
 }
 
 export function eternityAnimation() {
-  FullScreenAnimationHandler.display("a-eternify", 3);
+  PrestigePresentation.play("eternity");
 }
 
 export function eternityResetRequest() {
@@ -148,7 +148,7 @@ export function eternity(force, auto, specialConditions = {}) {
 // eslint-disable-next-line no-empty-function
 export function animateAndEternity(callback) {
   if (!Player.canEternity) return false;
-  const hasAnimation = !FullScreenAnimationHandler.isDisplaying &&
+  const hasAnimation = !PrestigePresentation.isDisplaying &&
     !RealityUpgrade(10).isLockingMechanics &&
     !(RealityUpgrade(12).isLockingMechanics && EternityChallenge(1).isRunning) &&
     ((player.dilation.active && player.options.animations.dilation) ||
