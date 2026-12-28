@@ -360,6 +360,8 @@ export const BlackHoles = {
     }
     if (player.blackHolePause) player.requirementChecks.reality.slowestBH = 1;
     player.blackHolePause = !player.blackHolePause;
+    // Explicit user/script pause stops auto-release. Offline auto-pause preserves its legacy policy.
+    if (!automatic && player.blackHolePause) Enslaved.setAutoRelease(false);
     player.blackHolePauseTime = player.records.realTimePlayed;
     const blackHoleString = RealityUpgrade(20).isBought ? "Black Holes" : "Black Hole";
     // If black holes are going unpaused -> paused, use "inverted" or "paused" depending o

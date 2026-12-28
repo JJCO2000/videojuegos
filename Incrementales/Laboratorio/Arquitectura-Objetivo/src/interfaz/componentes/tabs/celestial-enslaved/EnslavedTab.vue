@@ -111,12 +111,11 @@ export default {
       };
     }
   },
-  watch: {
-    autoRelease(newValue) {
-      player.celestials.enslaved.isAutoReleasing = newValue;
-    }
-  },
   methods: {
+    setAutoRelease(enabled) {
+      Enslaved.setAutoRelease(enabled);
+      this.autoRelease = player.celestials.enslaved.isAutoReleasing;
+    },
     update() {
       this.isStoringBlackHole = Enslaved.isStoringGameTime;
       this.storedBlackHole = player.celestials.enslaved.stored;
@@ -208,7 +207,8 @@ export default {
       class="c-subtab-option-container"
     >
       <PrimaryToggleButton
-        v-model="autoRelease"
+        :value="autoRelease"
+        @input="setAutoRelease"
         class="o-primary-btn--subtab-option"
         label="Pulse Black Hole:"
       />

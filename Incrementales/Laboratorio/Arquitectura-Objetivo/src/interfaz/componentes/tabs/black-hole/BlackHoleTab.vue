@@ -110,9 +110,6 @@ export default {
     },
     togglePause() {
       BlackHoles.togglePause();
-      if (BlackHoles.arePaused) {
-        player.celestials.enslaved.isAutoReleasing = false;
-      }
       this.update();
     },
     changePauseMode() {
