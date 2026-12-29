@@ -2,12 +2,12 @@
   "base": "06120b7eb5f70925a1285f44171a6c42fedc2744",
   "files": [
     {
-      "path": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
-      "previousBlob": "6a4a83f569d6af29a1d52e6a43180396532ed291",
+      "path": "src/sistemas/economia/recursos/core/currency.js",
+      "previousBlob": "a335e8e249cf20c12ce09f52c36f8cc8b43b23d9",
       "patches": [
         {
-          "before": "  get amount() {\n    return player.replicanti.amount;\n  },\n  set amount(value) {\n    player.replicanti.amount = value;\n  },",
-          "after": "  get amount() {\n    return Currency.replicanti.value;\n  },\n  set amount(value) {\n    Currency.replicanti.value = value;\n  },"
+          "before": "Currency.replicanti = new class extends DecimalCurrency {\n  get value() { return player.replicanti.amount; }\n  set value(value) { player.replicanti.amount = value; }\n}();",
+          "after": "Currency.replicanti = new class extends DecimalCurrency {\n  get value() { return Replicanti.amount; }\n  set value(value) { Replicanti.amount = value; }\n}();"
         }
       ]
     },

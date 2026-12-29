@@ -6,8 +6,8 @@ const source=(p,old)=>old?reverseDuplicates(root,p):read(p);
 const capture=(s,re)=>{const m=s.match(re);assert(m,re.toString());return m[1];};
 test("DUP-01 reconstruct exact sources and ensure one authority per duplicated operation",()=>{
  for(const e of manifest.files)reverseDuplicates(root,e.path);
- assert.equal((read(paths.currency).match(/player\.replicanti\.amount = value/g)||[]).length,1);
- assert.equal((read(paths.rep).match(/player\.replicanti\.amount = value/g)||[]).length,0);
+ assert.equal((read(paths.currency).match(/player\.replicanti\.amount = value/g)||[]).length,0);
+ assert.equal((read(paths.rep).match(/player\.replicanti\.amount = value/g)||[]).length,1);
  assert.equal((read(paths.dil).match(/player\.dilation\.totalTachyonGalaxies \*= 2/g)||[]).length,1);
 });
 test("DUP-02 Replicanti APIs preserve identity and one write even after state replacement",()=>{
@@ -18,9 +18,9 @@ test("DUP-02 Replicanti APIs preserve identity and one write even after state re
    return {replicanti:{get amount(){return value;},set amount(v){writes++;value=v;}}};
   }
   const c=vm.createContext({player:state({v:1}),Currency:{},DecimalCurrency:class {}});
-  vm.runInContext(capture(read(paths.currency),/(Currency\.replicanti = new class[\s\S]*?\n\}\(\);)/),c);
+  vm.runInContext(capture(source(paths.currency,old),/(Currency\.replicanti = new class[\s\S]*?\n\}\(\);)/),c);
   const pair=capture(source(paths.rep,old),/(get amount\(\) \{[\s\S]*?\n  set amount\(value\) \{[\s\S]*?\n  \},)\n  get chance/);
-  const api=vm.runInContext("({"+pair+"})",c);
+  const api=vm.runInContext("({"+pair+"})",c);c.Replicanti=api;
   const first={v:2},second={v:3};api.amount=first;assert.equal(api.amount,first);assert.equal(c.Currency.replicanti.value,first);
   c.Currency.replicanti.value=second;assert.equal(api.amount,second);
   const prior=c.player;c.player=state({v:0});api.amount=first;assert.equal(prior.replicanti.amount,second);assert.equal(c.player.replicanti.amount,first);

@@ -525,10 +525,10 @@ export const Replicanti = {
     }
   },
   get amount() {
-    return Currency.replicanti.value;
+    return player.replicanti.amount;
   },
   set amount(value) {
-    Currency.replicanti.value = value;
+    player.replicanti.amount = value;
   },
   get chance() {
     return ReplicantiUpgrade.chance.value;
