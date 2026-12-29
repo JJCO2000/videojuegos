@@ -57,17 +57,13 @@ export default {
       this.defaultKeySwap = true;
     },
     resetAll() {
-      const cosmetics = player.reality.glyphs.cosmetics;
-      cosmetics.symbolMap = {};
-      cosmetics.colorMap = {};
+      GlyphAppearanceHandler.resetAllTypeAppearances();
       this.defaultKeySwap = false;
       EventHub.dispatch(GAME_EVENT.GLYPH_VISUAL_CHANGE);
     },
     resetSingle() {
-      const cosmetics = player.reality.glyphs.cosmetics;
       const currType = this.cosmeticTypes[this.selectedIndex];
-      cosmetics.symbolMap[currType] = undefined;
-      cosmetics.colorMap[currType] = undefined;
+      GlyphAppearanceHandler.resetTypeAppearance(currType);
       this.defaultKeySwap = false;
       EventHub.dispatch(GAME_EVENT.GLYPH_VISUAL_CHANGE);
     },

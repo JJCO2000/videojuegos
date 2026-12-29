@@ -1,0 +1,48 @@
+{
+  "base": "37e0e47d7771e74a1cd2473542617fd813d5c3e1",
+  "files": [
+    {
+      "path": "src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue",
+      "previousBlob": "8f0aa1ec894149cb743a54fb0f6859beb64a1124",
+      "newBlob": "c3591a8b89000931659543e796590e0cb1d8debf",
+      "patches": [
+        {
+          "before": "      const cosmetics = player.reality.glyphs.cosmetics;\n      cosmetics.symbolMap = {};\n      cosmetics.colorMap = {};",
+          "after": "      GlyphAppearanceHandler.resetAllTypeAppearances();"
+        },
+        {
+          "before": "      const cosmetics = player.reality.glyphs.cosmetics;\n      const currType = this.cosmeticTypes[this.selectedIndex];\n      cosmetics.symbolMap[currType] = undefined;\n      cosmetics.colorMap[currType] = undefined;",
+          "after": "      const currType = this.cosmeticTypes[this.selectedIndex];\n      GlyphAppearanceHandler.resetTypeAppearance(currType);"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+      "previousBlob": "1d67532e3364df27e2546e1491b231314eb294db",
+      "newBlob": "67b77549adf6c273f91dcab1b5a070f521707b32",
+      "patches": [
+        {
+          "before": "  get availableSymbols() {",
+          "after": "  resetAllTypeAppearances() {\n    const cosmetics = player.reality.glyphs.cosmetics;\n    cosmetics.symbolMap = {};\n    cosmetics.colorMap = {};\n  },\n  resetTypeAppearance(type) {\n    const cosmetics = player.reality.glyphs.cosmetics;\n    cosmetics.symbolMap[type] = undefined;\n    cosmetics.colorMap[type] = undefined;\n  },\n  get availableSymbols() {"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/speedrun-milestones/PreviousSpeedrunTab.vue",
+      "previousBlob": "1cdb89c7f17f5fbacf649d0333f16a7831cf8ebe",
+      "newBlob": "b5ed18fa7cfd15d729e22ade3c6790175d157f60",
+      "patches": [
+        {
+          "before": "        allRuns.push({ ...run, id: Number(key) });",
+          "after": "        const snapshot = { ...run, id: Number(key) };\n        // Keep historical arrays and maps separate from the persisted record.\n        if (Array.isArray(run?.records)) snapshot.records = [...run.records];\n        if (run?.achievementTimes && typeof run.achievementTimes === \"object\") {\n          snapshot.achievementTimes = Array.isArray(run.achievementTimes)\n            ? [...run.achievementTimes] : { ...run.achievementTimes };\n        }\n        allRuns.push(snapshot);"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "AL-050": "fixed",
+    "AL-051": "fixed",
+    "AL-168": "fixed",
+    "AL-220": "channeled: verify Automator consumers and identity semantics in mutator/escape review before changing persisted script query"
+  }
+}

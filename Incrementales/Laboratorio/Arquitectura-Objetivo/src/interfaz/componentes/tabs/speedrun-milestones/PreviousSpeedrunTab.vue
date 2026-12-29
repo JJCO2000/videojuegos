@@ -25,7 +25,14 @@ export default {
       const allRuns = [];
       for (const key of keys) {
         const run = player.speedrun.previousRuns[key];
-        allRuns.push({ ...run, id: Number(key) });
+        const snapshot = { ...run, id: Number(key) };
+        // Keep historical arrays and maps separate from the persisted record.
+        if (Array.isArray(run?.records)) snapshot.records = [...run.records];
+        if (run?.achievementTimes && typeof run.achievementTimes === "object") {
+          snapshot.achievementTimes = Array.isArray(run.achievementTimes)
+            ? [...run.achievementTimes] : { ...run.achievementTimes };
+        }
+        allRuns.push(snapshot);
       }
       return allRuns;
     },
