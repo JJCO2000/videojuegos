@@ -88,6 +88,16 @@ export const GlyphAppearanceHandler = {
   get colorMap() {
     return player.reality.glyphs.cosmetics.colorMap;
   },
+  resetAllTypeAppearances() {
+    const cosmetics = player.reality.glyphs.cosmetics;
+    cosmetics.symbolMap = {};
+    cosmetics.colorMap = {};
+  },
+  resetTypeAppearance(type) {
+    const cosmetics = player.reality.glyphs.cosmetics;
+    cosmetics.symbolMap[type] = undefined;
+    cosmetics.colorMap[type] = undefined;
+  },
   get availableSymbols() {
     return Object.values(GameDatabase.reality.glyphCosmeticSets)
       .filter(s => this.unlockedSets.includes(s.id))
