@@ -31,7 +31,7 @@ jobs:
           old=subprocess.check_output(["git","show","e6559f99c8359db7ea191c1e87c324d03e716186:"+p]).decode()
           new=pathlib.Path(p).read_text()
           def method(s):
-              return re.search(r"^  clearInvalidCosmetics\(\) \{.*?^  \},",s,re.M|re.S).group(0)
+              return re.search(r"^  clearInvalidCosmetics\(\) \{.*?^  \}\n\};",s,re.M|re.S).group(0)
           assert method(old)==method(new)
           print("P11M_FINAL_PROTECTED_OK")
           PY
