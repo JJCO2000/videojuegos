@@ -1,0 +1,61 @@
+{
+  "base": "035d90eca1ec73914e41fd087043443dd4449fcc",
+  "files": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/rifts.js",
+      "previousBlob": "dd548960388776fe5f154701ad276b908e136d4b",
+      "patches": [
+        {
+          "before": "        const spent = PelleRifts.decay.percentage - val;\n        player.celestials.pelle.rifts.decay.percentageSpent += spent;",
+          "after": "        PelleRifts.decay.setCurrencyPercentage(val);"
+        }
+      ]
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js",
+      "previousBlob": "5347974d9fa3737832b78319e962d34cc2dd1726",
+      "patches": [
+        {
+          "before": "  get spentPercentage() {",
+          "after": "  setCurrencyPercentage(value) {\n    const spent = this.percentage - value;\n    this.rift.percentageSpent += spent;\n  }\n\n  get spentPercentage() {"
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js",
+      "previousBlob": "f5fc1719eadd28db8a911cbb0f76df005358f3a9",
+      "patches": [
+        {
+          "before": "    checkRequirement: () => player.requirementChecks.permanent.perkTreeDragging++ / 100 >= 60",
+          "after": "    recordsPerkDrag: true,\n    checkRequirement: count => count / 100 >= 60"
+        }
+      ]
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js",
+      "previousBlob": "e65653266ba0f0f8278d1f031c99a570c78f868e",
+      "patches": [
+        {
+          "before": "    if (!this.config.checkRequirement(args)) return;",
+          "after": "    const requirementArgs = this.config.recordsPerkDrag ? player.requirementChecks.permanent.perkTreeDragging++ : args;\n    if (!this.config.checkRequirement(requirementArgs)) return;"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/news-ticker.js",
+      "previousBlob": "1d847fa64e8e408399e55b5ef9a616cb600f1817",
+      "movedTo": "src/motor/estado/core/news-ticker.js",
+      "facade": "export { NewsHandler } from \"@/motor/estado/core/news-ticker.js\";\n"
+    },
+    {
+      "path": "src/motor/simulacion/core/globals.js",
+      "previousBlob": "9a7878befed0adc7bca5e2f28ab0bb1b5cb77e66",
+      "patches": [
+        {
+          "before": "export * from \"../../../interfaz/proyecciones/core/news-ticker.js\";",
+          "after": "export * from \"../../estado/core/news-ticker.js\";"
+        }
+      ]
+    }
+  ]
+}

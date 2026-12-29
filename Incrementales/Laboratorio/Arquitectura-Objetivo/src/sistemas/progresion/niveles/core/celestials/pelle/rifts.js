@@ -89,6 +89,11 @@ class RiftState extends GameMechanicState {
     return this.config.percentage(this.totalFill);
   }
 
+  setCurrencyPercentage(value) {
+    const spent = this.percentage - value;
+    this.rift.percentageSpent += spent;
+  }
+
   get spentPercentage() {
     return this.rift.percentageSpent || 0;
   }

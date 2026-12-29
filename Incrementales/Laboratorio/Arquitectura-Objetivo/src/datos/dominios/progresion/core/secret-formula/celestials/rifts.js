@@ -119,8 +119,7 @@ export const pelleRifts = {
         return PelleRifts.decay.percentage;
       },
       set value(val) {
-        const spent = PelleRifts.decay.percentage - val;
-        player.celestials.pelle.rifts.decay.percentageSpent += spent;
+        PelleRifts.decay.setCurrencyPercentage(val);
       }
     }),
     galaxyGeneratorThreshold: 1e9,

@@ -1,4 +1,5 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto"),Module=require("node:module");
+const {reverseAuthority}=require("./revertir-autoridad-player.cjs");
 const manual=require("./presentacion-manual.json");
 const byFile=new Map(manual.files.map(e=>[e.path,e]));
 const key=Object.keys(process.binding("natives")).find(k=>k.endsWith("/acorn/dist/acorn"));const m=new Module(key);m._compile(process.binding("natives")[key],key+".js");const acorn=m.exports;
@@ -15,7 +16,7 @@ function originalFragment(root,q){
  return q.oldPrefix+e.value;
 }
 function reverseManual(root,p){
- let s=read(root,p);const e=byFile.get(p);if(!e)return s;
+ let s=reverseAuthority(root,p);const e=byFile.get(p);if(!e)return s;
  for(const q of e.patches){assert.equal(s.split(q.replacement).length-1,q.count,q.id);s=s.split(q.replacement).join(originalFragment(root,q));}
  assert.equal(blob(s),e.previousBlob,p);return s;
 }

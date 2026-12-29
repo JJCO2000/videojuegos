@@ -84,7 +84,7 @@ export * from "../../../sistemas/progresion/prestigio/core/dilation.js";
 export * from "../../tiempo/core/black-hole.js";
 export * from "../../../sistemas/produccion/multiplicadores/core/machines.js";
 export * from "../../../adaptadores/plataforma/core/devtools.js";
-export * from "../../../interfaz/proyecciones/core/news-ticker.js";
+export * from "../../estado/core/news-ticker.js";
 export * from "../../../adaptadores/servicios/core/shop.js";
 export * from "../../../interfaz/proyecciones/core/tabs.js";
 export * from "../../../interfaz/proyecciones/core/tab-notifications.js";

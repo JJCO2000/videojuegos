@@ -44,3 +44,5 @@ P1.1l cerrada en su alcance (CI 52247702508): 66/66 contratos, 17/17 integrales 
 P1.1m corte 1: 2,603 sitios en 329 fuentes clasificados por operación y prioridad. 812 escrituras explícitas, 754 lecturas sintácticas, 1,037 usos a revisar. 164 escrituras de frontera constituyen el primer lote, no defectos confirmados. Runtime intacto. CI 52577532477. P1.1m abierta.
 
 P1.1m corte 2: dictamen estático de 164 escrituras prioritarias en 70 fuentes; 141 legítimas, 14 protegidas, 5 requieren corrección de autoridad y 4 canalizadas a P1.1n. Sin cambio de runtime. P1.1m abierta; siguiente: corregir paquetes de economía/progresión y AF-01/02.
+
+P1.1m corte 3 (2026-12-29): cinco escrituras corregidas (PW-004, PW-001, PW-141/142/143); 70/70 contratos, 18/18 escenarios integrales, cero errores de página, grafo estático sin ciclos ni referencias sin resolver. CI 52586226440; I04 offline PASS. Sin cambios en originales congelados, compras, adaptadores, motor de tiempo ni fórmulas. AF-02 autoridad trasladada, criterio específico pendiente; AF-01 y resto del inventario pendientes. Ver P1.1-Informe-Correcciones-Player.md.
