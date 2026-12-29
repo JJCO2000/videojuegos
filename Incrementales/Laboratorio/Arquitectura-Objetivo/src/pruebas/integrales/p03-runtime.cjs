@@ -390,6 +390,52 @@ async function scenario(browser,id,title,fn) {
    assert.deepEqual(after.entries,before);assert(after.available&&after.theme);
    return {restored:true,availability:true,entries:after.entries.length};
   });
+  await scenario(browser,"I21","P1.1m: Replicanti, identidad de moneda, compra, reset y recarga",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;
+    Replicanti.reset(true);
+    if(!Replicanti.amount.eq(0)||Replicanti.amount!==Currency.replicanti.value)throw Error("Forced reset");
+    const cost=DC.E140.dividedByEffectOf(PelleRifts.vacuum.milestones[1]);
+    Currency.infinityPoints.value=DC.D0;
+    Replicanti.unlock(false);if(Replicanti.areUnlocked)throw Error("Unaffordable unlock");
+    Currency.infinityPoints.value=cost.plus(cost);
+    Replicanti.unlock(false);
+    if(!Replicanti.areUnlocked||!Currency.infinityPoints.value.eq(cost)||!Replicanti.amount.eq(1))throw Error("Paid unlock");
+    const first=new Decimal("1e180");Replicanti.amount=first;
+    if(Replicanti.amount!==first||Currency.replicanti.value!==first)throw Error("Replicanti facade identity");
+    Currency.replicanti.add(first);
+    if(!Replicanti.amount.eq(first.times(2)))throw Error("Currency add");
+    Currency.replicanti.subtract(first);
+    if(!Replicanti.amount.eq(first))throw Error("Currency subtract");
+    const prior=player.replicanti;Replicanti.reset(true);Replicanti.unlock(true);
+    if(prior===player.replicanti||!prior.amount.eq(first)||!Currency.replicanti.value.eq(1))throw Error("Live state replacement");
+    player.replicanti.interval=1e12;player.replicanti.timer=0;
+    Replicanti.amount=new Decimal("1e80");GameStorage.save(true);GameIntervals.stop();
+    return Replicanti.amount.toString();
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({amount:Replicanti.amount.toString(),same:Replicanti.amount===Currency.replicanti.value}));
+   assert.equal(after.amount,before);assert(after.same);
+   return {paidUnlock:true,unaffordableRejected:true,liveIdentity:true,reset:true,reload:true};
+  });
+  await scenario(browser,"I22","P1.1m: rutas reales de compra de dilatación",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const u=DilationUpgrade.doubleGalaxies,cost=new Decimal(u.cost);
+   const tests=[];
+   for(const method of ["generic","manual"]){
+    const purchase=()=>method==="generic"?u.purchase():buyDilationUpgrade(4);
+    player.dilation.upgrades.delete(4);player.dilation.totalTachyonGalaxies=7;
+    Currency.dilatedTime.value=DC.D0;
+    if(purchase()!==false||u.isBought||player.dilation.totalTachyonGalaxies!==7)throw Error("Unaffordable "+method);
+    Currency.dilatedTime.value=cost.plus(123);
+    if(purchase()!==true||!u.isBought||player.dilation.totalTachyonGalaxies!==14||
+     !Currency.dilatedTime.value.eq(123))throw Error("Purchase "+method);
+    if(purchase()!==false||player.dilation.totalTachyonGalaxies!==14||!Currency.dilatedTime.value.eq(123))
+     throw Error("Duplicate "+method);
+    tests.push(method);
+   }
+   return {routes:tests,once:true,costPreserved:true,rejected:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
