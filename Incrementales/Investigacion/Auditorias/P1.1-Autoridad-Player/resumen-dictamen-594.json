@@ -1,0 +1,48 @@
+{
+  "total": 594,
+  "fuentes": 64,
+  "dictamen": {
+    "LEGITIMA_LOCAL_ESTATICA": 247,
+    "LEGITIMA_TRANSACCION_ESTATICA": 330,
+    "EVIDENCIA_PENDIENTE": 13,
+    "DUPLICACION_CONFIRMADA": 4
+  },
+  "prioridad": {
+    "P2_ESTADO_TIEMPO_AUTOMATIZACION": 82,
+    "P1_ECONOMIA_PROGRESION": 512
+  },
+  "por_subsistema": {
+    "motor/estado": {
+      "LEGITIMA_LOCAL_ESTATICA": 7,
+      "LEGITIMA_TRANSACCION_ESTATICA": 17
+    },
+    "motor/simulacion": {
+      "LEGITIMA_TRANSACCION_ESTATICA": 37,
+      "LEGITIMA_LOCAL_ESTATICA": 7,
+      "EVIDENCIA_PENDIENTE": 8
+    },
+    "motor/tiempo": {
+      "LEGITIMA_LOCAL_ESTATICA": 24
+    },
+    "sistemas/automatizacion": {
+      "LEGITIMA_LOCAL_ESTATICA": 29,
+      "LEGITIMA_TRANSACCION_ESTATICA": 4,
+      "EVIDENCIA_PENDIENTE": 1
+    },
+    "sistemas/economia": {
+      "LEGITIMA_LOCAL_ESTATICA": 48,
+      "DUPLICACION_CONFIRMADA": 1
+    },
+    "sistemas/produccion": {
+      "LEGITIMA_TRANSACCION_ESTATICA": 55,
+      "LEGITIMA_LOCAL_ESTATICA": 30,
+      "DUPLICACION_CONFIRMADA": 1
+    },
+    "sistemas/progresion": {
+      "LEGITIMA_LOCAL_ESTATICA": 102,
+      "LEGITIMA_TRANSACCION_ESTATICA": 217,
+      "DUPLICACION_CONFIRMADA": 2,
+      "EVIDENCIA_PENDIENTE": 4
+    }
+  }
+}
