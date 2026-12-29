@@ -463,8 +463,8 @@ Currency.realityShards = new class extends DecimalCurrency {
 }();
 
 Currency.replicanti = new class extends DecimalCurrency {
-  get value() { return player.replicanti.amount; }
-  set value(value) { player.replicanti.amount = value; }
+  get value() { return Replicanti.amount; }
+  set value(value) { Replicanti.amount = value; }
 }();
 
 Currency.galaxyGeneratorGalaxies = new class extends NumberCurrency {

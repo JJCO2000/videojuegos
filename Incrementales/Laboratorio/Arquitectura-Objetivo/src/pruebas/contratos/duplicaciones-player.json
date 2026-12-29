@@ -1,0 +1,33 @@
+{
+  "base": "06120b7eb5f70925a1285f44171a6c42fedc2744",
+  "files": [
+    {
+      "path": "src/sistemas/economia/recursos/core/currency.js",
+      "previousBlob": "a335e8e249cf20c12ce09f52c36f8cc8b43b23d9",
+      "patches": [
+        {
+          "before": "Currency.replicanti = new class extends DecimalCurrency {\n  get value() { return player.replicanti.amount; }\n  set value(value) { player.replicanti.amount = value; }\n}();",
+          "after": "Currency.replicanti = new class extends DecimalCurrency {\n  get value() { return Replicanti.amount; }\n  set value(value) { Replicanti.amount = value; }\n}();"
+        }
+      ]
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "previousBlob": "287e67953d8015d2bc08f3911b025677d17ea63b",
+      "patches": [
+        {
+          "before": "export function buyDilationUpgrade(id, bulk = 1) {",
+          "after": "function applyDilationGalaxyPurchaseEffect(id) {\n  if (id === 4) player.dilation.totalTachyonGalaxies *= 2;\n}\n\nexport function buyDilationUpgrade(id, bulk = 1) {"
+        },
+        {
+          "before": "    player.dilation.upgrades.add(id);\n    if (id === 4) player.dilation.totalTachyonGalaxies *= 2;",
+          "after": "    player.dilation.upgrades.add(id);\n    applyDilationGalaxyPurchaseEffect(id);"
+        },
+        {
+          "before": "    if (this.id === 4) player.dilation.totalTachyonGalaxies *= 2;",
+          "after": "    applyDilationGalaxyPurchaseEffect(this.id);"
+        }
+      ]
+    }
+  ]
+}

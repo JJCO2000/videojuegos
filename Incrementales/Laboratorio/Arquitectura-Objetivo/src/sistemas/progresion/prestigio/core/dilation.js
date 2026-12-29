@@ -60,6 +60,10 @@ const DIL_UPG_NAMES = [
   "dtGainPelle", "galaxyMultiplier", "tickspeedPower", "galaxyThresholdPelle", "flatDilationMult"
 ];
 
+function applyDilationGalaxyPurchaseEffect(id) {
+  if (id === 4) player.dilation.totalTachyonGalaxies *= 2;
+}
+
 export function buyDilationUpgrade(id, bulk = 1) {
   if (GameEnd.creditsEverClosed) return false;
   // Upgrades 1-3 are rebuyable, and can be automatically bought in bulk with a perk shop upgrade
@@ -68,7 +72,7 @@ export function buyDilationUpgrade(id, bulk = 1) {
     if (player.dilation.upgrades.has(id)) return false;
     if (!Currency.dilatedTime.purchase(upgrade.cost)) return false;
     player.dilation.upgrades.add(id);
-    if (id === 4) player.dilation.totalTachyonGalaxies *= 2;
+    applyDilationGalaxyPurchaseEffect(id);
   } else {
     const upgAmount = player.dilation.rebuyables[id];
     if (Currency.dilatedTime.lt(upgrade.cost) || upgAmount >= upgrade.config.purchaseCap) return false;
@@ -229,7 +233,7 @@ class DilationUpgradeState extends SetPurchasableMechanicState {
   }
 
   onPurchased() {
-    if (this.id === 4) player.dilation.totalTachyonGalaxies *= 2;
+    applyDilationGalaxyPurchaseEffect(this.id);
     if (this.id === 10) SpeedrunMilestones(15).tryComplete();
   }
 }

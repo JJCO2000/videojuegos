@@ -1,6 +1,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"),
   path = require("node:path"), vm = require("node:vm"), Module = require("node:module");
 const root = path.resolve(__dirname, "../../..");
+const {reverseDuplicates}=require("./revertir-duplicaciones-player.cjs");
 const key = Object.keys(process.binding("natives")).find(k => k.endsWith("/acorn/dist/acorn"));
 const mod = new Module(key); mod._compile(process.binding("natives")[key], key + ".js");
 function load(file) {
@@ -108,7 +109,7 @@ test("LAYER-05 prestige animation mapping shares existing handler and exact dura
 });
 test("LAYER-06 prestige delay and business statements preserved except presentation call",()=>{
  for(const [file,old] of [["big-crunch.js","big-crunch.js"],["dilation.js","dilation.js"],["eternity.js","eternity.js"]]){
-  const current=load("src/sistemas/progresion/prestigio/core/"+file);
+  const current={s:reverseDuplicates(root,"src/sistemas/progresion/prestigio/core/"+file)};
   const prior=legacy("src/core/"+old);
   const clean=f=>f.s.replace(/\r\n/g,"\n").replace('import { GAME_EVENT } from "@/datos/generales/core/game-events.js";\n\n', "").replace(/^import .*;\n/gm,"").replaceAll("FullScreenAnimationHandler.isDisplaying","PrestigePresentation.isDisplaying")
     .replace('FullScreenAnimationHandler.display("a-implode", 2)','PrestigePresentation.play("bigCrunch")')
