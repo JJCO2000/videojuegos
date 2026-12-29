@@ -1,0 +1,29 @@
+name: Incrementales - Dictamen restantes P1.1m
+on:
+  push:
+    branches: [p11/dictamen-restantes-player]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Cotejar matriz con ambas revisiones
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/historico" e6559f99c8359db7ea191c1e87c324d03e716186
+          python "Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/verificar-restantes.py" "Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/dictamen-restantes.zip" "Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/inventario-player.zip" "$RUNNER_TEMP/historico/Incrementales/Laboratorio/Arquitectura-Objetivo" "Incrementales/Laboratorio/Arquitectura-Objetivo" "Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/resumen-restantes.json"
+          node "Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/comprobar-consulta.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/datos/dominios/progresion/core/secret-formula/progress-checker.js"
+          git diff --exit-code 19801775b924e18dd89690d982d6ae6e09b5112c HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
+      - name: Consumidores textuales en todo el codigo del laboratorio
+        run: |
+          cd Incrementales/Laboratorio/Arquitectura-Objetivo
+          git grep -n -E 'findRawScriptObject|currentRunningScript|currentEditingScript|GlyphAppearanceHandler\.(symbolMap|colorMap)|TimeStudy\.preferredPaths\.dimension\.path' -- src ':!src/pruebas' || test "$?" = 1
+          git grep -n -E 'timestudy\.presets|this\.preset\.(name|studies)[[:space:]]*=' -- src ':!src/pruebas' || test "$?" = 1
