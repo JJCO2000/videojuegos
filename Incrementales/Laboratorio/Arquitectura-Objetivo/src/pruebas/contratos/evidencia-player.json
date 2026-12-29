@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "previousBlob": "e549eb2324b5d11c78c241188e6ce655d1c7b17b",
+      "patches": [
+        {
+          "before": "        const props = preset.split(\":\");\n        presets.push({\n          id: Number(props[0]),",
+          "after": "        const props = preset.split(\":\");\n        const id = Number(props[0]);\n        if (!/^[0-5]$/.test(props[0]) || props.length < 3 || presets.some(p => p.id === id)) return null;\n        presets.push({\n          id,"
+        },
+        {
+          "before": "    const parsed = this.parseFullScriptData(rawInput);\n    AutomatorData.createNewScript(parsed.content, parsed.name);",
+          "after": "    const parsed = this.parseFullScriptData(rawInput);\n    if (!parsed) return false;\n    AutomatorData.createNewScript(parsed.content, parsed.name);"
+        }
+      ]
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "previousBlob": "f87a5ac3323eeb711d727af7d49adf96841e4ff2",
+      "patches": [
+        {
+          "before": "              player.reality.glyphs.sac[stats.type] += sampleFromStats(stats, toGenerate);\n            }\n          }\n        }\n      },",
+          "after": "              player.reality.glyphs.sac[stats.type] += sampleFromStats(stats, toGenerate);\n            }\n          }\n          GameCache.logTotalGlyphSacrifice.invalidate();\n        }\n      },"
+        }
+      ]
+    }
+  ]
+}
