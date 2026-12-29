@@ -28,6 +28,10 @@ export const Teresa = {
       info.unlock();
     }
   },
+  // The unlock and a subsequent Reality reset grant the same set; callers retain their own eligibility checks.
+  grantStartingEternityUpgrades() {
+    for (const id of [1, 2, 3, 4, 5, 6]) player.eternityUpgrades.add(id);
+  },
   initializeRun() {
     clearCelestialRuns();
     player.celestials.teresa.run = true;

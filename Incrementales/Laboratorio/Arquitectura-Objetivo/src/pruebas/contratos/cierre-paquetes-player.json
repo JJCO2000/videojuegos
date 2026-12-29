@@ -1,0 +1,263 @@
+{
+  "base": "8a2f29791bf382e621ab1b27662be5e3180f21ba",
+  "files": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/teresa.js",
+      "previousBlob": "8c6144f9477dc9be1d0a85cf76154ffefbf0bf75",
+      "patches": [
+        {
+          "before": "        for (const id of [1, 2, 3, 4, 5, 6]) player.eternityUpgrades.add(id);",
+          "after": "        Teresa.grantStartingEternityUpgrades();"
+        }
+      ],
+      "newBlob": "6ac76a5bdfd362601532a3a9fe04b7f9dd265b60"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "previousBlob": "f5410392545fb2cfd2848aa7d4b18faae1b458e0",
+      "patches": [
+        {
+          "before": "  initializeRun() {",
+          "after": "  // The unlock and a subsequent Reality reset grant the same set; callers retain their own eligibility checks.\n  grantStartingEternityUpgrades() {\n    for (const id of [1, 2, 3, 4, 5, 6]) player.eternityUpgrades.add(id);\n  },\n  initializeRun() {"
+        }
+      ],
+      "newBlob": "2a86a7db97099134bc92756dcb207b58511ee5dc"
+    },
+    {
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "previousBlob": "f7033cb94fe2c426781bfe89cb5cfa5f2352c6a2",
+      "patches": [
+        {
+          "before": "    for (const id of [1, 2, 3, 4, 5, 6]) player.eternityUpgrades.add(id);",
+          "after": "    Teresa.grantStartingEternityUpgrades();"
+        }
+      ],
+      "newBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/time-studies/tt-shop/TimeStudySaveLoadButton.vue",
+      "previousBlob": "7b3ad0cc1da170486de2436c8eb101648c044201",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "  computed: {\n    preset() {\n      return player.timestudy.presets[this.saveslot - 1];\n    },\n  },\n  methods: {",
+          "after": "  methods: {\n    preset() {\n      return TimeStudyPresets.get(this.saveslot - 1);\n    },"
+        },
+        {
+          "before": "      this.name = player.timestudy.presets[this.saveslot - 1].name;",
+          "after": "      this.name = this.preset().name;"
+        },
+        {
+          "before": "      const newName = event.target.value.slice(0, 4).trim();\n      if (!this.isASCII(newName)) return;\n\n      const existingNames = player.timestudy.presets.map(p => p.name);\n      if (existingNames.includes(newName)) return;\n\n      this.preset.name = newName;\n      this.name = this.preset.name;",
+          "after": "      const newName = TimeStudyPresets.rename(this.saveslot - 1, event.target.value);\n      if (newName !== null) this.name = newName;"
+        },
+        {
+          "before": "    // This is largely done because of UI reasons - there is no Unicode specification for character width, which means\n    // that arbitrary Unicode inputs can allow for massive text overflow\n    isASCII(input) {\n      // eslint-disable-next-line no-control-regex\n      return !/[^\\u0000-\\u00ff]/u.test(input);\n    },\n    save() {",
+          "after": "    save() {"
+        },
+        {
+          "before": "      this.preset.studies = GameCache.currentStudyTree.value.exportString;",
+          "after": "      TimeStudyPresets.setStudies(this.saveslot - 1, GameCache.currentStudyTree.value.exportString);"
+        },
+        {
+          "before": "      if (this.preset.studies) {",
+          "after": "      if (this.preset().studies) {"
+        },
+        {
+          "before": "        combinedTree.attemptBuyArray(combinedTree.parseStudyImport(this.preset.studies), true);",
+          "after": "        combinedTree.attemptBuyArray(combinedTree.parseStudyImport(this.preset().studies), true);"
+        },
+        {
+          "before": "        newTree.attemptBuyArray(newTree.parseStudyImport(this.preset.studies));",
+          "after": "        newTree.attemptBuyArray(newTree.parseStudyImport(this.preset().studies));"
+        },
+        {
+          "before": "      if (this.preset.studies) Modal.studyString.show({ id: this.saveslot - 1, deleting: true });",
+          "after": "      if (this.preset().studies) Modal.studyString.show({ id: this.saveslot - 1, deleting: true });"
+        },
+        {
+          "before": "      copyToClipboard(this.preset.studies);",
+          "after": "      copyToClipboard(this.preset().studies);"
+        }
+      ],
+      "newBlob": "21b889fd82467cb92f49d4eecea12104f8074eb6"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/StudyStringModal.vue",
+      "previousBlob": "a39395c10ef9c0428f84f3c558704638492718e3",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "    const preset = player.timestudy.presets[this.id];",
+          "after": "    const preset = TimeStudyPresets.get(this.id);"
+        },
+        {
+          "before": "        player.timestudy.presets[this.id].studies = this.input;",
+          "after": "        TimeStudyPresets.setStudies(this.id, this.input);"
+        },
+        {
+          "before": "      const name = player.timestudy.presets[this.id].name;",
+          "after": "      const name = TimeStudyPresets.get(this.id).name;"
+        },
+        {
+          "before": "      player.timestudy.presets[this.id].studies = \"\";\n      player.timestudy.presets[this.id].name = \"\";",
+          "after": "      TimeStudyPresets.clear(this.id);"
+        }
+      ],
+      "newBlob": "2624d607703e5ae1327fd8995b7cddca9e838144"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/AutomatorScriptTemplate.vue",
+      "previousBlob": "3a1e3d7d893f7e72484e25751981cdefdc13196f",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "presets: () => player.timestudy.presets",
+          "after": "presets: () => TimeStudyPresets.all()"
+        },
+        {
+          "before": "    update() {",
+          "after": "    update() {\n      this.$recompute(\"presets\");"
+        }
+      ],
+      "newBlob": "3c430d3c97a165966855d1622b3cbafcd34aa3a1"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/ImportAutomatorDataModal.vue",
+      "previousBlob": "57151e3e723b2d08ddada9a60c8a5863448b3804",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "currentPresets: () => player.timestudy.presets",
+          "after": "currentPresets: () => TimeStudyPresets.all()"
+        },
+        {
+          "before": "    update() {",
+          "after": "    update() {\n      this.$recompute(\"currentPresets\");"
+        }
+      ],
+      "newBlob": "a79a2c3c14a14d4f17cea4fa7ca9761d07e9d709"
+    },
+    {
+      "path": "src/interfaz/componentes/modals/ImportTimeStudyConstants.vue",
+      "previousBlob": "2448088430d6485a6f4ce167b57a73df8b167ade",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "presets: () => player.timestudy.presets.filter(p => p.studies !== \"\")",
+          "after": "presets: () => TimeStudyPresets.all().filter(p => p.studies !== \"\")"
+        },
+        {
+          "before": "    update() {",
+          "after": "    update() {\n      this.$recompute(\"presets\");"
+        }
+      ],
+      "newBlob": "ebdf64101f510f8208e3ac3c6f4c3d153ab045b4"
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/automator/AutomatorDataTransferSingleEntry.vue",
+      "previousBlob": "2a27305b2e54970018d6da6528b4b16a23f0dd68",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";\n\n"
+        },
+        {
+          "before": "presetData: () => player.timestudy.presets",
+          "after": "presetData: () => TimeStudyPresets.all()"
+        },
+        {
+          "before": "    update() {",
+          "after": "    update() {\n      this.$recompute(\"presetData\");"
+        },
+        {
+          "before": "constantData: () => player.reality.automator.constants",
+          "after": "constantData: () => AutomatorBackend.constantSnapshot()"
+        },
+        {
+          "before": "      this.$recompute(\"presetData\");",
+          "after": "      this.$recompute(\"presetData\");\n      this.$recompute(\"constantData\");"
+        }
+      ],
+      "newBlob": "a333edc2cf46a9f5014a0923f011cd947d7d108a"
+    },
+    {
+      "path": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "previousBlob": "65963c6e5554663df556c0c18c118e9bc16d6ab9",
+      "patches": [
+        {
+          "before": "import { GAME_EVENT } from \"@/datos/generales/core/game-events.js\";",
+          "after": "import { GAME_EVENT } from \"@/datos/generales/core/game-events.js\";\nimport { TimeStudyPresets } from \"@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js\";"
+        },
+        {
+          "before": "        player.timestudy.presets[preset.id] = { name: preset.name, studies: preset.studies };",
+          "after": "        TimeStudyPresets.replaceImported(preset.id, preset.name, preset.studies);"
+        },
+        {
+          "before": "    return scripts[parseInt(Object.keys(scripts)[index], 10)];",
+          "after": "    const script = scripts[parseInt(Object.keys(scripts)[index], 10)];\n    // Read-only callers receive a snapshot; AutomatorScript.persistent remains the editing authority.\n    return script === undefined ? undefined : { ...script };"
+        },
+        {
+          "before": "  modifyConstant(constantName, newValue) {",
+          "after": "  constantSnapshot() {\n    return { ...player.reality.automator.constants };\n  },\n  modifyConstant(constantName, newValue) {"
+        }
+      ],
+      "newBlob": "4619bbac76ece2c51f876d436f7df092b2eb5080"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+      "previousBlob": "67b77549adf6c273f91dcab1b5a070f521707b32",
+      "patches": [
+        {
+          "before": "    return player.reality.glyphs.cosmetics.symbolMap;",
+          "after": "    return { ...player.reality.glyphs.cosmetics.symbolMap };"
+        },
+        {
+          "before": "    return player.reality.glyphs.cosmetics.colorMap;",
+          "after": "    return { ...player.reality.glyphs.cosmetics.colorMap };"
+        }
+      ],
+      "newBlob": "1b6501d2c819601f22e510a7c51718f7e3f19c19"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/normal-time-study.js",
+      "previousBlob": "5021a22802408cc1510427e56f2fed744cf0b694",
+      "patches": [
+        {
+          "before": "      return player.timestudy.preferredPaths[0];",
+          "after": "      return [...player.timestudy.preferredPaths[0]];"
+        }
+      ],
+      "newBlob": "53aeaed548fd5987fac6e7a0a004a2c2bf835a56"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js",
+      "blob": "d4cd80723df67ed9700751a15cf9170855a8b40f"
+    }
+  ],
+  "disposition": {
+    "Teresa/Reality": "corrected",
+    "TimeStudy presets": "corrected",
+    "Automator": "corrected",
+    "Cosmetics": "corrected",
+    "PreferredPaths": "corrected",
+    "CO-110": "protected, channel to authorized save comparison; no runtime modification"
+  }
+}

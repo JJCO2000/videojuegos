@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 export default {
   name: "AutomatorDataTransferSingleEntry",
   props: {
@@ -16,8 +18,8 @@ export default {
     };
   },
   computed: {
-    presetData: () => player.timestudy.presets,
-    constantData: () => player.reality.automator.constants,
+    presetData: () => TimeStudyPresets.all(),
+    constantData: () => AutomatorBackend.constantSnapshot(),
     hasPresets() {
       return (this.presets?.length ?? 0) !== 0;
     },
@@ -27,6 +29,8 @@ export default {
   },
   methods: {
     update() {
+      this.$recompute("presetData");
+      this.$recompute("constantData");
       this.presets = AutomatorBackend.getUsedPresets(this.script.id);
       this.constants = AutomatorBackend.getUsedConstants(this.script.id);
     },

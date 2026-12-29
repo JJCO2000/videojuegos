@@ -1,4 +1,5 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
 
 import { compile } from "./compiler";
 
@@ -442,7 +443,9 @@ export const AutomatorBackend = {
   findRawScriptObject(id) {
     const scripts = player.reality.automator.scripts;
     const index = Object.values(scripts).findIndex(s => s.id === id);
-    return scripts[parseInt(Object.keys(scripts)[index], 10)];
+    const script = scripts[parseInt(Object.keys(scripts)[index], 10)];
+    // Read-only callers receive a snapshot; AutomatorScript.persistent remains the editing authority.
+    return script === undefined ? undefined : { ...script };
   },
 
   get currentRunningScript() {
@@ -536,6 +539,9 @@ export const AutomatorBackend = {
     player.reality.automator.constants[constantName] = value;
     player.reality.automator.constantSortOrder.push(constantName);
     EventHub.dispatch(GAME_EVENT.AUTOMATOR_CONSTANT_CHANGED);
+  },
+  constantSnapshot() {
+    return { ...player.reality.automator.constants };
   },
   modifyConstant(constantName, newValue) {
     if (Object.keys(player.reality.automator.constants).includes(constantName)) {
@@ -737,7 +743,7 @@ export const AutomatorBackend = {
 
     if (!ignore.presets) {
       for (const preset of parsed.presets) {
-        player.timestudy.presets[preset.id] = { name: preset.name, studies: preset.studies };
+        TimeStudyPresets.replaceImported(preset.id, preset.name, preset.studies);
       }
     }
 

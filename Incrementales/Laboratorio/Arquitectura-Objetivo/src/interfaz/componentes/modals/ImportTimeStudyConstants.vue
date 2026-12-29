@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
 
 export default {
@@ -13,7 +15,7 @@ export default {
     };
   },
   computed: {
-    presets: () => player.timestudy.presets.filter(p => p.studies !== ""),
+    presets: () => TimeStudyPresets.all().filter(p => p.studies !== ""),
     names() {
       // Study presets can contain non-alphanumeric characters, which aren't allowed in constants,
       // so we replace all of those with underscores. This alone can however result in duplicate names due
@@ -23,6 +25,7 @@ export default {
   },
   methods: {
     update() {
+      this.$recompute("presets");
       this.constantNames = [...player.reality.automator.constantSortOrder];
       this.updateImportStatus();
     },

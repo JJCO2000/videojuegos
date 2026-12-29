@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 import { sha512_256 } from "js-sha512";
 
 import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
@@ -159,7 +161,7 @@ export default {
   },
   // Needs to be assigned in created() or else they will end up being undefined when importing
   created() {
-    const preset = player.timestudy.presets[this.id];
+    const preset = TimeStudyPresets.get(this.id);
     this.input = preset ? preset.studies : savedImportString;
     this.name = preset ? preset.name : "";
   },
@@ -199,16 +201,15 @@ export default {
     },
     savePreset() {
       if (this.inputIsValid) {
-        player.timestudy.presets[this.id].studies = this.input;
+        TimeStudyPresets.setStudies(this.id, this.input);
         GameUI.notify.eternity(`Study Tree ${this.name} successfully edited.`);
         this.emitClose();
       }
     },
     deletePreset() {
-      const name = player.timestudy.presets[this.id].name;
+      const name = TimeStudyPresets.get(this.id).name;
       const presetName = name ? `Study preset "${name}"` : "Study preset";
-      player.timestudy.presets[this.id].studies = "";
-      player.timestudy.presets[this.id].name = "";
+      TimeStudyPresets.clear(this.id);
       GameUI.notify.eternity(`${presetName} deleted from slot ${this.id + 1}`);
     },
     studyString(study) {
