@@ -697,8 +697,10 @@ export const AutomatorBackend = {
     if (presetData) {
       for (const preset of presetData.split("*")) {
         const props = preset.split(":");
+        const id = Number(props[0]);
+        if (!/^[0-5]$/.test(props[0]) || props.length < 3 || presets.some(p => p.id === id)) return null;
         presets.push({
-          id: Number(props[0]),
+          id,
           name: props[1],
           studies: props[2],
         });
@@ -730,6 +732,7 @@ export const AutomatorBackend = {
   // within the import data.
   importFullScriptData(rawInput, ignore) {
     const parsed = this.parseFullScriptData(rawInput);
+    if (!parsed) return false;
     AutomatorData.createNewScript(parsed.content, parsed.name);
 
     if (!ignore.presets) {

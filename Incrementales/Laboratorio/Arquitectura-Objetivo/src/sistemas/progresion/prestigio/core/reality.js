@@ -581,6 +581,7 @@ export function beginProcessReality(realityProps) {
               player.reality.glyphs.sac[stats.type] += sampleFromStats(stats, toGenerate);
             }
           }
+          GameCache.logTotalGlyphSacrifice.invalidate();
         }
       },
       progress
