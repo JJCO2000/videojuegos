@@ -21,7 +21,7 @@ const obj = (f, k) => find(f.ast, n => n.type === "VariableDeclarator" && n.id.n
 const vue = f => f.ast.body.find(n => n.type === "ExportDefaultDeclaration").declaration;
 const compile = (f, p, c) => vm.runInContext("(function" + f.s.slice(p.value.start, p.value.end) + ")", c);
 test("AUTH-01 news query is pure and handles mask boundaries", () => {
-  const f = load("src/interfaz/proyecciones/core/news-ticker.js");
+  const f = load("src/motor/estado/core/news-ticker.js");
   const player = { news: { seen: { l: [2, 1] }, totalSeen: 9 } };
   const c = vm.createContext({ player });
   const news = vm.runInContext("(" + f.s.slice(obj(f, "NewsHandler").start, obj(f, "NewsHandler").end) + ")", c);

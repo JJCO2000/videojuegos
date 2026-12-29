@@ -30,7 +30,8 @@ class SecretAchievementState extends GameMechanicState {
 
   tryUnlock(args) {
     if (this.isUnlocked) return;
-    if (!this.config.checkRequirement(args)) return;
+    const requirementArgs = this.config.recordsPerkDrag ? player.requirementChecks.permanent.perkTreeDragging++ : args;
+    if (!this.config.checkRequirement(requirementArgs)) return;
     this.unlock();
   }
 

@@ -24,7 +24,8 @@ const eventConsumers=new Set(eventPhase.consumers.map(e=>e.path));
 const {manifest:projection,relocated}=require("./revertir-proyecciones.cjs");
 const factorConsumers=new Set(projection.factorConsumers),projectionConsumers=new Set(projection.projectionConsumers);
 const catalog=require("./catalogo-presentacion.json"),catalogConsumers=new Set(catalog.files.map(e=>e.path)),catalogBootstrap="src/motor/simulacion/merge-globals.js";
-const targets=new Set([...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
+const newsOwner='src/motor/estado/core/news-ticker.js',newsFacade='src/interfaz/proyecciones/core/news-ticker.js';
+const targets=new Set([newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -56,7 +57,8 @@ test('P0.1: all original internal references preserve their exact destination; S
   if(projectionExtra)assert.equal(now.filter(a=>a===projection.projectionEntry).length,1,d);
   assert.equal(now.filter(a=>a===catalog.port).length,catalogConsumers.has(d)?1:0,d+" catalog port");
   assert.equal(now.filter(a=>a===catalog.entry).length,d===catalogBootstrap?1:0,d+" catalog assembly");
-  const priorNow=now.filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
+  assert.equal(now.filter(a=>a===newsOwner).length,(d===newsFacade||d===globals)?1:0,d+' news owner');
+  const priorNow=now.filter(a=>!(d===newsFacade&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});

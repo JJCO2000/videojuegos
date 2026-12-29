@@ -171,7 +171,8 @@ export const secretAchievements = [
     id: 45,
     name: "This dragging is dragging on",
     description: "Drag the Perks around for a minute.",
-    checkRequirement: () => player.requirementChecks.permanent.perkTreeDragging++ / 100 >= 60
+    recordsPerkDrag: true,
+    checkRequirement: count => count / 100 >= 60
   },
   {
     id: 46,

@@ -323,6 +323,25 @@ async function scenario(browser,id,title,fn) {
       typeof reality.description()!=="string")throw Error("Reality/imaginary factory projection");
    return {aliases:4,passiveIP:true,cost:true,challenges:true,factories:true};
   }));
+  await scenario(browser,"I18","P1.1m: autoridad de rift, logro y registro de noticias",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const r=PelleRifts.decay,old=r.percentage,prior=r.rift.percentageSpent;
+   r.setCurrencyPercentage(old-0.01);
+   if(Math.abs(r.rift.percentageSpent-prior-0.01)>1e-12)throw Error("Rift spend");
+   const a=SecretAchievement(45);a.lock();
+   player.requirementChecks.permanent.perkTreeDragging=5999;
+   a.tryUnlock();
+   if(a.isUnlocked||player.requirementChecks.permanent.perkTreeDragging!==6000)throw Error("Achievement pre-threshold");
+   a.tryUnlock();a.tryUnlock();
+   if(!a.isUnlocked||player.requirementChecks.permanent.perkTreeDragging!==6001)throw Error("Achievement threshold or unlocked guard");
+   const id=GameDatabase.news[0].id;
+   player.news.seen={};player.news.totalSeen=0;
+   NewsHandler.addSeenNews(id);NewsHandler.addSeenNews(id);
+   const before=JSON.stringify(player.news);
+   if(!NewsHandler.hasSeenNews(id)||NewsHandler.uniqueTickersSeen!==1||player.news.totalSeen!==2||
+      JSON.stringify(player.news)!==before)throw Error("News owner or query mutation");
+   return {rift:true,achievement:true,news:true};
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
