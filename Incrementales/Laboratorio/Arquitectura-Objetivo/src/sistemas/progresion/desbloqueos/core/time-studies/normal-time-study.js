@@ -127,7 +127,7 @@ TimeStudy.boughtNormalTS = function() {
 TimeStudy.preferredPaths = {
   dimension: {
     get path() {
-      return player.timestudy.preferredPaths[0];
+      return [...player.timestudy.preferredPaths[0]];
     },
     set path(value) {
       const options = [1, 2, 3];

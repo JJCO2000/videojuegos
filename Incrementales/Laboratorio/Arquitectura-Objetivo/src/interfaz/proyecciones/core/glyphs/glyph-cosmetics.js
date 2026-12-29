@@ -83,10 +83,10 @@ export const GlyphAppearanceHandler = {
     return player.reality.glyphs.cosmetics.active;
   },
   get symbolMap() {
-    return player.reality.glyphs.cosmetics.symbolMap;
+    return { ...player.reality.glyphs.cosmetics.symbolMap };
   },
   get colorMap() {
-    return player.reality.glyphs.cosmetics.colorMap;
+    return { ...player.reality.glyphs.cosmetics.colorMap };
   },
   resetAllTypeAppearances() {
     const cosmetics = player.reality.glyphs.cosmetics;

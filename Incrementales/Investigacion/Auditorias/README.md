@@ -5,3 +5,5 @@ Auditorías de código, hallazgos verificables y resultados de pruebas.
 - [P1.1m corte 9 — límites de alias de player](P1.1-Informe-Limites-Alias-Player.md)
 
 - [P1.1m corte 10 — dictamen de referencias restantes](P1.1-Informe-Dictamen-Referencias-Restantes.md)
+
+- [P1.1m corte 11 — resolución de paquetes de autoridad de player](P1.1-Informe-Cierre-Paquetes-Player.md)

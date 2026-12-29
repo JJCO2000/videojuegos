@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 import { blockifyTextAutomator } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 import ModalWrapper from "@/interfaz/componentes/modals/ModalWrapper.vue";
 
@@ -36,7 +38,7 @@ export default {
     };
   },
   computed: {
-    presets: () => player.timestudy.presets,
+    presets: () => TimeStudyPresets.all(),
     params: () => GameDatabase.reality.automator.templates.paramTypes,
     validWarnings() {
       return this.invalidInputCount === 0
@@ -66,6 +68,7 @@ export default {
   },
   methods: {
     update() {
+      this.$recompute("presets");
       this.isBlock = player.reality.automator.type === AUTOMATOR_TYPE.BLOCK;
     },
     paramTypeObject(name) {

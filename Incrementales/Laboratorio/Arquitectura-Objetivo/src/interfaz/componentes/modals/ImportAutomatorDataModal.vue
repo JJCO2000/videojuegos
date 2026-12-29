@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 import { hasCompilationErrors } from "@/sistemas/automatizacion/ejecucion/core/automator/index.js";
 
 import ModalWrapperChoice from "@/interfaz/componentes/modals/ModalWrapperChoice.vue";
@@ -40,7 +42,7 @@ export default {
         : false;
       return this.isValid && this.hasExtraData && (isImportingPresets || isImportingConstants);
     },
-    currentPresets: () => player.timestudy.presets,
+    currentPresets: () => TimeStudyPresets.all(),
     currentConstants: () => Object.keys(player.reality.automator.constants),
     maxConstantCount() {
       return AutomatorData.MAX_ALLOWED_CONSTANT_COUNT;
@@ -88,6 +90,7 @@ export default {
   },
   methods: {
     update() {
+      this.$recompute("currentPresets");
       // We need to sequentially parse full data and then single script data in order to handle both in the same modal.
       // Parsing order doesn't matter due to the fact that export formatting means it's only ever one or the other.
       let parsed = AutomatorBackend.parseFullScriptData(this.input);

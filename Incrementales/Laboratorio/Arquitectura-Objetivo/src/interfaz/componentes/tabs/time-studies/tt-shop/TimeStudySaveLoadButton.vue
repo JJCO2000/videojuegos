@@ -1,4 +1,6 @@
 <script>
+import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
+
 import HoverMenu from "./HoverMenu";
 
 export default {
@@ -19,50 +21,36 @@ export default {
       canEternity: false
     };
   },
-  computed: {
-    preset() {
-      return player.timestudy.presets[this.saveslot - 1];
-    },
-  },
   methods: {
+    preset() {
+      return TimeStudyPresets.get(this.saveslot - 1);
+    },
     update() {
-      this.name = player.timestudy.presets[this.saveslot - 1].name;
+      this.name = this.preset().name;
       this.displayName = this.name === "" ? this.saveslot : this.name;
       this.canEternity = Player.canEternity;
     },
     nicknameBlur(event) {
-      const newName = event.target.value.slice(0, 4).trim();
-      if (!this.isASCII(newName)) return;
-
-      const existingNames = player.timestudy.presets.map(p => p.name);
-      if (existingNames.includes(newName)) return;
-
-      this.preset.name = newName;
-      this.name = this.preset.name;
+      const newName = TimeStudyPresets.rename(this.saveslot - 1, event.target.value);
+      if (newName !== null) this.name = newName;
     },
     hideContextMenu() {
       this.$viewModel.currentContextMenu = null;
     },
-    // This is largely done because of UI reasons - there is no Unicode specification for character width, which means
-    // that arbitrary Unicode inputs can allow for massive text overflow
-    isASCII(input) {
-      // eslint-disable-next-line no-control-regex
-      return !/[^\u0000-\u00ff]/u.test(input);
-    },
     save() {
       this.hideContextMenu();
-      this.preset.studies = GameCache.currentStudyTree.value.exportString;
+      TimeStudyPresets.setStudies(this.saveslot - 1, GameCache.currentStudyTree.value.exportString);
       const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
       GameUI.notify.eternity(`${presetName} saved in slot ${this.saveslot}`);
     },
     load() {
       this.hideContextMenu();
-      if (this.preset.studies) {
+      if (this.preset().studies) {
         // We need to use a combined tree for committing to the game state, or else it won't buy studies in the imported
         // tree are only reachable if the current tree is already bought
         const combinedTree = new TimeStudyTree();
         combinedTree.attemptBuyArray(TimeStudyTree.currentStudies, false);
-        combinedTree.attemptBuyArray(combinedTree.parseStudyImport(this.preset.studies), true);
+        combinedTree.attemptBuyArray(combinedTree.parseStudyImport(this.preset().studies), true);
         TimeStudyTree.commitToGameState(combinedTree.purchasedStudies, false, combinedTree.startEC);
 
         const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
@@ -75,18 +63,18 @@ export default {
       if (Player.canEternity) {
         player.respec = true;
         const newTree = new TimeStudyTree();
-        newTree.attemptBuyArray(newTree.parseStudyImport(this.preset.studies));
+        newTree.attemptBuyArray(newTree.parseStudyImport(this.preset().studies));
         animateAndEternity(() => TimeStudyTree.commitToGameState(newTree.purchasedStudies, false, newTree.startEC));
       }
     },
     deletePreset() {
       this.hideContextMenu();
-      if (this.preset.studies) Modal.studyString.show({ id: this.saveslot - 1, deleting: true });
+      if (this.preset().studies) Modal.studyString.show({ id: this.saveslot - 1, deleting: true });
       else Modal.message.show("This Time Study list currently contains no Time Studies.");
     },
     handleExport() {
       this.hideContextMenu();
-      copyToClipboard(this.preset.studies);
+      copyToClipboard(this.preset().studies);
       const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
       GameUI.notify.eternity(`${presetName} exported from slot ${this.saveslot} to your clipboard`);
     },

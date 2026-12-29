@@ -67,6 +67,10 @@ test("EVID-05 DW-439/445: bulk purchase and snapshot restoration are distinct do
 function automator(old){
  const f=file(autoPath,old),p={timestudy:{presets:Array.from({length:6},()=>({name:"",studies:""}))}},calls=[];
  const c=vm.createContext({player:p,GameSaveSerializer:{decodeText:x=>x},AutomatorData:{createNewScript:(...a)=>calls.push(["script",...a])}});
+ if(!old){
+  const owner=fs.readFileSync(path.join(root,"src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js"),"utf8");
+  calc(owner.replace("export const TimeStudyPresets","const TimeStudyPresets"),c);
+ }
  const o=obj(f,"AutomatorBackend"),b={};for(const k of ["serializeAutomatorData","deserializeAutomatorData","parseFullScriptData","importFullScriptData"])b[k]=compile(f,prop(o,k),c);
  b.initializeFromSave=()=>calls.push(["init"]);b.modifyConstant=(...a)=>calls.push(["const",...a]);
  return {p,calls,b,encode:presets=>b.serializeAutomatorData(["script",presets,"","wait 1s"])};
