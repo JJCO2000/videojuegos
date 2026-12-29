@@ -17,7 +17,7 @@ function setup(old,entries,modern){
  vm.runInContext("String.prototype.capitalize=function(){return this[0].toUpperCase()+this.slice(1);};",c);
  if(!old)vm.runInContext(clean(read(paths.owner)),c);
  vm.runInContext(clean(old?legacy:read(paths.theme)),c);
- const predicate=(old?reverseFunctional(root,paths.glyph):read(paths.glyph)).match(/isUnlocked: \(\) => ([^\n]+),\n    canCustomize: \(\) => false,\n  },\n};/)[1];
+ const predicate=(old?reverseFunctional(root,paths.glyph):read(paths.glyph)).split('export const cosmeticGlyphs = {')[1].match(/isUnlocked: \(\) => ([^\n]+),\n    canCustomize: \(\) => false,\n  },\n};/)[1];
  const evaluate=()=>vm.runInContext(predicate,c);
  const snapshot=()=>JSON.parse(vm.runInContext("JSON.stringify(Themes.all.map(t=>[t.name,!!t.isSecret,!!t.isDark(),!!t.isMetro,!!t.isAnimated,t.isAvailable(),t.displayName()]))",c));
  const available=()=>Array.from(vm.runInContext("Themes.available().map(t=>t.name)",c));
