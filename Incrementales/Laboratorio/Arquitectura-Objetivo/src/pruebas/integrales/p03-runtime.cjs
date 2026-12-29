@@ -395,8 +395,8 @@ async function scenario(browser,id,title,fn) {
     GameIntervals.stop();player.options.offlineProgress=false;
     Replicanti.reset(true);
     if(!Replicanti.amount.eq(0)||Replicanti.amount!==Currency.replicanti.value)throw Error("Forced reset");
-    const cost=DC.E140.dividedByEffectOf(PelleRifts.vacuum.milestones[1]);
-    Currency.infinityPoints.value=DC.D0;
+    const cost=new Decimal('1e140').dividedByEffectOf(PelleRifts.vacuum.milestones[1]);
+    Currency.infinityPoints.value=new Decimal(0);
     Replicanti.unlock(false);if(Replicanti.areUnlocked)throw Error("Unaffordable unlock");
     Currency.infinityPoints.value=cost.plus(cost);
     Replicanti.unlock(false);
@@ -425,7 +425,7 @@ async function scenario(browser,id,title,fn) {
    for(const method of ["generic","manual"]){
     const purchase=()=>method==="generic"?u.purchase():buyDilationUpgrade(4);
     player.dilation.upgrades.delete(4);player.dilation.totalTachyonGalaxies=7;
-    Currency.dilatedTime.value=DC.D0;
+    Currency.dilatedTime.value=new Decimal(0);
     if(purchase()!==false||u.isBought||player.dilation.totalTachyonGalaxies!==7)throw Error("Unaffordable "+method);
     Currency.dilatedTime.value=cost.plus(123);
     if(purchase()!==true||!u.isBought||player.dilation.totalTachyonGalaxies!==14||
