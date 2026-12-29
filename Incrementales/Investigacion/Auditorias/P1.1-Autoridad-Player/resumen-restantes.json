@@ -1,0 +1,72 @@
+{
+  "base": "19801775b924e18dd89690d982d6ae6e09b5112c",
+  "historical_base": "e6559f99c8359db7ea191c1e87c324d03e716186",
+  "total": 1523,
+  "historical_files": 279,
+  "changed_historical_files": 15,
+  "current_anchor_files": 280,
+  "status": {
+    "PROTEGIDA": 95,
+    "METODO_CONSULTA": 134,
+    "CONSULTA_LOCAL": 703,
+    "VALOR_ESCALAR": 311,
+    "ARGUMENTO_LECTURA": 68,
+    "MUTACION_DELEGADA": 5,
+    "CANDIDATO_AUTORIDAD": 3,
+    "CONTRATO_VIVO_DOMINIO": 80,
+    "CANDIDATO_CONSULTA_PROTEGIDA": 1,
+    "COPIA_LOCAL": 66,
+    "ESCAPE_FRONTERA": 8,
+    "PROTEGIDA_COSMETICA": 5,
+    "TRASLADO_VERIFICADO": 9,
+    "MUTACION_AUTORIZADA": 35
+  },
+  "by_operation": {
+    "MU": {
+      "PROTEGIDA": 11,
+      "CANDIDATO_AUTORIDAD": 2,
+      "PROTEGIDA_COSMETICA": 1,
+      "TRASLADO_VERIFICADO": 2,
+      "MUTACION_AUTORIZADA": 35
+    },
+    "LL": {
+      "PROTEGIDA": 14,
+      "METODO_CONSULTA": 134,
+      "MUTACION_DELEGADA": 2,
+      "ESCAPE_FRONTERA": 1,
+      "COPIA_LOCAL": 3,
+      "PROTEGIDA_COSMETICA": 2,
+      "TRASLADO_VERIFICADO": 3,
+      "CONTRATO_VIVO_DOMINIO": 6
+    },
+    "AR": {
+      "PROTEGIDA": 22,
+      "VALOR_ESCALAR": 155,
+      "ARGUMENTO_LECTURA": 68,
+      "MUTACION_DELEGADA": 3,
+      "COPIA_LOCAL": 52,
+      "PROTEGIDA_COSMETICA": 2,
+      "TRASLADO_VERIFICADO": 1,
+      "CONTRATO_VIVO_DOMINIO": 1
+    },
+    "ES": {
+      "PROTEGIDA": 2,
+      "VALOR_ESCALAR": 154,
+      "CONTRATO_VIVO_DOMINIO": 71,
+      "ESCAPE_FRONTERA": 7,
+      "COPIA_LOCAL": 11,
+      "CANDIDATO_AUTORIDAD": 1,
+      "TRASLADO_VERIFICADO": 1
+    },
+    "CO": {
+      "PROTEGIDA": 46,
+      "CONSULTA_LOCAL": 703,
+      "CANDIDATO_CONSULTA_PROTEGIDA": 1,
+      "TRASLADO_VERIFICADO": 2,
+      "CONTRATO_VIVO_DOMINIO": 2
+    },
+    "PA": {
+      "VALOR_ESCALAR": 2
+    }
+  }
+}
