@@ -1,0 +1,31 @@
+name: Incrementales - P1.1m inventario de autoridad player
+on:
+  push:
+    branches: [p11/autoridad-player-inventario]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+      - name: Clasificar el inventario certificado
+        run: |
+          unzip -p Incrementales/Investigacion/Auditorias/P1.1-Presentacion-Manual/matrices-antes-despues.zip p11l3-after/referencias-globales.tsv > "$RUNNER_TEMP/referencias.tsv"
+          node Incrementales/Investigacion/Auditorias/P1.1-Autoridad-Player/inventariar-player.cjs Incrementales/Laboratorio/Arquitectura-Objetivo "$RUNNER_TEMP/referencias.tsv" "$RUNNER_TEMP/player"
+          git diff --exit-code e6559f99c8359db7ea191c1e87c324d03e716186 HEAD -- Incrementales/Laboratorio/Arquitectura-Objetivo Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions
+          git diff --exit-code -- Incrementales/Laboratorio/Arquitectura-Objetivo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p11m-inventario-player
+          path: ${{ runner.temp }}/player/
+          retention-days: 30
