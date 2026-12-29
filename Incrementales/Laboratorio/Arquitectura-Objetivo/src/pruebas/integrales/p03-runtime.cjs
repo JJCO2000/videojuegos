@@ -342,6 +342,54 @@ async function scenario(browser,id,title,fn) {
       JSON.stringify(player.news)!==before)throw Error("News owner or query mutation");
    return {rift:true,achievement:true,news:true};
   }));
+  await scenario(browser,"I19","AF-T02: progreso de noticias y logro con umbral y recarga",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;player.options.news.enabled=false;
+    const a=Achievement(22),req=GameDatabase.achievements.normal.find(x=>x.id===22);
+    if(req.checkEvent!==GAME_EVENT.REALITY_RESET_AFTER)throw Error("Event changed");
+    a.lock();player.news.seen={};player.news.totalSeen=0;
+    const ids=[...new Set(GameDatabase.news.map(n=>n.id))].slice(0,51);
+    if(ids.length!==51||req.checkRequirement())throw Error("News fixture");
+    ids.slice(0,49).forEach(id=>NewsHandler.addSeenNews(id));NewsHandler.addSeenNews(ids[0]);
+    if(req.checkRequirement()||NewsHandler.uniqueTickersSeen!==49||player.news.totalSeen!==50)throw Error("Threshold 49");
+    EventHub.logic.dispatch(GAME_EVENT.REALITY_RESET_AFTER,[]);
+    if(a.isUnlocked)throw Error("Early unlock");
+    NewsHandler.addSeenNews(ids[49]);
+    if(!req.checkRequirement()||a.isUnlocked)throw Error("Threshold 50 or premature unlock");
+    EventHub.logic.dispatch(GAME_EVENT.REALITY_RESET_AFTER,[]);
+    if(!a.isUnlocked)throw Error("Expected event unlock");
+    NewsHandler.addSeenNews(ids[50]);
+    const json=JSON.stringify(player.news);
+    if(!req.checkRequirement()||NewsHandler.uniqueTickersSeen!==51||JSON.stringify(player.news)!==json)throw Error("Threshold 51 or mutation");
+    GameStorage.save(true);GameIntervals.stop();
+    return {json,total:player.news.totalSeen,unique:NewsHandler.uniqueTickersSeen};
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({json:JSON.stringify(player.news),total:player.news.totalSeen,unique:NewsHandler.uniqueTickersSeen,unlocked:Achievement(22).isUnlocked}));
+   assert.equal(after.json,before.json);assert.equal(after.total,52);assert.equal(after.unique,51);assert(after.unlocked);
+   return {thresholds:[49,50,51],total:after.total,unique:after.unique,recarga:true,event:true};
+  });
+  await scenario(browser,"I20","AF-T01: elegibilidad cosmética y temas tras recarga",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;
+    const eligible=GameDatabase.reality.cosmeticGlyphs.blob.isUnlocked;
+    player.secretUnlocks.themes.clear();
+    const check=(entries,expected)=>{
+     player.secretUnlocks.themes.clear();entries.forEach(x=>player.secretUnlocks.themes.add(x));
+     const snapshot=JSON.stringify([...player.secretUnlocks.themes]);
+     if(eligible()!==expected||Themes.available().some(t=>t.name==="S11")!==expected||
+       JSON.stringify([...player.secretUnlocks.themes])!==snapshot)throw Error("Theme availability mismatch");
+    };
+    check([],false);check(["S1Synthetic","S12Synthetic","S110Synthetic"],false);
+    check(["S11Synthetic"],true);
+    GameStorage.save(true);GameIntervals.stop();
+    return [...player.secretUnlocks.themes];
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({entries:[...player.secretUnlocks.themes],available:GameDatabase.reality.cosmeticGlyphs.blob.isUnlocked(),theme:Themes.find("S11").isAvailable()}));
+   assert.deepEqual(after.entries,before);assert(after.available&&after.theme);
+   return {restored:true,availability:true,entries:after.entries.length};
+  });
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

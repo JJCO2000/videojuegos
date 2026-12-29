@@ -1,3 +1,5 @@
+import { NewsHandler } from "@/motor/estado/core/news-ticker.js";
+
 import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
 
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";

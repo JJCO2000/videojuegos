@@ -1,0 +1,69 @@
+{
+  "base": "bc76f15505df01b27a89077c551a852c0914680c",
+  "files": [
+    {
+      "path": "src/interfaz/proyecciones/core/themes.js",
+      "previousBlob": "ef86e431613c88bd6c2a30dff8ab0b2cbcbda5d6",
+      "patches": [
+        {
+          "before": "import { sha512_256 } from \"js-sha512\";",
+          "after": "import { ThemeUnlocks, themeCatalog } from \"@/motor/estado/core/theme-unlocks.js\";"
+        },
+        {
+          "before": "    if (!this.isSecret) return true;\n    // Note: match[0] gets the full string of a match, here the initial S and number in a theme name.\n    return player.secretUnlocks.themes.some(theme => theme.match(/^S[0-9]*/u)[0] === name);",
+          "after": "    return ThemeUnlocks.isAvailable(name, this.isSecret);"
+        },
+        {
+          "before": "    return player.secretUnlocks.themes.find(theme => theme.match(/^S[0-9]*/u)[0] === name).replace(/^S[0-9]*/u, \"\");",
+          "after": "    return ThemeUnlocks.unlockedDisplayName(name);"
+        },
+        {
+          "before": "Theme.secretThemeIndex = function(name) {\n  const secretThemes = [\n    \"ef853879b60fa6755d9599fd756c94d112f987c0cd596abf48b08f33af5ff537\",\n    \"078570d37e6ffbf06e079e07c3c7987814e03436d00a17230ef5f24b1cb93290\",\n    \"a3d64c3d1e1749b60b2b3dba10ed5ae9425300e9600ca05bcbafe4df6c69941f\",\n    \"530fac71cc0b151b24d966493a6f4a0817921b37e4d3e593439e624c214ab2b2\",\n    \"cb72e4a679254df5f99110dc7a93924628b916d2e069e3ad206db92068cb0883\",\n    \"c8fac64da08d674123c32c936b14115ab384fe556fd24e431eb184a8dde21137\",\n    \"da3b3c152083f0c70245f104f06331497b97b52ac80edec05e26a33ee704cae7\",\n    \"1bbc0800145e72dfea5bfb218eba824c52510488b3a05ee88feaaa6683322d19\",\n    \"dba8336cd3224649d07952b00045a6ec3c8df277aa8a0a0e3e7c2aaa77f1fbb9\",\n    \"73de8a7f9efa1cbffc80a8effc9891a799127cd204b3a8b023bea8f513ed4753\",\n    \"f3a71114261b4af6517a53f89bf0c6b56bb81b6f0e931d0e0d71249eb196628c\",\n    \"1248689171faaa0abb68279199a8d2eb232dba10d2dacb79a705f680b6862c0e\",\n  ];\n  const sha = sha512_256(name.toUpperCase());\n  return secretThemes.indexOf(sha);\n};",
+          "after": "Theme.secretThemeIndex = ThemeUnlocks.secretThemeIndex;"
+        },
+        {
+          "before": "  const index = Theme.secretThemeIndex(name);\n  if (index === -1) {\n    return false;\n  }\n  const prefix = `S${index + 1}`;\n  const fullName = prefix + name.capitalize();\n  const isAlreadyUnlocked = player.secretUnlocks.themes.has(fullName);\n  player.secretUnlocks.themes.add(fullName);",
+          "after": "  const registration = ThemeUnlocks.register(name);\n  if (!registration) return false;\n  const { prefix, isAlreadyUnlocked } = registration;"
+        },
+        {
+          "before": "  all: [\n    /* eslint-disable no-multi-spaces */\n    // Note that \"Normal\" is a special case where dark is overridden elsewhere with whether or not the UI is Modern\n    Theme.create(\"Normal\",          {                                                         }),\n    Theme.create(\"Metro\",           {              metro: true,                               }),\n    Theme.create(\"Dark\",            { dark: true,                                             }),\n    Theme.create(\"Dark Metro\",      { dark: true,  metro: true,                               }),\n    Theme.create(\"Inverted\",        {                                                         }),\n    Theme.create(\"Inverted Metro\",  {              metro: true,                               }),\n    Theme.create(\"AMOLED\",          { dark: true,                                             }),\n    Theme.create(\"AMOLED Metro\",    { dark: true,  metro: true,                               }),\n    Theme.create(\"S1\",              {                           animated: true, secret: true, }),\n    Theme.create(\"S2\",              {                                           secret: true, }),\n    Theme.create(\"S3\",              {                                           secret: true, }),\n    Theme.create(\"S4\",              {                                           secret: true, }),\n    Theme.create(\"S5\",              {                                           secret: true, }),\n    Theme.create(\"S6\",              { dark: true,               animated: true, secret: true, }),\n    Theme.create(\"S7\",              {              metro: true,                 secret: true, }),\n    Theme.create(\"S8\",              {              metro: true,                 secret: true, }),\n    Theme.create(\"S9\",              {                                           secret: true, }),\n    Theme.create(\"S10\",             { dark: true,  metro: true, animated: true, secret: true, }),\n    Theme.create(\"S11\",             { dark: true,               animated: true, secret: true, }),\n    Theme.create(\"S12\",             {                                           secret: true, }),\n    /* eslint-enable no-multi-spaces */\n  ],",
+          "after": "  all: themeCatalog.map(([name, settings]) => Theme.create(name, settings)),"
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/produccion/core/secret-formula/reality/glyph-types.js",
+      "previousBlob": "af872edbd52ed0f08fd2d94e86c039b3b437d9fc",
+      "patches": [
+        {
+          "before": "// The glyphTypes entry",
+          "after": "import { ThemeUnlocks } from \"@/motor/estado/core/theme-unlocks.js\";\n\n// The glyphTypes entry"
+        },
+        {
+          "before": "Themes.available().map(t => t.name).includes(\"S11\")",
+          "after": "ThemeUnlocks.availableNames().includes(\"S11\")"
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/achievements/normal-achievements.js",
+      "previousBlob": "4c8ebde8c75f6db62fe07185eec60de77406f5d5",
+      "patches": [
+        {
+          "before": "import { domainPresentation }",
+          "after": "import { NewsHandler } from \"@/motor/estado/core/news-ticker.js\";\n\nimport { domainPresentation }"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/componentes/ui-modes/NewsTicker.vue",
+      "previousBlob": "38b369b22a0ff8bfc254b6d0c913ef1001ff9db0",
+      "patches": [
+        {
+          "before": "      if (NewsHandler.uniqueTickersSeen >= 50) Achievement(22).unlock();",
+          "after": "      Achievement(22).tryUnlock();"
+        }
+      ]
+    }
+  ]
+}
