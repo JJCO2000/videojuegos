@@ -1,0 +1,21 @@
+{
+  "base": "b0c4281eb92c167490e3d20bf900e02e33d807fc",
+  "inventario": "66950e619c06a9aa6a2c4c5ee452a9702c96d1db",
+  "total": 268,
+  "archivos_historicos": 150,
+  "fuentes_verificadas": 151,
+  "dictamen": {
+    "PROTEGIDA": 13,
+    "VALOR_ESCALAR": 197,
+    "LECTURA_LOCAL": 38,
+    "PREFERENCIA_MUTABLE": 2,
+    "FRONTERA_COSMETICA": 2,
+    "COPIA_CONTROLADA": 3,
+    "ESCAPE_SUPERFICIAL": 1,
+    "PROTEGIDA_COSMETICA": 1,
+    "MUTACION_DOMINIO": 9,
+    "ESCAPE_VIVO": 1,
+    "TRANSFERENCIA_DOMINIO": 1
+  },
+  "nota": "Triage de 268 ALIAS_O_VALOR_REVISAR, no todos los escapes, mutadores ni alias transitivos del juego."
+}
