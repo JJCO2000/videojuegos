@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1m — inventario de autoridad player (corte 1)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Player.md): 2,603 candidatos clasificados sintácticamente, 164 escrituras de frontera a dictaminar; fase abierta.
 - [P1.1l — certificación final y cierre](../../Investigacion/Auditorias/P1.1-Informe-Certificacion-Final-Presentacion.md): 66 contratos y 17 integrales aprobados; 847 tratados, 6 canalizados, 9 protegidos.
 - [P1.1l — autoridad funcional (corte 4)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Funcional-Presentacion.md): 6 referencias canalizadas a P1.1m/n; certificación final pendiente.
 - [P1.1l — presentación manual (corte 3)](../../Investigacion/Auditorias/P1.1-Informe-Presentacion-Manual.md): 21 referencias tratadas; 36→15 sitios restantes; fase abierta.
@@ -38,3 +39,5 @@ P1.1l corte 3: 21 referencias manuales tratadas, 36→15 (847/862 acumuladas). R
 P1.1l corte 4: las 6 referencias funcionales restantes quedan clasificadas y canalizadas con IDs AF-01–06 (2 a P1.1m, 4 a P1.1n). No se modifica runtime; siguen 6 deudas funcionales y 9 compras protegidas en el grafo. Ver informe de autoridad funcional. Certificación final registrada en el informe de cierre.
 
 P1.1l cerrada en su alcance (CI 52247702508): 66/66 contratos, 17/17 integrales y 0 errores de página. 847/862 tratados; 6 canalizados a P1.1m/n y 9 compras protegidas, que permanecen en el grafo. P1.1m/n y P1.2 siguen abiertas; no se afirma SSOT global ni build normal completo.
+
+P1.1m corte 1: 2,603 sitios en 329 fuentes clasificados por operación y prioridad. 812 escrituras explícitas, 754 lecturas sintácticas, 1,037 usos a revisar. 164 escrituras de frontera constituyen el primer lote, no defectos confirmados. Runtime intacto. CI 52577532477. P1.1m abierta.
