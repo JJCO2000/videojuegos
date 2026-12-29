@@ -1,3 +1,5 @@
+import { ThemeUnlocks } from "@/motor/estado/core/theme-unlocks.js";
+
 // The glyphTypes entry is used for both gameplay and cosmetics purposes, so we cannot modify isUnlocked for cosmetics.
 // For the purposes of cosmetics, the difference between isUnlocked and canCustomize is as follows:
 // - isUnlocked: Whether or not this type appears as a choice in glyph-specific customization for overriding their
@@ -91,7 +93,7 @@ export const cosmeticGlyphs = {
     symbol: "\uE010",
     color: "#E4B51A",
     preventBlur: true,
-    isUnlocked: () => Themes.available().map(t => t.name).includes("S11"),
+    isUnlocked: () => ThemeUnlocks.availableNames().includes("S11"),
     canCustomize: () => false,
   },
 };
