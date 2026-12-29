@@ -45,7 +45,7 @@ function locate(src,offset){
     found.set(id,classify(p));
   };
   traverse(parse(src),{
-    Identifier(p){if(isRoot(p))add(p,"bare");},
+    Identifier(p){if(isRoot(p)&&(p.isReferencedIdentifier()||(p.parentPath.isAssignmentExpression()&&p.parent.left===p.node)||p.parentPath.isUpdateExpression()))add(p,"bare");},
     "MemberExpression|OptionalMemberExpression"(p){if(isWindow(p))add(p,"window");}
   });
   return found;
