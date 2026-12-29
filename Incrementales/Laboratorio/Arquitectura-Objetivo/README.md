@@ -1,6 +1,7 @@
 # Arquitectura objetivo — Laboratorio
 
 ## Índice interno y registro de cambios
+- [P1.1m — dictamen de escrituras de frontera (corte 2)](../../Investigacion/Auditorias/P1.1-Informe-Dictamen-Escrituras-Player.md): 164/164 clasificadas; 5 requieren corrección, 4 canalizadas, 141 legítimas y 14 protegidas.
 - [P1.1m — inventario de autoridad player (corte 1)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Player.md): 2,603 candidatos clasificados sintácticamente, 164 escrituras de frontera a dictaminar; fase abierta.
 - [P1.1l — certificación final y cierre](../../Investigacion/Auditorias/P1.1-Informe-Certificacion-Final-Presentacion.md): 66 contratos y 17 integrales aprobados; 847 tratados, 6 canalizados, 9 protegidos.
 - [P1.1l — autoridad funcional (corte 4)](../../Investigacion/Auditorias/P1.1-Informe-Autoridad-Funcional-Presentacion.md): 6 referencias canalizadas a P1.1m/n; certificación final pendiente.
@@ -41,3 +42,5 @@ P1.1l corte 4: las 6 referencias funcionales restantes quedan clasificadas y can
 P1.1l cerrada en su alcance (CI 52247702508): 66/66 contratos, 17/17 integrales y 0 errores de página. 847/862 tratados; 6 canalizados a P1.1m/n y 9 compras protegidas, que permanecen en el grafo. P1.1m/n y P1.2 siguen abiertas; no se afirma SSOT global ni build normal completo.
 
 P1.1m corte 1: 2,603 sitios en 329 fuentes clasificados por operación y prioridad. 812 escrituras explícitas, 754 lecturas sintácticas, 1,037 usos a revisar. 164 escrituras de frontera constituyen el primer lote, no defectos confirmados. Runtime intacto. CI 52577532477. P1.1m abierta.
+
+P1.1m corte 2: dictamen estático de 164 escrituras prioritarias en 70 fuentes; 141 legítimas, 14 protegidas, 5 requieren corrección de autoridad y 4 canalizadas a P1.1n. Sin cambio de runtime. P1.1m abierta; siguiente: corregir paquetes de economía/progresión y AF-01/02.
