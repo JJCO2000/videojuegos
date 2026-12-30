@@ -29,7 +29,7 @@ jobs:
           target="src/sistemas/progresion/desbloqueos/core/infinity-challenges.js"
           port="src/motor/comandos/core/presentation-ports.js"
           adapter="src/interfaz/proyecciones/core/presentation-adapters.js"
-          allowed=[target,port,adapter,"src/pruebas/contratos/referencias.test.cjs","src/pruebas/contratos/revertir-cierre-paquetes-player.cjs","src/pruebas/contratos/revertir-b3.cjs","src/pruebas/contratos/revertir-e2.cjs","src/pruebas/contratos/e2-presentacion.test.cjs","src/pruebas/contratos/contratos-eventos.test.cjs"]
+          allowed=[target,port,adapter,"src/pruebas/contratos/referencias.test.cjs","src/pruebas/contratos/revertir-cierre-paquetes-player.cjs","src/pruebas/contratos/revertir-b3.cjs","src/pruebas/contratos/revertir-e2.cjs","src/pruebas/contratos/e2-presentacion.test.cjs"]
           changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--",lab]).decode().splitlines()
           assert set(changed)=={lab+p for p in allowed},changed
           old=lambda p:subprocess.check_output(["git","show",base+":"+lab+p])
@@ -45,8 +45,6 @@ jobs:
           assert new(c)==old(c).replace(b'const {targets:d3Targets,reverseD3}=require("./revertir-d3.cjs");',b'const {targets:d3Targets,reverseD3}=require("./revertir-d3.cjs");\nconst {target:e2Target,reverseE2}=require("./revertir-e2.cjs");').replace(b' if(d3Targets[p])s=reverseD3(root,p,s);',b' if(d3Targets[p])s=reverseD3(root,p,s);\n if(p===e2Target)s=reverseE2(root,p,s);')
           c=allowed[5]
           assert new(c)==old(c).replace(b'const baseline=[',b'const {reverseE2,port:e2Port,adapter:e2Adapter}=require("./revertir-e2.cjs");\nconst baseline=[').replace(b' const e=baseline.find(x=>x.path===p);if(!e)return s;',b' const e=baseline.find(x=>x.path===p);if(!e)return s;\n if(p===e2Port||p===e2Adapter)s=reverseE2(root,p,s);')
-          c=allowed[8]
-          assert new(c)==old(c).replace(b'const {reverseB3}=require("./revertir-b3.cjs");',b'const {reverseB3}=require("./revertir-b3.cjs");\nconst {target:e2Target,reverseE2}=require("./revertir-e2.cjs");').replace(b'if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);',b'if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);if(e.path===e2Target)current=reverseE2(root,e.path,current);')
           audit="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/"
           assert not subprocess.check_output(["git","diff","--name-only",base,"HEAD","--",audit+"caracterizar-infinity-challenges.cjs",audit+"probe-navegador-infinity-challenges.cjs",audit+"evidencia-paquete-E1-N07-linea-base.json"])
           def refs(ref,paths):
