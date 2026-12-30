@@ -1,0 +1,69 @@
+name: Incrementales - P1.1n eventos y economía
+on:
+  push:
+    branches: [p11/desacoplamiento-eventos-economia]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance exacto y comparación antes-después
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import subprocess
+          allowed = set(["Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/comandos/core/event-hub.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/comandos/core/presentation-ports.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/presentation-adapters.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/economia/compras/core/game-mechanics/puchasable.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/economia/compras/core/game-mechanics/rebuyable.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.test.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-eventos-economia.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-eventos-economia.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/eventos-economia.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs",".github/workflows/incrementales-p11n-eventos-economia.yml"])
+          changed = set(subprocess.check_output(["git","diff","--name-only","083c08d42deac6c484c2101b38da7d11f41673fc","HEAD"],text=True).splitlines())
+          assert changed == allowed, (changed-allowed,allowed-changed)
+          print("C5_SCOPE_OK",len(changed))
+          PY
+          git worktree add --detach "$RUNNER_TEMP/p11n-base" 083c08d42deac6c484c2101b38da7d11f41673fc
+          harness="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-eventos-economia.cjs"
+          node "$harness" "$RUNNER_TEMP/p11n-base/Incrementales/Laboratorio/Arquitectura-Objetivo" > "$RUNNER_TEMP/c5-before.txt"
+          node "$harness" "Incrementales/Laboratorio/Arquitectura-Objetivo" > "$RUNNER_TEMP/c5-after.txt"
+          diff -u "$RUNNER_TEMP/c5-before.txt" "$RUNNER_TEMP/c5-after.txt"
+          cat "$RUNNER_TEMP/c5-after.txt"
+      - name: Contratos históricos y nuevos
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático y preservación de alcance
+        run: |
+          scanner="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs"
+          node "$scanner" "$RUNNER_TEMP/p11n-base/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/c5-base"
+          node "$scanner" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/c5"
+          node -e 'const a=require("node:assert/strict"),b=require(process.argv[1]).summary,c=require(process.argv[2]).summary; for(const s of [b,c]){a.equal(s.moduleCycles.length,0);a.equal(s.unresolved,0);a.equal(s.parseErrors,0);a.equal(s.nonliteralDynamic,0)} console.log("C5_GRAPH",JSON.stringify({before:b,after:c}))' "$RUNNER_TEMP/c5-base/grafo.json" "$RUNNER_TEMP/c5/grafo.json"
+          git -C "$GITHUB_WORKSPACE" diff --exit-code 083c08d42deac6c484c2101b38da7d11f41673fc HEAD -- Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/formulas" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/economia/recursos/core/currency.js"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Inventario global candidato
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/c5" "$RUNNER_TEMP/c5/grafo.json"
+          python "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/c5" > "$RUNNER_TEMP/c5-front.txt"
+          head -1 "$RUNNER_TEMP/c5-front.txt"
+          python - <<'PY'
+          import csv,os,pathlib
+          r=list(csv.DictReader((pathlib.Path(os.environ["RUNNER_TEMP"])/"c5"/"referencias-globales.tsv").open(),delimiter="\t"))
+          selected={"src/motor/comandos/core/event-hub.js","src/sistemas/economia/compras/core/game-mechanics/puchasable.js","src/sistemas/economia/compras/core/game-mechanics/rebuyable.js"}
+          assert not any(x["archivo"] in selected and x["simbolo"]=="GameUI" for x in r)
+          print("C5_SELECTED_GLOBALS_REMOVED")
+          PY
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pruebas del runtime con recursos excluidos y red externa bloqueada
+        run: P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauración de fuente
+        if: always()
+        run: git diff --exit-code -- . ../../..
