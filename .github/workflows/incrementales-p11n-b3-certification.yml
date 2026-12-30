@@ -28,6 +28,7 @@ jobs:
           lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
           consumers=["src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js","src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js","src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js","src/sistemas/progresion/desbloqueos/core/reality-upgrades.js"]
           allowed=consumers+["src/motor/comandos/core/presentation-ports.js","src/interfaz/proyecciones/core/presentation-adapters.js","src/pruebas/contratos/referencias.test.cjs"]
+          allowed+=["src/pruebas/contratos/revertir-b3.cjs","src/pruebas/contratos/b3-presentacion.test.cjs","src/pruebas/contratos/revertir-autoridad-player.cjs","src/pruebas/contratos/revertir-n19.cjs"]
           changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--",lab]).decode().splitlines()
           assert set(changed)=={lab+p for p in allowed},changed
           imp=b'import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";\n'
@@ -38,7 +39,7 @@ jobs:
               assert len(re.findall(rb"GameUI\.notify\.(success|reality)\(",old))==n
               expected=imp+re.sub(rb"GameUI\.notify\.(success|reality)\(",rb"VisualNotificationPresentation.\1(",old)
               assert new==expected,p
-          port,adapter,contract=allowed[4:]
+          port,adapter,contract=allowed[4:7]
           old=lambda p:subprocess.check_output(["git","show",base+":"+lab+p])
           new=lambda p:pathlib.Path(lab+p).read_bytes()
           assert new(port)==old(port).replace(b'createPort("VisualNotificationPresentation", ["error"])',b'createPort("VisualNotificationPresentation", ["error", "success", "reality"])').replace(b'  error: (...args) => visualNotification.call("error", ...args)\n',b'  error: (...args) => visualNotification.call("error", ...args),\n  success: (...args) => visualNotification.call("success", ...args),\n  reality: (...args) => visualNotification.call("reality", ...args)\n')
