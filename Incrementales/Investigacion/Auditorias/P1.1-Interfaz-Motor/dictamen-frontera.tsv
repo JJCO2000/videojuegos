@@ -1,0 +1,857 @@
+tipo	origen	destino_candidato	simbolo_o_tipo	referencias	lineas_o_archivos	dictamen	razon
+IMPORT	src/adaptadores/plataforma/core/devtools.js	src/interfaz/proyecciones/core/full-screen-animation-handler.js	ImportDeclaration	1	4	PROTEGIDA	D01
+IMPORT	src/adaptadores/servicios/core/discord-parser.js	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	ImportDeclaration	1	1	PROTEGIDA	D01
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js	ImportDeclaration	1	1	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/away-progress-types.js	ImportDeclaration	1	4	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/catchup-resources.js	ImportDeclaration	1	5	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/celestials/presentation-data.js	ImportDeclaration	1	7	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/changelog.js	ImportDeclaration	1	9	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/confirmation-types.js	ImportDeclaration	1	10	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/credits.js	ImportDeclaration	1	11	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	ImportDeclaration	1	12	PROTEGIDA	D01
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/h2p.js	ImportDeclaration	1	14	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/news.js	ImportDeclaration	1	16	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/sidebar-resources.js	ImportDeclaration	1	20	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/tab-notifications.js	ImportDeclaration	1	22	LEGITIMA	D02
+IMPORT	src/datos/generales/core/secret-formula/game-database.js	src/interfaz/proyecciones/core/secret-formula/tabs.js	ImportDeclaration	1	23	LEGITIMA	D02
+IMPORT	src/interfaz/acciones/core/confirmations.js	src/datos/generales/core/secret-formula/game-database.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/acciones/core/hotkeys.js	src/adaptadores/plataforma/src/steam/index.js	ImportDeclaration	1	3	PROTEGIDA	D01
+IMPORT	src/interfaz/acciones/core/options.js	src/adaptadores/plataforma/src/steam/index.js	ImportDeclaration	1	3	PROTEGIDA	D01
+IMPORT	src/interfaz/acciones/core/options.js	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	5	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/CostDisplay.vue	src/datos/generales/src/utility/index.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/DescriptionDisplay.vue	src/datos/generales/src/utility/index.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/EffectDisplay.vue	src/datos/generales/src/utility/index.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/GlyphComponent.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/GlyphComponent.vue	src/datos/dominios/produccion/glyph-info-preferences.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/GlyphSetName.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/GlyphSetPreview.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/AutomatorScriptTemplate.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/AutomatorScriptTemplate.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/ImportAutomatorDataModal.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/ImportAutomatorDataModal.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/ImportTimeStudyConstants.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/InformationModalButton.vue	src/datos/generales/src/utility/open-external-link.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/MessageModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/ModalWrapper.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/ModalWrapperChoice.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/PopupModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/RealityGlyphCreationModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/StdStoreModal.vue	src/adaptadores/plataforma/src/steam/index.js	ImportDeclaration	1	4	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/StdStoreRow.vue	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	2	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/StdStoreRow.vue	src/adaptadores/plataforma/src/steam/index.js	ImportDeclaration	1	3	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/StdStoreRow.vue	src/adaptadores/servicios/core/payments.js	ImportDeclaration	1	4	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/StudyStringModal.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/UndoGlyphModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/catchup/CatchupGroup.vue	src/adaptadores/persistencia/core/storage/progress-checker.js	ImportDeclaration	1	2	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/catchup/CatchupModal.vue	src/adaptadores/persistencia/core/storage/progress-checker.js	ImportDeclaration	1	2	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/celestial-quotes/CelestialQuoteHistoryDisplay.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/celestial-quotes/templates/CelestialQuoteLineBasicInteractable.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/challenges/EternityChallengeStartModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/challenges/InfinityChallengeStartModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/challenges/NormalChallengeStartModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/BackupEntry.vue	src/adaptadores/persistencia/core/storage/index.js	ImportDeclaration	1	4	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/options/BackupWindowModal.vue	src/adaptadores/persistencia/core/storage/index.js	ImportDeclaration	1	6	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/options/BackupWindowModal.vue	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	7	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/SelectGlyphInfoDropdown.vue	src/datos/dominios/produccion/glyph-info-preferences.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomization.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/glyph-appearance/GlyphCustomizationSlidingWindow.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/glyph-appearance/GlyphDisplayOptionsModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/glyph-appearance/GlyphDisplayOptionsModal.vue	src/datos/dominios/produccion/glyph-info-preferences.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/options/glyph-appearance/SingleGlyphAppearanceModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/prestige/AntimatterGalaxyModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/modals/secret-themes/S12GamesModal.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/antimatter-dimensions/AntimatterDimensionProgressBar.vue	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/antimatter-dimensions/ClassicAntimatterDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/antimatter-dimensions/ModernAntimatterDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/autobuyers/AutobuyerInput.vue	src/formulas/generales/core/autobuyer-input-parsers.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/autobuyers/AutobuyersTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorBlockSingleInput.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDataTransferPage.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDataTransferSingleEntry.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDefinePage.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDefineSingleEntry.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDocs.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDocs.vue	src/datos/dominios/automatizacion/paneles-automator.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorDocs.vue	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	ImportDeclaration	1	6	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorEditor.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorModeSwitch.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorModeSwitch.vue	src/sistemas/automatizacion/ejecucion/core/automator/index.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorScriptDropdownEntryList.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/black-hole/BlackHoleChargingSliders.vue	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/celestial-laitela/DarkMatterDimensionGroup.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/celestial-laitela/SingularityMilestoneComponent.vue	src/datos/generales/core/secret-formula/index.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/celestial-teresa/TeresaTab.vue	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/celestial-v/VTab.vue	src/datos/generales/core/secret-formula/index.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/CurrentGlyphEffect.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/CurrentGlyphEffects.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/EquippedGlyphs.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/GlyphInventory.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/GlyphPeek.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/RealityReminder.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/SacrificedGlyphs.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/SacrificedGlyphs.vue	src/datos/generales/core/constants.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/SingleGlyphCustomzationPanel.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/TypeSacrifice.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/sidebar/GlyphSetSavePanel.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/glyphs/sidebar/GlyphTabSidebar.vue	src/motor/estado/core/glyph-sidebar-selection.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/infinity-dimensions/ClassicInfinityDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/infinity-dimensions/ModernInfinityDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/infinity-upgrades/InfinityUpgradesTab.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/options-saving/OptionsSavingTab.vue	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	8	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/tabs/perks/PerksTab.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/perks/PerksTab.vue	src/datos/generales/core/secret-formula/index.js	ImportDeclaration	1	6	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/servicios/core/payments.js	ImportDeclaration	1	6	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	8	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/plataforma/src/steam/index.js	ImportDeclaration	1	9	PROTEGIDA	D01
+IMPORT	src/interfaz/componentes/tabs/statistics/MultiplierBreakdownEntry.vue	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/statistics/breakdown-entry-info.js	src/datos/generales/core/constants.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/statistics/matter-scale.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/time-dimensions/ClassicTimeDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/time-dimensions/ModernTimeDimensionsTab.vue	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/time-studies/TimeStudiesTab.vue	src/datos/generales/core/game-events.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/tabs/time-studies/tt-shop/TimeStudySaveLoadButton.vue	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/ui-modes/NewsTicker.vue	src/datos/generales/src/utility/open-external-link.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/componentes/ui-modes/NewsTicker.vue	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	3	PROTEGIDA	D01
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/alchemy.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/alchemy.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/automator.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/break-infinity-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/break-infinity-upgrades.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/common-formatters.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/dilation-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/dilation-upgrades.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/ec-time-studies.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/effarig.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/effarig.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/enslaved.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/eternity-challenges.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/eternity-milestones.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/eternity-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/galaxy-generator.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/glyph-effects.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/glyph-effects.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/glyph-sacrifices.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/imaginary-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/infinity-challenges.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/infinity-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/normal-achievements.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/normal-achievements.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/normal-challenges.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/normal-time-studies.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/normal-time-studies.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/pelle-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/perk-shop.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/perks.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/perks.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/ra.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/reality-upgrades.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/reality-upgrades.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/rifts.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/rifts.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/script-templates.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/secret-achievements.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/singularity-milestones.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/speedrun-milestones.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/strikes.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/strikes.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/strikes.js	src/motor/comandos/core/presentation-ports.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/catalogo-dominio/v.js	src/motor/comandos/core/data-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/celestials/quotes.js	src/motor/comandos/core/presentation-ports.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/functional-presentation-adapter.js	src/motor/comandos/core/functional-presentation.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/functional-presentation-adapter.js	src/motor/estado/core/glyph-sidebar-selection.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/modal.js	src/adaptadores/persistencia/core/storage/progress-checker.js	ImportDeclaration	1	1	PROTEGIDA	D01
+IMPORT	src/interfaz/proyecciones/core/news-ticker.js	src/motor/estado/core/news-ticker.js	ExportNamedDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/notations.js	src/datos/generales/core/game-events.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/presentation-adapters.js	src/motor/comandos/core/presentation-ports.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/catchup-resources.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/celestials/navigation.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/h2p.js	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/h2p.js	src/datos/generales/core/constants.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/datos/generales/core/constants.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/datos/dominios/progresion/logros-multiplicador-comun.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/formulas/dominios/produccion/multiplicador-por-compras.js	ImportDeclaration	1	6	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	7	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/dilated-time.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/dilated-time.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternity-points.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternity-points.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/galaxies.js	src/sistemas/produccion/multiplicadores/core/galaxy-strength.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/general.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/helper-functions.js	src/sistemas/produccion/multiplicadores/core/galaxy-strength.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/helper-functions.js	src/datos/generales/core/constants.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/icons.js	src/datos/dominios/progresion/core/secret-formula/reality/index.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinities.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-points.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-points.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/replicanti.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tachyon-particles.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tachyon-particles.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tickspeed.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js	src/datos/generales/core/constants.js	ImportDeclaration	1	4	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js	src/motor/estado/core/player-progress.js	ImportDeclaration	1	5	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/tree.js	src/datos/dominios/produccion/cardinalidad-dimensiones.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/news.js	src/datos/generales/core/constants.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/news.js	src/motor/estado/core/news-text-interactions.js	ImportDeclaration	1	2	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/tab-notifications.js	src/datos/generales/core/game-events.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/secret-formula/tab-notifications.js	src/datos/generales/core/constants.js	ImportDeclaration	1	3	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/tabs.js	src/datos/generales/core/game-events.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/themes.js	src/motor/estado/core/theme-unlocks.js	ImportDeclaration	1	1	LEGITIMA	D03
+IMPORT	src/interfaz/proyecciones/core/ui.js	src/adaptadores/plataforma/src/env.js	ImportDeclaration	1	4	PROTEGIDA	D01
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/acciones/core/keyboard.js	ExportAllDeclaration	1	8	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/acciones/core/hotkeys.js	ExportAllDeclaration	1	9	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/acciones/core/confirmations.js	ExportAllDeclaration	1	12	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/notations.js	ExportAllDeclaration	1	17	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/tutorial.js	ExportAllDeclaration	1	18	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/celestials/quotes.js	ExportAllDeclaration	1	22	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/modal.js	ExportAllDeclaration	1	43	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/themes.js	ExportAllDeclaration	1	44	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/acciones/core/options.js	ExportAllDeclaration	1	45	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/ui.js	ExportAllDeclaration	1	46	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	ExportAllDeclaration	1	53	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/tabs.js	ExportAllDeclaration	1	89	LEGITIMA	D02
+IMPORT	src/motor/simulacion/core/globals.js	src/interfaz/proyecciones/core/tab-notifications.js	ExportAllDeclaration	1	90	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/proyecciones/core/format.js	ImportDeclaration	1	21	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/proyecciones/core/presentation-adapters.js	ImportDeclaration	1	22	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/proyecciones/core/functional-presentation-adapter.js	ImportDeclaration	1	23	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/proyecciones/core/catalogo-dominio/index.js	ImportDeclaration	1	24	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue	ImportDeclaration	1	32	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue	ImportDeclaration	1	35	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue	ImportDeclaration	1	38	LEGITIMA	D02
+IMPORT	src/motor/simulacion/merge-globals.js	src/interfaz/componentes/tabs/perks/PerksTab.vue	ImportDeclaration	1	41	LEGITIMA	D02
+GLOBAL	src/adaptadores/persistencia/core/storage/dev-migrations.js	src/interfaz/proyecciones/core/modal.js	Modal	1	696	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/migrations.js	src/interfaz/proyecciones/core/modal.js	Modal	1	99	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/migrations.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	1	1012	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/migrations.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	98	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/acciones/core/options.js	tryImportSecret	1	155	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/celestials/quotes.js	Quote	1	165	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/format.js	formatInt	7	21,27,33,39,45,51,57	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/format.js	quantify	1	240	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	GlyphAppearanceHandler	1	168	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/modal.js	Modal	4	148,160,164,531	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/notations.js	Notation	1	529	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/notations.js	Notations	2	485,529	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	178,419	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/tabs.js	Tabs	1	147	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/themes.js	Theme	5	155,482,526	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/ui.js	GameUI	8	150,179,263,350,370,384,401,544	PROTEGIDA	D04
+GLOBAL	src/adaptadores/persistencia/core/storage/storage.js	src/interfaz/proyecciones/core/ui.js	ui	5	247,471,472,473,474	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/crash.js	src/interfaz/acciones/core/keyboard.js	GameKeyboard	1	25	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/crash.js	src/interfaz/proyecciones/core/modal.js	Modal	1	40	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/crash.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	39	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/devtools.js	src/interfaz/proyecciones/core/format.js	formatWithCommas	2	254,258	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/devtools.js	src/interfaz/proyecciones/core/modal.js	Modal	1	75	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/devtools.js	src/interfaz/proyecciones/core/notations.js	Notation	2	67,395	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/core/devtools.js	src/interfaz/proyecciones/core/themes.js	Theme	1	66	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/src/commit-watcher.js	src/interfaz/proyecciones/core/modal.js	Modal	1	22	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/src/steam/electron-runtime.js	src/interfaz/proyecciones/core/ui.js	GameUI	3	29,42,65	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/src/steam/steam-purchases.js	src/interfaz/proyecciones/core/ui.js	GameUI	4	68,83,87,108	PROTEGIDA	D04
+GLOBAL	src/adaptadores/plataforma/src/steam/steam-runtime.js	src/interfaz/proyecciones/core/ui.js	GameUI	4	99,107,126,128	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/payments.js	src/interfaz/proyecciones/core/modal.js	Modal	1	73	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/payments.js	src/interfaz/proyecciones/core/ui.js	GameUI	9	27,60,69,79,112,118,119,138,140	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/shop.js	src/interfaz/proyecciones/core/format.js	formatX	1	174	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/shop.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	GlyphAppearanceHandler	1	183	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/shop.js	src/interfaz/proyecciones/core/modal.js	Modal	1	74	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/shop.js	src/interfaz/proyecciones/core/ui.js	GameUI	7	64,68,84,97,101,102,194	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/shop.js	src/interfaz/proyecciones/core/ui.js	ui	1	180	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/storage/cloud-saving.js	src/interfaz/proyecciones/core/modal.js	Modal	8	142,143,153,154,216,217,226,227	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/storage/cloud-saving.js	src/interfaz/proyecciones/core/ui.js	GameUI	11	58,59,62,178,182,183,193,194,206,210,211	PROTEGIDA	D04
+GLOBAL	src/adaptadores/servicios/core/storage/cloud-saving.js	src/interfaz/proyecciones/core/ui.js	ui	1	163	PROTEGIDA	D04
+GLOBAL	src/datos/dominios/economia/core/secret-formula/shop-purchases.js	src/interfaz/proyecciones/core/format.js	makeEnumeration	1	19	PROTEGIDA	D04
+GLOBAL	src/datos/dominios/economia/core/secret-formula/shop-purchases.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	GlyphAppearanceHandler	5	95,97,98,112,120	PROTEGIDA	D04
+GLOBAL	src/datos/dominios/economia/core/secret-formula/shop-purchases.js	src/interfaz/proyecciones/core/notations.js	Notation	1	10	PROTEGIDA	D04
+GLOBAL	src/datos/dominios/economia/core/secret-formula/shop-purchases.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	94,119	PROTEGIDA	D04
+GLOBAL	src/interfaz/acciones/core/hotkeys.js	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	2	191,200	PROTEGIDA	D04
+GLOBAL	src/interfaz/acciones/core/options.js	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	2	14,24	PROTEGIDA	D04
+GLOBAL	src/interfaz/acciones/core/options.js	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	4	28,32,36,40	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/SaveTimer.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	3	27,28,33	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/SaveTimer.vue	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	1	26	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/ImportFilterModal.vue	src/adaptadores/persistencia/core/storage/serializer.js	GameSaveSerializer	1	25	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/ImportSaveModal.vue	src/adaptadores/persistencia/core/storage/serializer.js	GameSaveSerializer	2	25,31	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/ImportSaveModal.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	11	26,89,93,112,113,123,124,127,128,131,138	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/LoadGameEntry.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	3	16,24,29	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/RespecIAPModal.vue	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	12	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/RespecIAPModal.vue	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	19	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/options/BackupEntry.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	12	24,66,85,87,88,89,90,92,93,94,95,96	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/options/BackupWindowModal.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	2	34,52	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/modals/prestige/HardResetModal.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	1	30	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/glyphs/sidebar/GlyphFilterPanel.vue	src/adaptadores/persistencia/core/storage/serializer.js	GameSaveSerializer	1	183	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/options-saving/OptionsSavingTab.vue	src/adaptadores/persistencia/core/storage/storage.js	GameStorage	3	100,101,102	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/options-saving/OptionsSavingTab.vue	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	3	74,81,87	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/shop/ShopButton.vue	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	39	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	39	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	8	55,56,62,63,64,79,82,84	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/tabs/shop/ShopTab.vue	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	2	60,61	PROTEGIDA	D04
+GLOBAL	src/interfaz/componentes/ui-modes/NewsTicker.vue	src/adaptadores/plataforma/core/devtools.js	nextNewsMessageId	4	59,60,61	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	231	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	2	163,232	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/confirmation-types.js	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	1	85	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/motor/estado/core/player-progress.js	PlayerProgress	3	145,157,173	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/motor/estado/core/player.js	player	59	45,46,54,56,59,66,87,91,92,98,99,103,107,108,112,113,137,139,140,146,147,151,152,153,158,159,164,165,168,174,175,179,180,182,183,189,191,192,193,199,201,202,208,210,211,217,219,220,225,227,235,237,245,247,248,255,256	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/motor/simulacion/shims.js	Decimal	4	14,15,16	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/motor/tiempo/core/timespan.js	TimeSpan	1	211	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/produccion/multiplicadores/core/machines.js	MachineHandler	1	233	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	Achievement	1	216	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallenge	1	100	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/V.js	V	3	69,70,215	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/V.js	VUnlocks	1	224	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/effarig.js	EFFARIG_STAGES	3	53,55,57	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/effarig.js	Effarig	5	49,50,52,197	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/effarig.js	EffarigUnlock	1	207	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/enslaved.js	Enslaved	3	64,65,206	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	Laitela	5	82,84,86,242,243	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	END_STATE_MARKERS	1	260	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	GameEnd	1	260	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	Pelle	1	254	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	Ra	6	75,76,223,228,232,238	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/teresa.js	Teresa	5	41,42,44,187,188	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js	src/sistemas/progresion/niveles/core/celestials/teresa.js	TeresaUnlocks	1	198	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/h2p.js	src/adaptadores/persistencia/core/storage/serializer.js	GameSaveSerializer	4	60,1045,1046	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	2	358	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	361	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/dilated-time.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	83	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/dilated-time.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	84	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternity-points.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	87	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/eternity-points.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	88	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	269	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	271	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-points.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	108	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-points.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	109	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/replicanti.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	2	81,82	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/replicanti.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	82	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchase	1	252	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js	src/adaptadores/servicios/core/shop.js	ShopPurchaseData	1	254	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/secret-formula/tabs.js	src/adaptadores/servicios/core/storage/cloud-saving.js	Cloud	1	486	PROTEGIDA	D04
+GLOBAL	src/interfaz/proyecciones/core/ui.js	src/adaptadores/plataforma/core/performance-stats.js	PerformanceStats	10	135,136,137,146,147,149,150,151	PROTEGIDA	D04
+GLOBAL	src/motor/comandos/core/event-hub.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	34	INDEBIDA	D05
+GLOBAL	src/motor/estado/core/speedrun.js	src/interfaz/proyecciones/core/modal.js	Modal	1	8	INDEBIDA	D05
+GLOBAL	src/motor/estado/core/speedrun.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	151	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/acciones/core/keyboard.js	GameKeyboard	1	1070	LEGITIMA	D06
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/format.js	formatInt	2	1001,1002	PROTEGIDA	D07
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/format.js	formatInt	13	218,760,761,766,772,773,778,796,799,801,802,805	INDEBIDA	D08
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/format.js	formatX	4	754,755,794,797	INDEBIDA	D08
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/modal.js	Modal	1	889	PROTEGIDA	D07
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/modal.js	Modal	1	786	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	84	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	634,638	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/tabs.js	Tabs	1	1096	LEGITIMA	D06
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/tabs.js	Tabs	3	631,632,637	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	1	475	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	892,904	PROTEGIDA	D07
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	1052	LEGITIMA	D06
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/ui.js	GameUI	4	86,412,432,643	INDEBIDA	D05
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/ui.js	ui	5	987,996,1019,1035,1038	PROTEGIDA	D07
+GLOBAL	src/motor/simulacion/game.js	src/interfaz/proyecciones/core/ui.js	ui	2	1053,1074	LEGITIMA	D06
+GLOBAL	src/motor/tiempo/core/black-hole.js	src/interfaz/proyecciones/core/ui.js	GameUI	5	260,261,268,269,376	PROTEGIDA	D04
+GLOBAL	src/motor/tiempo/core/intervals.js	src/interfaz/proyecciones/core/modal.js	Modal	1	75	PROTEGIDA	D04
+GLOBAL	src/motor/tiempo/core/timespan.js	src/interfaz/proyecciones/core/format.js	format	10	199,240,247,256,259,262,271,274,278,280	PROTEGIDA	D04
+GLOBAL	src/motor/tiempo/core/timespan.js	src/interfaz/proyecciones/core/format.js	formatInt	5	219,227,295,296	PROTEGIDA	D04
+GLOBAL	src/motor/tiempo/core/timespan.js	src/interfaz/proyecciones/core/notations.js	Notations	1	265	PROTEGIDA	D04
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	151	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	133	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyer.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	150	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	85	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	98	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue	BlockAutomator	10	261,311,323,395,409,473,1044,1053,1063	INDEBIDA	D09
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue	AutomatorTextUI	15	260,310,322,342,353,354,358,359,365,366,367,368,392,1051,1065	INDEBIDA	D09
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/proyecciones/core/tabs.js	Tabs	2	303,314	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	1	1040	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	1	1040	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	220,826	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue	automatorBlocksMap	23	214,249,264,279,328,357,423,484,513,549,592,679,765,783,819,857,924,933,975,1017,1059,1083,1104	INDEBIDA	D09
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/proyecciones/core/format.js	format	7	53,64,67,72,175,180,378	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/proyecciones/core/format.js	formatInt	1	171	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/proyecciones/core/format.js	quantify	1	171	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/proyecciones/core/format.js	quantifyInt	5	119,127,441,638,754	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	351	INDEBIDA	D05
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/compiler.js	src/interfaz/proyecciones/core/format.js	format	4	336,395	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/ejecucion/core/automator/compiler.js	src/interfaz/proyecciones/core/ui.js	UIID	1	491	INDEBIDA	D09
+GLOBAL	src/sistemas/automatizacion/politicas/core/automator/script-templates.js	src/interfaz/proyecciones/core/format.js	format	3	113,134,161	INDEBIDA	D08
+GLOBAL	src/sistemas/automatizacion/politicas/core/automator/script-templates.js	src/interfaz/proyecciones/core/format.js	formatInt	1	215	INDEBIDA	D08
+GLOBAL	src/sistemas/economia/compras/core/game-mechanics/puchasable.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	47	INDEBIDA	D05
+GLOBAL	src/sistemas/economia/compras/core/game-mechanics/rebuyable.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	56	INDEBIDA	D05
+GLOBAL	src/sistemas/economia/recursos/core/currency.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	2	207,208	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/dimboost.js	src/interfaz/proyecciones/core/format.js	formatX	1	140	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/dimboost.js	src/interfaz/proyecciones/core/modal.js	Modal	1	220	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/dimboost.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	1	229	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/dimboost.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	1	229	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/galaxy.js	src/interfaz/proyecciones/core/modal.js	Modal	1	145	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/galaxy.js	src/interfaz/proyecciones/core/notations.js	Notation	2	131,171	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/galaxy.js	src/interfaz/proyecciones/core/notations.js	Notations	2	131,171	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/galaxy.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	2	157,178	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/galaxy.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	2	157,178	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyph-effects.js	src/interfaz/proyecciones/core/format.js	format	2	62,76	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	src/interfaz/proyecciones/core/format.js	format	1	824	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	src/interfaz/proyecciones/core/format.js	formatInt	1	279	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	src/interfaz/proyecciones/core/format.js	quantifyInt	1	358	INDEBIDA	D08
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	src/interfaz/proyecciones/core/modal.js	Modal	6	303,320,328,358,818,886	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	824,827	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js	src/interfaz/proyecciones/core/modal.js	Modal	4	26,43,61,125	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/replicanti.js	src/interfaz/proyecciones/core/modal.js	Modal	1	53	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/replicanti.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	315	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/tickspeed.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	2	54,68	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/tickspeed.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	2	54,68	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/multiplicadores/core/tickspeed.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	60	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	src/interfaz/proyecciones/core/tutorial.js	TUTORIAL_STATE	2	170,171	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	src/interfaz/proyecciones/core/tutorial.js	Tutorial	2	170,171	INDEBIDA	D05
+GLOBAL	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	250	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	src/interfaz/proyecciones/core/modal.js	Modal	1	64	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	72,74	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	41	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	src/interfaz/proyecciones/core/format.js	quantify	2	262,270	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	src/interfaz/proyecciones/core/format.js	quantifyInt	2	257,267	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	src/interfaz/proyecciones/core/modal.js	Modal	2	191,272	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	185,219	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	src/interfaz/proyecciones/core/modal.js	Modal	1	65	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	3	100,101,112	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	88	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	src/interfaz/proyecciones/core/modal.js	Modal	1	49	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	2	156,158	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	58,103	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	157	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	186	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	src/interfaz/proyecciones/core/format.js	format	2	18,19	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	src/interfaz/proyecciones/core/modal.js	Modal	2	18,80	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	112	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	src/interfaz/proyecciones/core/tabs.js	Tab	4	74,85,94,136	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/perks.js	src/interfaz/proyecciones/core/modal.js	Modal	2	90,92	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/reality-upgrades.js	src/interfaz/proyecciones/core/modal.js	Modal	1	73	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/reality-upgrades.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	89	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js	src/interfaz/proyecciones/core/format.js	format	3	53,54,56	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js	src/interfaz/proyecciones/core/modal.js	Modal	1	53	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	48	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	36,59	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	36	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js	src/interfaz/proyecciones/core/ui.js	ui	4	21,23,27,32	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	152	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js	src/interfaz/proyecciones/core/ui.js	GameUI	3	7,61,99	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-theorems.js	src/interfaz/proyecciones/core/format.js	formatInt	1	116	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/desbloqueos/core/time-theorems.js	src/interfaz/proyecciones/core/modal.js	Modal	1	116	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/V.js	src/interfaz/proyecciones/core/format.js	formatInt	1	88	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/V.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	247	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/V.js	src/interfaz/proyecciones/core/ui.js	GameUI	3	87,135,195	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/celestials.js	src/interfaz/proyecciones/core/format.js	format	2	24,49	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/celestials.js	src/interfaz/proyecciones/core/format.js	formatInt	8	32,41,42,69,100,108,110	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/celestials.js	src/interfaz/proyecciones/core/format.js	formatPercents	2	106,107	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/celestials.js	src/interfaz/proyecciones/core/format.js	formatX	2	70,110	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/effarig.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	24,146	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/format.js	formatInt	2	22,34	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/format.js	formatRarity	1	34	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/format.js	formatX	2	209,215	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/modal.js	Modal	2	208,214	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	353	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/enslaved.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	174,290	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	130	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	src/interfaz/proyecciones/core/format.js	formatInt	1	287	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	src/interfaz/proyecciones/core/format.js	formatPercents	1	79	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	src/interfaz/proyecciones/core/ui.js	GameUI	2	286,287	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	src/interfaz/proyecciones/core/ui.js	ui	1	46	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	src/interfaz/proyecciones/core/format.js	formatInt	1	80	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	src/interfaz/proyecciones/core/format.js	formatPercents	2	251,253	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	src/interfaz/proyecciones/core/format.js	formatX	5	239,240,242,245,248	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	src/interfaz/proyecciones/core/modal.js	Modal	4	71,72,78,79	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	145	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	45	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js	src/interfaz/proyecciones/core/ui.js	GameUI	1	40	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	src/interfaz/proyecciones/core/format.js	formatInt	1	70	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	CosmeticGlyphTypes	3	436,440,444	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	450	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	src/interfaz/proyecciones/core/themes.js	Theme	3	426,429,432	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/teresa.js	src/interfaz/proyecciones/core/format.js	quantifyInt	1	119	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/teresa.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	164	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/niveles/core/celestials/teresa.js	src/interfaz/proyecciones/core/ui.js	GameUI	3	109,112,119	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/big-crunch.js	src/interfaz/proyecciones/core/modal.js	Modal	1	35	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/big-crunch.js	src/interfaz/proyecciones/core/tab-notifications.js	TabNotification	1	19	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/big-crunch.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	116,118	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/dilation.js	src/interfaz/proyecciones/core/modal.js	Modal	2	28,35	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/eternity.js	src/interfaz/proyecciones/core/modal.js	Modal	2	229,231	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/eternity.js	src/interfaz/proyecciones/core/tabs.js	Tab	1	14	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/celestials/quotes.js	Quote	1	69	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js	GlyphAppearanceHandler	1	37	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/modal.js	Modal	1	68	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/notations.js	Notations	1	92	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/themes.js	Theme	1	91	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/themes.js	Themes	1	91	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/prestigio/core/new-game.js	src/interfaz/proyecciones/core/ui.js	ui	2	82,83	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/componentes/tabs/perks/PerksTab.vue	PerkNetwork	1	222	INDEBIDA	D09
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/format.js	format	2	339	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/format.js	formatInt	2	489,490	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/modal.js	Modal	4	17,149,153,342	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/tabs.js	Tab	2	735,829	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/tabs.js	Tabs	2	829	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/themes.js	Theme	1	230	INDEBIDA	D10
+GLOBAL	src/sistemas/progresion/prestigio/core/reality.js	src/interfaz/proyecciones/core/ui.js	ui	5	148,486,512,527,530	INDEBIDA	D05
+GLOBAL	src/sistemas/progresion/prestigio/core/sacrifice.js	src/interfaz/proyecciones/core/format.js	formatInt	2	21,32	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/sacrifice.js	src/interfaz/proyecciones/core/format.js	formatPow	1	49	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/sacrifice.js	src/interfaz/proyecciones/core/format.js	formatX	1	23	INDEBIDA	D08
+GLOBAL	src/sistemas/progresion/prestigio/core/sacrifice.js	src/interfaz/proyecciones/core/modal.js	Modal	1	146	INDEBIDA	D05
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/comandos/core/event-hub.js	EventHub	10	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/comandos/core/event-hub.js	GAME_EVENT	10	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/estado/core/player-progress.js	PlayerProgress	8	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/estado/core/player.js	Player	7	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/estado/core/player.js	player	26	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/estado/core/speedrun.js	Speedrun	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/simulacion/game.js	setHoldingR	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/simulacion/game.js	setShiftKey	6	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/tiempo/core/black-hole.js	BlackHoles	1	1 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/acciones	src/motor/tiempo/core/intervals.js	GameIntervals	2	1 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js	Autobuyer	14	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js	Autobuyers	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AUTOMATOR_MODE	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorBackend	15	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorData	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/economia/recursos/core/currency.js	Currency	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/dimboost.js	manualRequestDimensionBoost	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/galaxy.js	manualRequestGalaxyReset	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	Replicanti	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiGalaxyRequest	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/tickspeed.js	buyMaxTickSpeed	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/multiplicadores/core/tickspeed.js	buyTickSpeed	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	buyManyDimension	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	buyOneDimension	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	maxAll	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js	SecretAchievement	9	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	ImaginaryUpgrade	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	Laitela	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	END_STATE_MARKERS	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	GameEnd	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	Pelle	5	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/big-crunch.js	manualBigCrunchResetRequest	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/dilation.js	startDilatedEternityRequest	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/eternity.js	eternityResetRequest	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/reality.js	isRealityAvailable	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/reality.js	requestManualReality	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/acciones	src/sistemas/progresion/prestigio/core/sacrifice.js	sacrificeBtnClick	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	ALCHEMY_BASIC_GLYPH_TYPES	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	ALTERATION_TYPE	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTOBUYER_MODE	12	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTO_CRUNCH_MODE	7	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTO_ETERNITY_MODE	11	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTO_GLYPH_REJECT	8	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTO_GLYPH_SCORE	4	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	AUTO_REALITY_MODE	14	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	BASIC_GLYPH_TYPES	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	BLACK_HOLE_PAUSE_MODE	7	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	CANCER_GLYPH_SYMBOLS	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	COMPLETED_MILESTONES	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GLYPH_BG_SETTING	4	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GLYPH_MIME_TYPE	11	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GLYPH_SIDEBAR_MODE	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GLYPH_SYMBOLS	5	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GLYPH_TYPES	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	GlyphRarities	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	RECENT_PRESTIGE_RESOURCE	10	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	SINGULARITY_MILESTONE_RESOURCE	5	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	SINGULARITY_MILESTONE_SORT	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	SORT_ORDER	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	SPEEDRUN_SEED_STATE	5	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	TIME_STUDY_PATH	34	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/constants.js	TIME_STUDY_TYPE	32	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/extensions.js	copyToClipboard	6	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/datos/generales/core/secret-formula/game-database.js	GameDatabase	51	33 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	AffineTransform	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	LOG10_MAX_VALUE	5	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	LinearPath	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	OffsetCurve	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	PiecewisePath	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	Vector	12	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	bulkBuyBinarySearch	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/formulas/generales/core/math.js	productLog	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/comandos/core/event-hub.js	EventHub	40	23 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/comandos/core/event-hub.js	GAME_EVENT	5	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/cache.js	GameCache	12	11 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/news-ticker.js	NewsHandler	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/player-progress.js	PlayerProgress	59	48 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/player.js	Player	47	22 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/player.js	player	556	170 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/estado/core/speedrun.js	Speedrun	13	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	breakInfinity	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	gainedEternityPoints	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	gainedGlyphLevel	7	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	gainedInfinities	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	gainedInfinityPoints	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	getGameSpeedupFactor	6	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	getGameSpeedupForDisplay	7	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	getTTPerSecond	4	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	ratePerMinute	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	requiredIPForEP	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/game.js	tweenTime	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/shims.js	CodeMirror	7	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/simulacion/shims.js	Decimal	295	82 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/away-progress.js	AwayProgressTypes	4	4 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/black-hole.js	BlackHole	32	4 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/black-hole.js	BlackHoles	27	6 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/intervals.js	GameIntervals	1	1 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/time.js	Time	17	14 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/motor/tiempo/core/timespan.js	TimeSpan	83	38 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js	Autobuyer	54	32 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js	Autobuyers	5	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AUTOMATOR_MODE	4	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AUTOMATOR_TYPE	15	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorBackend	76	18 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorData	61	23 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorHighlighter	9	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorScroller	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	LineEnum	5	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/politicas/core/automator/automator-points.js	AutomatorPoints	6	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/automatizacion/politicas/core/automator/script-templates.js	ScriptTemplate	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/economia/recursos/core/currency.js	Currency	91	47 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/dimboost.js	DimBoost	23	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/dimboost.js	manualRequestDimensionBoost	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/dimboost.js	requestDimensionBoost	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/dimboost.js	softReset	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/galaxy.js	GALAXY_TYPE	14	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/galaxy.js	Galaxy	16	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/galaxy.js	manualRequestGalaxyReset	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/galaxy.js	requestGalaxyReset	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyph-effects.js	GlyphEffects	9	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyph-effects.js	GlyphTypes	9	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyph-effects.js	getGlyphEffectsFromBitmask	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyph-effects.js	realityGlyphEffectLevelThresholds	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/auto-glyph-processor.js	AutoGlyphProcessor	36	13 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/auto-glyph-processor.js	getGlyphLevelInputs	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	GlyphSacrifice	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	Glyphs	110	37 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	generatedTypes	3	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	getAdjustedGlyphLevel	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	getRarity	3	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	rarityToStrength	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	strengthToRarity	6	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getActiveGlyphEffects	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getAdjustedGlyphEffect	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getGlyphEffectValuesFromBitmask	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getSingleGlyphEffectFromBitmask	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-generator.js	GlyphGenerator	3	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js	GlyphSacrificeHandler	26	14 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/machines.js	MachineHandler	15	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	Replicanti	23	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	ReplicantiGrowth	4	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	ReplicantiUpgrade	5	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	getReplicantiInterval	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiCap	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiGalaxy	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiGalaxyRequest	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiMult	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/tickspeed.js	FreeTickspeed	8	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/multiplicadores/core/tickspeed.js	Tickspeed	9	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js	DarkMatterDimension	9	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js	POWER_DE_PER_ASCENSION	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	AntimatterDimension	13	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	AntimatterDimensions	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	buyAsManyAsYouCanBuy	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	buyManyDimension	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	buyOneDimension	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	maxAll	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	InfinityDimension	19	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	InfinityDimensions	12	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	toggleAllInfDims	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	TimeDimension	13	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	TimeDimensions	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	buyMaxTimeDimension	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	buySingleTimeDimension	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	maxAllTimeDimensions	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	toggleAllTimeDims	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	tryUnlockTimeDimensions	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	Achievement	20	17 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	Achievements	10	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js	SecretAchievement	10	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js	SecretAchievements	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js	BreakInfinityUpgrade	14	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallenge	35	21 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallengeState	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallenges	6	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	ImaginaryUpgrade	8	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	ImaginaryUpgrades	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	InfinityChallenge	11	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	InfinityChallenges	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js	InfinityUpgrade	20	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	NormalChallenge	7	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	NormalChallenges	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/perks.js	Perk	19	14 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/perks.js	Perks	6	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/reality-upgrades.js	RealityUpgrade	13	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/reality-upgrades.js	RealityUpgrades	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js	ECTimeStudyState	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/normal-time-study.js	NormalTimeStudies	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/normal-time-study.js	NormalTimeStudyState	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/normal-time-study.js	TimeStudy	34	18 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-connections.js	TimeStudyConnection	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-studies/time-study-tree.js	TimeStudyTree	16	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-theorems.js	TimeTheoremPurchaseType	6	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/desbloqueos/core/time-theorems.js	TimeTheorems	4	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/V.js	V	14	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/V.js	VRunUnlocks	9	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/V.js	VUnlocks	12	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/celestials.js	Celestials	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/effarig.js	EFFARIG_STAGES	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/effarig.js	Effarig	17	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/effarig.js	EffarigUnlock	18	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/enslaved.js	ENSLAVED_UNLOCKS	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/enslaved.js	Enslaved	87	36 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/enslaved.js	EnslavedProgress	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/enslaved.js	Tesseracts	16	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	Laitela	36	19 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	Singularity	16	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	SingularityMilestone	11	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	SingularityMilestones	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js	GalaxyGenerator	18	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js	GalaxyGeneratorUpgrades	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	END_STATE_MARKERS	16	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	GameEnd	39	27 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	Pelle	152	89 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	PelleUpgrade	5	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js	PelleRifts	9	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js	PelleStrikes	9	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	AlchemyReactions	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	AlchemyResource	6	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	AlchemyResources	10	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	GlyphAlteration	7	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	Ra	66	31 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/teresa.js	PerkShopUpgrade	8	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/teresa.js	Teresa	25	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/niveles/core/celestials/teresa.js	TeresaUnlocks	11	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/big-crunch.js	bigCrunchResetRequest	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/big-crunch.js	manualBigCrunchResetRequest	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	DilationUpgrade	23	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	animateAndDilate	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	animateAndUndilate	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	getDilationGainPerSecond	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	getDilationTimeEstimate	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	getTachyonGain	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	getTachyonReq	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	startDilatedEternity	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/dilation.js	startDilatedEternityRequest	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	EternityMilestone	5	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	EternityMilestoneState	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	EternityUpgrade	10	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	animateAndEternity	3	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	eternity	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/eternity.js	gainedEternities	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/new-game.js	NG	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	GlyphSelection	7	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	beginProcessReality	6	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	getRealityProps	6	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	isInCelestialReality	5	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	isRealityAvailable	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	requestManualReality	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	simulatedRealityCount	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/reality.js	startManualReality	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/sacrifice.js	Sacrifice	15	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/sacrifice.js	sacrificeBtnClick	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/componentes	src/sistemas/progresion/prestigio/core/sacrifice.js	sacrificeReset	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/datos/generales/core/constants.js	GLYPH_BG_SETTING	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/datos/generales/core/constants.js	PROGRESS_STAGE	47	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/datos/generales/core/secret-formula/game-database.js	GameDatabase	30	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/datos/generales/core/secret-formula/game-database.js	mapGameDataToObject	3	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/formulas/generales/core/math.js	LinearPath	42	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/formulas/generales/core/math.js	LogarithmicSpiral	10	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/formulas/generales/core/math.js	Vector	38	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/comandos/core/event-hub.js	EventHub	13	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/comandos/core/event-hub.js	GAME_EVENT	29	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/estado/core/news-ticker.js	NewsHandler	11	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/estado/core/player-progress.js	PlayerProgress	211	16 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/estado/core/player.js	Player	16	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/estado/core/player.js	player	187	31 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	gainedEternityPoints	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	gainedInfinities	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	gainedInfinityPoints	4	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	getEternitiedMilestoneReward	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	getGameSpeedupFactor	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	getGameSpeedupForDisplay	7	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	getInfinitiedMilestoneReward	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/game.js	getOfflineEPGain	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/shims.js	Decimal	36	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/simulacion/shims.js	Vue	11	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/tiempo/core/black-hole.js	BlackHole	7	3 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/tiempo/core/black-hole.js	BlackHoles	9	4 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/tiempo/core/time.js	Time	9	5 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/motor/tiempo/core/timespan.js	TimeSpan	13	5 archivos; read	PROTEGIDA	D12
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyers.js	Autobuyer	6	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js	AutomatorData	7	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/automatizacion/politicas/core/automator/automator-points.js	AutomatorPoints	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/economia/recursos/core/currency.js	Currency	78	14 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/dimboost.js	DimBoost	13	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/galaxy.js	Galaxy	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	GlyphSacrifice	7	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	Glyphs	6	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	getRarity	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js	strengthToRarity	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	GlyphEffect	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	countValuesFromBitmask	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getAdjustedGlyphEffect	26	12 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js	getSecondaryGlyphEffect	3	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js	GlyphSacrificeHandler	8	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/machines.js	MachineHandler	13	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	Replicanti	19	12 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiCap	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	replicantiMult	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/replicanti.js	totalReplicantiSpeedMult	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/tickspeed.js	FreeTickspeed	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/tickspeed.js	Tickspeed	19	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/multiplicadores/core/tickspeed.js	effectiveBaseGalaxies	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js	DarkMatterDimension	11	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js	POWER_DE_PER_ASCENSION	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js	POWER_DM_PER_ASCENSION	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	AntimatterDimension	32	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js	AntimatterDimensions	11	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	InfinityDimension	26	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js	InfinityDimensions	12	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	TimeDimension	21	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/produccion/unidades/core/dimensions/time-dimension.js	TimeDimensions	4	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/achievements/achievement-timer.js	AchievementTimers	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	Achievement	83	19 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js	Achievements	8	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js	SecretAchievement	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js	BreakInfinityUpgrade	7	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallenge	61	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/eternity-challenge.js	EternityChallenges	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/game-mechanics/effects.js	Effects	13	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js	ImaginaryUpgrade	18	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/infinity-challenges.js	InfinityChallenge	26	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js	InfinityUpgrade	8	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/normal-challenges.js	NormalChallenge	14	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/perks.js	Perk	11	5 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/reality-upgrades.js	RealityUpgrade	23	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js	DilationTimeStudyState	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/time-studies/normal-time-study.js	TimeStudy	63	18 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/desbloqueos/core/time-theorems.js	TimeTheorems	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/V.js	V	12	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/V.js	VRunUnlocks	18	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/V.js	VUnlocks	36	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/celestials.js	Celestials	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/effarig.js	Effarig	16	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/effarig.js	EffarigUnlock	21	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/enslaved.js	ENSLAVED_UNLOCKS	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/enslaved.js	Enslaved	23	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/enslaved.js	Tesseracts	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js	Laitela	30	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	Singularity	4	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js	SingularityMilestone	8	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/galaxy-generator.js	GalaxyGenerator	12	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	END_STATE_MARKERS	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js	GameEnd	6	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	Pelle	76	27 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js	PelleUpgrade	2	2 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js	PelleRifts	31	10 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js	PelleStrikes	4	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	AlchemyResource	15	7 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js	AlchemyResources	4	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	GlyphAlteration	10	4 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/ra/ra.js	Ra	73	18 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/teresa.js	Teresa	18	8 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/niveles/core/celestials/teresa.js	TeresaUnlocks	18	6 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/big-crunch.js	bigCrunchAnimation	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/dilation.js	DilationUpgrade	20	9 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/dilation.js	getDilationGainPerSecond	13	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/dilation.js	getTachyonGalaxyMult	3	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/dilation.js	tachyonGainMultiplier	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/eternity.js	EternityMilestone	2	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/eternity.js	EternityUpgrade	18	3 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/eternity.js	gainedEternities	1	1 archivos; read	LEGITIMA	D11
+GLOBAL_AGRUPADO	interfaz/proyecciones	src/sistemas/progresion/prestigio/core/sacrifice.js	Sacrifice	4	3 archivos; read	LEGITIMA	D11

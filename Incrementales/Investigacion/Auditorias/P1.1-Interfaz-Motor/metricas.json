@@ -1,0 +1,122 @@
+{
+  "base": "1796ee218d198314791deb8a96eaedaca2d8969c",
+  "counts": {
+    "IMPORT|núcleo→UI|PROTEGIDA": 3,
+    "IMPORT|núcleo→UI|LEGITIMA": 33,
+    "IMPORT|UI→núcleo|LEGITIMA": 171,
+    "IMPORT|UI→núcleo|PROTEGIDA": 19,
+    "GLOBAL|núcleo→UI|PROTEGIDA": 147,
+    "GLOBAL|UI→núcleo|PROTEGIDA": 415,
+    "GLOBAL|núcleo→UI|INDEBIDA": 322,
+    "GLOBAL|núcleo→UI|LEGITIMA": 5,
+    "GLOBAL|UI→núcleo|LEGITIMA": 5163
+  },
+  "excepciones": 7,
+  "rows": 856,
+  "metrics": {
+    "static": {
+      "acorn": "8.16.0",
+      "files": 743,
+      "vueWithoutScript": 0,
+      "moduleReferences": 1588,
+      "uniqueModuleEdges": 1588,
+      "externalReferences": 99,
+      "unresolved": 0,
+      "nonliteralDynamic": 0,
+      "parseErrors": 0,
+      "moduleCycles": [],
+      "subCycles": [
+        19
+      ],
+      "coreToUIReferences": 34,
+      "uiFiles": 522,
+      "uiWriteSites": 166,
+      "uiWriteFiles": 65,
+      "uiDirect": 155,
+      "uiAliasCandidates": 11,
+      "uiCategories": {
+        "preferencia": 90,
+        "otro-state-revisar": 21,
+        "progreso/configuracion-de-dominio": 55
+      },
+      "facadeCandidates": 127,
+      "templateCandidates": 0,
+      "globalFacadeReferenceSites": 2144,
+      "layerEdges": {
+        "adaptadores -> adaptadores": 34,
+        "adaptadores -> datos": 4,
+        "adaptadores -> sistemas": 2,
+        "adaptadores -> interfaz": 2,
+        "datos -> motor": 39,
+        "datos -> datos": 76,
+        "datos -> formulas": 2,
+        "datos -> adaptadores": 5,
+        "datos -> interfaz": 13,
+        "datos -> sistemas": 1,
+        "formulas -> datos": 1,
+        "interfaz -> datos": 105,
+        "interfaz -> adaptadores": 19,
+        "interfaz -> interfaz": 878,
+        "interfaz -> sistemas": 16,
+        "interfaz -> formulas": 2,
+        "interfaz -> motor": 48,
+        "motor -> datos": 16,
+        "motor -> sistemas": 56,
+        "motor -> motor": 16,
+        "motor -> adaptadores": 11,
+        "motor -> interfaz": 21,
+        "sistemas -> sistemas": 133,
+        "sistemas -> datos": 78,
+        "sistemas -> formulas": 1,
+        "sistemas -> adaptadores": 1,
+        "sistemas -> motor": 8
+      }
+    },
+    "lex": {
+      "implicitReferences": 15188,
+      "implicitPairs": 3752,
+      "additionalPairs": 3725,
+      "combinedModuleSccSizes": [
+        609
+      ],
+      "combinedSubsystemScc": [
+        [
+          "adaptadores/persistencia",
+          "adaptadores/plataforma",
+          "adaptadores/servicios",
+          "datos/dominios",
+          "datos/generales",
+          "formulas/generales",
+          "interfaz/acciones",
+          "interfaz/componentes",
+          "interfaz/proyecciones",
+          "motor/comandos",
+          "motor/estado",
+          "motor/simulacion",
+          "motor/tiempo",
+          "sistemas/automatizacion/ejecucion",
+          "sistemas/automatizacion/politicas",
+          "sistemas/economia/compras",
+          "sistemas/economia/recursos",
+          "sistemas/produccion/multiplicadores",
+          "sistemas/produccion/unidades",
+          "sistemas/progresion/desbloqueos",
+          "sistemas/progresion/niveles",
+          "sistemas/progresion/prestigio"
+        ]
+      ],
+      "status": {
+        "OWNER_CANDIDATE": 15134,
+        "UNRESOLVED_CANDIDATE": 52,
+        "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+        "MULTIPLE_PUBLICATION_SITES": 1
+      },
+      "dynamicGlobalSites": 2,
+      "errors": []
+    },
+    "crossStatic": 226,
+    "crossImplicit": 6052,
+    "crossStaticUnique": 226,
+    "crossImplicitPairs": 1902
+  }
+}

@@ -1,0 +1,8 @@
+origen	linea	simbolo	estado_scanner	candidatos	dictamen
+src/interfaz/componentes/modals/options/HotkeysModal.vue	64	ElectronRuntime	EXPORT_NOT_REGISTERED_CANDIDATE	src/adaptadores/plataforma/src/steam/electron-runtime.js;src/adaptadores/plataforma/src/steam/index.js	PROTEGIDA_PLATAFORMA (referencia condicional; no dueño único)
+src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue	75	NormalTimeStudy	UNRESOLVED_CANDIDATE		CANALIZADA (sin propietario identificado; corroborar uso real, no corregir por nombre)
+src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue	76	ECTimeStudy	UNRESOLVED_CANDIDATE		CANALIZADA (sin propietario identificado; corroborar uso real, no corregir por nombre)
+src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue	77	DilationTimeStudy	UNRESOLVED_CANDIDATE		CANALIZADA (sin propietario identificado; corroborar uso real, no corregir por nombre)
+src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue	78	TriadTimeStudy	UNRESOLVED_CANDIDATE		CANALIZADA (sin propietario identificado; corroborar uso real, no corregir por nombre)
+src/interfaz/proyecciones/core/ui.js	119	DocumentTouch	UNRESOLVED_CANDIDATE		EXTERNA_NAVEGADOR (guardia navegador; no dependencia interna)
+src/interfaz/proyecciones/core/ui.js	119	DocumentTouch	UNRESOLVED_CANDIDATE		EXTERNA_NAVEGADOR (guardia navegador; no dependencia interna)
