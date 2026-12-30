@@ -32,8 +32,8 @@ const functionalPort="src/motor/comandos/core/functional-presentation.js",functi
 const functionalConsumers=new Set(["src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js","src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js"]);
 const sidebarSelection="src/motor/estado/core/glyph-sidebar-selection.js",newsTextOwner="src/motor/estado/core/news-text-interactions.js";
 const sidebarComponent="src/interfaz/componentes/tabs/glyphs/sidebar/GlyphTabSidebar.vue",newsCatalog="src/interfaz/proyecciones/core/secret-formula/news.js";
-// P1.1n C5: exactly three mapped consumers; the adapter is an existing P1.1f module.
-const eventPresentationPort="src/motor/comandos/core/presentation-ports.js",eventPresentationConsumers=new Set(["src/motor/comandos/core/event-hub.js","src/sistemas/economia/compras/core/game-mechanics/puchasable.js","src/sistemas/economia/compras/core/game-mechanics/rebuyable.js"]);
+// P1.1n C5: exactly four mapped consumers; the adapter is an existing P1.1f module.
+const eventPresentationPort="src/motor/comandos/core/presentation-ports.js",eventPresentationConsumers=new Set(["src/motor/comandos/core/event-hub.js","src/sistemas/economia/compras/core/game-mechanics/puchasable.js","src/sistemas/economia/compras/core/game-mechanics/rebuyable.js","src/sistemas/economia/recursos/core/currency.js"]);
 const targets=new Set([sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
@@ -73,7 +73,7 @@ test('P0.1: all original internal references preserve their exact destination; S
   assert.equal(now.filter(a=>a===functionalAdapter).length,d===catalogBootstrap?1:0,d+" functional adapter");
   assert.equal(now.filter(a=>a===sidebarSelection).length,d===sidebarComponent?1:0,d+" sidebar owner");
   assert.equal(now.filter(a=>a===newsTextOwner).length,d===newsCatalog?1:0,d+" news text owner");
-  if(eventPresentationConsumers.has(d))assert.equal(now.filter(a=>a===eventPresentationPort).length,1,d+' event presentation port');
+  if(eventPresentationConsumers.has(d))assert.equal(now.filter(a=>a===eventPresentationPort).length,1,d+' presentation port');
   const priorNow=now.filter(a=>!(eventPresentationConsumers.has(d)&&a===eventPresentationPort)).filter(a=>a!==sidebarSelection&&a!==newsTextOwner&&a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
