@@ -1,6 +1,6 @@
 # P1.1n — Corte 6C.6: desacoplamiento síncrono de N19 (Rifts)
 
-**Dictamen:** certificado para las rutas de 6C.5 y regresiones acumuladas. Base `705b8b6aa3fa8f8a277d1c8fc0ef7ac723a71eb7`; candidato probado `82108270d6d6f30f081b59ebe70c5f588358f9d6f`. [CI exitoso](https://github.com/JJCO2000/videojuegos/actions/runs/52782683415/job/163375343226). [Evidencia completa](evidencia-corte-6C-N19-certificacion.json), [línea base congelada](evidencia-corte-6C-N19-linea-base.json). El workflow temporal se retira, la restauración del runner y el alcance exacto fueron verificados.
+**Dictamen:** certificado para las rutas de 6C.5 y regresiones acumuladas. Base `705b8b6aa3fa8f8a277d1c8fc0ef7ac723a71eb7`; candidato probado `82108270d6d6f30f081b59ebe70c5f588358f9d6`. [CI exitoso](https://github.com/JJCO2000/videojuegos/actions/runs/52782683415/job/163375343226). [Evidencia completa](evidencia-corte-6C-N19-certificacion.json), [línea base congelada](evidencia-corte-6C-N19-linea-base.json). El workflow temporal se retira, la restauración del runner y el alcance exacto fueron verificados.
 
 ## Intervención y SSOT
 
