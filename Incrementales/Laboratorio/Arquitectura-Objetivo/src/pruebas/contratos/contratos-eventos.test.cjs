@@ -5,6 +5,7 @@ const {reverseEvidence}=require("./revertir-evidencia-player.cjs");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const {reverseEventPresentation}=require("./revertir-eventos-economia.cjs");
 const {reverseProduction}=require("./revertir-produccion.cjs");
+const {reverseU01}=require("./revertir-u01.cjs");
 const hubRuntime=()=>read(m.hub).replace('import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";\n\n', "");
 function registerPresentation(c){
  c.wordShift={wordCycle(){},randomCrossWords(){}};c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
@@ -22,7 +23,7 @@ test("EVENT-01: all consumers preserve their exact previous blobs and protected 
  assert(match,"canonical event literal");
  for(const e of m.consumers){let current=reverseEvidence(root,e.path,reverseCatalog(root,e.path));if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);let old=strip(current,e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
   assert.equal(blob(old),e.previousBlob,e.path);}
- for(const e of m.protected)assert.equal(blob(reverseProduction(root,e.path)),e.previousBlob,e.path);
+ for(const e of m.protected)assert.equal(blob(reverseU01(root,e.path,reverseProduction(root,e.path))),e.previousBlob,e.path);
 });
 test("EVENT-02: canonical contract is standalone, contains exactly 53 ordered legacy keys and retains the same alias instance",()=>{
  const c=vm.createContext({});vm.runInContext(source.replace("export const ","const ")+"\nthis.contract=GAME_EVENT;",c);
