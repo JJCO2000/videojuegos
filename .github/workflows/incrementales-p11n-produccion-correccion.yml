@@ -51,6 +51,7 @@ jobs:
           set -o pipefail
           auditor="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs"
           extract="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/extraer-frontera.py"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/node_modules"
           node "$auditor" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph-before" "$RUNNER_TEMP/prod-graph-before/grafo.json"
           node "$auditor" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph" "$RUNNER_TEMP/prod-graph/grafo.json"
           python "$extract" "$RUNNER_TEMP/prod-graph-before" > "$RUNNER_TEMP/prod-front-before.txt"
