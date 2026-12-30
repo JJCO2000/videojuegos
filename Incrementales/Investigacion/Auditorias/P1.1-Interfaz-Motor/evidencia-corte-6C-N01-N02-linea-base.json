@@ -1,0 +1,3259 @@
+{
+  "stage": "P1.1n C6C.7 — N01 N02",
+  "base": "e1e12b7a38815b1161ee76245ea86e1cbee5b44a",
+  "candidate": "c7496eabc159e97bd18dbae3b58bd41f6c49f21d",
+  "workflow": {
+    "run": 52789570018,
+    "job": 163398975678,
+    "conclusion": "success",
+    "runnerRestored": true
+  },
+  "isolated": {
+    "cases": 560,
+    "modal": 140,
+    "limit": 210,
+    "create": 210,
+    "fault": 196,
+    "failed": 0
+  },
+  "browser": {
+    "total": 58,
+    "passed": 58,
+    "errors": [],
+    "scenarios": [
+      {
+        "id": "I55",
+        "title": "N01 N02 real glyph inventory, protected slots, count and exact creation",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "branch": "create",
+              "before": {
+                "inventory": [],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 120,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 1,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [
+                  1
+                ],
+                "unequipped": [],
+                "free": 119,
+                "records": 3.5,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  1
+                ],
+                [
+                  "achievementNotice",
+                  [
+                    "Achievement: It's super effective!"
+                  ],
+                  1,
+                  true
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ],
+                [
+                  "event",
+                  "ACHIEVEMENT_UNLOCKED",
+                  1
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  1
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Achievement: It's super effective!",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--success",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                },
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": false,
+                "after": true,
+                "unlocked": true
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "create",
+              "before": {
+                "inventory": [],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 120,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 1,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [
+                  1
+                ],
+                "unequipped": [],
+                "free": 119,
+                "records": 3.5,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  1
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  1
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "create",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 116,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 14,
+                    "idx": 4,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [
+                  14
+                ],
+                "unequipped": [],
+                "free": 115,
+                "records": 3.5,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  5
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  5
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "limit",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 14,
+                    "idx": 4,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 115,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 14,
+                    "idx": 4,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 115,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "notify",
+                  [
+                    "You don't need more than 5 Cursed Glyphs!"
+                  ],
+                  5
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "You don't need more than 5 Cursed Glyphs!",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "limit",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 14,
+                    "idx": 4,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 15,
+                    "idx": 5,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 114,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 12,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 13,
+                    "idx": 3,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 14,
+                    "idx": 4,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 15,
+                    "idx": 5,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 114,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "notify",
+                  [
+                    "You don't need more than 5 Cursed Glyphs!"
+                  ],
+                  6
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "You don't need more than 5 Cursed Glyphs!",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "limit",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 201,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 202,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [],
+                "unequipped": [],
+                "free": 118,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 201,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 202,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [],
+                "unequipped": [],
+                "free": 118,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "notify",
+                  [
+                    "You don't need more than 5 Cursed Glyphs!"
+                  ],
+                  2
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "You don't need more than 5 Cursed Glyphs!",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "create",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 201,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 202,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [],
+                "unequipped": [],
+                "free": 119,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 203,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 201,
+                    "idx": 1,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 202,
+                    "idx": 2,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [
+                  203
+                ],
+                "unequipped": [],
+                "free": 118,
+                "records": 3.5,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  2
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  2
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "create",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 99,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  {
+                    "id": 11,
+                    "idx": 21,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "active": [],
+                "unseen": [
+                  11
+                ],
+                "unequipped": [],
+                "free": 98,
+                "records": 3.5,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  2
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  2
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "create",
+              "before": {
+                "inventory": {
+                  "count": 99,
+                  "fnv1a": 3524394306,
+                  "first": {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 418,
+                    "idx": 118,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 1,
+                "records": 4,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": {
+                  "count": 100,
+                  "fnv1a": 2447964930,
+                  "first": {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                },
+                "active": [],
+                "unseen": [
+                  419
+                ],
+                "unequipped": [],
+                "free": 0,
+                "records": 4,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "generate"
+                ],
+                [
+                  "add",
+                  1
+                ],
+                [
+                  "event",
+                  "GLYPHS_CHANGED",
+                  100
+                ],
+                [
+                  "achievementNotice",
+                  [
+                    "Achievement: Y'all got any more of them Glyphs?"
+                  ],
+                  100,
+                  true
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ],
+                [
+                  "event",
+                  "ACHIEVEMENT_UNLOCKED",
+                  100
+                ],
+                [
+                  "notify",
+                  [
+                    "Created a Cursed Glyph"
+                  ],
+                  100
+                ],
+                [
+                  "timer",
+                  0,
+                  500
+                ],
+                [
+                  "timer",
+                  0,
+                  2000
+                ]
+              ],
+              "nodes": [
+                {
+                  "text": "Achievement: Y'all got any more of them Glyphs?",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--success",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                },
+                {
+                  "text": "Created a Cursed Glyph",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV"
+                }
+              ],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": false,
+                "after": true,
+                "unlocked": true
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "I56",
+        "title": "N01 N02 notification DOM and timers, repeated calls",
+        "status": "PASS",
+        "detail": {
+          "first": {
+            "branch": "create",
+            "before": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [],
+              "unequipped": [],
+              "free": 116,
+              "records": 0,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "after": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "steps": [
+              [
+                "generate"
+              ],
+              [
+                "add",
+                1
+              ],
+              [
+                "event",
+                "GLYPHS_CHANGED",
+                5
+              ],
+              [
+                "notify",
+                [
+                  "Created a Cursed Glyph"
+                ],
+                5
+              ],
+              [
+                "timer",
+                0,
+                500
+              ],
+              [
+                "timer",
+                0,
+                2000
+              ]
+            ],
+            "nodes": [
+              {
+                "text": "Created a Cursed Glyph",
+                "classes": [
+                  "o-notification",
+                  "o-notification--error",
+                  "a-notification--enter"
+                ],
+                "tag": "DIV"
+              }
+            ],
+            "achievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "capacityAchievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "thrown": false,
+            "returned": "undefined",
+            "playerExact": true,
+            "randomCalls": 0
+          },
+          "second": {
+            "branch": "limit",
+            "before": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "after": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "steps": [
+              [
+                "notify",
+                [
+                  "You don't need more than 5 Cursed Glyphs!"
+                ],
+                5
+              ],
+              [
+                "timer",
+                0,
+                500
+              ],
+              [
+                "timer",
+                0,
+                2000
+              ]
+            ],
+            "nodes": [
+              {
+                "text": "You don't need more than 5 Cursed Glyphs!",
+                "classes": [
+                  "o-notification",
+                  "o-notification--error",
+                  "a-notification--enter"
+                ],
+                "tag": "DIV"
+              }
+            ],
+            "achievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "capacityAchievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "thrown": false,
+            "returned": "undefined",
+            "playerExact": true,
+            "randomCalls": 0
+          },
+          "entered": [
+            {
+              "text": "Created a Cursed Glyph",
+              "classes": [
+                "o-notification",
+                "o-notification--error"
+              ],
+              "tag": "DIV"
+            },
+            {
+              "text": "You don't need more than 5 Cursed Glyphs!",
+              "classes": [
+                "o-notification",
+                "o-notification--error"
+              ],
+              "tag": "DIV"
+            }
+          ],
+          "leaving": [
+            {
+              "text": "Created a Cursed Glyph",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--leave"
+              ],
+              "tag": "DIV"
+            },
+            {
+              "text": "You don't need more than 5 Cursed Glyphs!",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--leave"
+              ],
+              "tag": "DIV"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I57",
+        "title": "N01 N02 synchronous failures and already-committed inventory",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "mode": "generate",
+              "result": {
+                "branch": "create",
+                "before": {
+                  "inventory": [],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 120,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "after": {
+                  "inventory": [],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 120,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "steps": [
+                  [
+                    "generate"
+                  ]
+                ],
+                "nodes": [],
+                "achievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "capacityAchievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "thrown": true,
+                "returned": "undefined",
+                "playerExact": true,
+                "randomCalls": 0
+              }
+            },
+            {
+              "mode": "add",
+              "result": {
+                "branch": "create",
+                "before": {
+                  "inventory": [],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 120,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "after": {
+                  "inventory": [],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 120,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "steps": [
+                  [
+                    "generate"
+                  ],
+                  [
+                    "add",
+                    1
+                  ]
+                ],
+                "nodes": [],
+                "achievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "capacityAchievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "thrown": true,
+                "returned": "undefined",
+                "playerExact": true,
+                "randomCalls": 0
+              }
+            },
+            {
+              "mode": "notify",
+              "result": {
+                "branch": "create",
+                "before": {
+                  "inventory": [],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 120,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "after": {
+                  "inventory": [
+                    {
+                      "id": 1,
+                      "idx": 0,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    }
+                  ],
+                  "active": [],
+                  "unseen": [
+                    1
+                  ],
+                  "unequipped": [],
+                  "free": 119,
+                  "records": 3.5,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "steps": [
+                  [
+                    "generate"
+                  ],
+                  [
+                    "add",
+                    1
+                  ],
+                  [
+                    "event",
+                    "GLYPHS_CHANGED",
+                    1
+                  ],
+                  [
+                    "notify",
+                    [
+                      "Created a Cursed Glyph"
+                    ],
+                    1
+                  ]
+                ],
+                "nodes": [],
+                "achievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "capacityAchievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "thrown": true,
+                "returned": "undefined",
+                "playerExact": true,
+                "randomCalls": 0
+              }
+            },
+            {
+              "mode": "notify",
+              "result": {
+                "branch": "limit",
+                "before": {
+                  "inventory": [
+                    {
+                      "id": 10,
+                      "idx": 0,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 11,
+                      "idx": 1,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 12,
+                      "idx": 2,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 13,
+                      "idx": 3,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 14,
+                      "idx": 4,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    }
+                  ],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 115,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "after": {
+                  "inventory": [
+                    {
+                      "id": 10,
+                      "idx": 0,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 11,
+                      "idx": 1,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 12,
+                      "idx": 2,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 13,
+                      "idx": 3,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    {
+                      "id": 14,
+                      "idx": 4,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    }
+                  ],
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 115,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "steps": [
+                  [
+                    "notify",
+                    [
+                      "You don't need more than 5 Cursed Glyphs!"
+                    ],
+                    5
+                  ]
+                ],
+                "nodes": [],
+                "achievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "capacityAchievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "thrown": true,
+                "returned": "undefined",
+                "playerExact": true,
+                "randomCalls": 0
+              }
+            },
+            {
+              "mode": "modal",
+              "result": {
+                "branch": "modal",
+                "before": {
+                  "inventory": {
+                    "count": 120,
+                    "fnv1a": 449596146,
+                    "first": {
+                      "id": 10,
+                      "idx": 0,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    "last": {
+                      "id": 419,
+                      "idx": 119,
+                      "type": "power",
+                      "strength": 1,
+                      "level": 10,
+                      "rawLevel": 10,
+                      "effects": 1
+                    }
+                  },
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 0,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "after": {
+                  "inventory": {
+                    "count": 120,
+                    "fnv1a": 449596146,
+                    "first": {
+                      "id": 10,
+                      "idx": 0,
+                      "type": "cursed",
+                      "strength": 3.5,
+                      "level": 6666,
+                      "rawLevel": 6666,
+                      "effects": 15
+                    },
+                    "last": {
+                      "id": 419,
+                      "idx": 119,
+                      "type": "power",
+                      "strength": 1,
+                      "level": 10,
+                      "rawLevel": 10,
+                      "effects": 1
+                    }
+                  },
+                  "active": [],
+                  "unseen": [],
+                  "unequipped": [],
+                  "free": 0,
+                  "records": 0,
+                  "seeds": [
+                    123456,
+                    1000000,
+                    789,
+                    1000000
+                  ]
+                },
+                "steps": [
+                  [
+                    "modal",
+                    "No available inventory space; Sacrifice some Glyphs to free up space.",
+                    "GLYPHS_CHANGED"
+                  ]
+                ],
+                "nodes": [],
+                "achievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "capacityAchievement": {
+                  "before": true,
+                  "after": true,
+                  "unlocked": false
+                },
+                "thrown": true,
+                "returned": "undefined",
+                "playerExact": true,
+                "randomCalls": 0
+              }
+            }
+          ],
+          "failed": {
+            "branch": "create",
+            "before": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [],
+              "unequipped": [],
+              "free": 116,
+              "records": 0,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "after": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "steps": [
+              [
+                "generate"
+              ],
+              [
+                "add",
+                1
+              ],
+              [
+                "event",
+                "GLYPHS_CHANGED",
+                5
+              ],
+              [
+                "notify",
+                [
+                  "Created a Cursed Glyph"
+                ],
+                5
+              ]
+            ],
+            "nodes": [],
+            "achievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "capacityAchievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "thrown": true,
+            "returned": "undefined",
+            "playerExact": true,
+            "randomCalls": 0
+          },
+          "retry": {
+            "branch": "limit",
+            "before": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "after": {
+              "inventory": [
+                {
+                  "id": 10,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 11,
+                  "idx": 1,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 12,
+                  "idx": 2,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 13,
+                  "idx": 3,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                },
+                {
+                  "id": 14,
+                  "idx": 4,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                14
+              ],
+              "unequipped": [],
+              "free": 115,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "steps": [
+              [
+                "notify",
+                [
+                  "You don't need more than 5 Cursed Glyphs!"
+                ],
+                5
+              ],
+              [
+                "timer",
+                0,
+                500
+              ],
+              [
+                "timer",
+                0,
+                2000
+              ]
+            ],
+            "nodes": [
+              {
+                "text": "You don't need more than 5 Cursed Glyphs!",
+                "classes": [
+                  "o-notification",
+                  "o-notification--error",
+                  "a-notification--enter"
+                ],
+                "tag": "DIV"
+              }
+            ],
+            "achievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "capacityAchievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "thrown": false,
+            "returned": "undefined",
+            "playerExact": true,
+            "randomCalls": 0
+          },
+          "firstAchievementFailure": {
+            "branch": "create",
+            "before": {
+              "inventory": [],
+              "active": [],
+              "unseen": [],
+              "unequipped": [],
+              "free": 120,
+              "records": 0,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "after": {
+              "inventory": [
+                {
+                  "id": 1,
+                  "idx": 0,
+                  "type": "cursed",
+                  "strength": 3.5,
+                  "level": 6666,
+                  "rawLevel": 6666,
+                  "effects": 15
+                }
+              ],
+              "active": [],
+              "unseen": [
+                1
+              ],
+              "unequipped": [],
+              "free": 119,
+              "records": 3.5,
+              "seeds": [
+                123456,
+                1000000,
+                789,
+                1000000
+              ]
+            },
+            "steps": [
+              [
+                "generate"
+              ],
+              [
+                "add",
+                1
+              ],
+              [
+                "event",
+                "GLYPHS_CHANGED",
+                1
+              ],
+              [
+                "achievementNotice",
+                [
+                  "Achievement: It's super effective!"
+                ],
+                1,
+                true
+              ],
+              [
+                "timer",
+                0,
+                500
+              ],
+              [
+                "timer",
+                0,
+                2000
+              ],
+              [
+                "event",
+                "ACHIEVEMENT_UNLOCKED",
+                1
+              ],
+              [
+                "notify",
+                [
+                  "Created a Cursed Glyph"
+                ],
+                1
+              ]
+            ],
+            "nodes": [
+              {
+                "text": "Achievement: It's super effective!",
+                "classes": [
+                  "o-notification",
+                  "o-notification--success",
+                  "a-notification--enter"
+                ],
+                "tag": "DIV"
+              }
+            ],
+            "achievement": {
+              "before": false,
+              "after": true,
+              "unlocked": true
+            },
+            "capacityAchievement": {
+              "before": true,
+              "after": true,
+              "unlocked": false
+            },
+            "thrown": true,
+            "returned": "undefined",
+            "playerExact": true,
+            "randomCalls": 0
+          }
+        }
+      },
+      {
+        "id": "I58",
+        "title": "N01 N02 no-space modal precedence and unchanged RNG",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "branch": "modal",
+              "before": {
+                "inventory": {
+                  "count": 120,
+                  "fnv1a": 554918301,
+                  "first": {
+                    "id": 300,
+                    "idx": 0,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": {
+                  "count": 120,
+                  "fnv1a": 554918301,
+                  "first": {
+                    "id": 300,
+                    "idx": 0,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "modal",
+                  "No available inventory space; Sacrifice some Glyphs to free up space.",
+                  "GLYPHS_CHANGED"
+                ]
+              ],
+              "nodes": [],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "modal",
+              "before": {
+                "inventory": {
+                  "count": 120,
+                  "fnv1a": 449596146,
+                  "first": {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": {
+                  "count": 120,
+                  "fnv1a": 449596146,
+                  "first": {
+                    "id": 10,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "modal",
+                  "No available inventory space; Sacrifice some Glyphs to free up space.",
+                  "GLYPHS_CHANGED"
+                ]
+              ],
+              "nodes": [],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "modal",
+              "before": {
+                "inventory": [
+                  {
+                    "id": 410,
+                    "idx": 110,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 411,
+                    "idx": 111,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 412,
+                    "idx": 112,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 413,
+                    "idx": 113,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 414,
+                    "idx": 114,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 415,
+                    "idx": 115,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 416,
+                    "idx": 116,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 417,
+                    "idx": 117,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 418,
+                    "idx": 118,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": [
+                  {
+                    "id": 410,
+                    "idx": 110,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 411,
+                    "idx": 111,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 412,
+                    "idx": 112,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 413,
+                    "idx": 113,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 414,
+                    "idx": 114,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 415,
+                    "idx": 115,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 416,
+                    "idx": 116,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 417,
+                    "idx": 117,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 418,
+                    "idx": 118,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  },
+                  {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                ],
+                "active": [],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "modal",
+                  "No available inventory space; Sacrifice some Glyphs to free up space.",
+                  "GLYPHS_CHANGED"
+                ]
+              ],
+              "nodes": [],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            },
+            {
+              "branch": "modal",
+              "before": {
+                "inventory": {
+                  "count": 100,
+                  "fnv1a": 2604413993,
+                  "first": {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "after": {
+                "inventory": {
+                  "count": 100,
+                  "fnv1a": 2604413993,
+                  "first": {
+                    "id": 10,
+                    "idx": 20,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  },
+                  "last": {
+                    "id": 419,
+                    "idx": 119,
+                    "type": "power",
+                    "strength": 1,
+                    "level": 10,
+                    "rawLevel": 10,
+                    "effects": 1
+                  }
+                },
+                "active": [
+                  {
+                    "id": 200,
+                    "idx": 0,
+                    "type": "cursed",
+                    "strength": 3.5,
+                    "level": 6666,
+                    "rawLevel": 6666,
+                    "effects": 15
+                  }
+                ],
+                "unseen": [],
+                "unequipped": [],
+                "free": 0,
+                "records": 0,
+                "seeds": [
+                  123456,
+                  1000000,
+                  789,
+                  1000000
+                ]
+              },
+              "steps": [
+                [
+                  "modal",
+                  "No available inventory space; Sacrifice some Glyphs to free up space.",
+                  "GLYPHS_CHANGED"
+                ]
+              ],
+              "nodes": [],
+              "achievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "capacityAchievement": {
+                "before": true,
+                "after": true,
+                "unlocked": false
+              },
+              "thrown": false,
+              "returned": "undefined",
+              "playerExact": true,
+              "randomCalls": 0
+            }
+          ]
+        }
+      }
+    ],
+    "previous_exact": 21
+  },
+  "contracts": {
+    "passed": 122,
+    "total": 122
+  },
+  "historical": {
+    "n19": 177,
+    "visual": 79,
+    "u01": 51,
+    "production": 311,
+    "monetary": 650,
+    "eventsEconomy": 12
+  },
+  "executionChanges": 0,
+  "scope": {
+    "modal": "call intercepted, not actual overlay",
+    "largeInventory": "exact in-page/player comparison, compact output FNV1a+count+first+last",
+    "fixtures": "synthetic; no offline, real user saves, services or live Steam integration",
+    "seed": "four deterministic synthetic seeds and Math.random observer; no RNG calls during actions",
+    "achievement152": "100 inventory entries",
+    "achievement157": "four generated effects",
+    "runtimeRoute": "direct GameUI unchanged"
+  }
+}
