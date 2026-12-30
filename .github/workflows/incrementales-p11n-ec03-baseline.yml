@@ -1,0 +1,61 @@
+name: Incrementales - P1.1n línea base EC03
+on:
+  push:
+    branches: [p11/linea-base-ec03]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance cero runtime y matriz adversarial
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import subprocess
+          allowed=set(["Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-notificaciones-monetarias.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs",".github/workflows/incrementales-p11n-ec03-baseline.yml"])
+          changed=set(subprocess.check_output(["git","diff","--name-only","b3d3b942e8a07ff2bb4a6911a42e4803f1a3f559","HEAD"],text=True).splitlines())
+          assert changed==allowed, (changed-allowed,allowed-changed)
+          print("EC03_SCOPE_OK",len(changed))
+          PY
+          git diff --exit-code b3d3b942e8a07ff2bb4a6911a42e4803f1a3f559 HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
+          node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-notificaciones-monetarias.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo/"
+      - name: Contratos históricos
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Línea base real sobre suite histórica y probe temporal
+        run: |
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,'  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n'+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauración exacta de fuentes
+        if: always()
+        run: |
+          git -C "$GITHUB_WORKSPACE" diff --exit-code
+          git -C "$GITHUB_WORKSPACE" diff --exit-code b3d3b942e8a07ff2bb4a6911a42e4803f1a3f559 HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
