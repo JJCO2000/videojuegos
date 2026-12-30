@@ -1,4 +1,4 @@
-import { TextPresentation, PrestigePresentation, EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import wordShift from "./word-shift.js";
 import zalgo from "./celestials/pelle/zalgo.js";
 import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
@@ -28,4 +28,12 @@ PrestigePresentation.register({
 EventPresentation.register({
   dispatch: (event, args) => GameUI.dispatch(event, args),
   requestUpdate: () => GameUI.update()
+});
+
+// Keep the two live authority lookups and their ordering; never defer presentation effects here.
+AutobuyerNotificationPresentation.register({
+  refresh() {
+    TabNotification.newAutobuyer.clearTrigger();
+    TabNotification.newAutobuyer.tryTrigger();
+  }
 });
