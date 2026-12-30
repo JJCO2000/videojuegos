@@ -1,0 +1,159 @@
+{
+  "scope": "P1.1n paquete E2 N07",
+  "base": "d39bcddfbe938c4796b546972dfe84fe6ab7fe5f",
+  "candidate": "7382052294fe05f57b13fc3ebfaddcc82d7cfa03",
+  "baseline": {
+    "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-paquete-E1-N07-linea-base.json",
+    "sha": "c75182a88ea3471ab2bc75abd69a95a14c87f46e"
+  },
+  "run": 52839107406,
+  "job": 163567910814,
+  "conclusion": "success",
+  "counts": {
+    "isolated": 115,
+    "browser": 4,
+    "browserActions": 25,
+    "contracts": 129,
+    "integralScenarios": 81,
+    "exactHistoricalSnapshots": 48,
+    "errors": 0,
+    "runtimeFilesChanged": 3,
+    "progressionGameUIBefore": 4,
+    "progressionGameUIAfter": 3,
+    "systemsAndMotorGameUIBefore": 22,
+    "systemsAndMotorGameUIAfter": 21,
+    "groupedClosed": 17,
+    "groupedTotal": 20
+  },
+  "checks": {
+    "isolatedExact": true,
+    "browserExact": true,
+    "sourceScopeExact": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true,
+    "newIntermediaries": 0,
+    "baselineUnchanged": true
+  },
+  "sourceBlobs": [
+    {
+      "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "before": "599236348cabcb8adaea4159d5a6c5835a1e5ee0",
+      "after": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484"
+    },
+    {
+      "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/comandos/core/presentation-ports.js",
+      "before": "84a3ae9e1ff7ac2559bfb62bef767cd963913ffc",
+      "after": "600b49c00a75b2f7f82f6e157d5e204248e023ed"
+    },
+    {
+      "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/presentation-adapters.js",
+      "before": "0b43b5f7be8b5848f963350ea071045c6c76ee8f",
+      "after": "1a02bf5b1a66740372e72827523b69041d37a032"
+    }
+  ],
+  "markers": [
+    "2026-12-30T21:01:27.7547441Z E2_SCOPE_EXACT 22 21 4 3",
+    "2026-12-30T21:01:30.2400877Z E2_ISOLATED_EXACT 115",
+    "2026-12-30T21:01:35.4710375Z # tests 129",
+    "2026-12-30T21:01:35.4711028Z # pass 129",
+    "2026-12-30T21:01:35.4711330Z # fail 0",
+    "2026-12-30T21:04:28.9541717Z PRODUCTION_SNAPSHOTS_EXACT 6",
+    "2026-12-30T21:04:28.9542005Z U01_SNAPSHOTS_EXACT 6",
+    "2026-12-30T21:04:28.9542294Z VISUAL_NOTIFY_SNAPSHOTS_EXACT 5",
+    "2026-12-30T21:04:28.9542582Z N19_SNAPSHOTS_EXACT 4",
+    "2026-12-30T21:04:28.9542824Z GLYPH_SNAPSHOTS_EXACT 4",
+    "2026-12-30T21:04:28.9543087Z STUDIES_SNAPSHOTS_EXACT 5",
+    "2026-12-30T21:04:28.9543369Z B3_BROWSER_EXACT 5 25",
+    "2026-12-30T21:04:28.9652898Z C2_BROWSER_EXACT 4 18",
+    "2026-12-30T21:04:28.9921279Z D3_BROWSER_EXACT 5 25",
+    "2026-12-30T21:04:29.0146858Z E2_BROWSER_EXACT 4 25"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Alcance y caracterizaciones acumuladas",
+      "conclusion": "success"
+    },
+    {
+      "name": "Contratos históricos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Regresión 81 y contraste exacto E2 I78–I81",
+      "conclusion": "success"
+    },
+    {
+      "name": "Confirmar restauración exacta",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "remainingRaw": [
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/speedrun.js:151:    GameUI.notify.success(`Speedrun Milestone Reached: ${this.name}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:86:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:412:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:432:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:643:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:892:  GameUI.notify.showBlackHoles = true;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:904:  GameUI.notify.showBlackHoles = false;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:1052:  GameUI.initialized = supportedBrowser;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:260:        if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:261:          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:268:      if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:269:        GameUI.notify.blackHole(`${this.description(true)} has activated!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:376:    GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js:133:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyer.js:150:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:220:    GameUI.notify.automator(`Imported Script \"${name}\"`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:826:      GameUI.notify.error(\"Automator halted - too many consecutive no-ops detected\");",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js:351:        GameUI.notify.automator(`Automator: ${notifyText[0].image}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js:286:  if (newMilestones === 1) GameUI.notify.blackHole(`You reached a Singularity milestone!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js:287:  else GameUI.notify.blackHole(`You reached ${formatInt(newMilestones)} Singularity milestones!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js:40:    GameUI.notify.strike(`You encountered a Pelle Strike: ${this.requirement}`);"
+  ],
+  "priorAttempt": {
+    "run": 52838979252,
+    "job": 163567490769,
+    "candidate": "d6aab2e56c909c373c4e02c1bd0c941d7ad65283",
+    "result": "EVENT-01 failed: double inversion of E2 in historical proof. Restored original historical contract; existing reversal chain is the single reconstruction authority. No runtime changes in correction."
+  },
+  "limitations": [
+    "Comparison covers finite tested cases; not exhaustive proof of every save or possible state.",
+    "Historical offline scenarios passed; no N07-specific offline scenario was added.",
+    "Isolated magnitude comparisons use exponent doubles; browser cases run the real Decimal implementation."
+  ]
+}
