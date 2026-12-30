@@ -1,0 +1,491 @@
+{
+  "scope": "P1.1n paquete D3 — N12 N13 N14 N15 N16",
+  "base": "2c46f839beccb463d5d99260a06ff078b95da6f9",
+  "candidate": "9b06240b277e0406a7e56ff2ba78eebe0a2d7a6a",
+  "run": 52836555891,
+  "job": 163559232633,
+  "conclusion": "success",
+  "baseline": {
+    "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-paquete-D1-D2-N12-N16-linea-base.json",
+    "blob": "e164899483c11cda9611cb9d3b825c59acaebede",
+    "run": 52835163366
+  },
+  "counts": {
+    "isolated": 52,
+    "browser": 5,
+    "browserActions": 25,
+    "contracts": 127,
+    "integralScenarios": 77,
+    "exactBrowserSnapshots": 44,
+    "errors": 0,
+    "runtimeFilesChanged": 2,
+    "redirected": 5,
+    "newImports": 2,
+    "newPorts": 0,
+    "GameUI": {
+      "motorAndSystemsBefore": 27,
+      "motorAndSystemsAfter": 22,
+      "progressionBefore": 9,
+      "progressionAfter": 4
+    },
+    "groupedClosed": 16,
+    "groupedPending": 4
+  },
+  "checks": {
+    "isolatedExact": true,
+    "browserExact": true,
+    "sourceInverseExact": true,
+    "baselineUnchanged": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true
+  },
+  "sourceBlobs": [
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "before": "d59ad16e5fc6f5db5cd1e1ac6f7ca54b4bb57842",
+      "after": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "before": "7991597934d4f35ce025fc2dcfc8cb8042665712",
+      "after": "4a108116b162bd4a72b01ad9b28b33ed55375916"
+    }
+  ],
+  "markers": [
+    "2026-12-30T20:45:36.0796390Z D3_SCOPE_EXACT 27 22 9 4",
+    "2026-12-30T20:45:37.3659195Z D3_ISOLATED_EXACT 52",
+    "2026-12-30T20:45:40.1868855Z # tests 127",
+    "2026-12-30T20:45:40.1869259Z # pass 127",
+    "2026-12-30T20:45:40.1869454Z # fail 0",
+    "2026-12-30T20:47:35.0598024Z PRODUCTION_SNAPSHOTS_EXACT 6",
+    "2026-12-30T20:47:35.0598300Z U01_SNAPSHOTS_EXACT 6",
+    "2026-12-30T20:47:35.0598635Z VISUAL_NOTIFY_SNAPSHOTS_EXACT 5",
+    "2026-12-30T20:47:35.0598887Z N19_SNAPSHOTS_EXACT 4",
+    "2026-12-30T20:47:35.0599146Z GLYPH_SNAPSHOTS_EXACT 4",
+    "2026-12-30T20:47:35.0599394Z STUDIES_SNAPSHOTS_EXACT 5",
+    "2026-12-30T20:47:35.0599631Z B3_BROWSER_EXACT 5 25",
+    "2026-12-30T20:47:35.0673581Z C2_BROWSER_EXACT 4 18",
+    "2026-12-30T20:47:35.0852224Z D3_BROWSER_EXACT 5 25"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Alcance y caracterizaciones acumuladas",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Contratos históricos",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Regresión 77 y contraste exacto D3 I73–I77",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Confirmar restauración exacta",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    }
+  ],
+  "remainingRaw": [
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/speedrun.js:151:    GameUI.notify.success(`Speedrun Milestone Reached: ${this.name}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:86:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:412:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:432:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:643:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:892:  GameUI.notify.showBlackHoles = true;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:904:  GameUI.notify.showBlackHoles = false;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:1052:  GameUI.initialized = supportedBrowser;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:260:        if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:261:          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:268:      if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:269:        GameUI.notify.blackHole(`${this.description(true)} has activated!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:376:    GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js:133:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyer.js:150:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:220:    GameUI.notify.automator(`Imported Script \"${name}\"`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:826:      GameUI.notify.error(\"Automator halted - too many consecutive no-ops detected\");",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js:351:        GameUI.notify.automator(`Automator: ${notifyText[0].image}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/infinity-challenges.js:157:      GameUI.notify.infinity(`You have unlocked Infinity Challenge ${ic.id}`, 7000);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js:286:  if (newMilestones === 1) GameUI.notify.blackHole(`You reached a Singularity milestone!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js:287:  else GameUI.notify.blackHole(`You reached ${formatInt(newMilestones)} Singularity milestones!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js:40:    GameUI.notify.strike(`You encountered a Pelle Strike: ${this.requirement}`);"
+  ],
+  "scenarioResults": [
+    {
+      "id": "I01",
+      "status": "PASS"
+    },
+    {
+      "id": "I02",
+      "status": "PASS"
+    },
+    {
+      "id": "I03",
+      "status": "PASS"
+    },
+    {
+      "id": "I04",
+      "status": "PASS"
+    },
+    {
+      "id": "I05",
+      "status": "PASS"
+    },
+    {
+      "id": "I06",
+      "status": "PASS"
+    },
+    {
+      "id": "I07",
+      "status": "PASS"
+    },
+    {
+      "id": "I08",
+      "status": "PASS"
+    },
+    {
+      "id": "I09",
+      "status": "PASS"
+    },
+    {
+      "id": "I10",
+      "status": "PASS"
+    },
+    {
+      "id": "I11",
+      "status": "PASS"
+    },
+    {
+      "id": "I12",
+      "status": "PASS"
+    },
+    {
+      "id": "I13",
+      "status": "PASS"
+    },
+    {
+      "id": "I14",
+      "status": "PASS"
+    },
+    {
+      "id": "I15",
+      "status": "PASS"
+    },
+    {
+      "id": "I16",
+      "status": "PASS"
+    },
+    {
+      "id": "I17",
+      "status": "PASS"
+    },
+    {
+      "id": "I18",
+      "status": "PASS"
+    },
+    {
+      "id": "I19",
+      "status": "PASS"
+    },
+    {
+      "id": "I20",
+      "status": "PASS"
+    },
+    {
+      "id": "I21",
+      "status": "PASS"
+    },
+    {
+      "id": "I22",
+      "status": "PASS"
+    },
+    {
+      "id": "I23",
+      "status": "PASS"
+    },
+    {
+      "id": "I24",
+      "status": "PASS"
+    },
+    {
+      "id": "I25",
+      "status": "PASS"
+    },
+    {
+      "id": "I26",
+      "status": "PASS"
+    },
+    {
+      "id": "I27",
+      "status": "PASS"
+    },
+    {
+      "id": "I28",
+      "status": "PASS"
+    },
+    {
+      "id": "I29",
+      "status": "PASS"
+    },
+    {
+      "id": "I30",
+      "status": "PASS"
+    },
+    {
+      "id": "I31",
+      "status": "PASS"
+    },
+    {
+      "id": "I32",
+      "status": "PASS"
+    },
+    {
+      "id": "I33",
+      "status": "PASS"
+    },
+    {
+      "id": "I34",
+      "status": "PASS"
+    },
+    {
+      "id": "I35",
+      "status": "PASS"
+    },
+    {
+      "id": "I36",
+      "status": "PASS"
+    },
+    {
+      "id": "I37",
+      "status": "PASS"
+    },
+    {
+      "id": "I38",
+      "status": "PASS"
+    },
+    {
+      "id": "I39",
+      "status": "PASS"
+    },
+    {
+      "id": "I40",
+      "status": "PASS"
+    },
+    {
+      "id": "I41",
+      "status": "PASS"
+    },
+    {
+      "id": "I42",
+      "status": "PASS"
+    },
+    {
+      "id": "I43",
+      "status": "PASS"
+    },
+    {
+      "id": "I44",
+      "status": "PASS"
+    },
+    {
+      "id": "I45",
+      "status": "PASS"
+    },
+    {
+      "id": "I46",
+      "status": "PASS"
+    },
+    {
+      "id": "I47",
+      "status": "PASS"
+    },
+    {
+      "id": "I48",
+      "status": "PASS"
+    },
+    {
+      "id": "I49",
+      "status": "PASS"
+    },
+    {
+      "id": "I50",
+      "status": "PASS"
+    },
+    {
+      "id": "I51",
+      "status": "PASS"
+    },
+    {
+      "id": "I52",
+      "status": "PASS"
+    },
+    {
+      "id": "I53",
+      "status": "PASS"
+    },
+    {
+      "id": "I54",
+      "status": "PASS"
+    },
+    {
+      "id": "I55",
+      "status": "PASS"
+    },
+    {
+      "id": "I56",
+      "status": "PASS"
+    },
+    {
+      "id": "I57",
+      "status": "PASS"
+    },
+    {
+      "id": "I58",
+      "status": "PASS"
+    },
+    {
+      "id": "I59",
+      "status": "PASS"
+    },
+    {
+      "id": "I60",
+      "status": "PASS"
+    },
+    {
+      "id": "I61",
+      "status": "PASS"
+    },
+    {
+      "id": "I62",
+      "status": "PASS"
+    },
+    {
+      "id": "I63",
+      "status": "PASS"
+    },
+    {
+      "id": "I64",
+      "status": "PASS"
+    },
+    {
+      "id": "I65",
+      "status": "PASS"
+    },
+    {
+      "id": "I66",
+      "status": "PASS"
+    },
+    {
+      "id": "I67",
+      "status": "PASS"
+    },
+    {
+      "id": "I68",
+      "status": "PASS"
+    },
+    {
+      "id": "I69",
+      "status": "PASS"
+    },
+    {
+      "id": "I70",
+      "status": "PASS"
+    },
+    {
+      "id": "I71",
+      "status": "PASS"
+    },
+    {
+      "id": "I72",
+      "status": "PASS"
+    },
+    {
+      "id": "I73",
+      "status": "PASS"
+    },
+    {
+      "id": "I74",
+      "status": "PASS"
+    },
+    {
+      "id": "I75",
+      "status": "PASS"
+    },
+    {
+      "id": "I76",
+      "status": "PASS"
+    },
+    {
+      "id": "I77",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Sondas aisladas con dependencias controladas; el navegador usa estado y proveedor visual reales, intercepta diálogos y simula la lista de errores del Automator (stop real). No certifica el parser de scripts ni el renderizado de diálogos por sí solo.",
+    "No se fuerza el estado artificial de dificultad hard bloqueada con récord elegible; el bucle contiene un continue sin avance en esa condición. No se prueba alcanzabilidad en partida ni se cambia en este corte.",
+    "La equivalencia futura debe conservar también las mutaciones parciales observadas si una notificación lanza una excepción."
+  ],
+  "notes": "Las instantáneas focales son exactamente iguales al JSON de D1/D2; se referencia esa evidencia en vez de duplicarla."
+}
