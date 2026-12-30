@@ -63,9 +63,9 @@
   "references": {
     "before": 22,
     "after": 20,
-    "progression": 18,
-    "production": 2,
-    "method": "previous certified inventory minus two migrated occurrences; no new global scan"
+    "progression": 20,
+    "production": 0,
+    "method": "certified inventory (N01/N02 are the two production occurrences, U01 and N19 already removed); 20 progression rows remain, no new global scan"
   },
   "limitations": [
     "synthetic browser fixtures; no real user saves or services",
