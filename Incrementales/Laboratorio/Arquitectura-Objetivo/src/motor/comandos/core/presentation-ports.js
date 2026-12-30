@@ -40,3 +40,11 @@ export const PrestigePresentation = {
   get isDisplaying() { return transitions.call("isDisplaying"); },
   play: kind => transitions.call("play", kind)
 };
+
+// Forward presentation effects to the existing UI queue; no queue or player state is owned here.
+const events = createPort("EventPresentation", ["dispatch", "requestUpdate"]);
+export const EventPresentation = Object.freeze({
+  register: implementation => events.register(implementation),
+  dispatch: (event, args) => events.call("dispatch", event, args),
+  requestUpdate: () => events.call("requestUpdate")
+});
