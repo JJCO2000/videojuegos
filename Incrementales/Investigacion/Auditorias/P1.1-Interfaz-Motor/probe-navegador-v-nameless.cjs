@@ -13,7 +13,7 @@ module.exports=async function celestialBaseline(browser,scenario){
   for(const k of ["success","error"])not[k]=function(...a){ok(this===not,"provider receiver");emit(k,a);return old[k].apply(this,a);};
   window.setTimeout=function(fn,delay,...a){if(!observe)return old.timer.call(window,fn,delay,...a);timers.push(Number(delay));return 123;};
   const patched=[];function patchQuote(q,label){const prev=q.show;patched.push([q,prev]);q.show=function(){emit(label,[q.id]);};}
-  if(kind==="N12")for(const q of V.quotes.all)if(q.requirement)patchQuote(q,"tierQuote");
+  if(kind==="N12")for(const q of V.quotes.all)if(q.config.requirement)patchQuote(q,"tierQuote");
   if(kind==="N14")patchQuote(V.quotes.unlock,"unlockQuote");
   if(kind==="N15")patchQuote(Enslaved.quotes.startRun,"startQuote");
   // Controlled error list; stop uses the actual backend and therefore its real state transitions.
@@ -27,7 +27,7 @@ module.exports=async function celestialBaseline(browser,scenario){
    if(kind==="N13")vd.runUnlocks[0]=opt.eligible?2:1;
    V.updateTotalRunUnlocks();ed.run=false;ed.hasSecretStudy=true;ed.feltEternity=true;ed.hintBits=opt.hint?4:0;ed.progressBits=opt.progress?4:0;ed.zeroHintTime=864000000;
    if(kind==="N15"){vd.run=true;AutomatorBackend.state.mode=opt.running?AUTOMATOR_MODE.RUN:AUTOMATOR_MODE.PAUSE;errorCount=opt.errors||0;}
-   if(kind==="N12"&&opt.live){vd.run=true;player.galaxies=opt.record;player.replicanti.galaxies=0;player.dilation.totalTachyonGalaxies=0;Glyphs.refresh();}
+   if(kind==="N12"&&opt.live){vd.run=true;player.galaxies=opt.liveValue??opt.record;player.replicanti.galaxies=0;player.dilation.totalTachyonGalaxies=0;Glyphs.refresh();}
   }
   function action(opt){
    fixture(opt);trace=[];timers=[];fault=opt.fault||"";const before=snap(),full=serial();let thrown=false,returned;
@@ -49,7 +49,7 @@ module.exports=async function celestialBaseline(browser,scenario){
     let count=before.tiers[1];while(count<run.config.values.length&&Decimal.gte(record,run.config.values[count])){count++;expected.push(["success",["You have unlocked V-Achievement\n        '"+run.config.name+"' tier "+formatInt(count)]]);if(fault==="success"||fault==="tierQuote")break;}
     ok(after.tiers[1]===count,"tiers");const completed=count-before.tiers[1];ok(after.space===before.space+completed-(fault==="success"&&completed?1:0),"space theorem update after notify");
     for(const [i,n] of notifications.entries()){ok(n.state.tiers[1]===before.tiers[1]+i+1,"tier before notice");ok(n.state.space===before.space+i,"ST before notice");}
-    if(!fault)ok(types.filter(t=>t==="tierQuote").length===completed*V.quotes.all.filter(q=>q.requirement).length,"quotes per tier");
+    const expectedQuotes=[];for(let n=before.tiers[1]+1;n<=count;n++){if(fault==="success"&&n===count)break;expectedQuotes.push([4]);if(fault==="tierQuote")break;if(n===6)expectedQuotes.push([5],[6]);}same(trace.filter(t=>t.type==="tierQuote").map(t=>t.args),expectedQuotes,"quotes per tier");
    }
    if(kind==="N13"){const success=opt.eligible&&!(before.bits&2);if(success)expected.push(["success",[desc]]);ok(after.bits===(before.bits|(success?2:0)),"bit authority");if(success)ok(notifications[0].state.bits===after.bits,"bit before notification");}
    if(kind==="N14"){expected.push(["success",["You have unlocked V, The Celestial Of Achievements!",10000]]);ok(after.bits===(before.bits|1),"unlock bit");ok(notifications[0].state.bits===after.bits,"bit before notice");same(types,fault==="success"?["success"]:["success","unlockQuote"],"N14 sequence");}
@@ -64,6 +64,7 @@ module.exports=async function celestialBaseline(browser,scenario){
    same(notifications.map(n=>[n.type,n.args]),expected,"notification args");
    const dom=Array.from(container.children).map(n=>({text:n.textContent,classes:[...n.classList]}));
    same(dom.map(n=>n.text.replace(/\s+/g," ").trim()),expected.filter(([t])=>t!==fault).map(([,a])=>a[0].replace(/\s+/g," ").trim()),"DOM");
+   same(timers,expected.filter(([t])=>t!==fault).flatMap(([,a])=>[500,a[1]??2000]),"notification timers");
    const changed=[];function walk(a,b,p){if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==="object"&&typeof b==="object"){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))walk(a[k],b[k],p+"."+k);}else changed.push({path:p,before:a,after:b});}
    walk(full,serial(),"player");
    const allow=kind==="N12"?/^player\.celestials\.v\.(runUnlocks|runRecords|runGlyphs)\./:kind==="N13"||kind==="N14"?/^player\.celestials\.v\.unlockBits$/:kind==="N16"?/^player\.celestials\.enslaved\.(zeroHintTime|progressBits)$/:/^player\.(celestials\.|reality\.automator\.)/;
@@ -71,7 +72,7 @@ module.exports=async function celestialBaseline(browser,scenario){
    return {opt,before,after,trace,timers,dom,changed,thrown,returned:returned===undefined?"undefined":returned};
   }
   try{
-   const opts=kind==="N12"?[{record:3999},{record:4000},{record:4600},{record:5500,tiers:6},{record:4300,live:true},{record:4600,fault:"success"},{record:4600,fault:"tierQuote"}]:
+   const opts=kind==="N12"?[{record:3999},{record:4000},{record:4600},{record:5500},{record:5500,tiers:6},{record:0,live:true,liveValue:4300},{record:4600,fault:"success"},{record:4600,fault:"tierQuote"}]:
    kind==="N13"?[{eligible:false},{eligible:true},{eligible:true,bits:2},{eligible:true,fault:"success"}]:
    kind==="N14"?[{},{bits:1},{fault:"success"}]:
    kind==="N15"?[{running:false,errors:1},{running:true,errors:0},{running:true,errors:2},{running:true,errors:1,fault:"error"},{running:true,errors:1,fault:"recalc"}]:
