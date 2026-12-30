@@ -33,7 +33,7 @@ module.exports=async function glyphNotifications(browser,scenario){
    observe=true;trace.length=0;randomCalls=0;
   };
   Math.random=function(){if(observe)randomCalls++;return old.random.call(this);};
-  window.setTimeout=(fn,delay,...args)=>{if(observe){trace.push(["timer",now,delay]);queue.push({fn,args,at:now+Number(delay),seq:seq++});return seq;}return old.timer(fn,delay,...args);};
+  window.setTimeout=(fn,delay,...args)=>{if(observe){trace.push(["timer",now,delay]);queue.push({fn,args,at:now+Number(delay),seq:seq++});return seq;}return old.timer.call(window,fn,delay,...args);};
   GlyphGenerator.cursedGlyph=function(...args){if(observe){trace.push(["generate"]);if(fail==="generate")throw sentinel;}return old.generator.apply(this,args);};
   Glyphs.addToInventory=function(...args){if(observe){trace.push(["add",args.length]);if(fail==="add")throw sentinel;}return old.add.apply(this,args);};
   EventHub.dispatch=function(...args){if(observe)trace.push(["event",args[0],state.inventory.length]);return old.dispatch.apply(this,args);};
@@ -58,7 +58,10 @@ module.exports=async function glyphNotifications(browser,scenario){
     ok(after.free===before.free-1&&after.records===Math.max(before.records,3.5),"capacity / best record");
     expected.reality.glyphs.inventory.push(g);expected.records.bestReality.glyphStrength=after.records;
    }else same(after,before,"no inventory change");
-   ok(serial()===JSON.stringify(expected),"serialized player changed outside expected inventory and record");
+   const actualState=JSON.parse(serial()),diff=[];
+   const walk=(a,b,p)=>{if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==="object"&&typeof b==="object"){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))walk(a[k],b[k],p+"."+k);}else diff.push({path:p,before:a,after:b});};
+   walk(expected,actualState,"player");
+   ok(!diff.length,"serialized player changed outside expected inventory and record: "+JSON.stringify(diff));
    const notified=branch!=="modal"&&!(branch==="create"&&!added);
    const relevant=steps.filter(x=>["generate","add","notify","modal"].includes(x[0])||(x[0]==="event"&&x[1]===GAME_EVENT.GLYPHS_CHANGED));
    const exp=branch==="modal"?[["modal","No available inventory space; Sacrifice some Glyphs to free up space.",GAME_EVENT.GLYPHS_CHANGED]]:branch==="limit"?[["notify",[expectedText],n]]:[["generate"],...(fail==="generate"?[]:[["add",1],...(fail==="add"?[]:[["event",GAME_EVENT.GLYPHS_CHANGED,n+1],["notify",[expectedText],n+1]])])];
