@@ -25,9 +25,12 @@ export default {
     this.clearTimeouts();
   },
   methods: {
+    consumeMessageText(message) {
+      return message.consumeText ? message.consumeText() : message.text;
+    },
     update() {
       if (this.currentNews?.dynamic) {
-        this.$refs.line.innerHTML = this.currentNews.text;
+        this.$refs.line.innerHTML = this.consumeMessageText(this.currentNews);
       }
       this.enableAnimation = player.options.news.includeAnimated;
     },
@@ -75,7 +78,7 @@ export default {
         this.currentNews.reset();
       }
 
-      let text = this.currentNews.text;
+      let text = this.consumeMessageText(this.currentNews);
       if (STEAM) {
         window.openNewsLink = openExternalLink;
         text = text.replace(

@@ -1,5 +1,6 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const {manifest,reverseFunctionalPresentation,blob}=require("./revertir-autoridad-interfaz.cjs");
+const {reversePresentationWrites}=require("./revertir-escrituras-interfaz.cjs");
 const root=path.resolve(__dirname,"../../.."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const ad="src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js",ef="src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js",boot="src/motor/simulacion/merge-globals.js",port="src/motor/comandos/core/functional-presentation.js",adapter="src/interfaz/proyecciones/core/functional-presentation-adapter.js",timer="src/sistemas/progresion/desbloqueos/core/achievements/achievement-timer.js",notation="src/interfaz/proyecciones/core/notations.js",tabs="src/interfaz/proyecciones/core/tabs.js",owner="src/sistemas/progresion/niveles/core/celestials/effarig.js";
 const src=(p,old)=>old?reverseFunctionalPresentation(root,p):read(p);
@@ -7,8 +8,8 @@ const clean=s=>s.replace(/^import .*;\n/gm,"").replaceAll("export const ","const
 const run=(s,c)=>vm.runInContext(s,c);
 const fragment=(s,r)=>{const m=s.match(r);assert(m,r.toString());return m[1];};
 function bind(c){
- run(clean(read(port)),c);
- run(clean(read(adapter)),c);
+ run(clean(reversePresentationWrites(root,port)),c);
+ run(clean(reversePresentationWrites(root,adapter)),c);
 }
 function req(c,id,old) {
  const s=src(ad,old),r=id===16?/checkRequirement: (\(\) => AchievementTimers\.pain\s*\.check\([^\n]+\)),/:/checkRequirement: (\(\) => AchievementTimers\.stats\.check\([^\n]+\)),/;
@@ -17,7 +18,7 @@ function req(c,id,old) {
 }
 test("AF-N01 exact predecessor hashes, two new modules and bounded composition",()=>{
  for(const e of manifest.files)assert.equal(blob(reverseFunctionalPresentation(root,e.path)),e.previousBlob);
- for(const e of manifest.newFiles)assert.equal(blob(read(e.path)),e.blob);
+ for(const e of manifest.newFiles)assert.equal(blob(reversePresentationWrites(root,e.path)),e.blob);
  assert.equal(manifest.files.length,4);
  assert(!/\b(Notations|Tab)\b/.test(read(ad).match(/checkRequirement: \(\) => AchievementTimers\.(?:pain|stats)[\s\S]*?checkEvent/g).join("")));
  assert(!/\b(ui|Tab)\b/.test(fragment(read(ef),/adjuster: \{([\s\S]*?)\n  \},/)));
@@ -25,7 +26,7 @@ test("AF-N01 exact predecessor hashes, two new modules and bounded composition",
  assert(!/\b(player|ui|Tab|Notations)\s*\./.test(read(port)));
 });
 test("AF-N02 port rejects incomplete or duplicate providers and observes live state synchronously",()=>{
- const c=vm.createContext({});run(clean(read(port)),c);const p=run("FunctionalPresentation",c);
+ const c=vm.createContext({});run(clean(reversePresentationWrites(root,port)),c);const p=run("FunctionalPresentation",c);
  assert.throws(()=>p.statisticsAreOpen(),/not registered/);
  assert.throws(()=>p.register({statisticsAreOpen(){}}),/Invalid/);
  let status=false,count=0;

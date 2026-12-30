@@ -1,6 +1,6 @@
 // Neutral synchronous boundary. The adapter observes live UI state; the port stores no player or view data.
 let implementation;
-const operations = ["effectiveNotationIsPainful", "statisticsAreOpen", "requestGlyphWeightsPanel"];
+const operations = ["effectiveNotationIsPainful", "statisticsAreOpen", "requestGlyphWeightsPanel", "requestGlyphSidebarPanel"];
 function adapter() {
   if (!implementation) throw new Error("Functional presentation adapter not registered");
   return implementation;
@@ -15,5 +15,6 @@ export const FunctionalPresentation = Object.freeze({
   },
   effectiveNotationIsPainful() { return adapter().effectiveNotationIsPainful(); },
   statisticsAreOpen() { return adapter().statisticsAreOpen(); },
-  requestGlyphWeightsPanel() { adapter().requestGlyphWeightsPanel(); }
+  requestGlyphWeightsPanel() { adapter().requestGlyphWeightsPanel(); },
+  requestGlyphSidebarPanel(mode) { adapter().requestGlyphSidebarPanel(mode); }
 });

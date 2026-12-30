@@ -493,6 +493,56 @@ async function scenario(browser,id,title,fn) {
     return {rejection:true,quoteGuard:true,automaticGuard:true,confirmed:true,oneDebit:true,oneEvent:true};
    }finally{EventHub.logic.offAll(target);Quote.clearAll();}
   }));
+  await scenario(browser,"I25","PW-002/003: compra y selección persistente de panel sin navegación",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;player.realities=1;
+    const runs=[];
+    for(const [u,quote,mode] of [[EffarigUnlock.glyphFilter,Effarig.quotes.unlockGlyphFilter,GLYPH_SIDEBAR_MODE.FILTER_SETTINGS],
+      [EffarigUnlock.setSaves,Effarig.quotes.unlockSetSaves,GLYPH_SIDEBAR_MODE.SAVED_SETS]]){
+     Quote.clearAll();Tab.dimensions.show(true);
+     player.celestials.effarig.unlockBits&=~(1<<u.id);
+     player.celestials.effarig.quoteBits&=~(1<<quote.id);
+     player.reality.showSidebarPanel=GLYPH_SIDEBAR_MODE.INVENTORY_MANAGEMENT;
+     Currency.relicShards.value=0;u.purchase();
+     if(u.isUnlocked||Quote.isOpen||player.reality.showSidebarPanel!==GLYPH_SIDEBAR_MODE.INVENTORY_MANAGEMENT)
+      throw Error("Rejected panel purchase");
+     Currency.relicShards.value=u.cost+17;u.purchase();
+     if(!u.isUnlocked||!Quote.isOpen||player.reality.showSidebarPanel!==mode||
+       !Tab.dimensions.isOpen||Currency.relicShards.value!==17)throw Error("Valid panel purchase");
+     u.purchase();
+     if(Currency.relicShards.value!==17||player.reality.showSidebarPanel!==mode)throw Error("Duplicate panel purchase");
+     runs.push(mode);
+    }
+    Quote.clearAll();GameStorage.save(true);GameIntervals.stop();
+    return {runs,mode:player.reality.showSidebarPanel};
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({mode:player.reality.showSidebarPanel,both:EffarigUnlock.glyphFilter.isUnlocked&&EffarigUnlock.setSaves.isUnlocked}));
+   assert.equal(after.mode,before.mode);assert(after.both);
+   return {modes:before.runs,oneDebit:true,noNavigation:true,reload:true};
+  });
+  await scenario(browser,"I26","PW-147/150: consumo explícito y compatibilidad de mensajes, límites y recarga",async page=>{
+   const before=await page.evaluate(()=>{
+    GameIntervals.stop();player.options.offlineProgress=false;player.options.news.enabled=false;
+    const q=GameDatabase.news.find(x=>x.id==="a288"),e=GameDatabase.news.find(x=>x.id==="a349");
+    const d=player.news.specialTickerData;
+    d.newsQueuePosition=2;d.eiffelTowerChapter=4;
+    const originalSeen=JSON.stringify(player.news.seen),originalTotal=player.news.totalSeen;
+    const first=q.consumeText();if(d.newsQueuePosition!==1||typeof first!=="string")throw Error("Queue first");
+    const second=q.text;if(d.newsQueuePosition!==0||typeof second!=="string"||first===second)throw Error("Queue legacy");
+    q.consumeText();if(d.newsQueuePosition!==-1)throw Error("Queue lower boundary");
+    const chapter=e.consumeText();if(d.eiffelTowerChapter!==0||typeof chapter!=="string")throw Error("Chapter wrap");
+    const next=e.text;if(d.eiffelTowerChapter!==1||chapter===next)throw Error("Chapter legacy");
+    e.consumeText();if(d.eiffelTowerChapter!==2)throw Error("Chapter repeat");
+    if(JSON.stringify(player.news.seen)!==originalSeen||player.news.totalSeen!==originalTotal)throw Error("Unrelated seen counter");
+    GameStorage.save(true);GameIntervals.stop();
+    return {queue:d.newsQueuePosition,chapter:d.eiffelTowerChapter};
+   });
+   await ready(page);
+   const after=await page.evaluate(()=>({queue:player.news.specialTickerData.newsQueuePosition,chapter:player.news.specialTickerData.eiffelTowerChapter}));
+   assert.deepEqual(after,before);
+   return {queue:after.queue,chapter:after.chapter,compatibility:true,wrap:true,reload:true};
+  });
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

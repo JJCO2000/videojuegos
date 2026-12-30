@@ -19,7 +19,7 @@ export const effarigUnlocks = {
     cost: 2e8,
     onPurchased: () => {
       Effarig.quotes.unlockGlyphFilter.show();
-      player.reality.showSidebarPanel = GLYPH_SIDEBAR_MODE.FILTER_SETTINGS;
+      FunctionalPresentation.requestGlyphSidebarPanel(GLYPH_SIDEBAR_MODE.FILTER_SETTINGS);
     }
   },
   setSaves: {
@@ -28,7 +28,7 @@ export const effarigUnlocks = {
     cost: 3e9,
     onPurchased: () => {
       Effarig.quotes.unlockSetSaves.show();
-      player.reality.showSidebarPanel = GLYPH_SIDEBAR_MODE.SAVED_SETS;
+      FunctionalPresentation.requestGlyphSidebarPanel(GLYPH_SIDEBAR_MODE.SAVED_SETS);
     }
   },
   run: {

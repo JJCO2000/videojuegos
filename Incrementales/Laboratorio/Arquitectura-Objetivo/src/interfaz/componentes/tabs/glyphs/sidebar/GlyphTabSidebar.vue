@@ -1,4 +1,5 @@
 <script>
+import { GlyphSidebarSelection } from "@/motor/estado/core/glyph-sidebar-selection.js";
 import GlyphFilterPanel from "./GlyphFilterPanel";
 import GlyphInventoryManagementPanel from "./GlyphInventoryManagementPanel";
 import GlyphRejectionPanel from "./GlyphRejectionPanel";
@@ -30,7 +31,7 @@ export default {
   },
   methods: {
     update() {
-      this.type = player.reality.showSidebarPanel;
+      this.type = GlyphSidebarSelection.current;
       this.sidebarEnum = GLYPH_SIDEBAR_MODE;
       this.unlockedFilter = EffarigUnlock.glyphFilter.isUnlocked;
       this.unlockedSets = EffarigUnlock.setSaves.isUnlocked;
@@ -40,13 +41,13 @@ export default {
       this.hasRefined = AlchemyResources.all.map(res => res.amount).some(a => a > 0);
     },
     setSidebarState(state) {
-      player.reality.showSidebarPanel = state;
+      GlyphSidebarSelection.select(state);
     },
     sidebarClass(index) {
       return {
         "l-glyph-sidebar-button": true,
         "c-glyph-sidebar-button": true,
-        "c-glyph-sidebar-button--active": index === player.reality.showSidebarPanel,
+        "c-glyph-sidebar-button--active": index === GlyphSidebarSelection.current,
         "l-glyph-sidebar-button--attention": index === this.sidebarEnum.SACRIFICE_TYPE &&
           !this.hasRefined && !this.isDoomed
       };
