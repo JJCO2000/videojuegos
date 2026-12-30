@@ -1,0 +1,89 @@
+name: Incrementales - P1.1n corrección EC03
+on:
+  push:
+    branches: [p11/desacoplamiento-ec03]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance y comparación exacta de ambas caracterizaciones
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import subprocess
+          allowed=set(["Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/economia/recursos/core/currency.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/comandos/core/presentation-ports.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/presentation-adapters.js","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-notificaciones-monetarias.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-eventos-economia.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-ec03.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-eventos-economia.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-duplicaciones-player.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/notificaciones-monetarias.test.cjs",".github/workflows/incrementales-p11n-ec03-correccion.yml"])
+          changed=set(subprocess.check_output(["git","diff","--name-only","95a1be9ce009952b4643c949e7f648e63f9607fc","HEAD"],text=True).splitlines())
+          assert changed==allowed, (changed-allowed,allowed-changed)
+          print("EC03_SCOPE_OK",len(changed))
+          PY
+          git worktree add --detach "$RUNNER_TEMP/ec03-base" 95a1be9ce009952b4643c949e7f648e63f9607fc
+          for h in caracterizar-notificaciones-monetarias.cjs caracterizar-eventos-economia.cjs; do
+            node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/$h" "$RUNNER_TEMP/ec03-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" > "$RUNNER_TEMP/$h-before.txt"
+            node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/$h" "Incrementales/Laboratorio/Arquitectura-Objetivo/" > "$RUNNER_TEMP/$h-after.txt"
+            diff -u "$RUNNER_TEMP/$h-before.txt" "$RUNNER_TEMP/$h-after.txt"
+            cat "$RUNNER_TEMP/$h-after.txt"
+          done
+          git diff --exit-code 95a1be9ce009952b4643c949e7f648e63f9607fc HEAD -- Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/formulas" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/tab-notifications.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/tabs.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/cache.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/player.js"
+      - name: Contratos históricos y nuevos
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático antes y después
+        run: |
+          scanner="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs"
+          node "$scanner" "$RUNNER_TEMP/ec03-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/ec03-graph-before"
+          node "$scanner" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/ec03-graph"
+          node -e 'const a=require("node:assert/strict"),b=require(process.argv[1]).summary,c=require(process.argv[2]).summary;for(const s of [b,c]){a.equal(s.moduleCycles.length,0);a.equal(s.unresolved,0);a.equal(s.parseErrors,0);a.equal(s.nonliteralDynamic,0)}a.equal(c.moduleReferences,b.moduleReferences+1);console.log("EC03_GRAPH",JSON.stringify({before:b,after:c}))' "$RUNNER_TEMP/ec03-graph-before/grafo.json" "$RUNNER_TEMP/ec03-graph/grafo.json"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Inventario frontera y eliminación de dos ocurrencias EC03
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/ec03-graph" "$RUNNER_TEMP/ec03-graph/grafo.json"
+          python "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/ec03-graph" > "$RUNNER_TEMP/ec03-front.txt"
+          head -1 "$RUNNER_TEMP/ec03-front.txt"
+          python - <<'PY'
+          import csv,json,os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          m=json.loads((root/"ec03-front.txt").read_text().splitlines()[0].removeprefix("C3_METRICS "))
+          assert m["crossStatic"]==226 and m["crossImplicit"]==6047, m
+          assert m["crossImplicitPairs"]==1898, m
+          assert m["lex"]["status"]["UNRESOLVED_CANDIDATE"]==52
+          assert m["lex"]["status"]["EXPORT_NOT_REGISTERED_CANDIDATE"]==1
+          assert m["lex"]["status"]["MULTIPLE_PUBLICATION_SITES"]==1
+          assert m["lex"]["dynamicGlobalSites"]==2 and not m["lex"]["errors"]
+          r=list(csv.DictReader((root/"ec03-graph"/"referencias-globales.tsv").open(),delimiter="\t"))
+          assert not any(x["archivo"]=="src/sistemas/economia/recursos/core/currency.js" and x["simbolo"]=="TabNotification" for x in r)
+          print("EC03_GLOBALS_REMOVED")
+          PY
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pruebas integrales históricas y seis EC03 sin cambiar sus expectativas
+        run: |
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,'  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n'+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git -C "$GITHUB_WORKSPACE" diff --exit-code
