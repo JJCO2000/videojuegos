@@ -24,6 +24,10 @@ module.exports=async function production(browser,scenario) {
    Currency.antimatter.value=Tickspeed.cost.minus(1);await GameUI.flushPromise;guard("insufficient");
    Currency.antimatter.value=Tickspeed.cost.times(2);player.challenge.eternity.current=9;await GameUI.flushPromise;
    ok(!Tickspeed.isAvailableForPurchase,"EC9 fixture");guard("EC9");player.challenge.eternity.current=0;
+   const imaginaryBits=player.reality.imaginaryUpgradeBits,disableContinuum=player.auto.disableContinuum;
+   player.reality.imaginaryUpgradeBits|=1<<15;player.auto.disableContinuum=false;
+   ok(Laitela.continuumActive,"continuum fixture");guard("continuum");
+   player.reality.imaginaryUpgradeBits=imaginaryBits;player.auto.disableContinuum=disableContinuum;
    player.totalTickBought=310;player.break=false;Currency.antimatter.value=Tickspeed.cost.times(2);await GameUI.flushPromise;
    ok(Tickspeed.cost.gte(Decimal.NUMBER_MAX_VALUE),"limit fixture");guard("unbroken infinity limit");
    player.totalTickBought=0;player.break=false;player.totalTickGained=2;
@@ -41,7 +45,7 @@ module.exports=async function production(browser,scenario) {
    ok(Math.abs(Tickspeed.perSecond.times(Tickspeed.current).div(1000).toNumber()-1)<1e-12,"per-second inverse");
    ok(trace.map(x=>x.op).join(",")==="tutorial,debit,update","sync order");ok(trace[2].state.am===Currency.antimatter.value.toString()&&trace[2].state.bought===player.totalTickBought&&trace[2].state.last===4242,"update observes committed state");
    await GameUI.flushPromise;ok(trace.map(x=>x.op).join(",")==="tutorial,debit,update,flush","deferred order");
-   return {guards:4,before,after:snap(),multiplier:mult.toString(),baseBefore:base.toString(),baseAfter:Tickspeed.baseValue.toString(),trace:trace.map(x=>x.op)};
+   return {guards:5,before,after:snap(),multiplier:mult.toString(),baseBefore:base.toString(),baseAfter:Tickspeed.baseValue.toString(),trace:trace.map(x=>x.op)};
   } finally{GameUI.update=oldUpdate;Currency.antimatter.subtract=oldSubtract;Tutorial.turnOffEffect=oldTutorial;EventHub.ui.offAll(target);}
  }));
  await scenario(browser,"I35","Tickspeed: challenges 2/9 and grouped updates",async page=>page.evaluate(async()=>{
@@ -60,10 +64,10 @@ module.exports=async function production(browser,scenario) {
    ok(player.chall2Pow===0&&player.totalTickBought===bought+2&&Currency.antimatter.value.eq(prev.minus(c1).minus(c2)),"NC2 state");
    ok(trace.map(x=>x[0]).join(",")==="debit,update,debit,update","NC2 sync order");
    await GameUI.flushPromise;ok(trace.map(x=>x[0]).join(",")==="debit,update,debit,update,flush","NC2 grouped");
-   const nc2=trace.slice();player.challenge.normal.current=9;Currency.antimatter.value=Tickspeed.cost.times(2);await GameUI.flushPromise;trace.length=0;
+   const nc2=trace.slice();player.challenge.normal.current=9;player.totalTickBought=1;Currency.antimatter.value=Tickspeed.cost.times(2);await GameUI.flushPromise;trace.length=0;
    const cost=Tickspeed.cost,amount=Currency.antimatter.value;
    const dims=AntimatterDimensions.all.map(d=>({d,b:d.costBumps,matching:d.cost.e===cost.e}));
-   ok(buyTickSpeed()===true,"NC9 buy");ok(Currency.antimatter.value.eq(amount.minus(cost)),"NC9 debit");
+   ok(dims.some(o=>o.matching),"NC9 positive matching fixture");ok(buyTickSpeed()===true,"NC9 buy");ok(Currency.antimatter.value.eq(amount.minus(cost)),"NC9 debit");
    ok(dims.every(o=>o.d.costBumps===o.b+(o.matching?1:0)),"NC9 same-cost bumps");
    ok(trace.map(x=>x[0]).join(",")==="bump,debit,update","NC9 order");await GameUI.flushPromise;
    ok(trace.map(x=>x[0]).join(",")==="bump,debit,update,flush","NC9 deferred");
