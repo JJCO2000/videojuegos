@@ -1,7 +1,7 @@
 name: Incrementales - P1.1n línea base producción
 on:
   push:
-    branches: [p11/linea-base-produccion]
+    branches: [p11/linea-base-produccion-reforzada]
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,9 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git diff --exit-code 8f83a6eafcf5616483d22dac279d02fe991e11bd HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
           node --check Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs
+          node Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-produccion.cjs Incrementales/Laboratorio/Arquitectura-Objetivo
+          node Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-notificaciones-monetarias.cjs Incrementales/Laboratorio/Arquitectura-Objetivo
+          node Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-eventos-economia.cjs Incrementales/Laboratorio/Arquitectura-Objetivo
       - name: Contratos históricos
         run: node --test ../../../pruebas/contratos/*.test.cjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
