@@ -77,7 +77,7 @@ function initPresentation(c){
     run(c,files[5].split('export const TabNotification')[0]+'\nglobalThis.Notif=TabNotificationState;');
     run(c,'globalThis.cfg = {'+config.split('  newAutobuyer: {')[1].split('\n  imaginaryMachineUnlock:')[0].replace(/,\s*$/,'')+';');
     c.TabNotification={newAutobuyer:new c.Notif(c.cfg)};
-    run(c,removeImports(files[3]).split('Currency.matter =')[0].replace('export class Currency','globalThis.Currency = class Currency'));
+    initPresentation(c);run(c,removeImports(files[3]).split('Currency.matter =')[0].replace('export class Currency','globalThis.Currency = class Currency'));
     return {p,log,set:n=>{c.Currency.antimatter.value=dec(n);}};
   }
   await test('C01 at threshold clears and retriggers before resource assignment',()=>{let f=currencyFixture();f.set(10);assert.deepEqual(f.log,[['IC',1,10],['unhide',1]]);assert.equal(f.p.antimatter.n,10);assert.equal(f.p.records.thisInfinity.maxAM.n,10);assert.equal(f.p.triggeredTabNotificationBits,1<<12);assert.equal(f.p.tabNotifications.has('automationautobuyers'),true);assert.equal(f.p.options.hiddenTabBits,0);});
