@@ -1,4 +1,5 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/index.js";
 
@@ -821,10 +822,10 @@ export const Glyphs = {
     }
     const cursedCount = this.allGlyphs.filter(g => g !== null && g.type === "cursed").length;
     if (cursedCount >= 5) {
-      GameUI.notify.error(`You don't need more than ${format(5)} Cursed Glyphs!`);
+      VisualNotificationPresentation.error(`You don't need more than ${format(5)} Cursed Glyphs!`);
     } else {
       this.addToInventory(GlyphGenerator.cursedGlyph());
-      GameUI.notify.error("Created a Cursed Glyph");
+      VisualNotificationPresentation.error("Created a Cursed Glyph");
     }
   }
 };
