@@ -1,4 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const {reverseEC03}=require('./revertir-ec03.cjs');
 const baseline=[
   {
     "path": "src/motor/comandos/core/event-hub.js",
@@ -28,6 +29,7 @@ function blob(s){const b=Buffer.from(s);return crypto.createHash("sha1").update(
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
 function reverseEventPresentation(root,p,source=fs.readFileSync(path.join(root,p),"utf8")){
  const e=baseline.find(x=>x.path===p);assert(e,p);let s=source;
+ if(p.endsWith('/presentation-ports.js')||p.endsWith('/presentation-adapters.js'))s=reverseEC03(root,p,s);
  if(p.endsWith("/event-hub.js")){s=once(s,importLine+"\n","");s=once(s,"EventPresentation.dispatch(event, args);","GameUI.dispatch(event, args);");}
  else if(p.endsWith("/presentation-ports.js"))s=once(s,portTail,"");
  else if(p.endsWith("/presentation-adapters.js")){s=once(s,"TextPresentation, PrestigePresentation, EventPresentation","TextPresentation, PrestigePresentation");s=once(s,adapterTail,"");}
