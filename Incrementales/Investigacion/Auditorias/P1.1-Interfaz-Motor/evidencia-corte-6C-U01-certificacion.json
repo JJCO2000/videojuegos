@@ -1,0 +1,1671 @@
+{
+  "base": "a243a848379b8493cb222f6133b27d469df2cf8e",
+  "candidate": "ebc60d4d3691f3465f43e97b885e6566026a5848",
+  "workflowRun": 52776308561,
+  "job": 163353598469,
+  "baselineRun": 52774910929,
+  "source": {
+    "beforeBlob": "9dd411d63557761082ca3377020c62b0e35a9a44",
+    "afterBlob": "d45f11866facf77f8f922a7eb2ee1a5568b83b97",
+    "exactReverse": true,
+    "runtimeFilesChanged": 1,
+    "callerChanges": 1,
+    "imports": 1,
+    "portAndAdapterChanged": false
+  },
+  "isolated": {
+    "u01": {
+      "before": 51,
+      "after": 51,
+      "failed": 0
+    },
+    "production": {
+      "before": 311,
+      "after": 311,
+      "failed": 0
+    },
+    "monetary": {
+      "before": 650,
+      "after": 650,
+      "failed": 0
+    },
+    "eventsEconomy": {
+      "before": 12,
+      "after": 12,
+      "failed": 0
+    }
+  },
+  "contracts": {
+    "historical": 115,
+    "new": 3,
+    "passed": 118,
+    "failed": 0
+  },
+  "graph": {
+    "before": {
+      "acorn": "8.16.0",
+      "files": 743,
+      "vueWithoutScript": 0,
+      "moduleReferences": 1594,
+      "uniqueModuleEdges": 1594,
+      "externalReferences": 99,
+      "unresolved": 0,
+      "nonliteralDynamic": 0,
+      "parseErrors": 0,
+      "moduleCycles": [],
+      "subCycles": [
+        19
+      ],
+      "coreToUIReferences": 34,
+      "uiFiles": 522,
+      "uiWriteSites": 166,
+      "uiWriteFiles": 65,
+      "uiDirect": 155,
+      "uiAliasCandidates": 11,
+      "uiCategories": {
+        "preferencia": 90,
+        "otro-state-revisar": 21,
+        "progreso/configuracion-de-dominio": 55
+      },
+      "facadeCandidates": 127,
+      "templateCandidates": 0,
+      "globalFacadeReferenceSites": 2146,
+      "layerEdges": {
+        "adaptadores -> adaptadores": 34,
+        "adaptadores -> datos": 4,
+        "adaptadores -> sistemas": 2,
+        "adaptadores -> interfaz": 2,
+        "datos -> motor": 39,
+        "datos -> datos": 76,
+        "datos -> formulas": 2,
+        "datos -> adaptadores": 5,
+        "datos -> interfaz": 13,
+        "datos -> sistemas": 1,
+        "formulas -> datos": 1,
+        "interfaz -> datos": 105,
+        "interfaz -> adaptadores": 19,
+        "interfaz -> interfaz": 878,
+        "interfaz -> sistemas": 16,
+        "interfaz -> formulas": 2,
+        "interfaz -> motor": 48,
+        "motor -> datos": 16,
+        "motor -> motor": 17,
+        "motor -> sistemas": 56,
+        "motor -> adaptadores": 11,
+        "motor -> interfaz": 21,
+        "sistemas -> sistemas": 133,
+        "sistemas -> datos": 78,
+        "sistemas -> motor": 13,
+        "sistemas -> formulas": 1,
+        "sistemas -> adaptadores": 1
+      }
+    },
+    "after": {
+      "acorn": "8.16.0",
+      "files": 743,
+      "vueWithoutScript": 0,
+      "moduleReferences": 1595,
+      "uniqueModuleEdges": 1595,
+      "externalReferences": 99,
+      "unresolved": 0,
+      "nonliteralDynamic": 0,
+      "parseErrors": 0,
+      "moduleCycles": [],
+      "subCycles": [
+        19
+      ],
+      "coreToUIReferences": 34,
+      "uiFiles": 522,
+      "uiWriteSites": 166,
+      "uiWriteFiles": 65,
+      "uiDirect": 155,
+      "uiAliasCandidates": 11,
+      "uiCategories": {
+        "preferencia": 90,
+        "otro-state-revisar": 21,
+        "progreso/configuracion-de-dominio": 55
+      },
+      "facadeCandidates": 127,
+      "templateCandidates": 0,
+      "globalFacadeReferenceSites": 2146,
+      "layerEdges": {
+        "adaptadores -> adaptadores": 34,
+        "adaptadores -> datos": 4,
+        "adaptadores -> sistemas": 2,
+        "adaptadores -> interfaz": 2,
+        "datos -> motor": 39,
+        "datos -> datos": 76,
+        "datos -> formulas": 2,
+        "datos -> adaptadores": 5,
+        "datos -> interfaz": 13,
+        "datos -> sistemas": 1,
+        "formulas -> datos": 1,
+        "interfaz -> datos": 105,
+        "interfaz -> adaptadores": 19,
+        "interfaz -> interfaz": 878,
+        "interfaz -> sistemas": 16,
+        "interfaz -> formulas": 2,
+        "interfaz -> motor": 48,
+        "motor -> datos": 16,
+        "motor -> motor": 17,
+        "motor -> sistemas": 56,
+        "motor -> adaptadores": 11,
+        "motor -> interfaz": 21,
+        "sistemas -> sistemas": 133,
+        "sistemas -> datos": 78,
+        "sistemas -> motor": 14,
+        "sistemas -> formulas": 1,
+        "sistemas -> adaptadores": 1
+      }
+    }
+  },
+  "frontier": {
+    "before": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1594,
+        "uniqueModuleEdges": 1594,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          19
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2146,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 17,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> datos": 78,
+          "sistemas -> motor": 13,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15185,
+        "implicitPairs": 3748,
+        "additionalPairs": 3721,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 15131,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 6045,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1896
+    },
+    "after": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1595,
+        "uniqueModuleEdges": 1595,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          19
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2146,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 17,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> datos": 78,
+          "sistemas -> motor": 14,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15184,
+        "implicitPairs": 3747,
+        "additionalPairs": 3720,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 15130,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 6044,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1895
+    },
+    "removed": [
+      [
+        [
+          "src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js",
+          "src/interfaz/proyecciones/core/ui.js",
+          "GameUI",
+          "OWNER_CANDIDATE",
+          "INVERSION_UI",
+          "read"
+        ],
+        1
+      ]
+    ]
+  },
+  "browser": {
+    "passed": 45,
+    "failed": 0,
+    "previous": 39,
+    "baselineU01Exact": 6,
+    "productionSnapshotsExact": 6,
+    "errors": [],
+    "blockedExternal": 110,
+    "blockedMedia": 55,
+    "scenarios": [
+      {
+        "id": "I40",
+        "title": "IP mult: four guards, exact funds and no presentation effects",
+        "status": "PASS",
+        "detail": {
+          "rejected": [
+            {
+              "label": "achievement",
+              "purchase": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "max": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "auto": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              }
+            },
+            {
+              "label": "doomed",
+              "purchase": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "max": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "auto": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              }
+            },
+            {
+              "label": "insufficient",
+              "purchase": {
+                "ip": "9",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "max": {
+                "ip": "9",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "auto": {
+                "ip": "9",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              }
+            },
+            {
+              "label": "capped",
+              "purchase": {
+                "ip": "1e+6000001",
+                "n": 3299999,
+                "cost": "1e+6000000",
+                "effect": "4.8379474006473e+993398",
+                "target": "100",
+                "capped": true,
+                "scale": 10000000000
+              },
+              "max": {
+                "ip": "1e+6000001",
+                "n": 3299999,
+                "cost": "1e+6000000",
+                "effect": "4.8379474006473e+993398",
+                "target": "100",
+                "capped": true,
+                "scale": 10000000000
+              },
+              "auto": {
+                "ip": "1e+6000001",
+                "n": 3299999,
+                "cost": "1e+6000000",
+                "effect": "4.8379474006473e+993398",
+                "target": "100",
+                "capped": true,
+                "scale": 10000000000
+              }
+            }
+          ],
+          "exactFunds": {
+            "before": {
+              "ip": "10",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "0",
+              "n": 1,
+              "cost": "100",
+              "effect": "2",
+              "target": "200",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "10",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "10",
+                "state": {
+                  "ip": "10",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "0",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "0",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "I41",
+        "title": "IP mult: default, valid bulk, Time Study 181 and autobuyer settings",
+        "status": "PASS",
+        "detail": {
+          "default": {
+            "before": {
+              "ip": "100",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "90",
+              "n": 1,
+              "cost": "100",
+              "effect": "2",
+              "target": "200",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "10",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          },
+          "bulk": {
+            "before": {
+              "ip": "1110",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "0",
+              "n": 3,
+              "cost": "10000",
+              "effect": "8",
+              "target": "800",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "8",
+                "state": {
+                  "ip": "1110",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1110",
+                "state": {
+                  "ip": "1110",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "0",
+                  "n": 3,
+                  "cost": "10000",
+                  "effect": "8",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "0",
+                  "n": 3,
+                  "cost": "10000",
+                  "effect": "8",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          },
+          "study": {
+            "before": {
+              "ip": "1000",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "890",
+              "n": 2,
+              "cost": "1000",
+              "effect": "4",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "debit",
+                "arg": "110",
+                "state": {
+                  "ip": "1000",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "890",
+                  "n": 2,
+                  "cost": "1000",
+                  "effect": "4",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "890",
+                  "n": 2,
+                  "cost": "1000",
+                  "effect": "4",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          },
+          "locked": {
+            "before": {
+              "ip": "100",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "90",
+              "n": 1,
+              "cost": "100",
+              "effect": "2",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "10",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          },
+          "increaseOff": {
+            "before": {
+              "ip": "100",
+              "n": 0,
+              "cost": "10",
+              "effect": "1",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "90",
+              "n": 1,
+              "cost": "100",
+              "effect": "2",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "10",
+                "state": {
+                  "ip": "100",
+                  "n": 0,
+                  "cost": "10",
+                  "effect": "1",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "90",
+                  "n": 1,
+                  "cost": "100",
+                  "effect": "2",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              }
+            ]
+          },
+          "high": {
+            "before": {
+              "ip": "3e+3000000",
+              "n": 2999999,
+              "cost": "1e+3000000",
+              "effect": "4.852459819127813e+903089",
+              "target": "100",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "state": {
+              "ip": "2e+3000000",
+              "n": 3000000,
+              "cost": "1e+3000010",
+              "effect": "9.70491963829818e+903089",
+              "target": "200",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "3e+3000000",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1e+3000000",
+                "state": {
+                  "ip": "3e+3000000",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "2e+3000000",
+                  "n": 3000000,
+                  "cost": "1e+3000010",
+                  "effect": "9.70491963829818e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "2e+3000000",
+                  "n": 3000000,
+                  "cost": "1e+3000010",
+                  "effect": "9.70491963829818e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "I42",
+        "title": "IP mult: manual authority and automatic tick across the cost threshold",
+        "status": "PASS",
+        "detail": {
+          "manual": {
+            "before": {
+              "ip": "1e+3000011",
+              "n": 2999998,
+              "cost": "1e+2999999",
+              "effect": "2.426229909553268e+903089",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "8.99999999989e+3000010",
+              "n": 3000001,
+              "cost": "1e+3000020",
+              "effect": "1.940983927668147e+903090",
+              "target": "800",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "1e+3000011",
+                  "n": 2999998,
+                  "cost": "1e+2999999",
+                  "effect": "2.426229909553268e+903089",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "9.999999999999998e+2999998",
+                "state": {
+                  "ip": "1e+3000011",
+                  "n": 2999998,
+                  "cost": "1e+2999999",
+                  "effect": "2.426229909553268e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "bump",
+                "arg": "4",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1.0000000001e+3000010",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "8.99999999989e+3000010",
+                  "n": 3000001,
+                  "cost": "1e+3000020",
+                  "effect": "1.940983927668147e+903090",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "8.99999999989e+3000010",
+                  "n": 3000001,
+                  "cost": "1e+3000020",
+                  "effect": "1.940983927668147e+903090",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              }
+            ]
+          },
+          "auto": {
+            "before": {
+              "ip": "1e+3000011",
+              "n": 2999998,
+              "cost": "1e+2999999",
+              "effect": "2.426229909553268e+903089",
+              "target": "100",
+              "capped": false,
+              "scale": 10
+            },
+            "state": {
+              "ip": "8.99999999989e+3000010",
+              "n": 3000001,
+              "cost": "1e+3000020",
+              "effect": "1.940983927668147e+903090",
+              "target": "800",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "1e+3000011",
+                  "n": 2999998,
+                  "cost": "1e+2999999",
+                  "effect": "2.426229909553268e+903089",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "9.999999999999998e+2999998",
+                "state": {
+                  "ip": "1e+3000011",
+                  "n": 2999998,
+                  "cost": "1e+2999999",
+                  "effect": "2.426229909553268e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "bump",
+                "arg": "4",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1.0000000001e+3000010",
+                "state": {
+                  "ip": "9.99999999999e+3000010",
+                  "n": 2999999,
+                  "cost": "1e+3000000",
+                  "effect": "4.852459819127813e+903089",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "8.99999999989e+3000010",
+                  "n": 3000001,
+                  "cost": "1e+3000020",
+                  "effect": "1.940983927668147e+903090",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "8.99999999989e+3000010",
+                  "n": 3000001,
+                  "cost": "1e+3000020",
+                  "effect": "1.940983927668147e+903090",
+                  "target": "800",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              }
+            ]
+          },
+          "manualAuthority": "buyMax directly, UI delegate audited; no DOM click"
+        }
+      },
+      {
+        "id": "I43",
+        "title": "IP mult: cost cap, effect cap and last affordable purchase",
+        "status": "PASS",
+        "detail": {
+          "last": {
+            "before": {
+              "ip": "1e+6000001",
+              "n": 3299998,
+              "cost": "1e+5999990",
+              "effect": "2.4189737003130434e+993398",
+              "target": "100",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "state": {
+              "ip": "9.9999999999e+6000000",
+              "n": 3299999,
+              "cost": "1e+6000000",
+              "effect": "4.8379474006473e+993398",
+              "target": "200",
+              "capped": true,
+              "scale": 10000000000
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "2",
+                "state": {
+                  "ip": "1e+6000001",
+                  "n": 3299998,
+                  "cost": "1e+5999990",
+                  "effect": "2.4189737003130434e+993398",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1e+5999990",
+                "state": {
+                  "ip": "1e+6000001",
+                  "n": 3299998,
+                  "cost": "1e+5999990",
+                  "effect": "2.4189737003130434e+993398",
+                  "target": "200",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "9.9999999999e+6000000",
+                  "n": 3299999,
+                  "cost": "1e+6000000",
+                  "effect": "4.8379474006473e+993398",
+                  "target": "200",
+                  "capped": true,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "9.9999999999e+6000000",
+                  "n": 3299999,
+                  "cost": "1e+6000000",
+                  "effect": "4.8379474006473e+993398",
+                  "target": "200",
+                  "capped": true,
+                  "scale": 10000000000
+                }
+              }
+            ]
+          },
+          "rejected": {
+            "ip": "9.9999999999e+6000000",
+            "n": 3299999,
+            "cost": "1e+6000000",
+            "effect": "4.8379474006473e+993398",
+            "target": "200",
+            "capped": true,
+            "scale": 10000000000
+          },
+          "bulk": {
+            "before": {
+              "ip": "1e+6000001",
+              "n": 3299998,
+              "cost": "1e+5999990",
+              "effect": "2.4189737003130434e+993398",
+              "target": "100",
+              "capped": false,
+              "scale": 10000000000
+            },
+            "state": {
+              "ip": "8.9999999999e+6000000",
+              "n": 3300000,
+              "cost": "1e+6000010",
+              "effect": "1e+1000000",
+              "target": "400",
+              "capped": true,
+              "scale": 10000000000
+            },
+            "trace": [
+              {
+                "op": "bump",
+                "arg": "4",
+                "state": {
+                  "ip": "1e+6000001",
+                  "n": 3299998,
+                  "cost": "1e+5999990",
+                  "effect": "2.4189737003130434e+993398",
+                  "target": "100",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "debit",
+                "arg": "1.0000000001e+6000000",
+                "state": {
+                  "ip": "1e+6000001",
+                  "n": 3299998,
+                  "cost": "1e+5999990",
+                  "effect": "2.4189737003130434e+993398",
+                  "target": "400",
+                  "capped": false,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "update",
+                "state": {
+                  "ip": "8.9999999999e+6000000",
+                  "n": 3300000,
+                  "cost": "1e+6000010",
+                  "effect": "1e+1000000",
+                  "target": "400",
+                  "capped": true,
+                  "scale": 10000000000
+                }
+              },
+              {
+                "op": "flush",
+                "state": {
+                  "ip": "8.9999999999e+6000000",
+                  "n": 3300000,
+                  "cost": "1e+6000010",
+                  "effect": "1e+1000000",
+                  "target": "400",
+                  "capped": true,
+                  "scale": 10000000000
+                }
+              }
+            ]
+          },
+          "syntheticEffect": {
+            "ip": "1e+6000001",
+            "n": 3300000,
+            "cost": "1e+6000010",
+            "effect": "1e+1000000",
+            "target": "100",
+            "capped": true,
+            "scale": 10000000000
+          },
+          "cap": "1e+1000000",
+          "bulkCount": 2
+        }
+      },
+      {
+        "id": "I44",
+        "title": "IP mult: presentation exception preserves committed state",
+        "status": "PASS",
+        "detail": {
+          "before": {
+            "ip": "100",
+            "n": 0,
+            "cost": "10",
+            "effect": "1",
+            "target": "100",
+            "capped": false,
+            "scale": 10
+          },
+          "after": {
+            "ip": "90",
+            "n": 1,
+            "cost": "100",
+            "effect": "2",
+            "target": "200",
+            "capped": false,
+            "scale": 10
+          },
+          "trace": [
+            {
+              "op": "bump",
+              "arg": "2",
+              "state": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              }
+            },
+            {
+              "op": "debit",
+              "arg": "10",
+              "state": {
+                "ip": "100",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "200",
+                "capped": false,
+                "scale": 10
+              }
+            },
+            {
+              "op": "update",
+              "state": {
+                "ip": "90",
+                "n": 1,
+                "cost": "100",
+                "effect": "2",
+                "target": "200",
+                "capped": false,
+                "scale": 10
+              }
+            }
+          ],
+          "error": "U01-update-sentinel"
+        }
+      },
+      {
+        "id": "I45",
+        "title": "IP mult: buyMax wholly within both cost regimes",
+        "status": "PASS",
+        "detail": {
+          "regimes": [
+            {
+              "before": {
+                "ip": "1110",
+                "n": 0,
+                "cost": "10",
+                "effect": "1",
+                "target": "100",
+                "capped": false,
+                "scale": 10
+              },
+              "state": {
+                "ip": "0",
+                "n": 3,
+                "cost": "10000",
+                "effect": "8",
+                "target": "800",
+                "capped": false,
+                "scale": 10
+              },
+              "trace": [
+                {
+                  "op": "bump",
+                  "arg": "8",
+                  "state": {
+                    "ip": "1110",
+                    "n": 0,
+                    "cost": "10",
+                    "effect": "1",
+                    "target": "100",
+                    "capped": false,
+                    "scale": 10
+                  }
+                },
+                {
+                  "op": "debit",
+                  "arg": "1110",
+                  "state": {
+                    "ip": "1110",
+                    "n": 0,
+                    "cost": "10",
+                    "effect": "1",
+                    "target": "800",
+                    "capped": false,
+                    "scale": 10
+                  }
+                },
+                {
+                  "op": "update",
+                  "state": {
+                    "ip": "0",
+                    "n": 3,
+                    "cost": "10000",
+                    "effect": "8",
+                    "target": "800",
+                    "capped": false,
+                    "scale": 10
+                  }
+                },
+                {
+                  "op": "flush",
+                  "state": {
+                    "ip": "0",
+                    "n": 3,
+                    "cost": "10000",
+                    "effect": "8",
+                    "target": "800",
+                    "capped": false,
+                    "scale": 10
+                  }
+                }
+              ]
+            },
+            {
+              "before": {
+                "ip": "2e+3000010",
+                "n": 2999999,
+                "cost": "1e+3000000",
+                "effect": "4.852459819127813e+903089",
+                "target": "100",
+                "capped": false,
+                "scale": 10000000000
+              },
+              "state": {
+                "ip": "9.999999999e+3000009",
+                "n": 3000001,
+                "cost": "1e+3000020",
+                "effect": "1.940983927668147e+903090",
+                "target": "400",
+                "capped": false,
+                "scale": 10000000000
+              },
+              "trace": [
+                {
+                  "op": "bump",
+                  "arg": "4",
+                  "state": {
+                    "ip": "2e+3000010",
+                    "n": 2999999,
+                    "cost": "1e+3000000",
+                    "effect": "4.852459819127813e+903089",
+                    "target": "100",
+                    "capped": false,
+                    "scale": 10000000000
+                  }
+                },
+                {
+                  "op": "debit",
+                  "arg": "1.0000000001e+3000010",
+                  "state": {
+                    "ip": "2e+3000010",
+                    "n": 2999999,
+                    "cost": "1e+3000000",
+                    "effect": "4.852459819127813e+903089",
+                    "target": "400",
+                    "capped": false,
+                    "scale": 10000000000
+                  }
+                },
+                {
+                  "op": "update",
+                  "state": {
+                    "ip": "9.999999999e+3000009",
+                    "n": 3000001,
+                    "cost": "1e+3000020",
+                    "effect": "1.940983927668147e+903090",
+                    "target": "400",
+                    "capped": false,
+                    "scale": 10000000000
+                  }
+                },
+                {
+                  "op": "flush",
+                  "state": {
+                    "ip": "9.999999999e+3000009",
+                    "n": 3000001,
+                    "cost": "1e+3000020",
+                    "effect": "1.940983927668147e+903090",
+                    "target": "400",
+                    "capped": false,
+                    "scale": 10000000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "remaining": {
+    "gameUI": {
+      "before": 24,
+      "after": 23,
+      "progression": 21,
+      "production": 2,
+      "notify": 23,
+      "update": 0
+    },
+    "inheritedCategorization": {
+      "indebidasBefore": 315,
+      "indebidasAfter": 314,
+      "progressionBefore": 161,
+      "progressionAfter": 160,
+      "production": 40,
+      "protected": 584,
+      "note": "Inherited inventory reconciled by exactly one removed candidate; no full semantic reclassification."
+    }
+  },
+  "limits": [
+    "Manual buyMax authority and actual automatic tick exercised, UI method audited not clicked.",
+    "Effarig conditional effect cap inspected in configuration, not separately activated in real fixture.",
+    "No full cold production build, live saves or external services; diagnostic browser only."
+  ],
+  "restored": true
+}
