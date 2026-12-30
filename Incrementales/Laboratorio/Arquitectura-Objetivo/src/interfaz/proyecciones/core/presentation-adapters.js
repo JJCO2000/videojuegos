@@ -42,5 +42,6 @@ AutobuyerNotificationPresentation.register({
 VisualNotificationPresentation.register({
   error: (...args) => GameUI.notify.error(...args),
   success: (...args) => GameUI.notify.success(...args),
-  reality: (...args) => GameUI.notify.reality(...args)
+  reality: (...args) => GameUI.notify.reality(...args),
+  infinity: (...args) => GameUI.notify.infinity(...args)
 });

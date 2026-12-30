@@ -1,5 +1,6 @@
 // Undo only the authorized B3 changes before checking historical hashes.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const {reverseE2,port:e2Port,adapter:e2Adapter}=require("./revertir-e2.cjs");
 const baseline=[
   {
     "path": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
@@ -31,6 +32,7 @@ function blob(s){const b=Buffer.from(s);return crypto.createHash("sha1").update(
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
 function reverseB3(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
  const e=baseline.find(x=>x.path===p);if(!e)return s;
+ if(p===e2Port||p===e2Adapter)s=reverseE2(root,p,s);
  if(p.endsWith("/presentation-ports.js")){
   s=once(s,'createPort("VisualNotificationPresentation", ["error", "success", "reality"])','createPort("VisualNotificationPresentation", ["error"])');
   s=once(s,'  error: (...args) => visualNotification.call("error", ...args),\n  success: (...args) => visualNotification.call("success", ...args),\n  reality: (...args) => visualNotification.call("reality", ...args)\n','  error: (...args) => visualNotification.call("error", ...args)\n');

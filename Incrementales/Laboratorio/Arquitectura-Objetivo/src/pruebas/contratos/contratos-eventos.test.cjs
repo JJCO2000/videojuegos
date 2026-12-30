@@ -7,6 +7,7 @@ const {reverseEventPresentation}=require("./revertir-eventos-economia.cjs");
 const {reverseProduction}=require("./revertir-produccion.cjs");
 const {reverseU01}=require("./revertir-u01.cjs");
 const {reverseB3}=require("./revertir-b3.cjs");
+const {target:e2Target,reverseE2}=require("./revertir-e2.cjs");
 const hubRuntime=()=>read(m.hub).replace('import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";\n\n', "");
 function registerPresentation(c){
  c.wordShift={wordCycle(){},randomCrossWords(){}};c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
@@ -22,7 +23,7 @@ test("EVENT-01: all consumers preserve their exact previous blobs and protected 
  assert.equal(m.totalSitesBefore,m.removedReads+m.protectedReads+m.compatibilityPublications);
  assert.equal(new Set([...m.consumers,...m.protected].map(e=>e.path)).size,95);
  assert(match,"canonical event literal");
- for(const e of m.consumers){let current=reverseEvidence(root,e.path,reverseCatalog(root,e.path));if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);if(e.path==="src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js"){
+ for(const e of m.consumers){let current=reverseEvidence(root,e.path,reverseCatalog(root,e.path));if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);if(e.path===e2Target)current=reverseE2(root,e.path,current);if(e.path==="src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js"){
    const glyphImport='import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";\n';
    assert.equal(current.split(glyphImport).length-1,1,e.path);
    assert.equal((current.match(/VisualNotificationPresentation\.error\(/g)||[]).length,2,e.path);
