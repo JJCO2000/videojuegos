@@ -13,6 +13,8 @@ module.exports=async function ipmult(browser,scenario){
   const ok=(v,m)=>{if(!v)throw Error(m);};
   const eq=(a,b,m)=>{if(!new Decimal(a).eq(b))throw Error(m+": "+String(a.toString())+" != "+String(b.toString()));};
   const dec=e=>Decimal.pow(10,e);
+  // Independent geometric reference can differ by floating mantissa rounding. Exact serialized snapshots are the regression oracle.
+  const close=(a,b,m)=>{const d=new Decimal(a).div(b).toNumber();ok(Number.isFinite(d)&&Math.abs(d-1)<=1e-12,m+" relative ratio "+d);};
   const snap=()=>({ip:currency.value.toString(),n:u.purchaseCount,cost:u.cost.toString(),effect:u.effectValue.toString(),target:bc.amount.toString(),capped:u.isCapped,scale:u.costIncrease});
   const trace=[],target={},oldU=GameUI.update,oldS=currency.subtract,oldB=bc.bumpAmount;
   let fail=false;
@@ -79,8 +81,8 @@ module.exports=async function ipmult(browser,scenario){
      eq(u.cost,dec(2999999),"last low cost");ok(call()===undefined,"max return");
      ok(u.purchaseCount===3000001,"cross count "+u.purchaseCount);eq(u.cost,dec(3000020),"next high cost");
      const low=dec(2999999),high=dec(3000000).plus(dec(3000010));
-     eq(trace[1].arg,low,"low debit");eq(trace[4].arg,high,"high debit");
-     eq(currency.value,funds.minus(low).minus(high),"cross balance");eq(bc.amount,800,"cross target");
+     close(trace[1].arg,low,"low debit");close(trace[4].arg,high,"high debit");
+     close(currency.value,funds.minus(low).minus(high),"cross balance");eq(bc.amount,800,"cross target");
      ok(trace[2].state.n===2999999&&trace[5].state.n===3000001,"intermediate commit");
      paths.push({before,...await settle("bump,debit,update,bump,debit,update")});
     }
@@ -89,13 +91,13 @@ module.exports=async function ipmult(browser,scenario){
    }
    if(kind==="cap"){
     const last=await purchase(3299998,dec(6000001),1,dec(5999990));ok(u.isCapped&&u.purchaseCount===3299999,"last single");
-    const rejected=reject(()=>u.purchase(),"postcap");
+    trace.length=0;const rejected=reject(()=>u.purchase(),"postcap");
     await fixture(3299998,dec(6000001));const before=snap();u.buyMax();
     const observedCount=u.purchaseCount;
     ok(observedCount===3299999||observedCount===3300000,"last bulk count outside boundary "+observedCount);
     const count=observedCount-3299998;
     const expectedDebit=count===1?dec(5999990):dec(5999990).plus(dec(6000000));
-    eq(trace[1].arg,expectedDebit,"cap bulk debit");eq(currency.value,dec(6000001).minus(expectedDebit),"cap bulk balance");
+    close(trace[1].arg,expectedDebit,"cap bulk debit");close(currency.value,dec(6000001).minus(expectedDebit),"cap bulk balance");
     ok(u.isCapped,"bulk cap");
     const bulk={before,...await settle("bump,debit,update")};
     await fixture(3300000,dec(6000001));eq(u.config.effect(),dec(1000000),"configured effect saturation");eq(u.effectValue,dec(1000000),"effective saturation");
