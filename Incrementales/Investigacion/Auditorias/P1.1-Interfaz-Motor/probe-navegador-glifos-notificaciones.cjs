@@ -66,7 +66,8 @@ module.exports=async function glyphNotifications(browser,scenario){
    ok(thrown===(branch==="modal"?fail==="modal":branch==="limit"?fail==="notify":["generate","add","notify"].includes(fail)),"exception identity");
    const nodes=dom().slice(oldDOM);
    same(nodes,notified&&!thrown?[noticeDOM(expectedText)]:[],"actual provider DOM");
-   return {branch,before,after,steps,nodes,thrown,returned:"undefined",playerExact:true,randomCalls:0};
+   const compact=s=>{if(s.inventory.length<=10)return s;const raw=JSON.stringify(s.inventory);let hash=2166136261;for(let i=0;i<raw.length;i++){hash=Math.imul(hash^raw.charCodeAt(i),16777619)>>>0;}return {...s,inventory:{count:s.inventory.length,fnv1a:hash,first:s.inventory[0],last:s.inventory.at(-1)}};};
+   return {branch,before:compact(before),after:compact(after),steps,nodes,thrown,returned:"undefined",playerExact:true,randomCalls:0};
   };
   try{
    if(kind==="matrix"){
