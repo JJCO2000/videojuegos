@@ -1,0 +1,444 @@
+{
+  "base": "8f83a6eafcf5616483d22dac279d02fe991e11bd",
+  "certified_candidate": "80f3b8a6ad555c23f174952da54eaf9d2992280a",
+  "workflow_run": 52684921823,
+  "job": 163047641403,
+  "sourceBlobs": {
+    "tickspeed": "fbb02f97177a42c2360606d18da392195c813c52",
+    "replicanti": "6a4a83f569d6af29a1d52e6a43180396532ed291"
+  },
+  "localAndCI": {
+    "tickCount": 256,
+    "replicantiCount": 50,
+    "exceptionCount": 5,
+    "total": 311,
+    "failed": 0
+  },
+  "priorRegressions": {
+    "contracts": {
+      "pass": 112,
+      "fail": 0
+    },
+    "ec03": {
+      "pass": 650,
+      "fail": 0
+    },
+    "eventsEconomy": {
+      "pass": 12,
+      "fail": 0
+    }
+  },
+  "browser": {
+    "total": 39,
+    "passed": 39,
+    "errors": [],
+    "blockedExternal": 98,
+    "blockedMedia": 49,
+    "omittedCatalogResources": 13,
+    "scenarios": [
+      {
+        "id": "I34",
+        "title": "Tickspeed: guards, exact debit, tutorial and actual multipliers",
+        "status": "PASS",
+        "detail": {
+          "guards": 5,
+          "before": {
+            "am": "3000",
+            "bought": 0,
+            "free": 2,
+            "cost": "1000",
+            "last": 123,
+            "req": 0,
+            "chall2": 0.75,
+            "tutorial": true,
+            "uiTutorial": true
+          },
+          "after": {
+            "am": "2000",
+            "bought": 1,
+            "free": 2,
+            "cost": "10000",
+            "last": 4242,
+            "req": 1,
+            "chall2": 0.75,
+            "tutorial": false,
+            "uiTutorial": false
+          },
+          "multiplier": "0.8892841262783459",
+          "baseBefore": "790.8262572506409",
+          "baseAfter": "703.2692372171105",
+          "trace": [
+            "tutorial",
+            "debit",
+            "update",
+            "flush"
+          ]
+        }
+      },
+      {
+        "id": "I35",
+        "title": "Tickspeed: challenges 2/9 and grouped updates",
+        "status": "PASS",
+        "detail": {
+          "nc2": [
+            [
+              "debit",
+              "1000"
+            ],
+            [
+              "update",
+              1,
+              0,
+              "19000"
+            ],
+            [
+              "debit",
+              "10000"
+            ],
+            [
+              "update",
+              2,
+              0,
+              "9000"
+            ],
+            [
+              "flush"
+            ]
+          ],
+          "nc9": [
+            [
+              "bump"
+            ],
+            [
+              "debit",
+              "10000"
+            ],
+            [
+              "update",
+              2,
+              0,
+              "10000"
+            ],
+            [
+              "flush"
+            ]
+          ],
+          "matchingDimensions": 1
+        }
+      },
+      {
+        "id": "I36",
+        "title": "Replicanti: manual chance, interval, galaxies, caps and EC8",
+        "status": "PASS",
+        "detail": {
+          "manual": [
+            {
+              "name": "chance",
+              "before": {
+                "ip": "3e+150",
+                "base": "1e+150",
+                "cost": "1e+150",
+                "value": 0.01,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+150",
+                "base": "1e+165",
+                "cost": "1e+165",
+                "value": 0.02,
+                "limit": 0
+              },
+              "factor": "1000000000000000",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            },
+            {
+              "name": "interval",
+              "before": {
+                "ip": "3e+140",
+                "base": "1e+140",
+                "cost": "1e+140",
+                "value": 1000,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+140",
+                "base": "1e+150",
+                "cost": "1e+150",
+                "value": 900,
+                "limit": 0
+              },
+              "factor": "10000000000",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            },
+            {
+              "name": "galaxies",
+              "before": {
+                "ip": "3e+170",
+                "base": "1e+170",
+                "cost": "1e+170",
+                "value": 0,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+170",
+                "base": "1e+195",
+                "cost": "1e+195",
+                "value": 1,
+                "limit": 0
+              },
+              "factor": "1e+25",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            }
+          ],
+          "rejectionCases": 11,
+          "caps": 2
+        }
+      },
+      {
+        "id": "I37",
+        "title": "Replicanti: repeated interval autobuyer, distinct bulk chance route",
+        "status": "PASS",
+        "detail": {
+          "interval": [
+            "debit",
+            "update",
+            "debit",
+            "update",
+            "flush"
+          ],
+          "intervalValue": 81,
+          "intervalCost": "1e+160",
+          "chance": [
+            "debit"
+          ],
+          "chanceValue": 1,
+          "galaxies": [
+            "debit"
+          ],
+          "galaxyValue": 1
+        }
+      },
+      {
+        "id": "I38",
+        "title": "Replicanti: galaxy cost scaling at distant/remote and EC6",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "ec": 0,
+              "n": 99,
+              "cost": "1e+26900",
+              "factor": "1e+520",
+              "next": "1e+27420"
+            },
+            {
+              "ec": 0,
+              "n": 100,
+              "cost": "1e+27420",
+              "factor": "1e+775",
+              "next": "1e+28195"
+            },
+            {
+              "ec": 0,
+              "n": 999,
+              "cost": "1e+22924950",
+              "factor": "1e+50220",
+              "next": "1e+22975170"
+            },
+            {
+              "ec": 0,
+              "n": 1000,
+              "cost": "1e+22975170",
+              "factor": "1e+50280",
+              "next": "1e+23025450"
+            },
+            {
+              "ec": 6,
+              "n": 99,
+              "cost": "1e+10070",
+              "factor": "1e+200",
+              "next": "1e+10270"
+            },
+            {
+              "ec": 6,
+              "n": 100,
+              "cost": "1e+10270",
+              "factor": "1e+452",
+              "next": "1e+10722"
+            },
+            {
+              "ec": 6,
+              "n": 999,
+              "cost": "1e+21406470",
+              "factor": "1e+47200",
+              "next": "1e+21453670"
+            },
+            {
+              "ec": 6,
+              "n": 1000,
+              "cost": "1e+21453670",
+              "factor": "1e+47257",
+              "next": "1e+21500927"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I39",
+        "title": "Presentation exception: state remains committed on both purchase routes",
+        "status": "PASS",
+        "detail": {
+          "calls": 2,
+          "committed": true,
+          "propagated": true
+        }
+      }
+    ],
+    "historicalScenarios": [
+      {
+        "id": "I01",
+        "status": "PASS"
+      },
+      {
+        "id": "I02",
+        "status": "PASS"
+      },
+      {
+        "id": "I03",
+        "status": "PASS"
+      },
+      {
+        "id": "I04",
+        "status": "PASS"
+      },
+      {
+        "id": "I05",
+        "status": "PASS"
+      },
+      {
+        "id": "I06",
+        "status": "PASS"
+      },
+      {
+        "id": "I07",
+        "status": "PASS"
+      },
+      {
+        "id": "I08",
+        "status": "PASS"
+      },
+      {
+        "id": "I09",
+        "status": "PASS"
+      },
+      {
+        "id": "I10",
+        "status": "PASS"
+      },
+      {
+        "id": "I11",
+        "status": "PASS"
+      },
+      {
+        "id": "I12",
+        "status": "PASS"
+      },
+      {
+        "id": "I13",
+        "status": "PASS"
+      },
+      {
+        "id": "I14",
+        "status": "PASS"
+      },
+      {
+        "id": "I15",
+        "status": "PASS"
+      },
+      {
+        "id": "I16",
+        "status": "PASS"
+      },
+      {
+        "id": "I17",
+        "status": "PASS"
+      },
+      {
+        "id": "I18",
+        "status": "PASS"
+      },
+      {
+        "id": "I19",
+        "status": "PASS"
+      },
+      {
+        "id": "I20",
+        "status": "PASS"
+      },
+      {
+        "id": "I21",
+        "status": "PASS"
+      },
+      {
+        "id": "I22",
+        "status": "PASS"
+      },
+      {
+        "id": "I23",
+        "status": "PASS"
+      },
+      {
+        "id": "I24",
+        "status": "PASS"
+      },
+      {
+        "id": "I25",
+        "status": "PASS"
+      },
+      {
+        "id": "I26",
+        "status": "PASS"
+      },
+      {
+        "id": "I27",
+        "status": "PASS"
+      },
+      {
+        "id": "I28",
+        "status": "PASS"
+      },
+      {
+        "id": "I29",
+        "status": "PASS"
+      },
+      {
+        "id": "I30",
+        "status": "PASS"
+      },
+      {
+        "id": "I31",
+        "status": "PASS"
+      },
+      {
+        "id": "I32",
+        "status": "PASS"
+      },
+      {
+        "id": "I33",
+        "status": "PASS"
+      }
+    ]
+  }
+}
