@@ -35,6 +35,9 @@ test("DUP-03 both actual dilation purchase paths preserve debit, guard, effect a
   const Currency={dilatedTime:{gte:n=>balance>=n,subtract:n=>{balance-=n;trace.push("debit");},purchase(n){if(balance<n)return false;this.subtract(n);return true;}}};
   const c=vm.createContext({player,Currency,GameEnd:{creditsEverClosed:closed},GameUI:{update:()=>trace.push("UI")},SpeedrunMilestones:()=>({tryComplete:()=>trace.push("speedrun")}),GameMechanicState:class{constructor(config){this.config=config;this.id=config.id;}}});
   const clean=s=>s.replace(/^import .*;\n/gm,"").replace(/export class /g,"class ");
+  c.wordShift={wordCycle(){},randomCrossWords(){}};c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
+  vm.runInContext(read("src/motor/comandos/core/presentation-ports.js").replaceAll("export const ","const "),c);
+  vm.runInContext(read("src/interfaz/proyecciones/core/presentation-adapters.js").replace(/^import .*;\n/gm,""),c);
   vm.runInContext(clean(read(paths.buy))+"\n"+clean(read(paths.set)),c);
   const s=source(paths.dil,old);
   const fragment=capture(s,/(const DIL_UPG_NAMES = \[[\s\S]*?)\nexport function getTachyonGalaxyMult/).replace("export function buyDilationUpgrade","function buyDilationUpgrade");
