@@ -1,0 +1,132 @@
+name: Incrementales - P1.1n corrección N19
+on:
+  push:
+    branches: [p11/desacoplamiento-n19]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance y contraste antes/después
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import subprocess
+          allowed=set(["Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/comandos/core/presentation-ports.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/presentation-adapters.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-n19.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-ec03.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-escrituras-interfaz.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/n19-presentacion.test.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-n19-rifts.cjs",".github/workflows/incrementales-p11n-n19-correccion.yml"])
+          changed=set(subprocess.check_output(["git","diff","--name-only","705b8b6aa3fa8f8a277d1c8fc0ef7ac723a71eb7","HEAD"],text=True).splitlines())
+          assert changed==allowed,(changed-allowed,allowed-changed)
+          print("N19_SCOPE_OK",len(changed))
+          PY
+          git worktree add --detach "$RUNNER_TEMP/prod-base" 705b8b6aa3fa8f8a277d1c8fc0ef7ac723a71eb7
+          for h in caracterizar-n19-rifts.cjs caracterizar-notificaciones-visuales.cjs caracterizar-ipmult.cjs caracterizar-produccion.cjs caracterizar-notificaciones-monetarias.cjs caracterizar-eventos-economia.cjs; do
+            node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/$h" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" > "$RUNNER_TEMP/$h-before.txt"
+            node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/$h" "Incrementales/Laboratorio/Arquitectura-Objetivo/" > "$RUNNER_TEMP/$h-after.txt"
+            diff -u "$RUNNER_TEMP/$h-before.txt" "$RUNNER_TEMP/$h-after.txt"
+            cat "$RUNNER_TEMP/$h-after.txt"
+          done
+      - name: Contratos históricos y nuevos
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático antes y después
+        run: |
+          scanner="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs"
+          node "$scanner" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph-before"
+          node "$scanner" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph"
+          node -e 'const a=require("node:assert/strict"),b=require(process.argv[1]).summary,c=require(process.argv[2]).summary;for(const s of [b,c]){a.equal(s.moduleCycles.length,0);a.equal(s.unresolved,0);a.equal(s.parseErrors,0);a.equal(s.nonliteralDynamic,0)}a.equal(c.moduleReferences,b.moduleReferences+1);console.log("N19_GRAPH",JSON.stringify({before:b,after:c}))' "$RUNNER_TEMP/prod-graph-before/grafo.json" "$RUNNER_TEMP/prod-graph/grafo.json"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Inventario de frontera comparado
+        run: |
+          set -o pipefail
+          auditor="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs"
+          extract="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/extraer-frontera.py"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/node_modules"
+          node "$auditor" "$RUNNER_TEMP/prod-base/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph-before" "$RUNNER_TEMP/prod-graph-before/grafo.json"
+          node "$auditor" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/" "$RUNNER_TEMP/prod-graph" "$RUNNER_TEMP/prod-graph/grafo.json"
+          python "$extract" "$RUNNER_TEMP/prod-graph-before" > "$RUNNER_TEMP/prod-front-before.txt"
+          python "$extract" "$RUNNER_TEMP/prod-graph" > "$RUNNER_TEMP/prod-front.txt"
+          python - <<'PY'
+          import csv,json,os,pathlib,collections
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          def load(s):
+              return json.loads((root/s).read_text().splitlines()[0].removeprefix("C3_METRICS "))
+          b,c=load("prod-front-before.txt"),load("prod-front.txt")
+          assert b["crossStatic"]==c["crossStatic"]==226
+          assert b["crossImplicit"]==6044 and c["crossImplicit"]==6043,(b,c)
+          assert b["crossImplicitPairs"]==1895 and c["crossImplicitPairs"]==1894,(b,c)
+          for m in [b,c]:
+              assert m["lex"]["status"]["UNRESOLVED_CANDIDATE"]==52
+              assert m["lex"]["status"]["EXPORT_NOT_REGISTERED_CANDIDATE"]==1
+              assert m["lex"]["status"]["MULTIPLE_PUBLICATION_SITES"]==1
+              assert m["lex"]["dynamicGlobalSites"]==2 and not m["lex"]["errors"]
+          def counts(d):
+              r=csv.DictReader((root/d/"referencias-globales.tsv").open(),delimiter="\t")
+              return collections.Counter((x["archivo"],x["propietario_candidato"],x["simbolo"],x["estado"],x["clasificacion"],x["acceso"]) for x in r)
+          old,new=counts("prod-graph-before"),counts("prod-graph")
+          dropped,added=old-new,new-old
+          targets={"src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js"}
+          assert sum(dropped.values())==1 and sum(added.values())==1,(dropped,added)
+          assert all(k[0]=="src/interfaz/proyecciones/core/presentation-adapters.js" and k[1]=="src/interfaz/proyecciones/core/ui.js" and k[2]=="GameUI" for k in added),added
+          assert {k[0] for k in dropped}==targets and all(k[1]=="src/interfaz/proyecciones/core/ui.js" and k[2]=="GameUI" for k in dropped),dropped
+          print("N19_FRONTIER",json.dumps({"before":b,"after":c,"removed":[[list(k),v] for k,v in dropped.items()],"added":[[list(k),v] for k,v in added.items()]}))
+          PY
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Regresión real y contraste exacto I34–I54
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          export PROD_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs"
+          export IPMULT_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs"
+          export VISUAL_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs"
+          export N19_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,'  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.PROD_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.IPMULT_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.VISUAL_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.N19_BROWSER_PROBE)(browser,scenario,ready);\n'+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/prod-runtime.txt"
+          python - <<'PY'
+          import os,json,pathlib
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-6B-linea-base.json").read_text())["browser"]["scenarios"]
+          expected_u01=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-6C-U01-linea-base.json").read_text())["browser"]["scenarios"]
+          log=(pathlib.Path(os.environ["RUNNER_TEMP"])/"prod-runtime.txt").read_text().splitlines()
+          line=next(l for l in log if l.startswith("P03_RUNTIME_RESULT "))
+          result=json.loads(line.removeprefix("P03_RUNTIME_RESULT "))
+          actual=[x for x in result["results"] if x["id"] in {s["id"] for s in expected}]
+          assert len(result["results"])==54 and all(s["status"]=="PASS" for s in result["results"]) and not result["errors"],result
+          for before,after in zip(expected,actual):
+              assert before==after,(before,after)
+          assert len(actual)==len(expected)==6
+          print("PRODUCTION_SNAPSHOTS_EXACT",len(actual))
+          actual_u01=[x for x in result["results"] if x["id"] in {s["id"] for s in expected_u01}]
+          assert actual_u01==expected_u01 and len(actual_u01)==6,(expected_u01,actual_u01)
+          print("U01_SNAPSHOTS_EXACT",len(actual_u01))
+          for label,name,n in [("VISUAL_NOTIFY","evidencia-corte-6C-notificaciones-visuales-linea-base.json",5),("N19","evidencia-corte-6C-N19-linea-base.json",4)]:
+              baseline=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/"/name).read_text())["browser"]["scenarios"]
+              observed=[x for x in result["results"] if x["id"] in {y["id"] for y in baseline}]
+              assert len(observed)==n and observed==baseline,(label,observed,baseline)
+              print(label+"_SNAPSHOTS_EXACT",len(observed))
+          PY
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git -C "$GITHUB_WORKSPACE" diff --exit-code
