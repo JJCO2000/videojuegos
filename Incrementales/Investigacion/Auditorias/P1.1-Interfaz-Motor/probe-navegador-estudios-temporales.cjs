@@ -33,11 +33,12 @@ module.exports=async function studies(browser,scenario){
   };
   NormalTimeStudyState.prototype.purchase=function(...args){let before,stCost;if(observe){before=Currency.timeTheorems.value.toString();stCost=this.costsST()?this.STCost:0;}
    const result=old.purchase.apply(this,args);if(observe&&result){trace.push({type:"purchase",id:this.id,cost:this.cost,stCost,before,after:Currency.timeTheorems.value.toString()});}return result;};
-  const fixture=({stage="empty",dp=[],pp=0,funds=100000}={})=>{
+  const fixture=({stage="empty",dp=[],pp=0,funds=100000,vFull=false}={})=>{
    ok(queue.length===0,"pending notification timers");observe=false;trace=[];timers=[];now=0;fail=false;container.replaceChildren();GameUI.initialized=true;
    player.celestials.pelle.doomed=false;player.celestials.enslaved.run=false;
    player.challenge.eternity.unlocked=0;player.challenge.eternity.current=0;
    player.eternityChalls={eterc1:1,eterc2:1,eterc3:1,eterc5:1,eterc10:1};
+   player.celestials.v.runUnlocks=vFull?[6,6,6,6,6,6,5,5,5]:[0,0,0,0,0,0,0,0,0];V.updateTotalRunUnlocks();ok(V.isFullyCompleted===vFull,"V completion fixture");
    player.timestudy.studies=[];player.celestials.v.STSpent=0;player.requirementChecks.reality.maxStudies=0;
    TimeStudy.preferredPaths.dimension.path=dp;TimeStudy.preferredPaths.pace.path=pp;
    GameCache.timeStudies.invalidate();GameCache.currentStudyTree.invalidate();Currency.timeTheorems.value=new Decimal(100000);
@@ -110,7 +111,9 @@ module.exports=async function studies(browser,scenario){
    fixture({stage:"pre201",dp:[],pp:4});const ec11=action(201,{ec:11});
    fixture({stage:"pre201",dp:[],pp:4});const ec12=action(201,{ec:12});
    ok(!ec11.after.studies.includes(201)&&!ec12.after.studies.includes(201),"EC guard prevents internal commit");
-   return {poor,directDim,chosenPace,ec11,ec12};
+   fixture({stage:"dim",vFull:true});const multiplePace=action(151,{outer:true,commits:1});
+   ok(multiplePace.after.tree.pace.length===3&&multiplePace.after.st===24,"three actual pace paths / 24 space theorem debit");
+   return {poor,directDim,chosenPace,ec11,ec12,multiplePace};
   }finally{observe=false;notice.error=old.error;window.setTimeout=old.timer;TimeStudyTree.commitToGameState=old.commit;NormalTimeStudyState.prototype.purchase=old.purchase;GameUI.initialized=old.initialized;container.replaceChildren();}
  },kind));
 };
