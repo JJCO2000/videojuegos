@@ -1,4 +1,4 @@
-import { TextPresentation, PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TextPresentation, PrestigePresentation, EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import wordShift from "./word-shift.js";
 import zalgo from "./celestials/pelle/zalgo.js";
 import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
@@ -22,4 +22,10 @@ PrestigePresentation.register({
     if (!animation) throw new Error("Unknown prestige animation");
     FullScreenAnimationHandler.display(...animation);
   }
+});
+
+// Resolve the live UI authority only when called, after global composition.
+EventPresentation.register({
+  dispatch: (event, args) => GameUI.dispatch(event, args),
+  requestUpdate: () => GameUI.update()
 });
