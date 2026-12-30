@@ -48,3 +48,10 @@ export const EventPresentation = Object.freeze({
   dispatch: (event, args) => events.call("dispatch", event, args),
   requestUpdate: () => events.call("requestUpdate")
 });
+
+// Synchronous notification boundary: it owns neither the trigger nor the economic state.
+const autobuyerNotification = createPort("AutobuyerNotificationPresentation", ["refresh"]);
+export const AutobuyerNotificationPresentation = Object.freeze({
+  register: implementation => autobuyerNotification.register(implementation),
+  refresh: () => autobuyerNotification.call("refresh")
+});
