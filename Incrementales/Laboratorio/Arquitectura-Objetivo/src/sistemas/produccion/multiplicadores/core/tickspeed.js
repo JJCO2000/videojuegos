@@ -1,3 +1,4 @@
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { effectiveReplicantiGalaxies, globalGalaxyStrengthEffects, tachyonGalaxyStrength } from "@/sistemas/produccion/multiplicadores/core/galaxy-strength.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -57,7 +58,7 @@ export function buyTickSpeed() {
   player.records.thisInfinity.lastBuyTime = player.records.thisInfinity.time;
   player.requirementChecks.permanent.singleTickspeed++;
   if (NormalChallenge(2).isRunning) player.chall2Pow = 0;
-  GameUI.update();
+  EventPresentation.requestUpdate();
   return true;
 }
 
