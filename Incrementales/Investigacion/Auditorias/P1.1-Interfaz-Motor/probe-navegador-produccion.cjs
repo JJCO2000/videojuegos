@@ -80,7 +80,7 @@ module.exports=async function production(browser,scenario) {
   Currency.infinityPoints.subtract=function(cost){trace.push({op:"debit",cost:cost.toString(),state:snap(active)});return sub.call(this,cost);};
   EventHub.ui.on(GAME_EVENT.UPDATE,()=>trace.push({op:"flush"}),target);
   try{
-   for(const [name,u],i of Object.entries(ReplicantiUpgrade).map((x,i)=>[x,i])){
+   for(const [name,u] of Object.entries(ReplicantiUpgrade)){
     active=u;player.challenge.eternity.current=0;player.eterc8repl=40;
     Currency.infinityPoints.value=u.cost.div(10);await GameUI.flushPromise;trace.length=0;let before=snap(u);
     ok(u.purchase()===undefined&&JSON.stringify(snap(u))===JSON.stringify(before)&&trace.length===0&&!GameUI.flushPromise,name+" insufficient");
