@@ -4,7 +4,10 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),asse
 const lab=process.argv[2];assert(lab);
 const source=fs.readFileSync(path.join(lab,"src/sistemas/progresion/desbloqueos/core/infinity-upgrades.js"),"utf8");
 const code=source.slice(source.indexOf("class InfinityIPMultUpgrade extends GameMechanicState"),source.indexOf("export const InfinityUpgrade ="));
-assert(code.includes("GameUI.update();"));
+const direct=code.includes("GameUI.update();"),routed=code.includes("EventPresentation.requestUpdate();");
+assert.notEqual(direct,routed,"exactly one presentation route");
+const port=fs.readFileSync(path.join(lab,"src/motor/comandos/core/presentation-ports.js"),"utf8");
+const adapter=fs.readFileSync(path.join(lab,"src/interfaz/proyecciones/core/presentation-adapters.js"),"utf8");
 class D {
  constructor(x){this.x=x instanceof D?x.x:BigInt(x);}
  times(x){return new D(this.x*new D(x).x);}
@@ -23,7 +26,13 @@ function setup({n=0,funds=100n,achievement=true,doomed=false,study=false,fail=fa
  const bc={target:100n,bumpAmount(m){assert.equal(this,bc);trace.push(["bump",m.x,player.IPMultPurchases]);this.target*=m.x;}};
  const ui={update(){assert.equal(this,ui);trace.push(["update",currency.value.x,player.IPMultPurchases]);if(fail)throw Error("sentinel");}};
  const context={GameMechanicState:class{constructor(config){this.config=config;}},Decimal:D,DC:{D2:new D(2)},player,Currency:{infinityPoints:currency},Achievement:id=>{assert.equal(id,41);return {isUnlocked:achievement};},Pelle:{isDoomed:doomed},TimeStudy:id=>{assert.equal(id,181);return {isBought:study};},Autobuyer:{bigCrunch:bc},GameUI:ui};
- const Class=vm.runInNewContext(code+"\nInfinityIPMultUpgrade",context);
+ const sandbox=vm.createContext(context);
+ if(routed){
+  sandbox.wordShift={wordCycle(){},randomCrossWords(){}};sandbox.zalgo=()=>{};sandbox.FullScreenAnimationHandler={isDisplaying:false,display(){}};
+  vm.runInContext(port.replaceAll("export const ","const "),sandbox);
+  vm.runInContext(adapter.replace(/^import .*;\n/gm,""),sandbox);
+ }
+ const Class=vm.runInContext(code+"\nInfinityIPMultUpgrade",sandbox);
  const u=new Class({costIncreaseThreshold:new D(10000),costCap:new D(10n**24n)});
  return {u,player,currency,bc,trace};
 }
