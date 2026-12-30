@@ -1,3 +1,4 @@
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
 
 // Slowdown parameters for replicanti growth, interval will increase by scaleFactor for every scaleLog10
@@ -312,7 +313,7 @@ class ReplicantiUpgradeState {
     this.baseCost = Decimal.times(this.baseCost, this.costIncrease);
     this.value = this.nextValue;
     if (EternityChallenge(8).isRunning) player.eterc8repl--;
-    GameUI.update();
+    EventPresentation.requestUpdate();
   }
 
   autobuyerTick() {
