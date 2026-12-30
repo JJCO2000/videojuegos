@@ -1,0 +1,40 @@
+name: Incrementales - P1.1n - Autoridad funcional interfaz
+on:
+  push:
+    branches: [p11/autoridad-funcional-interfaz]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático y alcance protegido
+        run: |
+          node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11m-static"
+          node -e 'const g=require(process.argv[1]);require("node:assert/strict").equal(g.summary.moduleCycles.length,0);require("node:assert/strict").equal(g.summary.unresolved,0)' "$RUNNER_TEMP/p11m-static/grafo.json"
+          git -C "$GITHUB_WORKSPACE" diff --exit-code 2fd16482bfd300e7d823a894ec24c9fdaa8ac265 HEAD -- Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions
+          git -C "$GITHUB_WORKSPACE" diff --exit-code 2fd16482bfd300e7d823a894ec24c9fdaa8ac265 HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/datos/dominios/economia/core/secret-formula/shop-purchases.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores"
+          git -C "$GITHUB_WORKSPACE" diff --exit-code 06995fb4f211a703451f1aad99e9c48c07a2be8a HEAD -- Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/formulas" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/player.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/economia" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/niveles/core/celestials/effarig.js" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/datos/dominios/progresion/core/secret-formula/progress-checker.js"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador de prueba aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pruebas del runtime con recursos excluidos y red externa bloqueada
+        run: P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+      - name: Confirmar restauracion de fuente
+        if: always()
+        run: git diff --exit-code -- . ../../..

@@ -1,4 +1,5 @@
 import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+import { FunctionalPresentation } from "@/motor/comandos/core/functional-presentation.js";
 
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
@@ -35,7 +36,7 @@ export const secretAchievements = [
     name: "Do you enjoy pain?",
     get description() { return domainPresentation("secret-achievements:002:description").apply(this, arguments); },
     checkRequirement: () => AchievementTimers.pain
-      .check(PlayerProgress.eternityUnlocked() && Notations.current.isPainful, 600),
+      .check(PlayerProgress.eternityUnlocked() && FunctionalPresentation.effectiveNotationIsPainful(), 600),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },
   {
@@ -164,7 +165,7 @@ export const secretAchievements = [
     id: 44,
     name: "Are you statisfied now?",
     get description() { return domainPresentation("secret-achievements:009:description").apply(this, arguments); },
-    checkRequirement: () => AchievementTimers.stats.check(Tab.statistics.isOpen, 900),
+    checkRequirement: () => AchievementTimers.stats.check(FunctionalPresentation.statisticsAreOpen(), 900),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },
   {

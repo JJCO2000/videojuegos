@@ -28,7 +28,9 @@ const newsOwner='src/motor/estado/core/news-ticker.js',newsFacade='src/interfaz/
 const themeOwner='src/motor/estado/core/theme-unlocks.js',themeConsumers=new Set(['src/interfaz/proyecciones/core/themes.js','src/datos/dominios/produccion/core/secret-formula/reality/glyph-types.js']);
 const newsConsumer='src/datos/dominios/progresion/core/secret-formula/achievements/normal-achievements.js';
 const presetOwner="src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js",presetConsumers=new Set(["src/interfaz/componentes/tabs/time-studies/tt-shop/TimeStudySaveLoadButton.vue", "src/interfaz/componentes/modals/StudyStringModal.vue", "src/interfaz/componentes/modals/AutomatorScriptTemplate.vue", "src/interfaz/componentes/modals/ImportAutomatorDataModal.vue", "src/interfaz/componentes/modals/ImportTimeStudyConstants.vue", "src/interfaz/componentes/tabs/automator/AutomatorDataTransferSingleEntry.vue", "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js"]);
-const targets=new Set([presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
+const functionalPort="src/motor/comandos/core/functional-presentation.js",functionalAdapter="src/interfaz/proyecciones/core/functional-presentation-adapter.js";
+const functionalConsumers=new Set(["src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js","src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js"]);
+const targets=new Set([functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -63,7 +65,9 @@ test('P0.1: all original internal references preserve their exact destination; S
   assert.equal(now.filter(a=>a===newsOwner).length,(d===newsFacade||d===globals||d===newsConsumer)?1:0,d+' news owner');
   assert.equal(now.filter(a=>a===themeOwner).length,themeConsumers.has(d)?1:0,d+' theme owner');
   assert.equal(now.filter(a=>a===presetOwner).length,presetConsumers.has(d)?1:0,d+" study preset owner");
-  const priorNow=now.filter(a=>a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
+  assert.equal(now.filter(a=>a===functionalPort).length,functionalConsumers.has(d)?1:0,d+" functional port");
+  assert.equal(now.filter(a=>a===functionalAdapter).length,d===catalogBootstrap?1:0,d+" functional adapter");
+  const priorNow=now.filter(a=>a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});

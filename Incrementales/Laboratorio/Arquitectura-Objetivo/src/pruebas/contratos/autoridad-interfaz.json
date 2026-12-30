@@ -1,0 +1,71 @@
+{
+  "base": "06995fb4f211a703451f1aad99e9c48c07a2be8a",
+  "files": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js",
+      "previousBlob": "22f452b1e357c3333ad8844b9efe8ae7fd56808f",
+      "newBlob": "c17d4cb0ef9332968869e2c386fbf61d8d47a687",
+      "patches": [
+        {
+          "before": "import { domainPresentation } from \"@/motor/comandos/core/data-presentation.js\";",
+          "after": "import { domainPresentation } from \"@/motor/comandos/core/data-presentation.js\";\nimport { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";"
+        },
+        {
+          "before": "Notations.current.isPainful",
+          "after": "FunctionalPresentation.effectiveNotationIsPainful()"
+        },
+        {
+          "before": "Tab.statistics.isOpen",
+          "after": "FunctionalPresentation.statisticsAreOpen()"
+        }
+      ]
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js",
+      "previousBlob": "b5902d31b6fc3ca0d8c516d2302a3f62237224c6",
+      "newBlob": "67b0c8f66914ba6dd5f447645a85b1f2311a03f8",
+      "patches": [
+        {
+          "before": "import { domainPresentation } from \"@/motor/comandos/core/data-presentation.js\";",
+          "after": "import { domainPresentation } from \"@/motor/comandos/core/data-presentation.js\";\nimport { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";"
+        },
+        {
+          "before": "      ui.view.tabs.reality.openGlyphWeights = true;\n      Tab.reality.glyphs.show();",
+          "after": "      FunctionalPresentation.requestGlyphWeightsPanel();"
+        }
+      ]
+    },
+    {
+      "path": "src/motor/simulacion/merge-globals.js",
+      "previousBlob": "72cb22f81e8e2ed03ff445ea7b6ae4c725bcdcd7",
+      "newBlob": "66a7b16d8cc7178ca3015866ef908e536af63446",
+      "patches": [
+        {
+          "before": "import \"@/interfaz/proyecciones/core/presentation-adapters.js\";",
+          "after": "import \"@/interfaz/proyecciones/core/presentation-adapters.js\";\nimport \"@/interfaz/proyecciones/core/functional-presentation-adapter.js\";"
+        }
+      ]
+    },
+    {
+      "path": "src/pruebas/integrales/p03-runtime.cjs",
+      "previousBlob": "bee6ff7f481c675448cbc1f9ab72f53ad95f666b",
+      "newBlob": "49c277052692b979566401b9e4a67e8578ae995e",
+      "patches": [
+        {
+          "before": " } finally {await browser.close();server.close();}",
+          "after": "  await scenario(browser,\"I23\",\"AF-T03/04: observación efectiva, reloj real e interrupciones\",async page=>page.evaluate(()=>{\n   GameIntervals.stop();\n   const pain=SecretAchievement(16),stats=SecretAchievement(44);\n   pain.lock();stats.lock();AchievementTimers.pain.reset();AchievementTimers.stats.reset();\n   player.realities=0;player.eternities=new Decimal(0);\n   Notation.standard.setAsCurrent();\n   DeltaTimeState.update(1000,1000000);\n   pain.tryUnlock();if(AchievementTimers.pain.time!==0)throw Error(\"Eternity guard\");\n   player.eternities=new Decimal(1);\n   pain.tryUnlock();if(AchievementTimers.pain.time!==1)throw Error(\"Real clock\");\n   Notation.scientific.setAsCurrent();pain.tryUnlock();\n   if(AchievementTimers.pain.time!==0||pain.isUnlocked)throw Error(\"Notation reset\");\n   Notation.standard.setAsCurrent();AchievementTimers.pain.time=598;\n   pain.tryUnlock();if(pain.isUnlocked)throw Error(\"Early pain unlock\");\n   pain.tryUnlock();if(!pain.isUnlocked)throw Error(\"Pain threshold\");\n   Quote.clearAll();Tab.statistics.show(true);\n   if(!Tab.statistics.isOpen)throw Error(\"Statistics fixture\");\n   stats.tryUnlock();if(AchievementTimers.stats.time!==1)throw Error(\"Statistics real clock\");\n   Tab.dimensions.show(true);stats.tryUnlock();\n   if(AchievementTimers.stats.time!==0)throw Error(\"Navigation reset\");\n   Tab.statistics.show(true);AchievementTimers.stats.time=898;\n   stats.tryUnlock();if(stats.isUnlocked)throw Error(\"Early statistics unlock\");\n   stats.tryUnlock();if(!stats.isUnlocked)throw Error(\"Statistics threshold\");\n   return {pain:true,statistics:true,unscaledClock:true,interruption:true};\n  }));\n  await scenario(browser,\"I24\",\"AF-T05: compra de Effarig, guardas de cita/navegación y evento\",async page=>page.evaluate(()=>{\n   GameIntervals.stop();player.realities=1;\n   const u=EffarigUnlock.adjuster,cost=u.cost,quote=Effarig.quotes.unlockWeights;\n   const panel=ui.view.tabs.reality,target={},trace=[];\n   EventHub.logic.on(GAME_EVENT.TAB_CHANGED,()=>trace.push([ui.view.tab,ui.view.subtab,panel.openGlyphWeights]),target);\n   const prepare=(balance,automatic,seen)=>{\n    Quote.clearAll();Tab.dimensions.show(true);trace.length=0;\n    player.celestials.effarig.unlockBits&=~(1<<u.id);\n    if(seen)player.celestials.effarig.quoteBits|=1<<quote.id;\n    else player.celestials.effarig.quoteBits&=~(1<<quote.id);\n    player.options.automaticTabSwitching=automatic;\n    Currency.relicShards.value=balance;panel.openGlyphWeights=false;\n   };\n   try{\n    prepare(0,true,false);u.purchase();\n    if(u.isUnlocked||panel.openGlyphWeights||Quote.isOpen||trace.length)throw Error(\"Rejected purchase side effects\");\n    prepare(cost+10,true,false);u.purchase();\n    if(!u.isUnlocked||Currency.relicShards.value!==10||!Quote.isOpen||!panel.openGlyphWeights||!Tab.dimensions.isOpen||trace.length)\n     throw Error(\"Quote must block navigation but not panel\");\n    u.purchase();if(Currency.relicShards.value!==10||trace.length)throw Error(\"Repeated purchase\");\n    prepare(cost+10,false,true);u.purchase();\n    if(!u.isUnlocked||!panel.openGlyphWeights||!Tab.dimensions.isOpen||trace.length||Currency.relicShards.value!==10)\n     throw Error(\"Disabled automatic navigation\");\n    prepare(cost+10,true,true);\n    player.tabNotifications.add(\"realityglyphs\");\n    u.purchase();\n    if(!u.isUnlocked||Quote.isOpen||!panel.openGlyphWeights||!Tab.reality.glyphs.isOpen||\n       Currency.relicShards.value!==10||player.tabNotifications.has(\"realityglyphs\")||\n       JSON.stringify(trace)!==JSON.stringify([[\"reality\",\"glyphs\",true]]))throw Error(\"Accepted navigation or event sequence\");\n    return {rejection:true,quoteGuard:true,automaticGuard:true,confirmed:true,oneDebit:true,oneEvent:true};\n   }finally{EventHub.logic.offAll(target);Quote.clearAll();}\n  }));\n } finally {await browser.close();server.close();}"
+        }
+      ]
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/motor/comandos/core/functional-presentation.js",
+      "blob": "e13e7dd639e0a742161b70cc0f16dcc4ad691999"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/functional-presentation-adapter.js",
+      "blob": "b4a020f213785e62f1381b310561623558143f10"
+    }
+  ]
+}
