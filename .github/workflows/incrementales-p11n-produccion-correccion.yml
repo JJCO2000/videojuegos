@@ -1,7 +1,7 @@
 name: Incrementales - P1.1n corrección producción
 on:
   push:
-    branches: [p11/desacoplamiento-produccion]
+    branches: [p11/desacoplamiento-produccion-certificar]
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           python - <<'PY'
           import subprocess
-          allowed=set(["Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/tickspeed.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/replicanti.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-produccion.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-escrituras-interfaz.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-produccion.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/produccion-presentacion.test.cjs",".github/workflows/incrementales-p11n-produccion-correccion.yml"])
+          allowed=set(["Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/tickspeed.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/replicanti.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-produccion.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.test.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-produccion.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/produccion-presentacion.test.cjs",".github/workflows/incrementales-p11n-produccion-correccion.yml"])
           changed=set(subprocess.check_output(["git","diff","--name-only","8201d8d07f81e2a665cfbafccfeca64cfaa96afe","HEAD"],text=True).splitlines())
           assert changed==allowed,(changed-allowed,allowed-changed)
           print("PRODUCTION_SCOPE_OK",len(changed))
