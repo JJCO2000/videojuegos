@@ -436,6 +436,63 @@ async function scenario(browser,id,title,fn) {
    }
    return {routes:tests,once:true,costPreserved:true,rejected:true};
   }));
+  await scenario(browser,"I23","AF-T03/04: observación efectiva, reloj real e interrupciones",async page=>page.evaluate(()=>{
+   GameIntervals.stop();
+   const pain=SecretAchievement(16),stats=SecretAchievement(44);
+   pain.lock();stats.lock();AchievementTimers.pain.reset();AchievementTimers.stats.reset();
+   player.realities=0;player.eternities=new Decimal(0);
+   Notation.standard.setAsCurrent();
+   DeltaTimeState.update(1000,1000000);
+   pain.tryUnlock();if(AchievementTimers.pain.time!==0)throw Error("Eternity guard");
+   player.eternities=new Decimal(1);
+   pain.tryUnlock();if(AchievementTimers.pain.time!==1)throw Error("Real clock");
+   Notation.scientific.setAsCurrent();pain.tryUnlock();
+   if(AchievementTimers.pain.time!==0||pain.isUnlocked)throw Error("Notation reset");
+   Notation.standard.setAsCurrent();AchievementTimers.pain.time=598;
+   pain.tryUnlock();if(pain.isUnlocked)throw Error("Early pain unlock");
+   pain.tryUnlock();if(!pain.isUnlocked)throw Error("Pain threshold");
+   Quote.clearAll();Tab.statistics.show(true);
+   if(!Tab.statistics.isOpen)throw Error("Statistics fixture");
+   stats.tryUnlock();if(AchievementTimers.stats.time!==1)throw Error("Statistics real clock");
+   Tab.dimensions.show(true);stats.tryUnlock();
+   if(AchievementTimers.stats.time!==0)throw Error("Navigation reset");
+   Tab.statistics.show(true);AchievementTimers.stats.time=898;
+   stats.tryUnlock();if(stats.isUnlocked)throw Error("Early statistics unlock");
+   stats.tryUnlock();if(!stats.isUnlocked)throw Error("Statistics threshold");
+   return {pain:true,statistics:true,unscaledClock:true,interruption:true};
+  }));
+  await scenario(browser,"I24","AF-T05: compra de Effarig, guardas de cita/navegación y evento",async page=>page.evaluate(()=>{
+   GameIntervals.stop();player.realities=1;
+   const u=EffarigUnlock.adjuster,cost=u.cost,quote=Effarig.quotes.unlockWeights;
+   const panel=ui.view.tabs.reality,target={},trace=[];
+   EventHub.logic.on(GAME_EVENT.TAB_CHANGED,()=>trace.push([ui.view.tab,ui.view.subtab,panel.openGlyphWeights]),target);
+   const prepare=(balance,automatic,seen)=>{
+    Quote.clearAll();Tab.dimensions.show(true);trace.length=0;
+    player.celestials.effarig.unlockBits&=~(1<<u.id);
+    if(seen)player.celestials.effarig.quoteBits|=1<<quote.id;
+    else player.celestials.effarig.quoteBits&=~(1<<quote.id);
+    player.options.automaticTabSwitching=automatic;
+    Currency.relicShards.value=balance;panel.openGlyphWeights=false;
+   };
+   try{
+    prepare(0,true,false);u.purchase();
+    if(u.isUnlocked||panel.openGlyphWeights||Quote.isOpen||trace.length)throw Error("Rejected purchase side effects");
+    prepare(cost+10,true,false);u.purchase();
+    if(!u.isUnlocked||Currency.relicShards.value!==10||!Quote.isOpen||!panel.openGlyphWeights||!Tab.dimensions.isOpen||trace.length)
+     throw Error("Quote must block navigation but not panel");
+    u.purchase();if(Currency.relicShards.value!==10||trace.length)throw Error("Repeated purchase");
+    prepare(cost+10,false,true);u.purchase();
+    if(!u.isUnlocked||!panel.openGlyphWeights||!Tab.dimensions.isOpen||trace.length||Currency.relicShards.value!==10)
+     throw Error("Disabled automatic navigation");
+    prepare(cost+10,true,true);
+    player.tabNotifications.add("realityglyphs");
+    u.purchase();
+    if(!u.isUnlocked||Quote.isOpen||!panel.openGlyphWeights||!Tab.reality.glyphs.isOpen||
+       Currency.relicShards.value!==10||player.tabNotifications.has("realityglyphs")||
+       JSON.stringify(trace)!==JSON.stringify([["reality","glyphs",true]]))throw Error("Accepted navigation or event sequence");
+    return {rejection:true,quoteGuard:true,automaticGuard:true,confirmed:true,oneDebit:true,oneEvent:true};
+   }finally{EventHub.logic.offAll(target);Quote.clearAll();}
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;

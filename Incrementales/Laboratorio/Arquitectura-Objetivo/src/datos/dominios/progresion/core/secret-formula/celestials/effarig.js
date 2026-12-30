@@ -1,4 +1,5 @@
 import { domainPresentation } from "@/motor/comandos/core/data-presentation.js";
+import { FunctionalPresentation } from "@/motor/comandos/core/functional-presentation.js";
 
 import { DC } from "../../../../../generales/core/constants.js";
 
@@ -9,8 +10,7 @@ export const effarigUnlocks = {
     cost: 1e7,
     onPurchased: () => {
       Effarig.quotes.unlockWeights.show();
-      ui.view.tabs.reality.openGlyphWeights = true;
-      Tab.reality.glyphs.show();
+      FunctionalPresentation.requestGlyphWeightsPanel();
     }
   },
   glyphFilter: {

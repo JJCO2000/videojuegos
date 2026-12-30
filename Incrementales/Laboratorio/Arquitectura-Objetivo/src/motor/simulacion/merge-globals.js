@@ -20,6 +20,7 @@ mergeIntoGlobal(Utils);
 
 import "@/interfaz/proyecciones/core/format.js";
 import "@/interfaz/proyecciones/core/presentation-adapters.js";
+import "@/interfaz/proyecciones/core/functional-presentation-adapter.js";
 import "@/interfaz/proyecciones/core/catalogo-dominio/index.js";
 
 import * as GameDB from "../../datos/generales/core/secret-formula/index.js";

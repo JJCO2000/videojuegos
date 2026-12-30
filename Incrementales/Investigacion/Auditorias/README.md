@@ -9,3 +9,5 @@ Auditorías de código, hallazgos verificables y resultados de pruebas.
 - [P1.1m corte 11 — resolución de paquetes de autoridad de player](P1.1-Informe-Cierre-Paquetes-Player.md)
 
 - [P1.1m — certificación final y cierre]( P1.1-Informe-Certificacion-Final-Player.md)
+
+- [P1.1n corte 1 — autoridad funcional de interfaz AF-03–06](P1.1-Informe-Autoridad-Funcional-Interfaz.md)
