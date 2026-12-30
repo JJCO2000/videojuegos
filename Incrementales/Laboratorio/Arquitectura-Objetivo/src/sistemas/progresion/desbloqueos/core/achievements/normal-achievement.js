@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameMechanicState } from "../game-mechanics";
 
 import { SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
@@ -69,9 +70,9 @@ class AchievementState extends GameMechanicState {
       GameCache.staticGlyphWeights.invalidate();
     }
     if (auto) {
-      GameUI.notify.reality(`Automatically unlocked: ${this.name}`);
+      VisualNotificationPresentation.reality(`Automatically unlocked: ${this.name}`);
     } else {
-      GameUI.notify.success(`Achievement: ${this.name}`);
+      VisualNotificationPresentation.success(`Achievement: ${this.name}`);
       SteamRuntime.activateAchievement(this.id);
     }
     if (player.speedrun.isActive && !player.speedrun.achievementTimes[this.id]) {

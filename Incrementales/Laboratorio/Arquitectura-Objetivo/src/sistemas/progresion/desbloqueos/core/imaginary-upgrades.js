@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
@@ -85,7 +86,7 @@ class ImaginaryUpgradeState extends BitPurchasableMechanicState {
   tryUnlock() {
     if (!MachineHandler.isIMUnlocked || this.isAvailableForPurchase || !this.config.checkRequirement()) return;
     player.reality.imaginaryUpgReqs |= (1 << this.id);
-    GameUI.notify.reality(`You've unlocked an Imaginary Upgrade: ${this.config.name}`);
+    VisualNotificationPresentation.reality(`You've unlocked an Imaginary Upgrade: ${this.config.name}`);
     this.hasPlayerLock = false;
   }
 

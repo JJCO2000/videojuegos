@@ -57,8 +57,10 @@ export const AutobuyerNotificationPresentation = Object.freeze({
 });
 
 // Synchronous DOM notification boundary; delivery, duration and state stay with the existing provider.
-const visualNotification = createPort("VisualNotificationPresentation", ["error"]);
+const visualNotification = createPort("VisualNotificationPresentation", ["error", "success", "reality"]);
 export const VisualNotificationPresentation = Object.freeze({
   register: implementation => visualNotification.register(implementation),
-  error: (...args) => visualNotification.call("error", ...args)
+  error: (...args) => visualNotification.call("error", ...args),
+  success: (...args) => visualNotification.call("success", ...args),
+  reality: (...args) => visualNotification.call("reality", ...args)
 });

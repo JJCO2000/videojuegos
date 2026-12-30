@@ -40,5 +40,7 @@ AutobuyerNotificationPresentation.register({
 
 // Resolve the live notification receiver at invocation; forward exactly the supplied arguments.
 VisualNotificationPresentation.register({
-  error: (...args) => GameUI.notify.error(...args)
+  error: (...args) => GameUI.notify.error(...args),
+  success: (...args) => GameUI.notify.success(...args),
+  reality: (...args) => GameUI.notify.reality(...args)
 });

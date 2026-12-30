@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
@@ -86,7 +87,7 @@ class RealityUpgradeState extends BitPurchasableMechanicState {
     const realityReached = PlayerProgress.realityUnlocked() || TimeStudy.reality.isBought;
     if (!realityReached || this.isAvailableForPurchase || !this.config.checkRequirement()) return;
     player.reality.upgReqs |= (1 << this.id);
-    GameUI.notify.reality(`You've unlocked a Reality Upgrade: ${this.config.name}`);
+    VisualNotificationPresentation.reality(`You've unlocked a Reality Upgrade: ${this.config.name}`);
     this.hasPlayerLock = false;
   }
 

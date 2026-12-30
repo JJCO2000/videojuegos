@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState } from "../game-mechanics";
@@ -38,7 +39,7 @@ class SecretAchievementState extends GameMechanicState {
   unlock() {
     if (this.isUnlocked) return;
     player.secretAchievementBits[this.row - 1] |= this._bitmask;
-    GameUI.notify.success(`Secret Achievement: ${this.name}`);
+    VisualNotificationPresentation.success(`Secret Achievement: ${this.name}`);
     EventHub.dispatch(GAME_EVENT.ACHIEVEMENT_UNLOCKED);
   }
 
