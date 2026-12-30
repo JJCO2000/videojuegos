@@ -1,5 +1,7 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
+
 window.EventHub = class EventHub {
   constructor() {
     this._handlers = {};
@@ -31,7 +33,7 @@ window.EventHub = class EventHub {
 
   static dispatch(event, ...args) {
     EventHub.logic.dispatch(event, args);
-    GameUI.dispatch(event, args);
+    EventPresentation.dispatch(event, args);
   }
 
   static get stats() {
