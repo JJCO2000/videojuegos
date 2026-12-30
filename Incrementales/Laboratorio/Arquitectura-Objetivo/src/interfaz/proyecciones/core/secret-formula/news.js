@@ -1,4 +1,5 @@
 import { DC } from "../../../../datos/generales/core/constants.js";
+import { NewsTextInteractions } from "@/motor/estado/core/news-text-interactions.js";
 
 // A = always there
 // L = locked
@@ -1737,8 +1738,10 @@ export const news = [
   },
   {
     id: "a288",
-    get text() {
-      const position = player.news.specialTickerData.newsQueuePosition--;
+    // Legacy text access still consumes once; ticker uses the explicit operation.
+    get text() { return this.consumeText(); },
+    consumeText() {
+      const position = NewsTextInteractions.consumeQueuePosition();
       if (position > 1) {
         return `Thank you for contacting customer support. Your satisfaction is very important to us, and a company
           representative will be with you shortly. You are now at position ${position} in the queue. Thank you for
@@ -2214,7 +2217,9 @@ export const news = [
   },
   {
     id: "a349",
-    get text() {
+    // Legacy text access still consumes once; ticker uses the explicit operation.
+    get text() { return this.consumeText(); },
+    consumeText() {
       const chapters = [
         `We have come, writers, painters, sculptors, architects, passionate enthusiasts of the hitherto untouched
         beauty of Paris, to protest with all our strength, all our indignation, in the name of the unknown French
@@ -2249,9 +2254,7 @@ export const news = [
         not listened to, if Paris is stubborn in the idea of dishonoring Paris, we will have, at least, you and us,
         hear a protest that honors.`
       ];
-      const chapter = chapters[player.news.specialTickerData.eiffelTowerChapter];
-      player.news.specialTickerData.eiffelTowerChapter = (player.news.specialTickerData.eiffelTowerChapter + 1) % 5;
-      return chapter;
+      return chapters[NewsTextInteractions.consumeEiffelChapterIndex()];
     }
   },
   {

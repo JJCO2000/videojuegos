@@ -1,0 +1,136 @@
+{
+  "base": "470654e13b80a876ba88248f5c21bff715b5223d",
+  "files": [
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js",
+      "previousBlob": "67b0c8f66914ba6dd5f447645a85b1f2311a03f8",
+      "newBlob": "94d9094e8a59a4f36e617e89cf72f5b02cf12442",
+      "patches": [
+        {
+          "before": "player.reality.showSidebarPanel = GLYPH_SIDEBAR_MODE.FILTER_SETTINGS;",
+          "after": "FunctionalPresentation.requestGlyphSidebarPanel(GLYPH_SIDEBAR_MODE.FILTER_SETTINGS);"
+        },
+        {
+          "before": "player.reality.showSidebarPanel = GLYPH_SIDEBAR_MODE.SAVED_SETS;",
+          "after": "FunctionalPresentation.requestGlyphSidebarPanel(GLYPH_SIDEBAR_MODE.SAVED_SETS);"
+        }
+      ]
+    },
+    {
+      "path": "src/motor/comandos/core/functional-presentation.js",
+      "previousBlob": "e13e7dd639e0a742161b70cc0f16dcc4ad691999",
+      "newBlob": "e625b8eaf14280b5dc57d48194aec74fdc819025",
+      "patches": [
+        {
+          "before": "\"statisticsAreOpen\", \"requestGlyphWeightsPanel\"];",
+          "after": "\"statisticsAreOpen\", \"requestGlyphWeightsPanel\", \"requestGlyphSidebarPanel\"];"
+        },
+        {
+          "before": "  requestGlyphWeightsPanel() { adapter().requestGlyphWeightsPanel(); }",
+          "after": "  requestGlyphWeightsPanel() { adapter().requestGlyphWeightsPanel(); },\n  requestGlyphSidebarPanel(mode) { adapter().requestGlyphSidebarPanel(mode); }"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/functional-presentation-adapter.js",
+      "previousBlob": "b4a020f213785e62f1381b310561623558143f10",
+      "newBlob": "b9c9f7d71f69054fe39c51df2966095bc427e021",
+      "patches": [
+        {
+          "before": "import { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";",
+          "after": "import { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";\nimport { GlyphSidebarSelection } from \"@/motor/estado/core/glyph-sidebar-selection.js\";"
+        },
+        {
+          "before": "    Tab.reality.glyphs.show();\n  }",
+          "after": "    Tab.reality.glyphs.show();\n  },\n  requestGlyphSidebarPanel(mode) { GlyphSidebarSelection.select(mode); }"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/componentes/tabs/glyphs/sidebar/GlyphTabSidebar.vue",
+      "previousBlob": "d3fa73e73a870935a55d42c73f77063962ace3ab",
+      "newBlob": "7483cef807cb52b6ac36cf468e6da22c29574122",
+      "patches": [
+        {
+          "before": "<script>\n",
+          "after": "<script>\nimport { GlyphSidebarSelection } from \"@/motor/estado/core/glyph-sidebar-selection.js\";\n"
+        },
+        {
+          "before": "this.type = player.reality.showSidebarPanel;",
+          "after": "this.type = GlyphSidebarSelection.current;"
+        },
+        {
+          "before": "player.reality.showSidebarPanel = state;",
+          "after": "GlyphSidebarSelection.select(state);"
+        },
+        {
+          "before": "index === player.reality.showSidebarPanel",
+          "after": "index === GlyphSidebarSelection.current"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/secret-formula/news.js",
+      "previousBlob": "2adaf7903c34259ff55af2eae9e5ed3985fafb45",
+      "newBlob": "feadd620d5ff8f43b03f44176e8483b9f4df53af",
+      "patches": [
+        {
+          "before": "import { DC } from \"../../../../datos/generales/core/constants.js\";",
+          "after": "import { DC } from \"../../../../datos/generales/core/constants.js\";\nimport { NewsTextInteractions } from \"@/motor/estado/core/news-text-interactions.js\";"
+        },
+        {
+          "before": "    id: \"a288\",\n    get text() {",
+          "after": "    id: \"a288\",\n    // Legacy text access still consumes once; ticker uses the explicit operation.\n    get text() { return this.consumeText(); },\n    consumeText() {"
+        },
+        {
+          "before": "    id: \"a349\",\n    get text() {",
+          "after": "    id: \"a349\",\n    // Legacy text access still consumes once; ticker uses the explicit operation.\n    get text() { return this.consumeText(); },\n    consumeText() {"
+        },
+        {
+          "before": "const position = player.news.specialTickerData.newsQueuePosition--;",
+          "after": "const position = NewsTextInteractions.consumeQueuePosition();"
+        },
+        {
+          "before": "      const chapter = chapters[player.news.specialTickerData.eiffelTowerChapter];\n      player.news.specialTickerData.eiffelTowerChapter = (player.news.specialTickerData.eiffelTowerChapter + 1) % 5;\n      return chapter;",
+          "after": "      return chapters[NewsTextInteractions.consumeEiffelChapterIndex()];"
+        }
+      ]
+    },
+    {
+      "path": "src/interfaz/componentes/ui-modes/NewsTicker.vue",
+      "previousBlob": "affaf3f70edfd4654ebb9353232bf330f3959400",
+      "newBlob": "2104627d5d71ac0296221e674ff9499ff9bcdb18",
+      "patches": [
+        {
+          "before": "    update() {\n      if (this.currentNews?.dynamic) {\n        this.$refs.line.innerHTML = this.currentNews.text;",
+          "after": "    consumeMessageText(message) {\n      return message.consumeText ? message.consumeText() : message.text;\n    },\n    update() {\n      if (this.currentNews?.dynamic) {\n        this.$refs.line.innerHTML = this.consumeMessageText(this.currentNews);"
+        },
+        {
+          "before": "      let text = this.currentNews.text;",
+          "after": "      let text = this.consumeMessageText(this.currentNews);"
+        }
+      ]
+    },
+    {
+      "path": "src/pruebas/integrales/p03-runtime.cjs",
+      "previousBlob": "49c277052692b979566401b9e4a67e8578ae995e",
+      "newBlob": "748989024c8cf26fadcbee6647c4b6aa8bdd2978",
+      "patches": [
+        {
+          "before": " } finally {await browser.close();server.close();}",
+          "after": "  await scenario(browser,\"I25\",\"PW-002/003: compra y selección persistente de panel sin navegación\",async page=>{\n   const before=await page.evaluate(()=>{\n    GameIntervals.stop();player.options.offlineProgress=false;player.realities=1;\n    const runs=[];\n    for(const [u,quote,mode] of [[EffarigUnlock.glyphFilter,Effarig.quotes.unlockGlyphFilter,GLYPH_SIDEBAR_MODE.FILTER_SETTINGS],\n      [EffarigUnlock.setSaves,Effarig.quotes.unlockSetSaves,GLYPH_SIDEBAR_MODE.SAVED_SETS]]){\n     Quote.clearAll();Tab.dimensions.show(true);\n     player.celestials.effarig.unlockBits&=~(1<<u.id);\n     player.celestials.effarig.quoteBits&=~(1<<quote.id);\n     player.reality.showSidebarPanel=GLYPH_SIDEBAR_MODE.INVENTORY_MANAGEMENT;\n     Currency.relicShards.value=0;u.purchase();\n     if(u.isUnlocked||Quote.isOpen||player.reality.showSidebarPanel!==GLYPH_SIDEBAR_MODE.INVENTORY_MANAGEMENT)\n      throw Error(\"Rejected panel purchase\");\n     Currency.relicShards.value=u.cost+17;u.purchase();\n     if(!u.isUnlocked||!Quote.isOpen||player.reality.showSidebarPanel!==mode||\n       !Tab.dimensions.isOpen||Currency.relicShards.value!==17)throw Error(\"Valid panel purchase\");\n     u.purchase();\n     if(Currency.relicShards.value!==17||player.reality.showSidebarPanel!==mode)throw Error(\"Duplicate panel purchase\");\n     runs.push(mode);\n    }\n    Quote.clearAll();GameStorage.save(true);GameIntervals.stop();\n    return {runs,mode:player.reality.showSidebarPanel};\n   });\n   await ready(page);\n   const after=await page.evaluate(()=>({mode:player.reality.showSidebarPanel,both:EffarigUnlock.glyphFilter.isUnlocked&&EffarigUnlock.setSaves.isUnlocked}));\n   assert.equal(after.mode,before.mode);assert(after.both);\n   return {modes:before.runs,oneDebit:true,noNavigation:true,reload:true};\n  });\n  await scenario(browser,\"I26\",\"PW-147/150: consumo explícito y compatibilidad de mensajes, límites y recarga\",async page=>{\n   const before=await page.evaluate(()=>{\n    GameIntervals.stop();player.options.offlineProgress=false;player.options.news.enabled=false;\n    const q=GameDatabase.news.find(x=>x.id===\"a288\"),e=GameDatabase.news.find(x=>x.id===\"a349\");\n    const d=player.news.specialTickerData;\n    d.newsQueuePosition=2;d.eiffelTowerChapter=4;\n    const originalSeen=JSON.stringify(player.news.seen),originalTotal=player.news.totalSeen;\n    const first=q.consumeText();if(d.newsQueuePosition!==1||typeof first!==\"string\")throw Error(\"Queue first\");\n    const second=q.text;if(d.newsQueuePosition!==0||typeof second!==\"string\"||first===second)throw Error(\"Queue legacy\");\n    q.consumeText();if(d.newsQueuePosition!==-1)throw Error(\"Queue lower boundary\");\n    const chapter=e.consumeText();if(d.eiffelTowerChapter!==0||typeof chapter!==\"string\")throw Error(\"Chapter wrap\");\n    const next=e.text;if(d.eiffelTowerChapter!==1||chapter===next)throw Error(\"Chapter legacy\");\n    e.consumeText();if(d.eiffelTowerChapter!==2)throw Error(\"Chapter repeat\");\n    if(JSON.stringify(player.news.seen)!==originalSeen||player.news.totalSeen!==originalTotal)throw Error(\"Unrelated seen counter\");\n    GameStorage.save(true);GameIntervals.stop();\n    return {queue:d.newsQueuePosition,chapter:d.eiffelTowerChapter};\n   });\n   await ready(page);\n   const after=await page.evaluate(()=>({queue:player.news.specialTickerData.newsQueuePosition,chapter:player.news.specialTickerData.eiffelTowerChapter}));\n   assert.deepEqual(after,before);\n   return {queue:after.queue,chapter:after.chapter,compatibility:true,wrap:true,reload:true};\n  });\n } finally {await browser.close();server.close();}"
+        }
+      ]
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "src/motor/estado/core/glyph-sidebar-selection.js",
+      "blob": "1261a490f70bdce397aa8554547fe9985167e017"
+    },
+    {
+      "path": "src/motor/estado/core/news-text-interactions.js",
+      "blob": "aff828fd7627fed1c59b877310346610161a1e2b"
+    }
+  ]
+}
