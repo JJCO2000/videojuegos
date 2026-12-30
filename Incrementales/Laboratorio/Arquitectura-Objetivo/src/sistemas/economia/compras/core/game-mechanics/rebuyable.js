@@ -1,4 +1,5 @@
 import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/game-mechanic.js";
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 /**
  * @abstract
@@ -53,7 +54,7 @@ export class RebuyableMechanicState extends GameMechanicState {
     this.currency.subtract(this.cost);
     this.boughtAmount++;
     this.onPurchased();
-    GameUI.update();
+    EventPresentation.requestUpdate();
     return true;
   }
 
