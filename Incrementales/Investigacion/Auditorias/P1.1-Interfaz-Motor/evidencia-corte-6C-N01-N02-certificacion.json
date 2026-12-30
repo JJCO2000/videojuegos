@@ -1,0 +1,76 @@
+{
+  "stage": "P1.1n Corte 6C.8 N01 N02",
+  "base": "ad5ee2bdad78d587433eb6b75c66560711744e62",
+  "candidate": "57fe1fae8642318479ea911174f2a3950c0fdb33",
+  "workflow": {
+    "run": 52792327216,
+    "job": 163408489354,
+    "conclusion": "success",
+    "runnerRestored": true,
+    "priorFailedRun": 52792113452
+  },
+  "scope": {
+    "runtimeFiles": 1,
+    "importsAdded": 1,
+    "callsReplaced": 2,
+    "runtimeReverseExact": true,
+    "historicalContractsReconciled": [
+      "contratos-eventos.test.cjs",
+      "referencias.test.cjs"
+    ],
+    "baselineAndProbeUnchanged": true,
+    "portAndAdapterUnchanged": true
+  },
+  "isolated": {
+    "cases": 560,
+    "modal": 140,
+    "limit": 210,
+    "create": 210,
+    "fault": 196,
+    "failed": 0,
+    "exact": true
+  },
+  "contracts": {
+    "total": 122,
+    "passed": 122
+  },
+  "browser": {
+    "total": 58,
+    "passed": 58,
+    "errors": [],
+    "snapshotsExact": 25,
+    "groups": {
+      "production": 6,
+      "u01": 6,
+      "visual": 5,
+      "n19": 4,
+      "glyphs": 4
+    },
+    "glyphBaseline": {
+      "file": "evidencia-corte-6C-N01-N02-linea-base.json",
+      "ref": "ad5ee2bdad78d587433eb6b75c66560711744e62",
+      "ids": [
+        "I55",
+        "I56",
+        "I57",
+        "I58"
+      ],
+      "structuralExact": true,
+      "serializedJsonExact": true,
+      "actions": 23
+    }
+  },
+  "references": {
+    "before": 22,
+    "after": 20,
+    "progression": 18,
+    "production": 2,
+    "method": "previous certified inventory minus two migrated occurrences; no new global scan"
+  },
+  "limitations": [
+    "synthetic browser fixtures; no real user saves or services",
+    "modal entry intercepted; overlay not certified",
+    "large inventory exact comparison in-page; exported compact representation",
+    "offline untouched, not a new exhaustive offline certification"
+  ]
+}
