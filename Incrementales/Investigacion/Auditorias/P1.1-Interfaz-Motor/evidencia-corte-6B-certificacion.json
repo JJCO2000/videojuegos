@@ -1,0 +1,687 @@
+{
+  "base": "8201d8d07f81e2a665cfbafccfeca64cfaa96afe",
+  "candidate": "3627f25cfb3d0210b1ab77a9e24e6f0393c1c368",
+  "workflowRun": 52770720906,
+  "job": 163334495871,
+  "isolated": {
+    "production": {
+      "before": 311,
+      "after": 311,
+      "failed": 0
+    },
+    "monetary": {
+      "before": 650,
+      "after": 650,
+      "failed": 0
+    },
+    "eventsEconomy": {
+      "before": 12,
+      "after": 12,
+      "failed": 0
+    }
+  },
+  "contracts": {
+    "historical": 112,
+    "new": 3,
+    "passed": 115,
+    "failed": 0
+  },
+  "frontier": {
+    "before": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1592,
+        "uniqueModuleEdges": 1592,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          19
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2146,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 17,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> datos": 78,
+          "sistemas -> motor": 11,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15187,
+        "implicitPairs": 3750,
+        "additionalPairs": 3723,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 15133,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 6047,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1898
+    },
+    "after": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1594,
+        "uniqueModuleEdges": 1594,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          19
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2146,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 17,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> datos": 78,
+          "sistemas -> motor": 13,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15185,
+        "implicitPairs": 3748,
+        "additionalPairs": 3721,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 15131,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 6045,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1896
+    },
+    "removed": [
+      [
+        [
+          "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+          "src/interfaz/proyecciones/core/ui.js",
+          "GameUI",
+          "OWNER_CANDIDATE",
+          "INVERSION_UI",
+          "read"
+        ],
+        1
+      ],
+      [
+        [
+          "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+          "src/interfaz/proyecciones/core/ui.js",
+          "GameUI",
+          "OWNER_CANDIDATE",
+          "INVERSION_UI",
+          "read"
+        ],
+        1
+      ]
+    ]
+  },
+  "browser": {
+    "total": 39,
+    "errors": [],
+    "blockedExternal": 98,
+    "blockedMedia": 49,
+    "omittedCatalogResources": 13,
+    "exactProductionScenarios": [
+      {
+        "id": "I34",
+        "title": "Tickspeed: guards, exact debit, tutorial and actual multipliers",
+        "status": "PASS",
+        "detail": {
+          "guards": 5,
+          "before": {
+            "am": "3000",
+            "bought": 0,
+            "free": 2,
+            "cost": "1000",
+            "last": 123,
+            "req": 0,
+            "chall2": 0.75,
+            "tutorial": true,
+            "uiTutorial": true
+          },
+          "after": {
+            "am": "2000",
+            "bought": 1,
+            "free": 2,
+            "cost": "10000",
+            "last": 4242,
+            "req": 1,
+            "chall2": 0.75,
+            "tutorial": false,
+            "uiTutorial": false
+          },
+          "multiplier": "0.8892841262783459",
+          "baseBefore": "790.8262572506409",
+          "baseAfter": "703.2692372171105",
+          "trace": [
+            "tutorial",
+            "debit",
+            "update",
+            "flush"
+          ]
+        }
+      },
+      {
+        "id": "I35",
+        "title": "Tickspeed: challenges 2/9 and grouped updates",
+        "status": "PASS",
+        "detail": {
+          "nc2": [
+            [
+              "debit",
+              "1000"
+            ],
+            [
+              "update",
+              1,
+              0,
+              "19000"
+            ],
+            [
+              "debit",
+              "10000"
+            ],
+            [
+              "update",
+              2,
+              0,
+              "9000"
+            ],
+            [
+              "flush"
+            ]
+          ],
+          "nc9": [
+            [
+              "bump"
+            ],
+            [
+              "debit",
+              "10000"
+            ],
+            [
+              "update",
+              2,
+              0,
+              "10000"
+            ],
+            [
+              "flush"
+            ]
+          ],
+          "matchingDimensions": 1
+        }
+      },
+      {
+        "id": "I36",
+        "title": "Replicanti: manual chance, interval, galaxies, caps and EC8",
+        "status": "PASS",
+        "detail": {
+          "manual": [
+            {
+              "name": "chance",
+              "before": {
+                "ip": "3e+150",
+                "base": "1e+150",
+                "cost": "1e+150",
+                "value": 0.01,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+150",
+                "base": "1e+165",
+                "cost": "1e+165",
+                "value": 0.02,
+                "limit": 0
+              },
+              "factor": "1000000000000000",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            },
+            {
+              "name": "interval",
+              "before": {
+                "ip": "3e+140",
+                "base": "1e+140",
+                "cost": "1e+140",
+                "value": 1000,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+140",
+                "base": "1e+150",
+                "cost": "1e+150",
+                "value": 900,
+                "limit": 0
+              },
+              "factor": "10000000000",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            },
+            {
+              "name": "galaxies",
+              "before": {
+                "ip": "3e+170",
+                "base": "1e+170",
+                "cost": "1e+170",
+                "value": 0,
+                "limit": 1
+              },
+              "after": {
+                "ip": "2e+170",
+                "base": "1e+195",
+                "cost": "1e+195",
+                "value": 1,
+                "limit": 0
+              },
+              "factor": "1e+25",
+              "trace": [
+                "debit",
+                "update",
+                "flush"
+              ]
+            }
+          ],
+          "rejectionCases": 11,
+          "caps": 2
+        }
+      },
+      {
+        "id": "I37",
+        "title": "Replicanti: repeated interval autobuyer, distinct bulk chance route",
+        "status": "PASS",
+        "detail": {
+          "interval": [
+            "debit",
+            "update",
+            "debit",
+            "update",
+            "flush"
+          ],
+          "intervalValue": 81,
+          "intervalCost": "1e+160",
+          "chance": [
+            "debit"
+          ],
+          "chanceValue": 1,
+          "galaxies": [
+            "debit"
+          ],
+          "galaxyValue": 1
+        }
+      },
+      {
+        "id": "I38",
+        "title": "Replicanti: galaxy cost scaling at distant/remote and EC6",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "ec": 0,
+              "n": 99,
+              "cost": "1e+26900",
+              "factor": "1e+520",
+              "next": "1e+27420"
+            },
+            {
+              "ec": 0,
+              "n": 100,
+              "cost": "1e+27420",
+              "factor": "1e+775",
+              "next": "1e+28195"
+            },
+            {
+              "ec": 0,
+              "n": 999,
+              "cost": "1e+22924950",
+              "factor": "1e+50220",
+              "next": "1e+22975170"
+            },
+            {
+              "ec": 0,
+              "n": 1000,
+              "cost": "1e+22975170",
+              "factor": "1e+50280",
+              "next": "1e+23025450"
+            },
+            {
+              "ec": 6,
+              "n": 99,
+              "cost": "1e+10070",
+              "factor": "1e+200",
+              "next": "1e+10270"
+            },
+            {
+              "ec": 6,
+              "n": 100,
+              "cost": "1e+10270",
+              "factor": "1e+452",
+              "next": "1e+10722"
+            },
+            {
+              "ec": 6,
+              "n": 999,
+              "cost": "1e+21406470",
+              "factor": "1e+47200",
+              "next": "1e+21453670"
+            },
+            {
+              "ec": 6,
+              "n": 1000,
+              "cost": "1e+21453670",
+              "factor": "1e+47257",
+              "next": "1e+21500927"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I39",
+        "title": "Presentation exception: state remains committed on both purchase routes",
+        "status": "PASS",
+        "detail": {
+          "calls": 2,
+          "committed": true,
+          "propagated": true
+        }
+      }
+    ],
+    "previousIntegrations": [
+      {
+        "id": "I01",
+        "status": "PASS"
+      },
+      {
+        "id": "I02",
+        "status": "PASS"
+      },
+      {
+        "id": "I03",
+        "status": "PASS"
+      },
+      {
+        "id": "I04",
+        "status": "PASS"
+      },
+      {
+        "id": "I05",
+        "status": "PASS"
+      },
+      {
+        "id": "I06",
+        "status": "PASS"
+      },
+      {
+        "id": "I07",
+        "status": "PASS"
+      },
+      {
+        "id": "I08",
+        "status": "PASS"
+      },
+      {
+        "id": "I09",
+        "status": "PASS"
+      },
+      {
+        "id": "I10",
+        "status": "PASS"
+      },
+      {
+        "id": "I11",
+        "status": "PASS"
+      },
+      {
+        "id": "I12",
+        "status": "PASS"
+      },
+      {
+        "id": "I13",
+        "status": "PASS"
+      },
+      {
+        "id": "I14",
+        "status": "PASS"
+      },
+      {
+        "id": "I15",
+        "status": "PASS"
+      },
+      {
+        "id": "I16",
+        "status": "PASS"
+      },
+      {
+        "id": "I17",
+        "status": "PASS"
+      },
+      {
+        "id": "I18",
+        "status": "PASS"
+      },
+      {
+        "id": "I19",
+        "status": "PASS"
+      },
+      {
+        "id": "I20",
+        "status": "PASS"
+      },
+      {
+        "id": "I21",
+        "status": "PASS"
+      },
+      {
+        "id": "I22",
+        "status": "PASS"
+      },
+      {
+        "id": "I23",
+        "status": "PASS"
+      },
+      {
+        "id": "I24",
+        "status": "PASS"
+      },
+      {
+        "id": "I25",
+        "status": "PASS"
+      },
+      {
+        "id": "I26",
+        "status": "PASS"
+      },
+      {
+        "id": "I27",
+        "status": "PASS"
+      },
+      {
+        "id": "I28",
+        "status": "PASS"
+      },
+      {
+        "id": "I29",
+        "status": "PASS"
+      },
+      {
+        "id": "I30",
+        "status": "PASS"
+      },
+      {
+        "id": "I31",
+        "status": "PASS"
+      },
+      {
+        "id": "I32",
+        "status": "PASS"
+      },
+      {
+        "id": "I33",
+        "status": "PASS"
+      }
+    ]
+  },
+  "reconciledClassification": {
+    "legitimate": 5372,
+    "structuralImproper": 315,
+    "protected": 584,
+    "total": 6271,
+    "production": 40,
+    "progression": 161
+  }
+}
