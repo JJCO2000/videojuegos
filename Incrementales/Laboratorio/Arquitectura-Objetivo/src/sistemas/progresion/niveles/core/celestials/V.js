@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, GameMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -84,7 +85,7 @@ class VRunUnlockState extends GameMechanicState {
     Decimal.gte(playerData.runRecords[this.id], this.conditionValue)) {
       if (!V.isFlipped && this.config.isHard) continue;
       this.completions++;
-      GameUI.notify.success(`You have unlocked V-Achievement
+      VisualNotificationPresentation.success(`You have unlocked V-Achievement
         '${this.config.name}' tier ${formatInt(this.completions)}`);
 
       V.updateTotalRunUnlocks();
@@ -132,7 +133,7 @@ class VUnlockState extends BitUpgradeState {
   }
 
   onUnlock() {
-    GameUI.notify.success(this.description);
+    VisualNotificationPresentation.success(this.description);
   }
 }
 
@@ -192,7 +193,7 @@ export const V = {
   },
   unlockCelestial() {
     player.celestials.v.unlockBits |= (1 << VUnlocks.vAchievementUnlock.id);
-    GameUI.notify.success("You have unlocked V, The Celestial Of Achievements!", 10000);
+    VisualNotificationPresentation.success("You have unlocked V, The Celestial Of Achievements!", 10000);
     V.quotes.unlock.show();
   },
   initializeRun() {

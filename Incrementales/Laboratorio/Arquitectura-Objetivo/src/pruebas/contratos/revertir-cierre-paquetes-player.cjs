@@ -1,10 +1,12 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const manifest=require("./cierre-paquetes-player.json");
 const {target:teresaTarget,reverseC2}=require("./revertir-c2.cjs");
+const {targets:d3Targets,reverseD3}=require("./revertir-d3.cjs");
 const {reverseFunctionalPresentation}=require("./revertir-autoridad-interfaz.cjs");
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");};
 function reversePackages(root,p,s=reverseFunctionalPresentation(root,p)){
  if(p===teresaTarget)s=reverseC2(root,p,s);
+ if(d3Targets[p])s=reverseD3(root,p,s);
  const e=manifest.files.find(x=>x.path===p);if(!e)return s;
  assert.equal(blob(s),e.newBlob,p);
  for(const q of [...e.patches].reverse()){
