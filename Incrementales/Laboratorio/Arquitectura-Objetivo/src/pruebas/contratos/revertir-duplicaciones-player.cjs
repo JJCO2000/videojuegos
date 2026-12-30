@@ -1,6 +1,8 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const manifest=require("./duplicaciones-player.json");
+const {reverseEC03}=require("./revertir-ec03.cjs");
 function reverseDuplicates(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+ if(p==="src/sistemas/economia/recursos/core/currency.js")s=reverseEC03(root,p,s);
  const e=manifest.files.find(x=>x.path===p);if(!e)return s;
  for(const q of [...e.patches].reverse()){
   assert.equal(s.split(q.after).length-1,1,p);s=s.replace(q.after,q.before);
