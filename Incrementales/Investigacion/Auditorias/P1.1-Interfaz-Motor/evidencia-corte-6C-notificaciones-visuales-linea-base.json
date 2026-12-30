@@ -1,0 +1,984 @@
+{
+  "base": "902e18c16e7e7c387db0b03b509a3bf79610c357",
+  "candidate": "3ad06424e0f5d3688888c3eb21be0c66747aa626",
+  "workflowRun": 52778906180,
+  "job": 163362450325,
+  "provider": {
+    "path": "src/interfaz/proyecciones/core/notify.js",
+    "blob": "0b9e7a875921b5c3d957c6780e452115142ff869",
+    "uiBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+    "methods": 9,
+    "defaultDurationMs": 2000,
+    "entryMs": 500,
+    "leaveMs": 500,
+    "retryMs": 500,
+    "runtimeChanges": 0
+  },
+  "isolated": {
+    "visual": {
+      "cases": 79,
+      "duration": 63,
+      "click": 9,
+      "retry": 3,
+      "duplicate": 1,
+      "fault": 3
+    },
+    "u01": 51,
+    "production": 311,
+    "monetary": 650,
+    "eventsEconomy": 12,
+    "failed": 0
+  },
+  "contracts": {
+    "passed": 118,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 50,
+    "failed": 0,
+    "previous": 45,
+    "new": 5,
+    "productionSnapshotsExact": 6,
+    "u01SnapshotsExact": 6,
+    "errors": [],
+    "blockedExternal": 120,
+    "blockedMedia": 60,
+    "scenarios": [
+      {
+        "id": "I46",
+        "title": "Visual notification categories, text safety, default duration and presentation-only state",
+        "status": "PASS",
+        "detail": {
+          "results": [
+            {
+              "name": "success",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--success",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--success"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--success",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--error",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "info",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--info",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--info"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--info",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "infinity",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--infinity",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--infinity"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--infinity",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "eternity",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--eternity",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--eternity"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--eternity",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "reality",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--reality",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--reality"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--reality",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "automator",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--automator",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--automator"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--automator",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "blackHole",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--black-hole",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--black-hole"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--black-hole",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "name": "strike",
+              "added": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--strike",
+                    "a-notification--enter"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "entered": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--strike"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "leaving": [
+                {
+                  "text": "C6C4 <b>literal</b> &",
+                  "classes": [
+                    "o-notification",
+                    "o-notification--strike",
+                    "a-notification--leave"
+                  ],
+                  "tag": "DIV",
+                  "children": 0
+                }
+              ],
+              "removed": true,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 2000
+                },
+                {
+                  "at": 2000,
+                  "delay": 500
+                }
+              ]
+            }
+          ],
+          "blackHoleFlagInitially": true,
+          "blackHoleFalseStillDisplays": true,
+          "unchangedPlayer": true,
+          "uiCalls": 0
+        }
+      },
+      {
+        "id": "I47",
+        "title": "Visual notification explicit durations, click and idempotence",
+        "status": "PASS",
+        "detail": {
+          "results": [
+            {
+              "duration": 0,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 0
+                },
+                {
+                  "at": 0,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "duration": 25,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 25
+                },
+                {
+                  "at": 25,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "duration": 500,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 500,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "duration": 7000,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 7000
+                },
+                {
+                  "at": 7000,
+                  "delay": 500
+                }
+              ]
+            },
+            {
+              "duration": 10000,
+              "timers": [
+                {
+                  "at": 0,
+                  "delay": 500
+                },
+                {
+                  "at": 0,
+                  "delay": 10000
+                },
+                {
+                  "at": 10000,
+                  "delay": 500
+                }
+              ]
+            }
+          ],
+          "click": {
+            "at": 100,
+            "removedAt": 600,
+            "timers": [
+              {
+                "at": 0,
+                "delay": 500
+              },
+              {
+                "at": 0,
+                "delay": 10000
+              },
+              {
+                "at": 100,
+                "delay": 500
+              }
+            ]
+          },
+          "unchangedPlayer": true,
+          "uiCalls": 0
+        }
+      },
+      {
+        "id": "I48",
+        "title": "Visual notification initialization retries, duplicate order and duration origin",
+        "status": "PASS",
+        "detail": {
+          "appended": [
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--enter"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--enter"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "third",
+              "classes": [
+                "o-notification",
+                "o-notification--success",
+                "a-notification--enter"
+              ],
+              "tag": "DIV",
+              "children": 0
+            }
+          ],
+          "entered": [
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "third",
+              "classes": [
+                "o-notification",
+                "o-notification--success"
+              ],
+              "tag": "DIV",
+              "children": 0
+            }
+          ],
+          "firstLeave": [
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--leave"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "same",
+              "classes": [
+                "o-notification",
+                "o-notification--error",
+                "a-notification--leave"
+              ],
+              "tag": "DIV",
+              "children": 0
+            },
+            {
+              "text": "third",
+              "classes": [
+                "o-notification",
+                "o-notification--success"
+              ],
+              "tag": "DIV",
+              "children": 0
+            }
+          ],
+          "trace": [
+            {
+              "at": 0,
+              "delay": 500
+            },
+            {
+              "at": 0,
+              "delay": 500
+            },
+            {
+              "at": 0,
+              "delay": 500
+            },
+            {
+              "at": 500,
+              "delay": 500
+            },
+            {
+              "at": 500,
+              "delay": 500
+            },
+            {
+              "at": 500,
+              "delay": 500
+            },
+            {
+              "at": 1000,
+              "delay": 500
+            },
+            {
+              "at": 1000,
+              "delay": 500
+            },
+            {
+              "at": 1000,
+              "delay": 500
+            },
+            {
+              "at": 1500,
+              "delay": 500
+            },
+            {
+              "at": 1500,
+              "delay": 7000
+            },
+            {
+              "at": 1500,
+              "delay": 500
+            },
+            {
+              "at": 1500,
+              "delay": 7000
+            },
+            {
+              "at": 1500,
+              "delay": 500
+            },
+            {
+              "at": 1500,
+              "delay": 10000
+            },
+            {
+              "at": 8500,
+              "delay": 500
+            },
+            {
+              "at": 8500,
+              "delay": 500
+            },
+            {
+              "at": 11500,
+              "delay": 500
+            }
+          ],
+          "appendedAt": 1500,
+          "removedAt": [
+            9000,
+            9000,
+            12000
+          ],
+          "unchangedPlayer": true,
+          "uiCalls": 0
+        }
+      },
+      {
+        "id": "I49",
+        "title": "Visual notification synchronous and delayed exception propagation",
+        "status": "PASS",
+        "detail": {
+          "sync": true,
+          "missing": true,
+          "delayed": true,
+          "trace": [
+            {
+              "at": 0,
+              "delay": 500
+            }
+          ],
+          "unchangedPlayer": true,
+          "uiCalls": 0
+        }
+      },
+      {
+        "id": "I50",
+        "title": "Visual notification lifecycle with actual browser timers",
+        "status": "PASS",
+        "detail": {
+          "initial": {
+            "text": "C6C4-native-timer",
+            "enter": true
+          },
+          "entered": true,
+          "leaving": true,
+          "removed": true,
+          "clock": "native; wall-clock milliseconds not compared"
+        }
+      }
+    ]
+  },
+  "consumerReconciliation": {
+    "files": 13,
+    "sites": 23,
+    "progression": 21,
+    "production": 2,
+    "defaultDuration": 20,
+    "duration7000": 1,
+    "duration10000": 2,
+    "categories": {
+      "error": 8,
+      "success": 8,
+      "reality": 3,
+      "infinity": 1,
+      "blackHole": 2,
+      "strike": 1
+    },
+    "sources": [
+      {
+        "path": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "expected": "ade0d05e76580eb17c73e40c01b6945508d2a937",
+        "actual": "ade0d05e76580eb17c73e40c01b6945508d2a937",
+        "match": true,
+        "notifySites": 2
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+        "expected": "1bb92b3f3b4d55c1d13040cf610cd44a008db0c8",
+        "actual": "1bb92b3f3b4d55c1d13040cf610cd44a008db0c8",
+        "match": true,
+        "notifySites": 2
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/achievements/secret-achievement.js",
+        "expected": "ffb3628736d9843f09620ddce1ed0ceaf8472367",
+        "actual": "ffb3628736d9843f09620ddce1ed0ceaf8472367",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "expected": "edf32fcd87218fc5ffab6d03cc78179107d8eb46",
+        "actual": "edf32fcd87218fc5ffab6d03cc78179107d8eb46",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "expected": "599236348cabcb8adaea4159d5a6c5835a1e5ee0",
+        "actual": "599236348cabcb8adaea4159d5a6c5835a1e5ee0",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+        "expected": "90292fda08f19e4087595287f63ef96a6cf962d3",
+        "actual": "90292fda08f19e4087595287f63ef96a6cf962d3",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+        "expected": "3e4aa9266cc6b5c7724ef05170f764e734980cea",
+        "actual": "3e4aa9266cc6b5c7724ef05170f764e734980cea",
+        "match": true,
+        "notifySites": 3
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "expected": "d59ad16e5fc6f5db5cd1e1ac6f7ca54b4bb57842",
+        "actual": "d59ad16e5fc6f5db5cd1e1ac6f7ca54b4bb57842",
+        "match": true,
+        "notifySites": 3
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "expected": "7991597934d4f35ce025fc2dcfc8cb8042665712",
+        "actual": "7991597934d4f35ce025fc2dcfc8cb8042665712",
+        "match": true,
+        "notifySites": 2
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "expected": "5485b62cf7c7972cd40308ffe83bd9d650c63d87",
+        "actual": "5485b62cf7c7972cd40308ffe83bd9d650c63d87",
+        "match": true,
+        "notifySites": 2
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/pelle/rifts.js",
+        "expected": "c5ca527d6aea16ee8f165fcadb7fa4a48b4fa125",
+        "actual": "c5ca527d6aea16ee8f165fcadb7fa4a48b4fa125",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+        "expected": "3720c1087d6844edda6fc7a82e3040481d13258b",
+        "actual": "3720c1087d6844edda6fc7a82e3040481d13258b",
+        "match": true,
+        "notifySites": 1
+      },
+      {
+        "path": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "expected": "2a86a7db97099134bc92756dcb207b58511ee5dc",
+        "actual": "2a86a7db97099134bc92756dcb207b58511ee5dc",
+        "match": true,
+        "notifySites": 3
+      }
+    ]
+  },
+  "remaining": 23,
+  "limits": [
+    "Provider-only behavioral baseline; individual domain callers and their before/after functional ordering are not yet certified.",
+    "Actual DOM classes and text, not pixel-perfect rendering or computed color values; deterministic clock used in I46–I49, native lifecycle I50 not precise timing measurement.",
+    "Synthetic disposable contexts only; no cold production build, real saves or external service integration.",
+    "No broad frontier rescan; source unchanged; metrics inherited from 6C.3."
+  ]
+}
