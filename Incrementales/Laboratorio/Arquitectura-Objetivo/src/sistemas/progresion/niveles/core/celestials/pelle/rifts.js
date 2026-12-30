@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameMechanicState } from "../../../../../../datos/generales/core/utils.js";
 
 class RiftMilestoneState extends GameMechanicState {
@@ -142,7 +143,7 @@ class RiftState extends GameMechanicState {
 
   toggle() {
     const active = PelleRifts.all.filter(r => r.isActive).length;
-    if (!this.isActive && active === 2) GameUI.notify.error(`You can only have 2 rifts active at the same time!`);
+    if (!this.isActive && active === 2) VisualNotificationPresentation.error(`You can only have 2 rifts active at the same time!`);
     else this.rift.active = !this.rift.active;
   }
 
