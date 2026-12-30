@@ -543,6 +543,34 @@ async function scenario(browser,id,title,fn) {
    assert.deepEqual(after,before);
    return {queue:after.queue,chapter:after.chapter,compatibility:true,wrap:true,reload:true};
   });
+  await scenario(browser,"I27","P1.1n: cola real, compras base y actualización agrupada",async page=>page.evaluate(async()=>{
+   GameIntervals.stop();
+   const p=DilationUpgrade.doubleGalaxies,r=DilationUpgrade.dtGain;
+   player.dilation.upgrades.delete(4);player.dilation.totalTachyonGalaxies=7;
+   player.dilation.rebuyables[r.id]=0;
+   const genericRebuy=Object.getPrototypeOf(Object.getPrototypeOf(r)).purchase;
+   if(typeof genericRebuy!=="function")throw Error("Generic rebuy fixture");
+   Currency.dilatedTime.value=new Decimal(0);
+   await GameUI.flushPromise;
+   const event="P11N_QUEUE_PROBE",target={},trace=[];
+   EventHub.logic.on(event,a=>trace.push(["logic",a[0]]),target);
+   EventHub.ui.on(event,a=>trace.push(["ui",a[0]]),target);
+   EventHub.ui.on(GAME_EVENT.UPDATE,()=>trace.push(["update"]),target);
+   try{
+    if(p.purchase()!==false||genericRebuy.call(r)!==false||GameUI.flushPromise)throw Error("Rejected purchase side effects");
+    const pCost=new Decimal(p.cost),rCost=new Decimal(r.cost);
+    Currency.dilatedTime.value=pCost.plus(rCost).plus(123);
+    await GameUI.flushPromise;trace.length=0;
+    EventHub.dispatch(event,1);
+    if(p.purchase()!==true||!p.isBought||player.dilation.totalTachyonGalaxies!==14)throw Error("Single purchase");
+    if(genericRebuy.call(r)!==true||r.boughtAmount!==1||!Currency.dilatedTime.value.eq(123))throw Error("Generic rebuy exact debit");
+    EventHub.dispatch(event,2);
+    if(JSON.stringify(trace)!==JSON.stringify([["logic",1],["logic",2]]))throw Error("Synchronous trace");
+    await GameUI.flushPromise;
+    if(JSON.stringify(trace)!==JSON.stringify([["logic",1],["logic",2],["ui",1],["ui",2],["update"]]))throw Error("Deferred trace");
+    return {exactDebit:true,singlePurchase:true,genericRebuy:true,oneUpdate:true,orderedEvents:true};
+   }finally{EventHub.logic.offAll(target);EventHub.ui.offAll(target);}
+  }));
  } finally {await browser.close();server.close();}
  console.log("P03_RUNTIME_RESULT "+JSON.stringify({results,errors,blockedExternal,blockedMedia}));
  if(results.some(x=>x.status!=="PASS")||errors.length)process.exitCode=1;
