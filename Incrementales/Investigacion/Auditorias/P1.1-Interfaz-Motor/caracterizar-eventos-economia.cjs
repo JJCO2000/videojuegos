@@ -19,10 +19,24 @@ function test(name, fn){return Promise.resolve().then(fn).then(()=>{results.push
 function context(extra={}){const c=vm.createContext({ ...extra });c.window=c;return c;}
 function run(c,s){vm.runInContext(s,c);}
 const removeImports=s=>s.replace(/^import .*;\r?\n/gm,'');
+const portPath='src/motor/comandos/core/presentation-ports.js';
+const adapterPath='src/interfaz/proyecciones/core/presentation-adapters.js';
+const portSource=fs.readFileSync(path.join(root,portPath),'utf8');
+const adapterSource=fs.readFileSync(path.join(root,adapterPath),'utf8');
+const candidate=portSource.includes('export const EventPresentation =');
+function initPresentation(c){
+  if(!candidate)return;
+  // Same actual composition module, with test doubles for its unrelated existing adapters.
+  c.wordShift={wordCycle(){},randomCrossWords(){}};
+  c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
+  run(c,portSource.replaceAll('export const ','const '));
+  run(c,removeImports(adapterSource));
+}
+
 (async()=>{
   await test('E01 logic synchronous before UI, preserves args; one visual update',async()=>{
     const log=[], c=context({GAME_EVENT:{UPDATE:'up'}, DEV:false, notify:{}});
-    run(c,removeImports(files[0]));
+    initPresentation(c);run(c,removeImports(files[0]));
     run(c,files[4].split('export const GameUI = ')[1].split('export const UIID')[0].replace(/^/,'globalThis.GameUI = ').replace(/touchDevice:[\s\S]*?\n  dispatch/,'touchDevice:false,\n  dispatch'));
     c.EventHub.logic.on('x',a=>log.push(['logic',...a]));
     c.EventHub.ui.on('x',a=>log.push(['ui',...a]));c.EventHub.ui.on('up',()=>log.push(['update']));
@@ -31,18 +45,19 @@ const removeImports=s=>s.replace(/^import .*;\r?\n/gm,'');
   });
   await test('E02 repeated events preserve current ordering and update coalesces',async()=>{
     const log=[],c=context({GAME_EVENT:{UPDATE:'up'},DEV:false,notify:{}});
-    run(c,removeImports(files[0]));
+    initPresentation(c);run(c,removeImports(files[0]));
     run(c,files[4].split('export const GameUI = ')[1].split('export const UIID')[0].replace(/^/,'globalThis.GameUI = ').replace(/touchDevice:[\s\S]*?\n  dispatch/,'touchDevice:false,\n  dispatch'));
     c.EventHub.ui.on('x',a=>log.push(a[0]));c.EventHub.ui.on('up',()=>log.push('update'));
     c.EventHub.dispatch('x',1);c.EventHub.dispatch('x',2);c.GameUI.update();c.GameUI.update();await c.GameUI.flushPromise;
     assert.deepEqual(log,[1,2,'update']);
   });
   await test('E03 a throwing logic listener short-circuits UI enqueue',()=>{
-    let called=0;const c=context({GAME_EVENT:{UPDATE:'up'},GameUI:{dispatch(){called++;}}});run(c,removeImports(files[0]));
+    let called=0;const c=context({GAME_EVENT:{UPDATE:'up'},GameUI:{dispatch(){called++;}}});initPresentation(c);run(c,removeImports(files[0]));
     c.EventHub.logic.on('x',()=>{throw Error('sentinel');});assert.throws(()=>c.EventHub.dispatch('x'),/sentinel/);assert.equal(called,0);
   });
   function fixture(rebuy,{balance=100,cost=20,available=true,bought=false,amount=0,capped=false,closed=false}={}){
     let log=[],c=context({GameMechanicState:class{},GameEnd:{creditsEverClosed:closed},GameUI:{update(){log.push('update');}}});
+    initPresentation(c);
     const name=rebuy?'RebuyableMechanicState':'PurchasableMechanicState';
     run(c,removeImports(files[rebuy?2:1]).replace('export class '+name,'globalThis.C = class '+name));
     const obj=new c.C();obj.config={cost:rebuy?()=>cost:cost};
