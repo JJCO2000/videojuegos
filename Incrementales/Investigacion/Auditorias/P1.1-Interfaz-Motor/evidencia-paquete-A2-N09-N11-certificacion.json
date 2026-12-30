@@ -1,0 +1,75 @@
+{
+  "stage": "P1.1n Paquete A2 N09 N10 N11",
+  "base": "57d9fb5e31c8102fd5a52f9b33da2752ca91f984",
+  "candidate": "c8d2a11c275da2601ba322dad1d78c276e5fc1fe",
+  "workflow": {
+    "run": 52825544131,
+    "job": 163521871058,
+    "conclusion": "success",
+    "runnerRestored": true
+  },
+  "scope": {
+    "runtimeFiles": 1,
+    "importsAdded": 1,
+    "callsReplaced": 3,
+    "runtimeReverseExact": true,
+    "portAndAdapterUnchanged": true,
+    "baselineAndBrowserProbeUnchanged": true,
+    "staticContract": "referencias.test.cjs — allow exactly one port destination for time-studies.js"
+  },
+  "isolated": {
+    "cases": 41,
+    "normal": 24,
+    "faults": 17,
+    "notices": 11,
+    "commits": 6,
+    "failed": 0,
+    "exact": true
+  },
+  "contracts": {
+    "total": 122,
+    "passed": 122
+  },
+  "browser": {
+    "total": 63,
+    "passed": 63,
+    "errors": [],
+    "actions": 19,
+    "exact": 5,
+    "previousExact": 25,
+    "snapshotsExact": 30,
+    "groups": {
+      "production": 6,
+      "u01": 6,
+      "visual": 5,
+      "n19": 4,
+      "glyphs": 4,
+      "studies": 5
+    },
+    "studiesBaseline": {
+      "file": "evidencia-paquete-A-N09-N11-linea-base.json",
+      "ref": "57d9fb5e31c8102fd5a52f9b33da2752ca91f984",
+      "ids": [
+        "I59",
+        "I60",
+        "I61",
+        "I62",
+        "I63"
+      ],
+      "structuralExact": true,
+      "serializedJsonExact": true
+    }
+  },
+  "references": {
+    "before": 20,
+    "after": 17,
+    "progression": 17,
+    "production": 0,
+    "method": "previous certified inventory minus N09 N10 N11; exact scoped diff, no new global scan"
+  },
+  "limitations": [
+    "synthetic browser fixtures; no real saves or services",
+    "offline unchanged; not exhaustively certified",
+    "commit failure covered with isolated doubles; real notification faults in browser"
+  ]
+}
