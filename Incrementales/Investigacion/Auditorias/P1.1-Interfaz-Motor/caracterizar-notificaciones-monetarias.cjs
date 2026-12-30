@@ -4,6 +4,12 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const root=path.resolve(process.argv[2]||"Incrementales/Laboratorio/Arquitectura-Objetivo");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const strip=s=>s.replace(/^import .*;\r?\n/gm,"");
+const portSource=read("src/motor/comandos/core/presentation-ports.js"), adapterSource=read("src/interfaz/proyecciones/core/presentation-adapters.js");
+function initPresentation(c){
+ c.wordShift={wordCycle(){},randomCrossWords(){}};c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
+ vm.runInContext(portSource.replaceAll("export const ","const "),c);
+ vm.runInContext(strip(adapterSource),c);
+}
 const currency=strip(read("src/sistemas/economia/recursos/core/currency.js")).split("Currency.matter =")[0].replace("export class Currency","globalThis.Currency = class Currency");
 const notification=read("src/interfaz/proyecciones/core/tab-notifications.js").split("export const TabNotification")[0]+"\nglobalThis.Notif=TabNotificationState;";
 const tabClasses=strip(read("src/interfaz/proyecciones/core/tabs.js")).split("export const Tab =")[0]+"\nglobalThis.TabState=TabState;";
@@ -29,7 +35,7 @@ function fixture({threshold=10,active=false,doomed=false,priorBit=false,priorHig
  const n=new c.Notif(c.cfg);c.TabNotification={newAutobuyer:n};
  const wrap=(obj,m,event)=>{const old=obj[m];obj[m]=function(...args){record(event);return old.apply(this,args);};};
  wrap(n,"clearTrigger","clear");wrap(n,"tryTrigger","try");wrap(a,"unhideTab","tab");wrap(a.autobuyers,"unhideTab","sub");
- vm.runInContext(currency,c);
+ initPresentation(c);vm.runInContext(currency,c);
  return {p,c,n,trace,marks,set:n=>{c.Currency.antimatter.value=dec(n);}};
 }
 let matrix=0,extra=0;
