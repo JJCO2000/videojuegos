@@ -1,4 +1,4 @@
-import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import wordShift from "./word-shift.js";
 import zalgo from "./celestials/pelle/zalgo.js";
 import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
@@ -36,4 +36,9 @@ AutobuyerNotificationPresentation.register({
     TabNotification.newAutobuyer.clearTrigger();
     TabNotification.newAutobuyer.tryTrigger();
   }
+});
+
+// Resolve the live notification receiver at invocation; forward exactly the supplied arguments.
+VisualNotificationPresentation.register({
+  error: (...args) => GameUI.notify.error(...args)
 });
