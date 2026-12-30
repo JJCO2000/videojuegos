@@ -27,7 +27,8 @@ jobs:
           base="ad5ee2bdad78d587433eb6b75c66560711744e62"
           p="Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js"
           paths=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--","Incrementales/Laboratorio/"]).decode().splitlines()
-          assert paths==[p],paths
+          contracts="Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/"
+          assert set(paths)=={p,contracts+"contratos-eventos.test.cjs",contracts+"referencias.test.cjs"},paths
           old=subprocess.check_output(["git","show",base+":"+p])
           new=pathlib.Path(p).read_bytes()
           imp=b'import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";\n'
@@ -35,7 +36,7 @@ jobs:
           assert new.count(b"VisualNotificationPresentation.error(")==2 and b"GameUI.notify.error(" not in new
           assert new.replace(imp,b"").replace(b"VisualNotificationPresentation.error(",b"GameUI.notify.error(")==old
           assert not subprocess.check_output(["git","diff","--name-only",base,"HEAD","--","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs","Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-6C-N01-N02-linea-base.json"])
-          print("N01_N02_SCOPE_EXACT 1 import, 2 calls, no other runtime changes")
+          print("N01_N02_SCOPE_EXACT 1 import, 2 calls, 2 historical test reconciliations, no other runtime changes")
           PY
           audit="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
           lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
