@@ -11,7 +11,7 @@ module.exports=async function ipmult(browser,scenario){
   GameIntervals.stop();player.auto.autobuyersOn=false;player.options.offlineProgress=false;
   const u=InfinityUpgrade.ipMult, currency=Currency.infinityPoints, bc=Autobuyer.bigCrunch, a=Achievement(41);
   const ok=(v,m)=>{if(!v)throw Error(m);};
-  const eq=(a,b,m)=>ok(new Decimal(a).eq(b),m+": "+a+" != "+b);
+  const eq=(a,b,m)=>{if(!new Decimal(a).eq(b))throw Error(m+": "+String(a.toString())+" != "+String(b.toString()));};
   const dec=e=>Decimal.pow(10,e);
   const snap=()=>({ip:currency.value.toString(),n:u.purchaseCount,cost:u.cost.toString(),effect:u.effectValue.toString(),target:bc.amount.toString(),capped:u.isCapped,scale:u.costIncrease});
   const trace=[],target={},oldU=GameUI.update,oldS=currency.subtract,oldB=bc.bumpAmount;
