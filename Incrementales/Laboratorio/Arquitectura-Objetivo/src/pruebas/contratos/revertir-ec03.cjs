@@ -1,4 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const {reverseN19}=require("./revertir-n19.cjs");
 const baseline=[
   {
     "path": "src/sistemas/economia/recursos/core/currency.js",
@@ -19,6 +20,7 @@ function blob(s){const b=Buffer.from(s);return crypto.createHash("sha1").update(
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
 function reverseEC03(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
  const e=baseline.find(x=>x.path===p);assert(e,p);
+ if(p.endsWith("/presentation-ports.js")||p.endsWith("/presentation-adapters.js"))s=reverseN19(root,p,s);
  if(p.endsWith("/currency.js")){s=once(s,importLine,"");s=once(s,after,before);}
  else if(p.endsWith("/presentation-ports.js"))s=once(s,portTail,"");
  else if(p.endsWith("/presentation-adapters.js")){s=once(s,"TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation","TextPresentation, PrestigePresentation, EventPresentation");s=once(s,adapterTail,"");}
