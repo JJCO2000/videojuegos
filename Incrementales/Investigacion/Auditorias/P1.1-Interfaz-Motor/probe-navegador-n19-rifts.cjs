@@ -34,7 +34,10 @@ module.exports=async function n19(browser,scenario){
    GameUI.initialized=true;player.celestials.pelle.doomed=true;player.celestials.pelle.progressBits=62;
    player.celestials.pelle.galaxyGenerator.unlocked=false;
    keys.forEach((k,i)=>{states[k].fill=k==="chaos"?0.5:new Decimal(i+2);states[k].reducedTo=0.8;});
-   states.decay.percentageSpent=0;setMask(m);ok(all.every(r=>r.canBeApplied),"strike fixture");
+   states.decay.fill=new Decimal("1e1000");states.decay.percentageSpent=0.125;
+   player.infinityPoints=new Decimal("1e120");player.replicanti.amount=new Decimal("1e250");player.eternityPoints=new Decimal("1e80");player.dilation.dilatedTime=new Decimal("1e60");
+   setMask(m);ok(all.every(r=>r.canBeApplied),"strike fixture");
+   const f=snap();ok(f.resources.ip==="1e+120"&&f.resources.replicanti==="1e+250"&&f.resources.ep==="1e+80"&&f.resources.dt==="1e+60"&&f.spent===0.125,"nonzero resource fixture");
   };
   const evaluate=(i)=>{
    const before=snap(),beforeSerial=serial(),expected=JSON.parse(beforeSerial),old=before.flags[i],blocked=!old&&count(before.mask)===2;
