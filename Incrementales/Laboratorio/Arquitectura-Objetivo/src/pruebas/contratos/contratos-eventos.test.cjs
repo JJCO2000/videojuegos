@@ -21,7 +21,13 @@ test("EVENT-01: all consumers preserve their exact previous blobs and protected 
  assert.equal(m.totalSitesBefore,m.removedReads+m.protectedReads+m.compatibilityPublications);
  assert.equal(new Set([...m.consumers,...m.protected].map(e=>e.path)).size,95);
  assert(match,"canonical event literal");
- for(const e of m.consumers){let current=reverseEvidence(root,e.path,reverseCatalog(root,e.path));if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);let old=strip(current,e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
+ for(const e of m.consumers){let current=reverseEvidence(root,e.path,reverseCatalog(root,e.path));if(e.path===m.hub)current=reverseEventPresentation(root,e.path,current);if(e.path==="src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js"){
+   const glyphImport='import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";\n';
+   assert.equal(current.split(glyphImport).length-1,1,e.path);
+   assert.equal((current.match(/VisualNotificationPresentation\.error\(/g)||[]).length,2,e.path);
+   assert(!current.includes("GameUI.notify.error("),e.path);
+   current=current.replace(glyphImport,"").replaceAll("VisualNotificationPresentation.error(","GameUI.notify.error(");
+  }let old=strip(current,e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
   assert.equal(blob(old),e.previousBlob,e.path);}
  for(const e of m.protected)assert.equal(blob(reverseU01(root,e.path,reverseProduction(root,e.path))),e.previousBlob,e.path);
 });
