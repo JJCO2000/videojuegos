@@ -1,3 +1,4 @@
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameMechanicState, SetPurchasableMechanicState } from "./game-mechanics";
 import { DC } from "../../../../datos/generales/core/constants.js";
 
@@ -183,7 +184,7 @@ class InfinityIPMultUpgrade extends GameMechanicState {
     }
     Currency.infinityPoints.subtract(Decimal.sumGeometricSeries(amount, this.cost, this.costIncrease, 0));
     player.IPMultPurchases += amount;
-    GameUI.update();
+    EventPresentation.requestUpdate();
   }
 
   buyMax() {
