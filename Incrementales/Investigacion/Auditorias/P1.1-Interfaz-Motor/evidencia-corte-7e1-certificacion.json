@@ -1,0 +1,522 @@
+{
+  "scope": "7E.1 G/K only, baseline certified within tested cases; no consumers modified",
+  "runtime": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+  "testedFinal": "300f490a39e7cbc2c993f7856a80ef73805fdd13",
+  "map": {
+    "baseline": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+    "scope": "7E.1 G/K only; D/I remain pending",
+    "refs": [
+      {
+        "id": "G031:131",
+        "family": "G",
+        "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "historicalLine": 131,
+        "currentLine": 132,
+        "symbol": "Notation",
+        "statement": "  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;"
+      },
+      {
+        "id": "G031:171",
+        "family": "G",
+        "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "historicalLine": 171,
+        "currentLine": 172,
+        "symbol": "Notation",
+        "statement": "  if (Notations.current === Notation.emoji) {"
+      },
+      {
+        "id": "G032:131",
+        "family": "G",
+        "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "historicalLine": 131,
+        "currentLine": 132,
+        "symbol": "Notations",
+        "statement": "  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;"
+      },
+      {
+        "id": "G032:171",
+        "family": "G",
+        "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "historicalLine": 171,
+        "currentLine": 172,
+        "symbol": "Notations",
+        "statement": "  if (Notations.current === Notation.emoji) {"
+      },
+      {
+        "id": "G105:69",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 69,
+        "currentLine": 69,
+        "symbol": "Quote",
+        "statement": "    Quote.clearAll();"
+      },
+      {
+        "id": "G106:37",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 37,
+        "currentLine": 37,
+        "symbol": "GlyphAppearanceHandler",
+        "statement": "    GlyphAppearanceHandler.unlockSet();"
+      },
+      {
+        "id": "G107:68",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 68,
+        "currentLine": 68,
+        "symbol": "Modal",
+        "statement": "    Modal.hideAll();"
+      },
+      {
+        "id": "G108:92",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 92,
+        "currentLine": 92,
+        "symbol": "Notations",
+        "statement": "    Notations.all.find(n => n.name === player.options.notation).setAsCurrent();"
+      },
+      {
+        "id": "G109:91",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 91,
+        "currentLine": 91,
+        "symbol": "Theme",
+        "statement": "    Themes.find(Theme.currentName()).set();"
+      },
+      {
+        "id": "G110:91",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 91,
+        "currentLine": 91,
+        "symbol": "Themes",
+        "statement": "    Themes.find(Theme.currentName()).set();"
+      },
+      {
+        "id": "G111:82",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 82,
+        "currentLine": 82,
+        "symbol": "ui",
+        "statement": "    ui.view.newUI = player.options.newUI;"
+      },
+      {
+        "id": "G111:83",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "historicalLine": 83,
+        "currentLine": 83,
+        "symbol": "ui",
+        "statement": "    ui.view.news = player.options.news.enabled;"
+      },
+      {
+        "id": "G112:222",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/reality.js",
+        "historicalLine": 222,
+        "currentLine": 223,
+        "symbol": "PerkNetwork",
+        "statement": "  PerkNetwork.updatePerkColor();"
+      },
+      {
+        "id": "G118:230",
+        "family": "K",
+        "file": "src/sistemas/progresion/prestigio/core/reality.js",
+        "historicalLine": 230,
+        "currentLine": 231,
+        "symbol": "Theme",
+        "statement": "  if (Theme.current().isDark()) document.getElementById(\"realityanimbg\").style.filter = \"invert(1)\";"
+      }
+    ],
+    "blobs": {
+      "src/sistemas/produccion/multiplicadores/core/galaxy.js": "87a1dd79c1eba82ddb2465cdb7da14d8d1d76643",
+      "src/interfaz/proyecciones/core/notations.js": "3e3424a3a39a9334785e2442b3bff2b2d475a454",
+      "src/sistemas/progresion/prestigio/core/new-game.js": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "src/interfaz/proyecciones/core/celestials/quotes.js": "642f6a75abb37cb3e30125345897ff2a390aa958",
+      "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js": "1b6501d2c819601f22e510a7c51718f7e3f19c19",
+      "src/interfaz/proyecciones/core/modal.js": "6d6a9244920830362599027789e1a703d8e626bd",
+      "src/interfaz/proyecciones/core/themes.js": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+      "src/interfaz/proyecciones/core/ui.js": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "src/sistemas/progresion/prestigio/core/reality.js": "640277ff05376ba0cc0f437f513da11903755738",
+      "src/interfaz/componentes/tabs/perks/PerksTab.vue": "a6687e6659c1a548da744275e2cb7bb2be76dbb9"
+    }
+  },
+  "isolated": {
+    "scenarios": 20,
+    "coverage": {
+      "G031:131": 7,
+      "G031:171": 3,
+      "G032:131": 7,
+      "G032:171": 3,
+      "G105:69": 6,
+      "G106:37": 5,
+      "G107:68": 6,
+      "G108:92": 6,
+      "G109:91": 6,
+      "G110:91": 6,
+      "G111:82": 6,
+      "G111:83": 6,
+      "G112:222": 3,
+      "G118:230": 2
+    },
+    "repeatIdentical": true
+  },
+  "browser": {
+    "runs": [
+      {
+        "id": 53045425530,
+        "job": 164254763127,
+        "commit": "98e6b9a2bf4baae83b1aa0ff5c88a7088d6c0962",
+        "result": {
+          "results": [
+            {
+              "id": "E701",
+              "title": "Galaxy resets, emoji, initialization and bulk limit",
+              "status": "PASS",
+              "detail": {
+                "cases": [
+                  {
+                    "emoji": true,
+                    "bulk": false,
+                    "manual": true,
+                    "gained": 1,
+                    "delta": 1
+                  },
+                  {
+                    "emoji": false,
+                    "bulk": false,
+                    "manual": false,
+                    "gained": 1,
+                    "delta": 0
+                  },
+                  {
+                    "emoji": true,
+                    "bulk": true,
+                    "manual": false,
+                    "gained": 3,
+                    "delta": 4
+                  },
+                  {
+                    "emoji": false,
+                    "bulk": true,
+                    "manual": false,
+                    "gained": 3,
+                    "delta": 0
+                  }
+                ],
+                "rejected": true
+              }
+            },
+            {
+              "id": "E702",
+              "title": "New Game actual carryover and reset, cosmetic chosen",
+              "status": "PASS",
+              "detail": {
+                "chosen": "cards",
+                "completions": 5,
+                "previousRunRealTime": 75,
+                "notification": true,
+                "notation": "Emoji",
+                "theme": "Normal",
+                "trace": [
+                  "cosmetic",
+                  "modal",
+                  "quote",
+                  "reset"
+                ],
+                "modalQueue": 0
+              }
+            },
+            {
+              "id": "E703",
+              "title": "Carryover without completion and classic theme",
+              "status": "PASS",
+              "detail": {
+                "completions": 2,
+                "previousRunRealTime": 30,
+                "sets": [],
+                "theme": "Normal",
+                "notation": "Scientific"
+              }
+            },
+            {
+              "id": "E704",
+              "title": "Reality animation with real DOM and controlled media/time",
+              "status": "PASS",
+              "detail": {
+                "cases": [
+                  {
+                    "dark": true,
+                    "filter": "invert(1)",
+                    "timers": [
+                      2000,
+                      10000
+                    ],
+                    "plays": 2
+                  },
+                  {
+                    "dark": false,
+                    "filter": "",
+                    "timers": [
+                      2000,
+                      10000
+                    ],
+                    "plays": 2
+                  }
+                ]
+              }
+            },
+            {
+              "id": "E705",
+              "title": "Manual Reality actual progression and perk refresh",
+              "status": "PASS",
+              "detail": {
+                "realities": 1,
+                "trace": [
+                  1
+                ],
+                "glyphs": 2
+              }
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 10,
+          "blockedMedia": 5
+        }
+      },
+      {
+        "id": 53045742779,
+        "job": 164255800339,
+        "commit": "d77d3d9cb3613a50567c412c6501a877c42b7c00",
+        "result": {
+          "results": [
+            {
+              "id": "E706",
+              "title": "Actual galaxy autobuyer and uninitialized notation fallback",
+              "status": "PASS",
+              "detail": {
+                "uninitialized": {
+                  "gained": 1,
+                  "emojiDelta": 0
+                },
+                "autobuyer": {
+                  "gained": 2,
+                  "delta": 3
+                }
+              }
+            },
+            {
+              "id": "E707",
+              "title": "Invalid saved notation normalizes on actual load, direct invalid runtime exception",
+              "status": "PASS",
+              "detail": {
+                "normalized": "Mixed scientific",
+                "loadedAndRestarted": true,
+                "directRuntimeException": "TypeError: Cannot read properties of undefined (reading 'setAsCurrent')",
+                "classification": "normal loader repairs invalid name; direct in-memory mutation required in this probe"
+              }
+            },
+            {
+              "id": "E708",
+              "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+              "status": "FAIL",
+              "reason": "page.evaluate: Error: fallback or speedrun {\"retained\":[\"cards\"],\"record\":{\"isSegmented\":false,\"usedSTD\":false,\"startDate\":0,\"name\":\"7E fixture\",\"offlineTimeUsed\":25,\"records\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"achievementTimes\":{},\"seedSelection\":1,\"initialSeed\":0},\"completions\":4}\n    at eval (eval at evaluate (:234:30), <anonymous>:13:147)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 6,
+          "blockedMedia": 3
+        },
+        "fixtureFailure": "E708 aliased initial snapshot; original failure retained. Corrected comparison only."
+      },
+      {
+        "id": 53046023876,
+        "job": 164256751493,
+        "commit": "300f490a39e7cbc2c993f7856a80ef73805fdd13",
+        "result": {
+          "results": [
+            {
+              "id": "E708",
+              "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+              "status": "PASS",
+              "detail": {
+                "invalidSelectionNoMutation": true,
+                "allUnlockedNoMutation": true,
+                "fallback": "cards",
+                "speedrunRecord": "7E fixture",
+                "completions": 4
+              }
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 2,
+          "blockedMedia": 1
+        }
+      }
+    ],
+    "finalResults": [
+      {
+        "id": "E701",
+        "title": "Galaxy resets, emoji, initialization and bulk limit",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "emoji": true,
+              "bulk": false,
+              "manual": true,
+              "gained": 1,
+              "delta": 1
+            },
+            {
+              "emoji": false,
+              "bulk": false,
+              "manual": false,
+              "gained": 1,
+              "delta": 0
+            },
+            {
+              "emoji": true,
+              "bulk": true,
+              "manual": false,
+              "gained": 3,
+              "delta": 4
+            },
+            {
+              "emoji": false,
+              "bulk": true,
+              "manual": false,
+              "gained": 3,
+              "delta": 0
+            }
+          ],
+          "rejected": true
+        }
+      },
+      {
+        "id": "E702",
+        "title": "New Game actual carryover and reset, cosmetic chosen",
+        "status": "PASS",
+        "detail": {
+          "chosen": "cards",
+          "completions": 5,
+          "previousRunRealTime": 75,
+          "notification": true,
+          "notation": "Emoji",
+          "theme": "Normal",
+          "trace": [
+            "cosmetic",
+            "modal",
+            "quote",
+            "reset"
+          ],
+          "modalQueue": 0
+        }
+      },
+      {
+        "id": "E703",
+        "title": "Carryover without completion and classic theme",
+        "status": "PASS",
+        "detail": {
+          "completions": 2,
+          "previousRunRealTime": 30,
+          "sets": [],
+          "theme": "Normal",
+          "notation": "Scientific"
+        }
+      },
+      {
+        "id": "E704",
+        "title": "Reality animation with real DOM and controlled media/time",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "dark": true,
+              "filter": "invert(1)",
+              "timers": [
+                2000,
+                10000
+              ],
+              "plays": 2
+            },
+            {
+              "dark": false,
+              "filter": "",
+              "timers": [
+                2000,
+                10000
+              ],
+              "plays": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "E705",
+        "title": "Manual Reality actual progression and perk refresh",
+        "status": "PASS",
+        "detail": {
+          "realities": 1,
+          "trace": [
+            1
+          ],
+          "glyphs": 2
+        }
+      },
+      {
+        "id": "E706",
+        "title": "Actual galaxy autobuyer and uninitialized notation fallback",
+        "status": "PASS",
+        "detail": {
+          "uninitialized": {
+            "gained": 1,
+            "emojiDelta": 0
+          },
+          "autobuyer": {
+            "gained": 2,
+            "delta": 3
+          }
+        }
+      },
+      {
+        "id": "E707",
+        "title": "Invalid saved notation normalizes on actual load, direct invalid runtime exception",
+        "status": "PASS",
+        "detail": {
+          "normalized": "Mixed scientific",
+          "loadedAndRestarted": true,
+          "directRuntimeException": "TypeError: Cannot read properties of undefined (reading 'setAsCurrent')",
+          "classification": "normal loader repairs invalid name; direct in-memory mutation required in this probe"
+        }
+      },
+      {
+        "id": "E708",
+        "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+        "status": "PASS",
+        "detail": {
+          "invalidSelectionNoMutation": true,
+          "allUnlockedNoMutation": true,
+          "fallback": "cards",
+          "speedrunRecord": "7E fixture",
+          "completions": 4
+        }
+      }
+    ],
+    "pass": 8,
+    "uncaughtErrors": [],
+    "count": 8
+  },
+  "findings": {
+    "emojiBulk": "actual +1 increment beyond acquired count; preserve, independent functional review",
+    "invalidNotation": "normalization on load; exception elicited by direct in-memory injection; no naturally reachable path established",
+    "G101_116": "unchanged; independent intervention"
+  },
+  "limits": "Controlled isolated VMs and explicit synthetic browser fixtures. Animation media and timers controlled; no exhaustive state-space, resource-complete build, or real commercial operations. No changes to runtime. D/I not closed.",
+  "next": "7E.2 requires separate authorization; preserve existing observed behavior; no silent correction."
+}
