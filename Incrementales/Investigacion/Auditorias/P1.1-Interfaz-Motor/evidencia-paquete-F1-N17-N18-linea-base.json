@@ -1,0 +1,4140 @@
+{
+  "scope": "P1.1n F1 N17 N18 Singularity baseline",
+  "base": "2bfe350095a4a24ce96a822367aca39bd9855624",
+  "candidate": "c93f07200729f2900fcfeae1b0dc181555d259d1",
+  "run": 52872038584,
+  "job": 163679627784,
+  "conclusion": "success",
+  "counts": {
+    "isolated": 24,
+    "browser": 5,
+    "browserActions": 27,
+    "contracts": 129,
+    "integralScenarios": 32,
+    "errors": 0,
+    "runtimeFilesChanged": 0,
+    "groupedClosed": 17,
+    "groupedTotal": 20
+  },
+  "sourceBlobs": [
+    [
+      "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "5485b62cf7c7972cd40308ffe83bd9d650c63d87"
+    ],
+    [
+      "src/interfaz/proyecciones/core/notify.js",
+      "0b9e7a875921b5c3d957c6780e452115142ff869"
+    ],
+    [
+      "src/datos/dominios/progresion/core/secret-formula/celestials/singularity-milestones.js",
+      "e86d9dbdbe320ead37cac750600f122de6319c55"
+    ],
+    [
+      "src/sistemas/economia/recursos/core/currency.js",
+      "a1cff9790fd6679d62b4c6a6200790f8e095fcc0"
+    ],
+    [
+      "src/motor/simulacion/game.js",
+      "1240d6fe9c6380f543c2a5734548be810ffdc454"
+    ],
+    [
+      "src/pruebas/integrales/p03-runtime.cjs",
+      "f4a5b2a38086eba222ad8129dfa33e6d0020c724"
+    ]
+  ],
+  "checks": {
+    "runtimeUnchanged": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true
+  },
+  "markers": [
+    "2026-12-31T00:38:24.8558501Z F_ISOLATED_PASS 24",
+    "2026-12-31T00:38:29.1247331Z # tests 129",
+    "2026-12-31T00:38:29.1247943Z # pass 129",
+    "2026-12-31T00:38:29.1248285Z # fail 0",
+    "2026-12-31T00:40:08.3191859Z F_BROWSER_PASS 5 27"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Alcance y caracterización aislada",
+      "conclusion": "success"
+    },
+    {
+      "name": "Contratos históricos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Línea base en navegador",
+      "conclusion": "success"
+    },
+    {
+      "name": "Restauración exacta",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "isolated": [
+    {
+      "count": 0,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 0,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 0,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 0,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 1,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached a Singularity milestone!"
+          ],
+          5,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 1,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached a Singularity milestone!"
+          ],
+          17,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 1,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached a Singularity milestone!"
+          ],
+          5,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 1,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached a Singularity milestone!"
+          ],
+          17,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 2,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 2 Singularity milestones!"
+          ],
+          5,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 2,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 2 Singularity milestones!"
+          ],
+          17,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 2,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 2 Singularity milestones!"
+          ],
+          5,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 2,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 2 Singularity milestones!"
+          ],
+          17,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 3,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 3 Singularity milestones!"
+          ],
+          5,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 3,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 3 Singularity milestones!"
+          ],
+          17,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 3,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 3 Singularity milestones!"
+          ],
+          5,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 3,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 3 Singularity milestones!"
+          ],
+          17,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 12,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 12 Singularity milestones!"
+          ],
+          5,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 12,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 12 Singularity milestones!"
+          ],
+          17,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 12,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 12 Singularity milestones!"
+          ],
+          5,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 12,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 12 Singularity milestones!"
+          ],
+          17,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 1000,
+      "fault": false,
+      "load": false,
+      "before": 5,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 1000 Singularity milestones!"
+          ],
+          5,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 1000,
+      "fault": false,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 1000 Singularity milestones!"
+          ],
+          17,
+          17
+        ],
+        [
+          "write",
+          17
+        ]
+      ],
+      "error": null
+    },
+    {
+      "count": 1000,
+      "fault": true,
+      "load": false,
+      "before": 5,
+      "after": 5,
+      "trace": [
+        [
+          "read",
+          5
+        ],
+        [
+          "notice",
+          [
+            "You reached 1000 Singularity milestones!"
+          ],
+          5,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    },
+    {
+      "count": 1000,
+      "fault": true,
+      "load": true,
+      "before": 17,
+      "after": 17,
+      "trace": [
+        [
+          "read",
+          17
+        ],
+        [
+          "notice",
+          [
+            "You reached 1000 Singularity milestones!"
+          ],
+          17,
+          17
+        ]
+      ],
+      "error": "F1 sentinel"
+    }
+  ],
+  "browser": [
+    {
+      "id": "I82",
+      "title": "F1 Singularity counts",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "threshold 0/0",
+            "before": {
+              "singularities": 0,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 0,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 0,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "threshold 0/1",
+            "before": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": [
+                1
+              ]
+            },
+            "after": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": [
+                    1
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 1,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 1/2",
+            "before": {
+              "singularities": 2,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2
+              ],
+              "unnotified": [
+                2
+              ]
+            },
+            "after": {
+              "singularities": 2,
+              "darkEnergy": 0,
+              "lastNotified": 2,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 2,
+                  "darkEnergy": 0,
+                  "lastNotified": 1,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2
+                  ],
+                  "unnotified": [
+                    2
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 2,
+                  "darkEnergy": 0,
+                  "lastNotified": 2,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 0/4",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 4 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 4 Singularity milestones!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 4/4",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "threshold 4/2",
+            "before": {
+              "singularities": 2,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 2,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 2,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "threshold 2/3",
+            "before": {
+              "singularities": 3,
+              "darkEnergy": 0,
+              "lastNotified": 2,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3
+              ],
+              "unnotified": [
+                3
+              ]
+            },
+            "after": {
+              "singularities": 3,
+              "darkEnergy": 0,
+              "lastNotified": 3,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 3,
+                  "darkEnergy": 0,
+                  "lastNotified": 2,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "unnotified": [
+                    3
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 3,
+                  "darkEnergy": 0,
+                  "lastNotified": 3,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 0/10",
+            "before": {
+              "singularities": 10,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10
+              ]
+            },
+            "after": {
+              "singularities": 10,
+              "darkEnergy": 0,
+              "lastNotified": 10,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 6 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 10,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 10,
+                  "darkEnergy": 0,
+                  "lastNotified": 10,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 6 Singularity milestones!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 10/100",
+            "before": {
+              "singularities": 100,
+              "darkEnergy": 0,
+              "lastNotified": 10,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80
+              ],
+              "unnotified": [
+                30,
+                40,
+                45,
+                50,
+                80
+              ]
+            },
+            "after": {
+              "singularities": 100,
+              "darkEnergy": 0,
+              "lastNotified": 100,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 5 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 100,
+                  "darkEnergy": 0,
+                  "lastNotified": 10,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80
+                  ],
+                  "unnotified": [
+                    30,
+                    40,
+                    45,
+                    50,
+                    80
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 100,
+                  "darkEnergy": 0,
+                  "lastNotified": 100,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 5 Singularity milestones!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 100/1000000",
+            "before": {
+              "singularities": 1000000,
+              "darkEnergy": 0,
+              "lastNotified": 100,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80,
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000
+              ],
+              "unnotified": [
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000
+              ]
+            },
+            "after": {
+              "singularities": 1000000,
+              "darkEnergy": 0,
+              "lastNotified": 1000000,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80,
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 25 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 1000000,
+                  "darkEnergy": 0,
+                  "lastNotified": 100,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80,
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000
+                  ],
+                  "unnotified": [
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1000000,
+                  "darkEnergy": 0,
+                  "lastNotified": 1000000,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80,
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 25 Singularity milestones!"
+            ],
+            "error": null
+          },
+          {
+            "label": "threshold 0/1e+99",
+            "before": {
+              "singularities": 1e+99,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80,
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000,
+                1500000,
+                1953125,
+                3000000,
+                4096000,
+                5184000,
+                6400000,
+                10000000,
+                10240000,
+                15000000,
+                19012500,
+                80000000,
+                100000000,
+                128000000,
+                147390000,
+                244140625,
+                288000000,
+                327680000,
+                409600000,
+                450000000,
+                622080000,
+                800000000,
+                1000000000,
+                2560000000,
+                3000000000,
+                6500000000,
+                12358125000,
+                14000000000,
+                15000000000,
+                16384000000,
+                26214400000,
+                30517578125,
+                51200000000,
+                74649600000,
+                100000000000,
+                150000000000,
+                500000000000,
+                655360000000,
+                691200000000,
+                1024000000000,
+                1350000000000,
+                1960000000000,
+                2097152000000,
+                3200000000000,
+                3814697265625,
+                5000000000000,
+                8032781250000,
+                8957952000000,
+                10000000000000,
+                20480000000000,
+                26214400000000,
+                150000000000000,
+                167772160000000,
+                274400000000000,
+                325000000000000,
+                409600000000000,
+                476837158203125,
+                1000000000000000,
+                1048576000000000,
+                1074954240000000,
+                1500000000000000,
+                1658880000000000,
+                4050000000000000,
+                5221307812500000,
+                8192000000000000,
+                12800000000000000,
+                41943040000000000,
+                59604644775390620,
+                100000000000000000,
+                128994508800000000,
+                163840000000000000,
+                1677721600000000000,
+                3276800000000000000,
+                3393850078125000000,
+                3981312000000000000,
+                4000000000000000000,
+                7450580596923828000,
+                10000000000000000000,
+                12150000000000000000,
+                15000000000000000000,
+                15479341056000000000,
+                16250000000000000000,
+                51200000000000000000,
+                65536000000000000000,
+                67108864000000000000,
+                931322574615478500000,
+                1e+21,
+                1.31072e+21,
+                1.85752092672e+21,
+                2.20600255078125e+21,
+                2.68435456e+21,
+                3e+21,
+                9.5551488e+21,
+                2.62144e+22,
+                8e+22,
+                1e+23,
+                1.073741824e+23,
+                1.164153218269348e+23,
+                1.5e+23,
+                2.048e+23,
+                5.24288e+23,
+                8.125e+23,
+                3e+24,
+                4.294967296e+24,
+                9.999999999999999e+24,
+                1.048576e+25,
+                1.4551915228366852e+25,
+                2.293235712e+25,
+                2.6748301344768e+25,
+                1.0935e+26,
+                1.7179869184e+26,
+                2.097152e+26,
+                8.192e+26,
+                1e+27,
+                1.8189894035458564e+27,
+                4.194304e+27,
+                6.8719476736e+27,
+                5.5037657088e+28,
+                8.388608e+28,
+                1e+29,
+                2.2737367544323207e+29,
+                2.74877906944e+29,
+                1.6777216000000001e+30,
+                3.2768e+30,
+                1e+31,
+                1.099511627776e+31,
+                2.8421709430404005e+31,
+                3.3554432e+31,
+                4.622106472375911e+31,
+                4.398046511104e+32,
+                6.7108864e+32,
+                1.0000000000000001e+33,
+                3.552713678800501e+33,
+                8e+33,
+                1.31072e+34,
+                1.34217728e+34,
+                1.7592186044416e+34,
+                1e+35,
+                2.68435456e+35,
+                4.440892098500626e+35,
+                7.0368744177664e+35,
+                2.95245e+36,
+                5.36870912e+36,
+                1.0000000000000001e+37,
+                2.8147497671065602e+37,
+                5.24288e+37,
+                5.551115123125783e+37,
+                7.986999984265573e+37,
+                1.073741824e+38,
+                3e+38,
+                1e+39,
+                1.125899906842624e+39,
+                2.147483648e+39,
+                6.938893903907229e+39,
+                4.503599627370496e+40,
+                1e+41,
+                2.097152e+41,
+                8.589934592e+41,
+                8.673617379884035e+41,
+                7.205759403792794e+43,
+                1.3801535972810912e+44,
+                8.388608e+44,
+                1.0000000000000001e+45,
+                2.5e+45,
+                6.8719476736e+45,
+                1.3552527156068805e+46,
+                7.971615e+46,
+                3.3554432e+48,
+                4.611686018427388e+48,
+                5.49755813888e+49,
+                2.3849054161017254e+50,
+                1e+51,
+                1.3421772799999999e+52,
+                2.6469779601696884e+52,
+                2.951479051793528e+53,
+                4.398046511104e+53,
+                5.36870912e+55,
+                4.121116559023781e+56,
+                1e+57,
+                2.1523360499999998e+57,
+                3.5184372088832e+57,
+                1.8889465931478582e+58,
+                5.169878828456423e+58,
+                2.1474836479999997e+59,
+                2.81474976710656e+61,
+                7.121289413993093e+62,
+                1e+63,
+                1.2089258196146291e+63,
+                1.0097419586828952e+65,
+                3.4359738368e+66,
+                5.811307335e+67,
+                7.737125245533627e+67,
+                9.999999999999999e+68,
+                1.2305588107380066e+69,
+                1.9721522630525295e+71,
+                4.951760157141521e+72,
+                1e+75,
+                2.1264056249552753e+75,
+                2.199023255552e+77,
+                3.1691265005705736e+77,
+                3.8518598887744715e+77,
+                1.56905298045e+78,
+                1e+81,
+                3.674428919922716e+81,
+                7.52316384526264e+83,
+                1e+87,
+                6.349413173626453e+87,
+                1.4073748835532801e+88,
+                4.236443047215e+88,
+                1.4693679385278594e+90,
+                1e+93,
+                1.0971785964026512e+94,
+                2.8698592549372255e+96,
+                9.007199254740992e+98,
+                1e+99
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80,
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000,
+                1500000,
+                1953125,
+                3000000,
+                4096000,
+                5184000,
+                6400000,
+                10000000,
+                10240000,
+                15000000,
+                19012500,
+                80000000,
+                100000000,
+                128000000,
+                147390000,
+                244140625,
+                288000000,
+                327680000,
+                409600000,
+                450000000,
+                622080000,
+                800000000,
+                1000000000,
+                2560000000,
+                3000000000,
+                6500000000,
+                12358125000,
+                14000000000,
+                15000000000,
+                16384000000,
+                26214400000,
+                30517578125,
+                51200000000,
+                74649600000,
+                100000000000,
+                150000000000,
+                500000000000,
+                655360000000,
+                691200000000,
+                1024000000000,
+                1350000000000,
+                1960000000000,
+                2097152000000,
+                3200000000000,
+                3814697265625,
+                5000000000000,
+                8032781250000,
+                8957952000000,
+                10000000000000,
+                20480000000000,
+                26214400000000,
+                150000000000000,
+                167772160000000,
+                274400000000000,
+                325000000000000,
+                409600000000000,
+                476837158203125,
+                1000000000000000,
+                1048576000000000,
+                1074954240000000,
+                1500000000000000,
+                1658880000000000,
+                4050000000000000,
+                5221307812500000,
+                8192000000000000,
+                12800000000000000,
+                41943040000000000,
+                59604644775390620,
+                100000000000000000,
+                128994508800000000,
+                163840000000000000,
+                1677721600000000000,
+                3276800000000000000,
+                3393850078125000000,
+                3981312000000000000,
+                4000000000000000000,
+                7450580596923828000,
+                10000000000000000000,
+                12150000000000000000,
+                15000000000000000000,
+                15479341056000000000,
+                16250000000000000000,
+                51200000000000000000,
+                65536000000000000000,
+                67108864000000000000,
+                931322574615478500000,
+                1e+21,
+                1.31072e+21,
+                1.85752092672e+21,
+                2.20600255078125e+21,
+                2.68435456e+21,
+                3e+21,
+                9.5551488e+21,
+                2.62144e+22,
+                8e+22,
+                1e+23,
+                1.073741824e+23,
+                1.164153218269348e+23,
+                1.5e+23,
+                2.048e+23,
+                5.24288e+23,
+                8.125e+23,
+                3e+24,
+                4.294967296e+24,
+                9.999999999999999e+24,
+                1.048576e+25,
+                1.4551915228366852e+25,
+                2.293235712e+25,
+                2.6748301344768e+25,
+                1.0935e+26,
+                1.7179869184e+26,
+                2.097152e+26,
+                8.192e+26,
+                1e+27,
+                1.8189894035458564e+27,
+                4.194304e+27,
+                6.8719476736e+27,
+                5.5037657088e+28,
+                8.388608e+28,
+                1e+29,
+                2.2737367544323207e+29,
+                2.74877906944e+29,
+                1.6777216000000001e+30,
+                3.2768e+30,
+                1e+31,
+                1.099511627776e+31,
+                2.8421709430404005e+31,
+                3.3554432e+31,
+                4.622106472375911e+31,
+                4.398046511104e+32,
+                6.7108864e+32,
+                1.0000000000000001e+33,
+                3.552713678800501e+33,
+                8e+33,
+                1.31072e+34,
+                1.34217728e+34,
+                1.7592186044416e+34,
+                1e+35,
+                2.68435456e+35,
+                4.440892098500626e+35,
+                7.0368744177664e+35,
+                2.95245e+36,
+                5.36870912e+36,
+                1.0000000000000001e+37,
+                2.8147497671065602e+37,
+                5.24288e+37,
+                5.551115123125783e+37,
+                7.986999984265573e+37,
+                1.073741824e+38,
+                3e+38,
+                1e+39,
+                1.125899906842624e+39,
+                2.147483648e+39,
+                6.938893903907229e+39,
+                4.503599627370496e+40,
+                1e+41,
+                2.097152e+41,
+                8.589934592e+41,
+                8.673617379884035e+41,
+                7.205759403792794e+43,
+                1.3801535972810912e+44,
+                8.388608e+44,
+                1.0000000000000001e+45,
+                2.5e+45,
+                6.8719476736e+45,
+                1.3552527156068805e+46,
+                7.971615e+46,
+                3.3554432e+48,
+                4.611686018427388e+48,
+                5.49755813888e+49,
+                2.3849054161017254e+50,
+                1e+51,
+                1.3421772799999999e+52,
+                2.6469779601696884e+52,
+                2.951479051793528e+53,
+                4.398046511104e+53,
+                5.36870912e+55,
+                4.121116559023781e+56,
+                1e+57,
+                2.1523360499999998e+57,
+                3.5184372088832e+57,
+                1.8889465931478582e+58,
+                5.169878828456423e+58,
+                2.1474836479999997e+59,
+                2.81474976710656e+61,
+                7.121289413993093e+62,
+                1e+63,
+                1.2089258196146291e+63,
+                1.0097419586828952e+65,
+                3.4359738368e+66,
+                5.811307335e+67,
+                7.737125245533627e+67,
+                9.999999999999999e+68,
+                1.2305588107380066e+69,
+                1.9721522630525295e+71,
+                4.951760157141521e+72,
+                1e+75,
+                2.1264056249552753e+75,
+                2.199023255552e+77,
+                3.1691265005705736e+77,
+                3.8518598887744715e+77,
+                1.56905298045e+78,
+                1e+81,
+                3.674428919922716e+81,
+                7.52316384526264e+83,
+                1e+87,
+                6.349413173626453e+87,
+                1.4073748835532801e+88,
+                4.236443047215e+88,
+                1.4693679385278594e+90,
+                1e+93,
+                1.0971785964026512e+94,
+                2.8698592549372255e+96,
+                9.007199254740992e+98,
+                1e+99
+              ]
+            },
+            "after": {
+              "singularities": 1e+99,
+              "darkEnergy": 0,
+              "lastNotified": 1e+99,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10,
+                30,
+                40,
+                45,
+                50,
+                80,
+                125,
+                150,
+                160,
+                360,
+                640,
+                800,
+                1000,
+                1500,
+                3000,
+                5100,
+                6400,
+                15625,
+                16000,
+                29250,
+                43200,
+                51200,
+                80000,
+                100000,
+                120000,
+                130000,
+                150000,
+                200000,
+                256000,
+                320000,
+                867000,
+                1500000,
+                1953125,
+                3000000,
+                4096000,
+                5184000,
+                6400000,
+                10000000,
+                10240000,
+                15000000,
+                19012500,
+                80000000,
+                100000000,
+                128000000,
+                147390000,
+                244140625,
+                288000000,
+                327680000,
+                409600000,
+                450000000,
+                622080000,
+                800000000,
+                1000000000,
+                2560000000,
+                3000000000,
+                6500000000,
+                12358125000,
+                14000000000,
+                15000000000,
+                16384000000,
+                26214400000,
+                30517578125,
+                51200000000,
+                74649600000,
+                100000000000,
+                150000000000,
+                500000000000,
+                655360000000,
+                691200000000,
+                1024000000000,
+                1350000000000,
+                1960000000000,
+                2097152000000,
+                3200000000000,
+                3814697265625,
+                5000000000000,
+                8032781250000,
+                8957952000000,
+                10000000000000,
+                20480000000000,
+                26214400000000,
+                150000000000000,
+                167772160000000,
+                274400000000000,
+                325000000000000,
+                409600000000000,
+                476837158203125,
+                1000000000000000,
+                1048576000000000,
+                1074954240000000,
+                1500000000000000,
+                1658880000000000,
+                4050000000000000,
+                5221307812500000,
+                8192000000000000,
+                12800000000000000,
+                41943040000000000,
+                59604644775390620,
+                100000000000000000,
+                128994508800000000,
+                163840000000000000,
+                1677721600000000000,
+                3276800000000000000,
+                3393850078125000000,
+                3981312000000000000,
+                4000000000000000000,
+                7450580596923828000,
+                10000000000000000000,
+                12150000000000000000,
+                15000000000000000000,
+                15479341056000000000,
+                16250000000000000000,
+                51200000000000000000,
+                65536000000000000000,
+                67108864000000000000,
+                931322574615478500000,
+                1e+21,
+                1.31072e+21,
+                1.85752092672e+21,
+                2.20600255078125e+21,
+                2.68435456e+21,
+                3e+21,
+                9.5551488e+21,
+                2.62144e+22,
+                8e+22,
+                1e+23,
+                1.073741824e+23,
+                1.164153218269348e+23,
+                1.5e+23,
+                2.048e+23,
+                5.24288e+23,
+                8.125e+23,
+                3e+24,
+                4.294967296e+24,
+                9.999999999999999e+24,
+                1.048576e+25,
+                1.4551915228366852e+25,
+                2.293235712e+25,
+                2.6748301344768e+25,
+                1.0935e+26,
+                1.7179869184e+26,
+                2.097152e+26,
+                8.192e+26,
+                1e+27,
+                1.8189894035458564e+27,
+                4.194304e+27,
+                6.8719476736e+27,
+                5.5037657088e+28,
+                8.388608e+28,
+                1e+29,
+                2.2737367544323207e+29,
+                2.74877906944e+29,
+                1.6777216000000001e+30,
+                3.2768e+30,
+                1e+31,
+                1.099511627776e+31,
+                2.8421709430404005e+31,
+                3.3554432e+31,
+                4.622106472375911e+31,
+                4.398046511104e+32,
+                6.7108864e+32,
+                1.0000000000000001e+33,
+                3.552713678800501e+33,
+                8e+33,
+                1.31072e+34,
+                1.34217728e+34,
+                1.7592186044416e+34,
+                1e+35,
+                2.68435456e+35,
+                4.440892098500626e+35,
+                7.0368744177664e+35,
+                2.95245e+36,
+                5.36870912e+36,
+                1.0000000000000001e+37,
+                2.8147497671065602e+37,
+                5.24288e+37,
+                5.551115123125783e+37,
+                7.986999984265573e+37,
+                1.073741824e+38,
+                3e+38,
+                1e+39,
+                1.125899906842624e+39,
+                2.147483648e+39,
+                6.938893903907229e+39,
+                4.503599627370496e+40,
+                1e+41,
+                2.097152e+41,
+                8.589934592e+41,
+                8.673617379884035e+41,
+                7.205759403792794e+43,
+                1.3801535972810912e+44,
+                8.388608e+44,
+                1.0000000000000001e+45,
+                2.5e+45,
+                6.8719476736e+45,
+                1.3552527156068805e+46,
+                7.971615e+46,
+                3.3554432e+48,
+                4.611686018427388e+48,
+                5.49755813888e+49,
+                2.3849054161017254e+50,
+                1e+51,
+                1.3421772799999999e+52,
+                2.6469779601696884e+52,
+                2.951479051793528e+53,
+                4.398046511104e+53,
+                5.36870912e+55,
+                4.121116559023781e+56,
+                1e+57,
+                2.1523360499999998e+57,
+                3.5184372088832e+57,
+                1.8889465931478582e+58,
+                5.169878828456423e+58,
+                2.1474836479999997e+59,
+                2.81474976710656e+61,
+                7.121289413993093e+62,
+                1e+63,
+                1.2089258196146291e+63,
+                1.0097419586828952e+65,
+                3.4359738368e+66,
+                5.811307335e+67,
+                7.737125245533627e+67,
+                9.999999999999999e+68,
+                1.2305588107380066e+69,
+                1.9721522630525295e+71,
+                4.951760157141521e+72,
+                1e+75,
+                2.1264056249552753e+75,
+                2.199023255552e+77,
+                3.1691265005705736e+77,
+                3.8518598887744715e+77,
+                1.56905298045e+78,
+                1e+81,
+                3.674428919922716e+81,
+                7.52316384526264e+83,
+                1e+87,
+                6.349413173626453e+87,
+                1.4073748835532801e+88,
+                4.236443047215e+88,
+                1.4693679385278594e+90,
+                1e+93,
+                1.0971785964026512e+94,
+                2.8698592549372255e+96,
+                9.007199254740992e+98,
+                1e+99
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 250 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 1e+99,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80,
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000,
+                    1500000,
+                    1953125,
+                    3000000,
+                    4096000,
+                    5184000,
+                    6400000,
+                    10000000,
+                    10240000,
+                    15000000,
+                    19012500,
+                    80000000,
+                    100000000,
+                    128000000,
+                    147390000,
+                    244140625,
+                    288000000,
+                    327680000,
+                    409600000,
+                    450000000,
+                    622080000,
+                    800000000,
+                    1000000000,
+                    2560000000,
+                    3000000000,
+                    6500000000,
+                    12358125000,
+                    14000000000,
+                    15000000000,
+                    16384000000,
+                    26214400000,
+                    30517578125,
+                    51200000000,
+                    74649600000,
+                    100000000000,
+                    150000000000,
+                    500000000000,
+                    655360000000,
+                    691200000000,
+                    1024000000000,
+                    1350000000000,
+                    1960000000000,
+                    2097152000000,
+                    3200000000000,
+                    3814697265625,
+                    5000000000000,
+                    8032781250000,
+                    8957952000000,
+                    10000000000000,
+                    20480000000000,
+                    26214400000000,
+                    150000000000000,
+                    167772160000000,
+                    274400000000000,
+                    325000000000000,
+                    409600000000000,
+                    476837158203125,
+                    1000000000000000,
+                    1048576000000000,
+                    1074954240000000,
+                    1500000000000000,
+                    1658880000000000,
+                    4050000000000000,
+                    5221307812500000,
+                    8192000000000000,
+                    12800000000000000,
+                    41943040000000000,
+                    59604644775390620,
+                    100000000000000000,
+                    128994508800000000,
+                    163840000000000000,
+                    1677721600000000000,
+                    3276800000000000000,
+                    3393850078125000000,
+                    3981312000000000000,
+                    4000000000000000000,
+                    7450580596923828000,
+                    10000000000000000000,
+                    12150000000000000000,
+                    15000000000000000000,
+                    15479341056000000000,
+                    16250000000000000000,
+                    51200000000000000000,
+                    65536000000000000000,
+                    67108864000000000000,
+                    931322574615478500000,
+                    1e+21,
+                    1.31072e+21,
+                    1.85752092672e+21,
+                    2.20600255078125e+21,
+                    2.68435456e+21,
+                    3e+21,
+                    9.5551488e+21,
+                    2.62144e+22,
+                    8e+22,
+                    1e+23,
+                    1.073741824e+23,
+                    1.164153218269348e+23,
+                    1.5e+23,
+                    2.048e+23,
+                    5.24288e+23,
+                    8.125e+23,
+                    3e+24,
+                    4.294967296e+24,
+                    9.999999999999999e+24,
+                    1.048576e+25,
+                    1.4551915228366852e+25,
+                    2.293235712e+25,
+                    2.6748301344768e+25,
+                    1.0935e+26,
+                    1.7179869184e+26,
+                    2.097152e+26,
+                    8.192e+26,
+                    1e+27,
+                    1.8189894035458564e+27,
+                    4.194304e+27,
+                    6.8719476736e+27,
+                    5.5037657088e+28,
+                    8.388608e+28,
+                    1e+29,
+                    2.2737367544323207e+29,
+                    2.74877906944e+29,
+                    1.6777216000000001e+30,
+                    3.2768e+30,
+                    1e+31,
+                    1.099511627776e+31,
+                    2.8421709430404005e+31,
+                    3.3554432e+31,
+                    4.622106472375911e+31,
+                    4.398046511104e+32,
+                    6.7108864e+32,
+                    1.0000000000000001e+33,
+                    3.552713678800501e+33,
+                    8e+33,
+                    1.31072e+34,
+                    1.34217728e+34,
+                    1.7592186044416e+34,
+                    1e+35,
+                    2.68435456e+35,
+                    4.440892098500626e+35,
+                    7.0368744177664e+35,
+                    2.95245e+36,
+                    5.36870912e+36,
+                    1.0000000000000001e+37,
+                    2.8147497671065602e+37,
+                    5.24288e+37,
+                    5.551115123125783e+37,
+                    7.986999984265573e+37,
+                    1.073741824e+38,
+                    3e+38,
+                    1e+39,
+                    1.125899906842624e+39,
+                    2.147483648e+39,
+                    6.938893903907229e+39,
+                    4.503599627370496e+40,
+                    1e+41,
+                    2.097152e+41,
+                    8.589934592e+41,
+                    8.673617379884035e+41,
+                    7.205759403792794e+43,
+                    1.3801535972810912e+44,
+                    8.388608e+44,
+                    1.0000000000000001e+45,
+                    2.5e+45,
+                    6.8719476736e+45,
+                    1.3552527156068805e+46,
+                    7.971615e+46,
+                    3.3554432e+48,
+                    4.611686018427388e+48,
+                    5.49755813888e+49,
+                    2.3849054161017254e+50,
+                    1e+51,
+                    1.3421772799999999e+52,
+                    2.6469779601696884e+52,
+                    2.951479051793528e+53,
+                    4.398046511104e+53,
+                    5.36870912e+55,
+                    4.121116559023781e+56,
+                    1e+57,
+                    2.1523360499999998e+57,
+                    3.5184372088832e+57,
+                    1.8889465931478582e+58,
+                    5.169878828456423e+58,
+                    2.1474836479999997e+59,
+                    2.81474976710656e+61,
+                    7.121289413993093e+62,
+                    1e+63,
+                    1.2089258196146291e+63,
+                    1.0097419586828952e+65,
+                    3.4359738368e+66,
+                    5.811307335e+67,
+                    7.737125245533627e+67,
+                    9.999999999999999e+68,
+                    1.2305588107380066e+69,
+                    1.9721522630525295e+71,
+                    4.951760157141521e+72,
+                    1e+75,
+                    2.1264056249552753e+75,
+                    2.199023255552e+77,
+                    3.1691265005705736e+77,
+                    3.8518598887744715e+77,
+                    1.56905298045e+78,
+                    1e+81,
+                    3.674428919922716e+81,
+                    7.52316384526264e+83,
+                    1e+87,
+                    6.349413173626453e+87,
+                    1.4073748835532801e+88,
+                    4.236443047215e+88,
+                    1.4693679385278594e+90,
+                    1e+93,
+                    1.0971785964026512e+94,
+                    2.8698592549372255e+96,
+                    9.007199254740992e+98,
+                    1e+99
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80,
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000,
+                    1500000,
+                    1953125,
+                    3000000,
+                    4096000,
+                    5184000,
+                    6400000,
+                    10000000,
+                    10240000,
+                    15000000,
+                    19012500,
+                    80000000,
+                    100000000,
+                    128000000,
+                    147390000,
+                    244140625,
+                    288000000,
+                    327680000,
+                    409600000,
+                    450000000,
+                    622080000,
+                    800000000,
+                    1000000000,
+                    2560000000,
+                    3000000000,
+                    6500000000,
+                    12358125000,
+                    14000000000,
+                    15000000000,
+                    16384000000,
+                    26214400000,
+                    30517578125,
+                    51200000000,
+                    74649600000,
+                    100000000000,
+                    150000000000,
+                    500000000000,
+                    655360000000,
+                    691200000000,
+                    1024000000000,
+                    1350000000000,
+                    1960000000000,
+                    2097152000000,
+                    3200000000000,
+                    3814697265625,
+                    5000000000000,
+                    8032781250000,
+                    8957952000000,
+                    10000000000000,
+                    20480000000000,
+                    26214400000000,
+                    150000000000000,
+                    167772160000000,
+                    274400000000000,
+                    325000000000000,
+                    409600000000000,
+                    476837158203125,
+                    1000000000000000,
+                    1048576000000000,
+                    1074954240000000,
+                    1500000000000000,
+                    1658880000000000,
+                    4050000000000000,
+                    5221307812500000,
+                    8192000000000000,
+                    12800000000000000,
+                    41943040000000000,
+                    59604644775390620,
+                    100000000000000000,
+                    128994508800000000,
+                    163840000000000000,
+                    1677721600000000000,
+                    3276800000000000000,
+                    3393850078125000000,
+                    3981312000000000000,
+                    4000000000000000000,
+                    7450580596923828000,
+                    10000000000000000000,
+                    12150000000000000000,
+                    15000000000000000000,
+                    15479341056000000000,
+                    16250000000000000000,
+                    51200000000000000000,
+                    65536000000000000000,
+                    67108864000000000000,
+                    931322574615478500000,
+                    1e+21,
+                    1.31072e+21,
+                    1.85752092672e+21,
+                    2.20600255078125e+21,
+                    2.68435456e+21,
+                    3e+21,
+                    9.5551488e+21,
+                    2.62144e+22,
+                    8e+22,
+                    1e+23,
+                    1.073741824e+23,
+                    1.164153218269348e+23,
+                    1.5e+23,
+                    2.048e+23,
+                    5.24288e+23,
+                    8.125e+23,
+                    3e+24,
+                    4.294967296e+24,
+                    9.999999999999999e+24,
+                    1.048576e+25,
+                    1.4551915228366852e+25,
+                    2.293235712e+25,
+                    2.6748301344768e+25,
+                    1.0935e+26,
+                    1.7179869184e+26,
+                    2.097152e+26,
+                    8.192e+26,
+                    1e+27,
+                    1.8189894035458564e+27,
+                    4.194304e+27,
+                    6.8719476736e+27,
+                    5.5037657088e+28,
+                    8.388608e+28,
+                    1e+29,
+                    2.2737367544323207e+29,
+                    2.74877906944e+29,
+                    1.6777216000000001e+30,
+                    3.2768e+30,
+                    1e+31,
+                    1.099511627776e+31,
+                    2.8421709430404005e+31,
+                    3.3554432e+31,
+                    4.622106472375911e+31,
+                    4.398046511104e+32,
+                    6.7108864e+32,
+                    1.0000000000000001e+33,
+                    3.552713678800501e+33,
+                    8e+33,
+                    1.31072e+34,
+                    1.34217728e+34,
+                    1.7592186044416e+34,
+                    1e+35,
+                    2.68435456e+35,
+                    4.440892098500626e+35,
+                    7.0368744177664e+35,
+                    2.95245e+36,
+                    5.36870912e+36,
+                    1.0000000000000001e+37,
+                    2.8147497671065602e+37,
+                    5.24288e+37,
+                    5.551115123125783e+37,
+                    7.986999984265573e+37,
+                    1.073741824e+38,
+                    3e+38,
+                    1e+39,
+                    1.125899906842624e+39,
+                    2.147483648e+39,
+                    6.938893903907229e+39,
+                    4.503599627370496e+40,
+                    1e+41,
+                    2.097152e+41,
+                    8.589934592e+41,
+                    8.673617379884035e+41,
+                    7.205759403792794e+43,
+                    1.3801535972810912e+44,
+                    8.388608e+44,
+                    1.0000000000000001e+45,
+                    2.5e+45,
+                    6.8719476736e+45,
+                    1.3552527156068805e+46,
+                    7.971615e+46,
+                    3.3554432e+48,
+                    4.611686018427388e+48,
+                    5.49755813888e+49,
+                    2.3849054161017254e+50,
+                    1e+51,
+                    1.3421772799999999e+52,
+                    2.6469779601696884e+52,
+                    2.951479051793528e+53,
+                    4.398046511104e+53,
+                    5.36870912e+55,
+                    4.121116559023781e+56,
+                    1e+57,
+                    2.1523360499999998e+57,
+                    3.5184372088832e+57,
+                    1.8889465931478582e+58,
+                    5.169878828456423e+58,
+                    2.1474836479999997e+59,
+                    2.81474976710656e+61,
+                    7.121289413993093e+62,
+                    1e+63,
+                    1.2089258196146291e+63,
+                    1.0097419586828952e+65,
+                    3.4359738368e+66,
+                    5.811307335e+67,
+                    7.737125245533627e+67,
+                    9.999999999999999e+68,
+                    1.2305588107380066e+69,
+                    1.9721522630525295e+71,
+                    4.951760157141521e+72,
+                    1e+75,
+                    2.1264056249552753e+75,
+                    2.199023255552e+77,
+                    3.1691265005705736e+77,
+                    3.8518598887744715e+77,
+                    1.56905298045e+78,
+                    1e+81,
+                    3.674428919922716e+81,
+                    7.52316384526264e+83,
+                    1e+87,
+                    6.349413173626453e+87,
+                    1.4073748835532801e+88,
+                    4.236443047215e+88,
+                    1.4693679385278594e+90,
+                    1e+93,
+                    1.0971785964026512e+94,
+                    2.8698592549372255e+96,
+                    9.007199254740992e+98,
+                    1e+99
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1e+99,
+                  "darkEnergy": 0,
+                  "lastNotified": 1e+99,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10,
+                    30,
+                    40,
+                    45,
+                    50,
+                    80,
+                    125,
+                    150,
+                    160,
+                    360,
+                    640,
+                    800,
+                    1000,
+                    1500,
+                    3000,
+                    5100,
+                    6400,
+                    15625,
+                    16000,
+                    29250,
+                    43200,
+                    51200,
+                    80000,
+                    100000,
+                    120000,
+                    130000,
+                    150000,
+                    200000,
+                    256000,
+                    320000,
+                    867000,
+                    1500000,
+                    1953125,
+                    3000000,
+                    4096000,
+                    5184000,
+                    6400000,
+                    10000000,
+                    10240000,
+                    15000000,
+                    19012500,
+                    80000000,
+                    100000000,
+                    128000000,
+                    147390000,
+                    244140625,
+                    288000000,
+                    327680000,
+                    409600000,
+                    450000000,
+                    622080000,
+                    800000000,
+                    1000000000,
+                    2560000000,
+                    3000000000,
+                    6500000000,
+                    12358125000,
+                    14000000000,
+                    15000000000,
+                    16384000000,
+                    26214400000,
+                    30517578125,
+                    51200000000,
+                    74649600000,
+                    100000000000,
+                    150000000000,
+                    500000000000,
+                    655360000000,
+                    691200000000,
+                    1024000000000,
+                    1350000000000,
+                    1960000000000,
+                    2097152000000,
+                    3200000000000,
+                    3814697265625,
+                    5000000000000,
+                    8032781250000,
+                    8957952000000,
+                    10000000000000,
+                    20480000000000,
+                    26214400000000,
+                    150000000000000,
+                    167772160000000,
+                    274400000000000,
+                    325000000000000,
+                    409600000000000,
+                    476837158203125,
+                    1000000000000000,
+                    1048576000000000,
+                    1074954240000000,
+                    1500000000000000,
+                    1658880000000000,
+                    4050000000000000,
+                    5221307812500000,
+                    8192000000000000,
+                    12800000000000000,
+                    41943040000000000,
+                    59604644775390620,
+                    100000000000000000,
+                    128994508800000000,
+                    163840000000000000,
+                    1677721600000000000,
+                    3276800000000000000,
+                    3393850078125000000,
+                    3981312000000000000,
+                    4000000000000000000,
+                    7450580596923828000,
+                    10000000000000000000,
+                    12150000000000000000,
+                    15000000000000000000,
+                    15479341056000000000,
+                    16250000000000000000,
+                    51200000000000000000,
+                    65536000000000000000,
+                    67108864000000000000,
+                    931322574615478500000,
+                    1e+21,
+                    1.31072e+21,
+                    1.85752092672e+21,
+                    2.20600255078125e+21,
+                    2.68435456e+21,
+                    3e+21,
+                    9.5551488e+21,
+                    2.62144e+22,
+                    8e+22,
+                    1e+23,
+                    1.073741824e+23,
+                    1.164153218269348e+23,
+                    1.5e+23,
+                    2.048e+23,
+                    5.24288e+23,
+                    8.125e+23,
+                    3e+24,
+                    4.294967296e+24,
+                    9.999999999999999e+24,
+                    1.048576e+25,
+                    1.4551915228366852e+25,
+                    2.293235712e+25,
+                    2.6748301344768e+25,
+                    1.0935e+26,
+                    1.7179869184e+26,
+                    2.097152e+26,
+                    8.192e+26,
+                    1e+27,
+                    1.8189894035458564e+27,
+                    4.194304e+27,
+                    6.8719476736e+27,
+                    5.5037657088e+28,
+                    8.388608e+28,
+                    1e+29,
+                    2.2737367544323207e+29,
+                    2.74877906944e+29,
+                    1.6777216000000001e+30,
+                    3.2768e+30,
+                    1e+31,
+                    1.099511627776e+31,
+                    2.8421709430404005e+31,
+                    3.3554432e+31,
+                    4.622106472375911e+31,
+                    4.398046511104e+32,
+                    6.7108864e+32,
+                    1.0000000000000001e+33,
+                    3.552713678800501e+33,
+                    8e+33,
+                    1.31072e+34,
+                    1.34217728e+34,
+                    1.7592186044416e+34,
+                    1e+35,
+                    2.68435456e+35,
+                    4.440892098500626e+35,
+                    7.0368744177664e+35,
+                    2.95245e+36,
+                    5.36870912e+36,
+                    1.0000000000000001e+37,
+                    2.8147497671065602e+37,
+                    5.24288e+37,
+                    5.551115123125783e+37,
+                    7.986999984265573e+37,
+                    1.073741824e+38,
+                    3e+38,
+                    1e+39,
+                    1.125899906842624e+39,
+                    2.147483648e+39,
+                    6.938893903907229e+39,
+                    4.503599627370496e+40,
+                    1e+41,
+                    2.097152e+41,
+                    8.589934592e+41,
+                    8.673617379884035e+41,
+                    7.205759403792794e+43,
+                    1.3801535972810912e+44,
+                    8.388608e+44,
+                    1.0000000000000001e+45,
+                    2.5e+45,
+                    6.8719476736e+45,
+                    1.3552527156068805e+46,
+                    7.971615e+46,
+                    3.3554432e+48,
+                    4.611686018427388e+48,
+                    5.49755813888e+49,
+                    2.3849054161017254e+50,
+                    1e+51,
+                    1.3421772799999999e+52,
+                    2.6469779601696884e+52,
+                    2.951479051793528e+53,
+                    4.398046511104e+53,
+                    5.36870912e+55,
+                    4.121116559023781e+56,
+                    1e+57,
+                    2.1523360499999998e+57,
+                    3.5184372088832e+57,
+                    1.8889465931478582e+58,
+                    5.169878828456423e+58,
+                    2.1474836479999997e+59,
+                    2.81474976710656e+61,
+                    7.121289413993093e+62,
+                    1e+63,
+                    1.2089258196146291e+63,
+                    1.0097419586828952e+65,
+                    3.4359738368e+66,
+                    5.811307335e+67,
+                    7.737125245533627e+67,
+                    9.999999999999999e+68,
+                    1.2305588107380066e+69,
+                    1.9721522630525295e+71,
+                    4.951760157141521e+72,
+                    1e+75,
+                    2.1264056249552753e+75,
+                    2.199023255552e+77,
+                    3.1691265005705736e+77,
+                    3.8518598887744715e+77,
+                    1.56905298045e+78,
+                    1e+81,
+                    3.674428919922716e+81,
+                    7.52316384526264e+83,
+                    1e+87,
+                    6.349413173626453e+87,
+                    1.4073748835532801e+88,
+                    4.236443047215e+88,
+                    1.4693679385278594e+90,
+                    1e+93,
+                    1.0971785964026512e+94,
+                    2.8698592549372255e+96,
+                    9.007199254740992e+98,
+                    1e+99
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 250 Singularity milestones!"
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "I83",
+      "title": "F1 Singularity loadAndFailure",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "load event",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "after load",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "fault 1",
+            "before": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": [
+                1
+              ]
+            },
+            "after": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": [
+                1
+              ]
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": "F1 sentinel"
+          },
+          {
+            "label": "retry 1",
+            "before": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": [
+                1
+              ]
+            },
+            "after": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": [
+                    1
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 1,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null
+          },
+          {
+            "label": "no duplicate 1",
+            "before": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 1,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          },
+          {
+            "label": "fault 4",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 4 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": "F1 sentinel"
+          },
+          {
+            "label": "retry 4",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 4 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 4 Singularity milestones!"
+            ],
+            "error": null
+          },
+          {
+            "label": "no duplicate 4",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "I84",
+      "title": "F1 Singularity perform",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "insufficient",
+            "before": {
+              "singularities": 0,
+              "darkEnergy": 199,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 0,
+              "darkEnergy": 199,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "gain": 1,
+            "cap": 200,
+            "eligible": false
+          },
+          {
+            "label": "exact",
+            "before": {
+              "singularities": 0,
+              "darkEnergy": 200,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 1,
+              "darkEnergy": 0,
+              "lastNotified": 1,
+              "lastChecked": 0,
+              "unseen": [
+                1
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "before",
+                "args": [],
+                "state": {
+                  "singularities": 0,
+                  "darkEnergy": 200,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [],
+                  "unnotified": []
+                }
+              },
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": [
+                    1
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 1,
+                  "darkEnergy": 0,
+                  "lastNotified": 1,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null,
+            "gain": 1,
+            "cap": 200,
+            "eligible": true
+          },
+          {
+            "label": "multiple",
+            "before": {
+              "singularities": 0,
+              "darkEnergy": 2000,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 11,
+              "darkEnergy": 0,
+              "lastNotified": 11,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "before",
+                "args": [],
+                "state": {
+                  "singularities": 0,
+                  "darkEnergy": 2000,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [],
+                  "unnotified": []
+                }
+              },
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 6 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 11,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 11,
+                  "darkEnergy": 0,
+                  "lastNotified": 11,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 6 Singularity milestones!"
+            ],
+            "error": null,
+            "gain": 11,
+            "cap": 2000,
+            "eligible": true
+          },
+          {
+            "label": "doomed",
+            "before": {
+              "singularities": 0,
+              "darkEnergy": 200,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 0,
+              "darkEnergy": 200,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [],
+              "unnotified": []
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "gain": 1,
+            "cap": 200,
+            "eligible": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "I85",
+      "title": "F1 Singularity offlineGate",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "showBlackHoles=true",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 4 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 4 Singularity milestones!"
+            ],
+            "error": null,
+            "showBlackHoles": true
+          },
+          {
+            "label": "showBlackHoles=false",
+            "before": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 0,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "after": {
+              "singularities": 4,
+              "darkEnergy": 0,
+              "lastNotified": 4,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "notice",
+                "args": [
+                  "You reached 4 Singularity milestones!"
+                ],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 0,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 4,
+                  "darkEnergy": 0,
+                  "lastNotified": 4,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached 4 Singularity milestones!"
+            ],
+            "error": null,
+            "showBlackHoles": false
+          },
+          {
+            "label": "automatic condensation with offline gate",
+            "before": {
+              "singularities": 9,
+              "darkEnergy": 400,
+              "lastNotified": 9,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8
+              ],
+              "unnotified": []
+            },
+            "after": {
+              "singularities": 10,
+              "darkEnergy": 0,
+              "lastNotified": 10,
+              "lastChecked": 0,
+              "unseen": [
+                1,
+                2,
+                3,
+                4,
+                8,
+                10
+              ],
+              "unnotified": []
+            },
+            "trace": [
+              {
+                "type": "before",
+                "args": [],
+                "state": {
+                  "singularities": 9,
+                  "darkEnergy": 400,
+                  "lastNotified": 9,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8
+                  ],
+                  "unnotified": []
+                }
+              },
+              {
+                "type": "notice",
+                "args": [
+                  "You reached a Singularity milestone!"
+                ],
+                "state": {
+                  "singularities": 10,
+                  "darkEnergy": 0,
+                  "lastNotified": 9,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": [
+                    10
+                  ]
+                }
+              },
+              {
+                "type": "after",
+                "args": [],
+                "state": {
+                  "singularities": 10,
+                  "darkEnergy": 0,
+                  "lastNotified": 10,
+                  "lastChecked": 0,
+                  "unseen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    8,
+                    10
+                  ],
+                  "unnotified": []
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You reached a Singularity milestone!"
+            ],
+            "error": null,
+            "gain": 1,
+            "showBlackHoles": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "I86",
+      "title": "F1 Singularity save and reload",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "actual save and reload",
+            "before": {
+              "value": 4,
+              "checked": 1,
+              "notified": 0
+            },
+            "after": {
+              "value": 4,
+              "checked": 1,
+              "notified": 4,
+              "unnotified": 0,
+              "unseen": 3
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "scenarios": 32,
+    "errors": []
+  },
+  "priorAttempt": {
+    "run": 52871663191,
+    "job": 163678357486,
+    "result": "I82 failed on unrelated 2000 ms timer at extreme currency. Restrict timer observation to the notification receiver invocation; add actual save/reload. No runtime code changed."
+  },
+  "limitations": [
+    "Isolated listener cases inject milestone counts; browser uses real catalog and currencies.",
+    "Offline gate case invokes actual automatic condensation with showBlackHoles=false; not specific full offline elapsed-time simulation. General historical offline I04 passed.",
+    "27 browser records are finite fixtures, not exhaustive proof; time-dependent animation completion not measured.",
+    "Prior 48 historical snapshot comparisons retained in E2 evidence; F1 ran 27 core scenarios and all contracts, not the whole 81-scenario E2 suite. F2 must contrast F1 and accumulated baselines."
+  ]
+}
