@@ -1,0 +1,546 @@
+{
+  "baseline": "7a48b9d490fc20adf51ab5568a7168274f901782",
+  "coverage": {
+    "G008:476": 6,
+    "G015:1041": 4,
+    "G016:1041": 4,
+    "G028:229": 1,
+    "G029:229": 1,
+    "G033:157": 1,
+    "G033:178": 1,
+    "G034:157": 1,
+    "G034:178": 1,
+    "G042:55": 2,
+    "G042:69": 2,
+    "G043:55": 2,
+    "G043:69": 2,
+    "G044:170": 1,
+    "G044:171": 2,
+    "G045:170": 1,
+    "G045:171": 2,
+    "G068:21": 2,
+    "G068:23": 1,
+    "G068:27": 1,
+    "G068:32": 2,
+    "G115:17": 7,
+    "G115:149": 2,
+    "G115:153": 1,
+    "G115:342": 2,
+    "G119-I:148": 3
+  },
+  "results": [
+    {
+      "name": "real tutorial provider, one transition per loop and autobuy order",
+      "detail": [
+        5,
+        true,
+        0,
+        0,
+        0,
+        100,
+        [
+          "auto",
+          "auto",
+          "auto",
+          "auto",
+          "auto",
+          "auto"
+        ]
+      ]
+    },
+    {
+      "name": "dimension tier 1",
+      "detail": [
+        1,
+        true,
+        0,
+        0,
+        0,
+        100,
+        []
+      ]
+    },
+    {
+      "name": "dimension tier 2",
+      "detail": [
+        2,
+        true,
+        0,
+        0,
+        0,
+        10,
+        []
+      ]
+    },
+    {
+      "name": "dimension tier 3",
+      "detail": [
+        2,
+        true,
+        0,
+        0,
+        0,
+        10,
+        []
+      ]
+    },
+    {
+      "name": "tickspeed single",
+      "detail": [
+        3,
+        true,
+        0,
+        0,
+        1,
+        98,
+        [
+          [
+            "debit",
+            2
+          ],
+          "update"
+        ]
+      ]
+    },
+    {
+      "name": "tickspeed max",
+      "detail": [
+        3,
+        true,
+        0,
+        0,
+        3,
+        90,
+        [
+          [
+            "debit",
+            10
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "tickspeed blocked",
+      "detail": [
+        2,
+        true,
+        0,
+        0,
+        0,
+        100,
+        []
+      ]
+    },
+    {
+      "name": "tickspeed max-null",
+      "detail": [
+        3,
+        true,
+        0,
+        0,
+        0,
+        100,
+        []
+      ]
+    },
+    {
+      "name": "tickspeed same-tick",
+      "detail": [
+        2,
+        false,
+        0,
+        0,
+        1,
+        98,
+        [
+          [
+            "debit",
+            2
+          ],
+          "update"
+        ]
+      ]
+    },
+    {
+      "name": "dimboost true",
+      "detail": [
+        3,
+        false,
+        1,
+        0,
+        0,
+        10,
+        [
+          [
+            "boost",
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "dimboost false",
+      "detail": [
+        3,
+        true,
+        0,
+        0,
+        0,
+        10,
+        []
+      ]
+    },
+    {
+      "name": "galaxy false true",
+      "detail": [
+        4,
+        false,
+        0,
+        1,
+        0,
+        10,
+        [
+          [
+            "galaxy",
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "galaxy false false",
+      "detail": [
+        4,
+        true,
+        0,
+        0,
+        0,
+        10,
+        []
+      ]
+    },
+    {
+      "name": "galaxy true true",
+      "detail": [
+        4,
+        false,
+        0,
+        3,
+        0,
+        10,
+        [
+          [
+            "galaxy",
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "galaxy true false",
+      "detail": [
+        4,
+        true,
+        0,
+        0,
+        0,
+        10,
+        []
+      ]
+    },
+    {
+      "name": "automator false 4",
+      "detail": [
+        4,
+        true,
+        0,
+        0,
+        0,
+        10,
+        [
+          "parse",
+          "clear",
+          "event"
+        ]
+      ]
+    },
+    {
+      "name": "automator false 5",
+      "detail": [
+        6,
+        true,
+        0,
+        0,
+        0,
+        10,
+        [
+          "parse",
+          "clear",
+          "event"
+        ]
+      ]
+    },
+    {
+      "name": "automator true 4",
+      "detail": [
+        4,
+        true,
+        0,
+        0,
+        0,
+        10,
+        [
+          "compile",
+          "clear",
+          "event"
+        ]
+      ]
+    },
+    {
+      "name": "automator true 5",
+      "detail": [
+        6,
+        true,
+        0,
+        0,
+        0,
+        10,
+        [
+          "compile",
+          "clear",
+          "event"
+        ]
+      ]
+    },
+    {
+      "name": "EC {\"time\":1749,\"bought\":true}",
+      "detail": {
+        "r": false,
+        "time": 0,
+        "trace": [
+          "start"
+        ],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1750,\"bought\":true}",
+      "detail": {
+        "r": false,
+        "time": 1750,
+        "trace": [],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":true,\"auto\":true}",
+      "detail": {
+        "r": false,
+        "time": 1000,
+        "trace": [],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":true,\"current\":1}",
+      "detail": {
+        "r": false,
+        "time": 1000,
+        "trace": [],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 1,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":false}",
+      "detail": {
+        "r": true,
+        "time": 0,
+        "trace": [
+          [
+            "challenges",
+            "eternity"
+          ],
+          [
+            "debit",
+            30
+          ],
+          "commit"
+        ],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 2
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":false,\"auto\":true}",
+      "detail": {
+        "r": true,
+        "time": 0,
+        "trace": [
+          [
+            "debit",
+            30
+          ],
+          "commit"
+        ],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 2
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":false,\"allow\":false}",
+      "detail": {
+        "r": false,
+        "time": 1000,
+        "trace": [],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 0,
+              "current": 0,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "EC {\"time\":1001,\"bought\":true,\"closed\":true}",
+      "detail": {
+        "r": false,
+        "time": 1000,
+        "trace": [],
+        "player": {
+          "challenge": {
+            "eternity": {
+              "unlocked": 1,
+              "current": 0,
+              "requirementBits": 0
+            }
+          }
+        },
+        "unlocked": false
+      }
+    },
+    {
+      "name": "manual Reality {\"active\":true}",
+      "detail": []
+    },
+    {
+      "name": "manual Reality {\"available\":false}",
+      "detail": []
+    },
+    {
+      "name": "manual Reality {\"closed\":true}",
+      "detail": []
+    },
+    {
+      "name": "manual Reality {\"confirm\":true}",
+      "detail": [
+        "show"
+      ]
+    },
+    {
+      "name": "manual Reality {\"shift\":true}",
+      "detail": [
+        "show"
+      ]
+    },
+    {
+      "name": "manual Reality {\"full\":true}",
+      "detail": [
+        [
+          "message",
+          "No available inventory space; free up space by shift-clicking Glyphs to get rid of them.",
+          {
+            "closeEvent": "changed"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "manual Reality {}",
+      "detail": [
+        [
+          "start",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Teresa completion report true",
+      "detail": [
+        [
+          "You have completed Teresa's Reality! Since you gained more Antimatter, you increased your\n      Glyph Sacrifice multiplier from 2 to 3.",
+          {},
+          2
+        ],
+        "quote"
+      ]
+    },
+    {
+      "name": "Teresa completion report false",
+      "detail": [
+        [
+          "You have completed Teresa's Reality! You did not gain more Antimatter during this run, so the Glyph Sacrifice multiplier\n      from Teresa did not increase.",
+          {},
+          2
+        ],
+        "quote"
+      ]
+    }
+  ],
+  "limitations": "Actual provider tutorial and consumer functions/blocks instrumented in memory; controlled dependencies, no real game loop in isolated tests."
+}
