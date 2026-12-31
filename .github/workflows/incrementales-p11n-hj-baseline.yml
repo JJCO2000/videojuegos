@@ -1,0 +1,64 @@
+name: Incrementales - P1.1n H/J línea base conjunta
+on:
+  push:
+    branches: [p11/paquetes-hj-linea-base]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance de línea base y caracterización aislada
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code "48e8c7ae8aae1f1db7fcfdf18974e1e171afa21e" HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo/" Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions
+          git grep -n -w GameUI HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor"
+          node --check "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs"
+          node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-speedrun-autobuyers.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo/" | tee "$RUNNER_TEMP/hj-isolated.txt"
+          grep -x 'HJ_ISOLATED_PASS 228' "$RUNNER_TEMP/hj-isolated.txt"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Caracterización focal I91–I94, sin repetir las 90 integraciones
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export HJ_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          func="async function scenario(browser,id,title,fn) {"
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(func)==1 and s.count(anchor)==1
+          s=s.replace(func,func+'\n  if (!["I91","I92","I93","I94"].includes(id)) return;')
+          p.write_text(s.replace(anchor,'  await require(process.env.HJ_BROWSER_PROBE)(browser,scenario,ready);\n'+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/hj-runtime.txt"
+          python - <<'PY'
+          import os,json,pathlib
+          log=(pathlib.Path(os.environ["RUNNER_TEMP"])/"hj-runtime.txt").read_text().splitlines()
+          result=json.loads(next(l.removeprefix("P03_RUNTIME_RESULT ") for l in log if l.startswith("P03_RUNTIME_RESULT ")))
+          assert [x["id"] for x in result["results"]]==["I91","I92","I93","I94"],result
+          assert all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          for x in result["results"]:print("HJ_BROWSER "+json.dumps(x,separators=(",",":")))
+          print("HJ_BROWSER_PASS",len(result["results"]),sum(len(x["detail"]["cases"]) for x in result["results"]))
+          PY
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git -C "$GITHUB_WORKSPACE" diff --exit-code
