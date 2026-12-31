@@ -1,3 +1,4 @@
+import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { TimeStudy } from "./normal-time-study";
 import { TimeStudyState } from "./time-studies";
 
@@ -33,7 +34,7 @@ export class ECTimeStudyState extends TimeStudyState {
 
       player.challenge.eternity.unlocked = this.id;
       if (!auto) {
-        Tab.challenges.eternity.show();
+        NavigationPresentation.show("challenges", "eternity");
       }
       player.challenge.eternity.requirementBits |= 1 << this.id;
       Currency.timeTheorems.subtract(this.cost);

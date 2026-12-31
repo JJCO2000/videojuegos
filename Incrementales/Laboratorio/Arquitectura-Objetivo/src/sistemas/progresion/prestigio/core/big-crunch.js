@@ -1,7 +1,7 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
-import { PrestigePresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, PrestigePresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 export function bigCrunchAnimation() {
   PrestigePresentation.play("bigCrunch");
@@ -113,9 +113,9 @@ function bigCrunchTabChange(firstInfinity) {
   handleChallengeCompletion();
 
   if (firstInfinity) {
-    Tab.infinity.upgrades.show();
+    NavigationPresentation.show("infinity", "upgrades");
   } else if (earlyGame || (inAntimatterChallenge && !player.options.retryChallenge)) {
-    Tab.dimensions.antimatter.show();
+    NavigationPresentation.show("dimensions", "antimatter");
   }
 }
 

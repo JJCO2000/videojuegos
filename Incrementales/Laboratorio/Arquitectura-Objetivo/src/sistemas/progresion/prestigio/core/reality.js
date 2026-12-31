@@ -1,4 +1,4 @@
-import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -733,7 +733,7 @@ export function finishProcessReality(realityProps) {
   Currency.infinityPoints.reset();
 
   if (RealityUpgrade(10).isBought) applyRUPG10();
-  else Tab.dimensions.antimatter.show();
+  else NavigationPresentation.show("dimensions", "antimatter");
 
   Lazy.invalidateAll();
   ECTimeStudyState.invalidateCachedRequirements();
@@ -827,7 +827,7 @@ export function clearCelestialRuns() {
   // *before* the check because otherwise isHidden will always evaluate to false due to still being in Nameless.
   if (Enslaved.isRunning) {
     player.celestials.enslaved.run = false;
-    if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();
+    if (NavigationPresentation.isCurrentHidden()) NavigationPresentation.show("celestials", "enslaved");
     // We specifically revalidate here and nowhere else because Nameless changes the unlock state of the BLACK HOLE
     // command, which changes the validity of existing scripts when entering/exiting
     AutomatorData.recalculateErrors();

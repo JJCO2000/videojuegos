@@ -85,3 +85,13 @@ export const ModalPresentation = Object.freeze({
   show: (kind, ...args) => modal.call("show", kind, ...args),
   hideAll: () => modal.call("hideAll")
 });
+
+// Synchronous navigation only; the UI retains its live tab objects and ordering.
+const navigation = createPort("NavigationPresentation", ["show", "isOpen", "isCurrentHidden", "recoverPermanentlyHidden"]);
+export const NavigationPresentation = Object.freeze({
+  register: implementation => navigation.register(implementation),
+  show: (tab, subtab, ...args) => navigation.call("show", tab, subtab, ...args),
+  isOpen: (tab, subtab) => navigation.call("isOpen", tab, subtab),
+  isCurrentHidden: () => navigation.call("isCurrentHidden"),
+  recoverPermanentlyHidden: () => navigation.call("recoverPermanentlyHidden")
+});

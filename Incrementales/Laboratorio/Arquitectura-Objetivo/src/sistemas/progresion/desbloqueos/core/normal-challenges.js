@@ -1,4 +1,4 @@
-import { TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -72,7 +72,7 @@ class NormalChallengeState extends GameMechanicState {
   }
 
   requestStart() {
-    if (!Tab.challenges.isUnlocked) return;
+    if (!PlayerProgress.challengesUnlocked()) return;
     if (GameEnd.creditsEverClosed) return;
     if (!player.options.confirmations.challenges) {
       this.start();
@@ -83,7 +83,7 @@ class NormalChallengeState extends GameMechanicState {
 
   start() {
     if (this.id === 1 || this.isOnlyActiveChallenge) return;
-    if (!Tab.challenges.isUnlocked) return;
+    if (!PlayerProgress.challengesUnlocked()) return;
     // Forces big crunch reset but ensures IP gain, if any.
     bigCrunchReset(true, true);
     player.challenge.normal.current = this.id;
@@ -92,7 +92,7 @@ class NormalChallengeState extends GameMechanicState {
       EnslavedProgress.challengeCombo.giveProgress();
       Enslaved.quotes.ec6C10.show();
     }
-    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();
+    if (!Enslaved.isRunning) NavigationPresentation.show("dimensions", "antimatter");
   }
 
   get isCompleted() {
@@ -134,7 +134,7 @@ class NormalChallengeState extends GameMechanicState {
   exit() {
     player.challenge.normal.current = 0;
     bigCrunchReset(true, false);
-    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();
+    if (!Enslaved.isRunning) NavigationPresentation.show("dimensions", "antimatter");
   }
 }
 

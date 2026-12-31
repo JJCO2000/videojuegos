@@ -1,3 +1,4 @@
+import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
@@ -447,5 +448,5 @@ export const GlyphAlteration = {
 };
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.ra.isOpen) Ra.quotes.unlock.show();
+  if (NavigationPresentation.isOpen("celestials", "ra")) Ra.quotes.unlock.show();
 });

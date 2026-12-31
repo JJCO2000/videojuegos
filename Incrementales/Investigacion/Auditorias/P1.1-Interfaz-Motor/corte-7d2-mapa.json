@@ -1,0 +1,974 @@
+{
+  "mapping": [
+    {
+      "id": "G006:635:1",
+      "path": "src/motor/simulacion/game.js",
+      "former": "else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+      "newLine": 632,
+      "replacement": "NavigationPresentation.recoverPermanentlyHidden();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G006:639:1",
+      "path": "src/motor/simulacion/game.js",
+      "former": "[...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+      "newLine": 632,
+      "replacement": "NavigationPresentation.recoverPermanentlyHidden();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G007:632:1",
+      "path": "src/motor/simulacion/game.js",
+      "former": "if (Tabs.current.isPermanentlyHidden) {",
+      "newLine": 632,
+      "replacement": "NavigationPresentation.recoverPermanentlyHidden();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G007:633:1",
+      "path": "src/motor/simulacion/game.js",
+      "former": "const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);",
+      "newLine": 632,
+      "replacement": "NavigationPresentation.recoverPermanentlyHidden();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G007:638:1",
+      "path": "src/motor/simulacion/game.js",
+      "former": "if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {",
+      "newLine": 632,
+      "replacement": "NavigationPresentation.recoverPermanentlyHidden();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G046:250:1",
+      "path": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+      "former": "Tab.dimensions.infinity.show();",
+      "newLine": 251,
+      "replacement": "NavigationPresentation.show(\"dimensions\", \"infinity\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G051:186:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "former": "if (!Tab.challenges.eternity.isUnlocked || this.isRunning) return;",
+      "newLine": 186,
+      "replacement": "if (!PlayerProgress.eternityChallengesUnlocked() || this.isRunning) return;",
+      "owner": "PlayerProgress"
+    },
+    {
+      "id": "G051:220:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "former": "if (!auto && EnslavedProgress.challengeCombo.hasProgress) Tab.challenges.normal.show();",
+      "newLine": 220,
+      "replacement": "if (!auto && EnslavedProgress.challengeCombo.hasProgress) NavigationPresentation.show(\"challenges\", \"normal\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G056:59:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "former": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();",
+      "newLine": 59,
+      "replacement": "if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G056:104:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "former": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();",
+      "newLine": 104,
+      "replacement": "if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G060:75:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "former": "if (!Tab.challenges.isUnlocked) return;",
+      "newLine": 75,
+      "replacement": "if (!PlayerProgress.challengesUnlocked()) return;",
+      "owner": "PlayerProgress"
+    },
+    {
+      "id": "G060:86:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "former": "if (!Tab.challenges.isUnlocked) return;",
+      "newLine": 86,
+      "replacement": "if (!PlayerProgress.challengesUnlocked()) return;",
+      "owner": "PlayerProgress"
+    },
+    {
+      "id": "G060:95:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "former": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();",
+      "newLine": 95,
+      "replacement": "if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G060:137:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "former": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();",
+      "newLine": 137,
+      "replacement": "if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G066:37:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "former": "Tab.eternity.dilation.show();",
+      "newLine": 37,
+      "replacement": "NavigationPresentation.show(\"eternity\", \"dilation\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G066:60:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "former": "if (!Perk.autounlockReality.isBought) Tab.reality.glyphs.show();",
+      "newLine": 60,
+      "replacement": "if (!Perk.autounlockReality.isBought) NavigationPresentation.show(\"reality\", \"glyphs\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G067:36:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "former": "Tab.challenges.eternity.show();",
+      "newLine": 37,
+      "replacement": "NavigationPresentation.show(\"challenges\", \"eternity\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G069:153:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+      "former": "Tab.eternity.studies.show();",
+      "newLine": 153,
+      "replacement": "NavigationPresentation.show(\"eternity\", \"studies\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G073:248:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "former": "if (Tab.celestials.v.isOpen) V.quotes.initial.show();",
+      "newLine": 248,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"v\")) V.quotes.initial.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G078:24:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "former": "Tab.reality.glyphs.show(false);",
+      "newLine": 25,
+      "replacement": "NavigationPresentation.show(\"reality\", \"glyphs\", false);",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G078:146:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "former": "if (Tab.celestials.effarig.isOpen) Effarig.quotes.initial.show();",
+      "newLine": 147,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"effarig\")) Effarig.quotes.initial.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G083:354:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "former": "if (Tab.celestials.enslaved.isOpen) Enslaved.quotes.initial.show();",
+      "newLine": 354,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"enslaved\")) Enslaved.quotes.initial.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G084:130:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+      "former": "if (Tab.celestials.laitela.isOpen) Laitela.quotes.unlock.show();",
+      "newLine": 131,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"laitela\")) Laitela.quotes.unlock.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G092:46:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "former": "Tab.celestials.pelle.show();",
+      "newLine": 46,
+      "replacement": "NavigationPresentation.show(\"celestials\", \"pelle\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G095:450:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "former": "if (Tab.celestials.ra.isOpen) Ra.quotes.unlock.show();",
+      "newLine": 451,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"ra\")) Ra.quotes.unlock.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G098:165:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "former": "if (Tab.celestials.teresa.isOpen) Teresa.quotes.initial.show();",
+      "newLine": 165,
+      "replacement": "if (NavigationPresentation.isOpen(\"celestials\", \"teresa\")) Teresa.quotes.initial.show();",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G101:116:1",
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "former": "Tab.infinity.upgrades.show();",
+      "newLine": 116,
+      "replacement": "NavigationPresentation.show(\"infinity\", \"upgrades\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G101:118:1",
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "former": "Tab.dimensions.antimatter.show();",
+      "newLine": 118,
+      "replacement": "NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G104:14:1",
+      "path": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "former": "Tab.dimensions.time.show();",
+      "newLine": 14,
+      "replacement": "NavigationPresentation.show(\"dimensions\", \"time\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G116:736:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "former": "else Tab.dimensions.antimatter.show();",
+      "newLine": 736,
+      "replacement": "else NavigationPresentation.show(\"dimensions\", \"antimatter\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G116:830:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "former": "if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();",
+      "newLine": 830,
+      "replacement": "if (NavigationPresentation.isCurrentHidden()) NavigationPresentation.show(\"celestials\", \"enslaved\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G117:830:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "former": "if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();",
+      "newLine": 830,
+      "replacement": "if (NavigationPresentation.isCurrentHidden()) NavigationPresentation.show(\"celestials\", \"enslaved\");",
+      "owner": "NavigationPresentation"
+    },
+    {
+      "id": "G117:830:2",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "former": "if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();",
+      "newLine": 830,
+      "replacement": "if (NavigationPresentation.isCurrentHidden()) NavigationPresentation.show(\"celestials\", \"enslaved\");",
+      "owner": "NavigationPresentation"
+    }
+  ],
+  "alignment": {
+    "src/motor/simulacion/game.js": {
+      "shift": 0,
+      "removed": [
+        633,
+        640
+      ]
+    },
+    "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js": {
+      "shift": 1,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/normal-challenges.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js": {
+      "shift": 1,
+      "removed": null
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/V.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/effarig.js": {
+      "shift": 1,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js": {
+      "shift": 1,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/ra/ra.js": {
+      "shift": 1,
+      "removed": null
+    },
+    "src/sistemas/progresion/niveles/core/celestials/teresa.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/prestigio/core/eternity.js": {
+      "shift": 0,
+      "removed": null
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "shift": 0,
+      "removed": null
+    }
+  },
+  "base": "66be9dbfb09072c75cf3531c22405e51dbc506e3",
+  "files": {
+    "src/interfaz/proyecciones/core/presentation-adapters.js": {
+      "before": "0d33b9a0a4372f7a23fca15545a268247cb162d4",
+      "after": "f418edc990090c7dbb1149162a10f31cfec52ccb",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 64,
+          "before": [],
+          "after": [
+            "// Resolve the live receiver on every call. Keep legacy strictness, including error propagation.",
+            "NavigationPresentation.register({",
+            "  show: (tab, subtab, ...args) => Tab[tab][subtab].show(...args),",
+            "  isOpen: (tab, subtab) => Tab[tab][subtab].isOpen,",
+            "  isCurrentHidden: () => Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden,",
+            "  recoverPermanentlyHidden() {",
+            "    if (Tabs.current.isPermanentlyHidden) {",
+            "      const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);",
+            "      if (tab) tab.show(true);",
+            "      else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+            "    }",
+            "",
+            "    if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {",
+            "      [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+            "    }",
+            "  }",
+            "});",
+            ""
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/secret-formula/tabs.js": {
+      "before": "376688d56c2e7da7e2693b4d5ebca190af5ec224",
+      "after": "aa7787b101ed00caae4793e25d9544e4e0e250cf",
+      "patches": [
+        {
+          "at": 204,
+          "before": [
+            "    condition: () =>",
+            "      PlayerProgress.realityUnlocked() ||",
+            "      PlayerProgress.eternityUnlocked() ||",
+            "      PlayerProgress.infinityUnlocked(),"
+          ],
+          "after": [
+            "    condition: () => PlayerProgress.challengesUnlocked(),"
+          ]
+        },
+        {
+          "at": 230,
+          "before": [
+            "        condition: () =>",
+            "          PlayerProgress.realityUnlocked() ||",
+            "          player.challenge.eternity.unlocked !== 0 ||",
+            "          EternityChallenges.all.some(ec => ec.completions > 0),"
+          ],
+          "after": [
+            "        condition: () => PlayerProgress.eternityChallengesUnlocked(),"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/presentation-ports.js": {
+      "before": "cf6f9aa2ab1a982f93a25bf6d31d9236799cb8a6",
+      "after": "6d5da28fec6f5659c5f5ddffa49c443e0128d23a",
+      "patches": [
+        {
+          "at": 88,
+          "before": [],
+          "after": [
+            "// Synchronous navigation only; the UI retains its live tab objects and ordering.",
+            "const navigation = createPort(\"NavigationPresentation\", [\"show\", \"isOpen\", \"isCurrentHidden\", \"recoverPermanentlyHidden\"]);",
+            "export const NavigationPresentation = Object.freeze({",
+            "  register: implementation => navigation.register(implementation),",
+            "  show: (tab, subtab, ...args) => navigation.call(\"show\", tab, subtab, ...args),",
+            "  isOpen: (tab, subtab) => navigation.call(\"isOpen\", tab, subtab),",
+            "  isCurrentHidden: () => navigation.call(\"isCurrentHidden\"),",
+            "  recoverPermanentlyHidden: () => navigation.call(\"recoverPermanentlyHidden\")",
+            "});",
+            ""
+          ]
+        }
+      ]
+    },
+    "src/motor/estado/core/player-progress.js": {
+      "before": "d198d56fe9bab00abd834c23a7da6c40188aa48a",
+      "after": "351ad30e14c1e4994d7607beeed07fe9990a8404",
+      "patches": [
+        {
+          "at": 38,
+          "before": [],
+          "after": [
+            "  static challengesUnlocked() {",
+            "    return PlayerProgress.realityUnlocked() ||",
+            "      PlayerProgress.eternityUnlocked() ||",
+            "      PlayerProgress.infinityUnlocked();",
+            "  }",
+            "",
+            "  static eternityChallengesUnlocked() {",
+            "    return PlayerProgress.realityUnlocked() ||",
+            "      player.challenge.eternity.unlocked !== 0 ||",
+            "      EternityChallenges.all.some(ec => ec.completions > 0);",
+            "  }",
+            ""
+          ]
+        }
+      ]
+    },
+    "src/motor/simulacion/game.js": {
+      "before": "9620bfaed7e3d9dcf5d4b7c062a355a6b8125d2e",
+      "after": "3824c97560fb3e46489f858d7b9e12174aa63511",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 631,
+          "before": [
+            "    if (Tabs.current.isPermanentlyHidden) {",
+            "      const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);",
+            "      if (tab) tab.show(true);",
+            "      else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+            "    }",
+            "",
+            "    if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {",
+            "      [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);",
+            "    }"
+          ],
+          "after": [
+            "    NavigationPresentation.recoverPermanentlyHidden();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js": {
+      "before": "0695bdaac03c6c42192a0c2d3b66bc67dd399327",
+      "after": "892dc693656a87d73ce4668e203d5e64acc41f3f",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 250,
+          "before": [
+            "      Tab.dimensions.infinity.show();"
+          ],
+          "after": [
+            "      NavigationPresentation.show(\"dimensions\", \"infinity\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js": {
+      "before": "cee848cd1b2779a82b1ebfc6eff806baf5769e84",
+      "after": "708b85afeb3172d0182a47186e47cea9064727d6",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 185,
+          "before": [
+            "    if (!Tab.challenges.eternity.isUnlocked || this.isRunning) return;"
+          ],
+          "after": [
+            "    if (!PlayerProgress.eternityChallengesUnlocked() || this.isRunning) return;"
+          ]
+        },
+        {
+          "at": 219,
+          "before": [
+            "      if (!auto && EnslavedProgress.challengeCombo.hasProgress) Tab.challenges.normal.show();"
+          ],
+          "after": [
+            "      if (!auto && EnslavedProgress.challengeCombo.hasProgress) NavigationPresentation.show(\"challenges\", \"normal\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js": {
+      "before": "97daf3cc5fd1dd5bfcbf1f8aeabf72b7acac53e9",
+      "after": "43a024e48598fbed0154048378511219798d2ad6",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 58,
+          "before": [
+            "    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "    if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        },
+        {
+          "at": 103,
+          "before": [
+            "    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "    if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/normal-challenges.js": {
+      "before": "bd233c6506a35b95b330463682938f5191dfcaf4",
+      "after": "68f79a14848bea0036b4f9cee069108f59216b4c",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 74,
+          "before": [
+            "    if (!Tab.challenges.isUnlocked) return;"
+          ],
+          "after": [
+            "    if (!PlayerProgress.challengesUnlocked()) return;"
+          ]
+        },
+        {
+          "at": 85,
+          "before": [
+            "    if (!Tab.challenges.isUnlocked) return;"
+          ],
+          "after": [
+            "    if (!PlayerProgress.challengesUnlocked()) return;"
+          ]
+        },
+        {
+          "at": 94,
+          "before": [
+            "    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "    if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        },
+        {
+          "at": 136,
+          "before": [
+            "    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "    if (!Enslaved.isRunning) NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js": {
+      "before": "28488258b6d04e68702a3094bdc951d84ebc88db",
+      "after": "be9b5ccb5e29aa554f99bc50cf6882c8682ba460",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 36,
+          "before": [
+            "        Tab.eternity.dilation.show();"
+          ],
+          "after": [
+            "        NavigationPresentation.show(\"eternity\", \"dilation\");"
+          ]
+        },
+        {
+          "at": 59,
+          "before": [
+            "      if (!Perk.autounlockReality.isBought) Tab.reality.glyphs.show();"
+          ],
+          "after": [
+            "      if (!Perk.autounlockReality.isBought) NavigationPresentation.show(\"reality\", \"glyphs\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js": {
+      "before": "1ab118e4a40c01e3c1d90a3398ecaf1d3c11a610",
+      "after": "04e1ad4f967ca96ed7654141a7f74f53bf2e6b52",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 36,
+          "before": [
+            "        Tab.challenges.eternity.show();"
+          ],
+          "after": [
+            "        NavigationPresentation.show(\"challenges\", \"eternity\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js": {
+      "before": "47cbfdabbf5ccc86b782303844ced9eb364b481b",
+      "after": "07b59a84a9b3a097e87aa8f2a04e1ea4dfeac680",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 152,
+          "before": [
+            "    Tab.eternity.studies.show();"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"eternity\", \"studies\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/V.js": {
+      "before": "7e19e9ade323ce5de5e81411099811aeb6e94ded",
+      "after": "48bc7079c803956befa1b1958b439fa0fc4e979b",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 247,
+          "before": [
+            "  if (Tab.celestials.v.isOpen) V.quotes.initial.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"v\")) V.quotes.initial.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/effarig.js": {
+      "before": "6ee97cbf3fa6c51e67372291cdfab46495140c6f",
+      "after": "4c9db7accabc8859ae5057aba0d3fa81dc777225",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 24,
+          "before": [
+            "    Tab.reality.glyphs.show(false);"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"reality\", \"glyphs\", false);"
+          ]
+        },
+        {
+          "at": 146,
+          "before": [
+            "  if (Tab.celestials.effarig.isOpen) Effarig.quotes.initial.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"effarig\")) Effarig.quotes.initial.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": {
+      "before": "e588074acdef9f7d48dc0f04ca322b6cf8c89fcd",
+      "after": "223aa509e458efdfa52ee6a4dfd85cd961132d93",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 353,
+          "before": [
+            "  if (Tab.celestials.enslaved.isOpen) Enslaved.quotes.initial.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"enslaved\")) Enslaved.quotes.initial.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js": {
+      "before": "d6c076b2b2458000d0a9b18a7bcd051e3fdc869b",
+      "after": "aac6139095c8d8f0675e1e67f01d93ef7be7c2cb",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 130,
+          "before": [
+            "  if (Tab.celestials.laitela.isOpen) Laitela.quotes.unlock.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"laitela\")) Laitela.quotes.unlock.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js": {
+      "before": "d18e0a15d79a47113fbe323c972cae769d472707",
+      "after": "3042b294187b7f97021c95ef06e05e45d0588b16",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 45,
+          "before": [
+            "    Tab.celestials.pelle.show();"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"celestials\", \"pelle\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/ra/ra.js": {
+      "before": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8",
+      "after": "3c6e45a90e71a2e43a82a3d4ba5c0b5e33e2b405",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 450,
+          "before": [
+            "  if (Tab.celestials.ra.isOpen) Ra.quotes.unlock.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"ra\")) Ra.quotes.unlock.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/teresa.js": {
+      "before": "6b015f7228465019594fe8d161a978a18205267c",
+      "after": "bad749dfdda6a679207ead9c7bfb33038ebbd16d",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 164,
+          "before": [
+            "  if (Tab.celestials.teresa.isOpen) Teresa.quotes.initial.show();"
+          ],
+          "after": [
+            "  if (NavigationPresentation.isOpen(\"celestials\", \"teresa\")) Teresa.quotes.initial.show();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": {
+      "before": "18752ac8386cc95c011ab6bc5b88374e2beecbf1",
+      "after": "467dd1b0a40fd36efc45393e772ceedcf6aadfbd",
+      "patches": [
+        {
+          "at": 3,
+          "before": [
+            "import { PrestigePresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, PrestigePresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 115,
+          "before": [
+            "    Tab.infinity.upgrades.show();"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"infinity\", \"upgrades\");"
+          ]
+        },
+        {
+          "at": 117,
+          "before": [
+            "    Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/eternity.js": {
+      "before": "e01ddec38d22d107d35dfe46a307ef4311c5a094",
+      "after": "241810315381660439e825d54f8fbcb199bc7fc0",
+      "patches": [
+        {
+          "at": 4,
+          "before": [
+            "import { PrestigePresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, PrestigePresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 13,
+          "before": [
+            "    Tab.dimensions.time.show();"
+          ],
+          "after": [
+            "    NavigationPresentation.show(\"dimensions\", \"time\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "before": "4094cdc2098b783c1d7fd9d65a5e9390f1327cbb",
+      "after": "640277ff05376ba0cc0f437f513da11903755738",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 735,
+          "before": [
+            "  else Tab.dimensions.antimatter.show();"
+          ],
+          "after": [
+            "  else NavigationPresentation.show(\"dimensions\", \"antimatter\");"
+          ]
+        },
+        {
+          "at": 829,
+          "before": [
+            "    if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();"
+          ],
+          "after": [
+            "    if (NavigationPresentation.isCurrentHidden()) NavigationPresentation.show(\"celestials\", \"enslaved\");"
+          ]
+        }
+      ]
+    }
+  }
+}

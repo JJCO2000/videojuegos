@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, RebuyableMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -162,7 +162,7 @@ export const PerkShopUpgrade = mapGameDataToObject(
 );
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.teresa.isOpen) Teresa.quotes.initial.show();
+  if (NavigationPresentation.isOpen("celestials", "teresa")) Teresa.quotes.initial.show();
 });
 
 EventHub.logic.on(GAME_EVENT.GAME_LOAD, () => Teresa.checkForUnlocks());

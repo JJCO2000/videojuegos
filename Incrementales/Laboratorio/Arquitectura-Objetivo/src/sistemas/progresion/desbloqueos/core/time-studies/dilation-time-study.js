@@ -1,4 +1,4 @@
-import { TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { TimeStudy } from "./normal-time-study";
@@ -34,7 +34,7 @@ export class DilationTimeStudyState extends TimeStudyState {
     if (this.id === 1) {
       // ID 1 is the dilation unlock study
       if (!quiet) {
-        Tab.eternity.dilation.show();
+        NavigationPresentation.show("eternity", "dilation");
       }
       if (Perk.autounlockDilation1.canBeApplied) {
         for (const id of [4, 5, 6]) player.dilation.upgrades.add(id);
@@ -57,7 +57,7 @@ export class DilationTimeStudyState extends TimeStudyState {
           scaling above ${TextPresentation.format("1e6000")}.`, {}, 3);
         EventHub.dispatch(GAME_EVENT.REALITY_FIRST_UNLOCKED);
       }
-      if (!Perk.autounlockReality.isBought) Tab.reality.glyphs.show();
+      if (!Perk.autounlockReality.isBought) NavigationPresentation.show("reality", "glyphs");
     }
 
     player.dilation.studies.push(this.id);

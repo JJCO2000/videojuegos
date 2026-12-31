@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameMechanicState } from "../game-mechanics";
 
 function showSecondPreferredWarning(currTree) {
@@ -150,7 +150,7 @@ export function respecTimeStudies(auto) {
     player.challenge.eternity.unlocked = 0;
   }
   if (!auto) {
-    Tab.eternity.studies.show();
+    NavigationPresentation.show("eternity", "studies");
   }
   GameCache.currentStudyTree.invalidate();
 }

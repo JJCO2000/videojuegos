@@ -36,6 +36,18 @@ export class PlayerProgress {
     return PlayerProgress.current.isInfinityUnlocked;
   }
 
+  static challengesUnlocked() {
+    return PlayerProgress.realityUnlocked() ||
+      PlayerProgress.eternityUnlocked() ||
+      PlayerProgress.infinityUnlocked();
+  }
+
+  static eternityChallengesUnlocked() {
+    return PlayerProgress.realityUnlocked() ||
+      player.challenge.eternity.unlocked !== 0 ||
+      EternityChallenges.all.some(ec => ec.completions > 0);
+  }
+
   static hasBroken() {
     return player.break || this.isEternityUnlocked || this.isRealityUnlocked;
   }

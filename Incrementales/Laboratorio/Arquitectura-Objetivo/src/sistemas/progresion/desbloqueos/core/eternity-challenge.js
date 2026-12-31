@@ -1,4 +1,4 @@
-import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -183,7 +183,7 @@ export class EternityChallengeState extends GameMechanicState {
   }
 
   requestStart() {
-    if (!Tab.challenges.eternity.isUnlocked || this.isRunning) return;
+    if (!PlayerProgress.eternityChallengesUnlocked() || this.isRunning) return;
     if (GameEnd.creditsEverClosed) return;
     if (!player.options.confirmations.challenges) {
       this.start();
@@ -217,7 +217,7 @@ export class EternityChallengeState extends GameMechanicState {
     }
     if (Enslaved.isRunning) {
       if (this.id === 6 && this.completions === 5) EnslavedProgress.ec6.giveProgress();
-      if (!auto && EnslavedProgress.challengeCombo.hasProgress) Tab.challenges.normal.show();
+      if (!auto && EnslavedProgress.challengeCombo.hasProgress) NavigationPresentation.show("challenges", "normal");
     }
     startEternityChallenge();
     return true;

@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, GameMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -245,5 +245,5 @@ export const V = {
 };
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.v.isOpen) V.quotes.initial.show();
+  if (NavigationPresentation.isOpen("celestials", "v")) V.quotes.initial.show();
 });

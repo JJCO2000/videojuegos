@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -351,5 +351,5 @@ export const Tesseracts = {
 };
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.enslaved.isOpen) Enslaved.quotes.initial.show();
+  if (NavigationPresentation.isOpen("celestials", "enslaved")) Enslaved.quotes.initial.show();
 });

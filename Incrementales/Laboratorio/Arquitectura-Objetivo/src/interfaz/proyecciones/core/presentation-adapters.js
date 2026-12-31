@@ -1,4 +1,4 @@
-import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import wordShift from "./word-shift.js";
 import zalgo from "./celestials/pelle/zalgo.js";
 import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
@@ -60,4 +60,22 @@ VisualNotificationPresentation.register({
 ModalPresentation.register({
   show: (kind, ...args) => Modal[kind].show(...args),
   hideAll: () => Modal.hideAll()
+});
+
+// Resolve the live receiver on every call. Keep legacy strictness, including error propagation.
+NavigationPresentation.register({
+  show: (tab, subtab, ...args) => Tab[tab][subtab].show(...args),
+  isOpen: (tab, subtab) => Tab[tab][subtab].isOpen,
+  isCurrentHidden: () => Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden,
+  recoverPermanentlyHidden() {
+    if (Tabs.current.isPermanentlyHidden) {
+      const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);
+      if (tab) tab.show(true);
+      else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);
+    }
+
+    if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {
+      [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);
+    }
+  }
 });

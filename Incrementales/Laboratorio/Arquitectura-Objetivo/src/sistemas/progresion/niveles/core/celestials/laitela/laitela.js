@@ -1,3 +1,4 @@
+import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../../../datos/generales/core/constants.js";
@@ -127,5 +128,5 @@ export const Laitela = {
 };
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.laitela.isOpen) Laitela.quotes.unlock.show();
+  if (NavigationPresentation.isOpen("celestials", "laitela")) Laitela.quotes.unlock.show();
 });

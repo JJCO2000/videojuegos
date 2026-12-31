@@ -1,4 +1,4 @@
-import { EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import TWEEN from "tween.js";
 
 import { ElectronRuntime, SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
@@ -629,15 +629,7 @@ export function gameLoop(passDiff, options = {}) {
 
   // Stopping these checks after CREDITS_START reduces lag and allows for the glyph customization modal to appear
   if (GameEnd.endState < END_STATE_MARKERS.CREDITS_START) {
-    if (Tabs.current.isPermanentlyHidden) {
-      const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);
-      if (tab) tab.show(true);
-      else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);
-    }
-
-    if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {
-      [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);
-    }
+    NavigationPresentation.recoverPermanentlyHidden();
   }
 
   EventHub.dispatch(GAME_EVENT.GAME_TICK_AFTER);

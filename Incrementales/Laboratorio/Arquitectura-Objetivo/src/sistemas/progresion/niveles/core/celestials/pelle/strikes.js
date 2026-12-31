@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState } from "../../../../../../datos/generales/core/utils.js";
@@ -43,7 +43,7 @@ class PelleStrikeState extends BitUpgradeState {
 
     // If it's paradox, reset the records
     if (this.id === 5) Pelle.resetResourcesForDilation();
-    Tab.celestials.pelle.show();
+    NavigationPresentation.show("celestials", "pelle");
     EventHub.dispatch(GAME_EVENT.PELLE_STRIKE_UNLOCKED);
   }
 }

@@ -202,10 +202,7 @@ export const tabs = [
     key: "challenges",
     name: "Challenges",
     hideAt: 2,
-    condition: () =>
-      PlayerProgress.realityUnlocked() ||
-      PlayerProgress.eternityUnlocked() ||
-      PlayerProgress.infinityUnlocked(),
+    condition: () => PlayerProgress.challengesUnlocked(),
     id: 5,
     hidable: true,
     subtabs: [
@@ -231,10 +228,7 @@ export const tabs = [
         name: "Eternity Challenges",
         symbol: "Δ",
         component: "eternity-challenges-tab",
-        condition: () =>
-          PlayerProgress.realityUnlocked() ||
-          player.challenge.eternity.unlocked !== 0 ||
-          EternityChallenges.all.some(ec => ec.completions > 0),
+        condition: () => PlayerProgress.eternityChallengesUnlocked(),
         id: 2,
         hidable: true
       }

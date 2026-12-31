@@ -1,3 +1,4 @@
+import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 import { infinityBaseCostNumber } from "../../../../../datos/dominios/produccion/costos-dimensiones-base.js";
@@ -247,7 +248,7 @@ class InfinityDimensionState extends DimensionState {
     this.isUnlocked = true;
     EventHub.dispatch(GAME_EVENT.INFINITY_DIMENSION_UNLOCKED, this.tier);
     if (this.tier === 1 && !PlayerProgress.eternityUnlocked()) {
-      Tab.dimensions.infinity.show();
+      NavigationPresentation.show("dimensions", "infinity");
     }
     return true;
   }

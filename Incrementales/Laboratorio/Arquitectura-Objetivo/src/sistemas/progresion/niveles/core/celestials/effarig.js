@@ -1,3 +1,4 @@
+import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -21,7 +22,7 @@ export const Effarig = {
     clearCelestialRuns();
     player.celestials.effarig.run = true;
     recalculateAllGlyphs();
-    Tab.reality.glyphs.show(false);
+    NavigationPresentation.show("reality", "glyphs", false);
   },
   get isRunning() {
     return player.celestials.effarig.run;
@@ -143,7 +144,7 @@ export const EffarigUnlock = mapGameDataToObject(
 );
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {
-  if (Tab.celestials.effarig.isOpen) Effarig.quotes.initial.show();
+  if (NavigationPresentation.isOpen("celestials", "effarig")) Effarig.quotes.initial.show();
 });
 
 EventHub.logic.on(GAME_EVENT.BIG_CRUNCH_BEFORE, () => {

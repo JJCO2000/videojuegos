@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState } from "./game-mechanics";
@@ -56,7 +56,7 @@ class InfinityChallengeState extends GameMechanicState {
     bigCrunchReset(true, true);
     player.challenge.normal.current = 0;
     player.challenge.infinity.current = this.id;
-    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();
+    if (!Enslaved.isRunning) NavigationPresentation.show("dimensions", "antimatter");
     player.break = true;
     if (EternityChallenge.isRunning) Achievement(115).unlock();
   }
@@ -101,7 +101,7 @@ class InfinityChallengeState extends GameMechanicState {
   exit() {
     player.challenge.infinity.current = 0;
     bigCrunchReset(true, false);
-    if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();
+    if (!Enslaved.isRunning) NavigationPresentation.show("dimensions", "antimatter");
   }
 }
 

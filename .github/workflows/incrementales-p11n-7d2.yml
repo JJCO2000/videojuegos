@@ -1,0 +1,102 @@
+name: Incrementales - P1.1n Corte 7D.2
+on:
+  push:
+    branches: [p11/corte-7d2-desacoplamiento-c]
+permissions:
+  contents: read
+jobs:
+  certification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Exactitud de 71 escenarios, 16 predicados y reversión
+        run: |
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          node "$audit/prueba-corte-7d2-equivalencia.cjs" "$lab" > "$RUNNER_TEMP/7d2.json"
+          node "$audit/prueba-corte-7d2-equivalencia.cjs" "$lab" > "$RUNNER_TEMP/7d2-repeat.json"
+          cmp "$RUNNER_TEMP/7d2.json" "$RUNNER_TEMP/7d2-repeat.json"
+          node -e 'const r=require(process.argv[1]); console.log("7D2_ISOLATED",r.exactIsolated,r.gateTruthTable,r.manifestReferences,r.exactReverse,r.portContract)' "$RUNNER_TEMP/7d2.json"
+      - name: Contratos históricos en candidato
+        id: contracts
+        continue-on-error: true
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Grafo de fuentes y frontera
+        id: graph
+        continue-on-error: true
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/7d2-graph"
+          node "$audit/P1.1-Globales/auditar-globales.cjs" "$lab" "$RUNNER_TEMP/7d2-graph" "$RUNNER_TEMP/7d2-graph/grafo.json"
+          python "$audit/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/7d2-graph"
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Regresión acumulada y equivalencia 22 escenarios C
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs"
+          export B7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          export PROD_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs"
+          export IPMULT_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs"
+          export VISUAL_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs"
+          export N19_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs"
+          export GLYPH_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs"
+          export STUDIES_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs"
+          export B_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs"
+          export C_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs"
+          export D_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs"
+          export E_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs"
+          export F_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs"
+          export G_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs"
+          export HJ_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs"
+          export K1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs"
+          export I1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs"
+          export D7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs"
+          export D7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
+          export D7_G101="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,"  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.PROD_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.IPMULT_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.VISUAL_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.N19_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.GLYPH_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.STUDIES_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.E_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.F_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.G_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.HJ_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.K1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.I1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D7_INITIAL)(browser,scenario,ready);\n  await require(process.env.D7_EXTRA)(browser,scenario,ready);\n  await require(process.env.D7_G101)(browser,scenario,ready);\n"+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/prod-runtime.txt"
+          python - <<'PY'
+          import os,json,pathlib
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7d2-browser-expected.json").read_text())
+          result=json.loads(next(l for l in (pathlib.Path(os.environ["RUNNER_TEMP"])/"prod-runtime.txt").read_text().splitlines() if l.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
+          actual={x["id"]:x for x in result["results"]}
+          assert len(result["results"])==len(actual)==130 and all(x["status"]=="PASS" for x in actual.values()) and not result["errors"],result
+          for group in ["historic","focal"]:
+            diffs=[{"expected":x,"actual":actual.get(x["id"])} for x in expected[group] if x!=actual.get(x["id"])]
+            print("7D2_COMPARE",group,len(expected[group]),"diffs",json.dumps(diffs,separators=(",",":")))
+            assert not diffs,diffs
+          PY
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git diff --exit-code
+      - name: Exigir contratos y grafo
+        if: always()
+        run: |
+          test "${{ steps.contracts.outcome }}" = success
+          test "${{ steps.graph.outcome }}" = success

@@ -2,7 +2,7 @@ import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
-import { PrestigePresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, PrestigePresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 function giveEternityRewards(auto) {
   player.records.bestEternity.time = Math.min(player.records.thisEternity.time, player.records.bestEternity.time);
@@ -11,7 +11,7 @@ function giveEternityRewards(auto) {
   const newEternities = gainedEternities();
 
   if (Currency.eternities.eq(0) && newEternities.lte(10)) {
-    Tab.dimensions.time.show();
+    NavigationPresentation.show("dimensions", "time");
   }
 
   Currency.eternities.add(newEternities);
