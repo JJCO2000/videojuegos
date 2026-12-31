@@ -7,6 +7,7 @@ const {reverseEventPresentation}=require("./revertir-eventos-economia.cjs");
 const {reverseProduction}=require("./revertir-produccion.cjs");
 const {reverseU01}=require("./revertir-u01.cjs");
 const {reverseB3}=require("./revertir-b3.cjs");
+const {reverseI2}=require("./revertir-i2.cjs");
 const hubRuntime=()=>read(m.hub).replace('import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";\n\n', "");
 function registerPresentation(c){
  c.wordShift={wordCycle(){},randomCrossWords(){}};c.zalgo=()=>{};c.FullScreenAnimationHandler={isDisplaying:false,display(){}};
@@ -30,7 +31,8 @@ test("EVENT-01: all consumers preserve their exact previous blobs and protected 
    current=current.replace(glyphImport,"").replaceAll("VisualNotificationPresentation.error(","GameUI.notify.error(");
   }let old=strip(current,e);if(e.mode==="hub"){assert(old.includes("window.GAME_EVENT = GAME_EVENT;"));old=old.replace("window.GAME_EVENT = GAME_EVENT;","window.GAME_EVENT = "+match[1]+";");}
   assert.equal(blob(old),e.previousBlob,e.path);}
- for(const e of m.protected)assert.equal(blob(reverseU01(root,e.path,reverseProduction(root,e.path,reverseB3(root,e.path)))),e.previousBlob,e.path);
+ // I2 changes only the four presentation calls in game.js; its inverse verifies the exact protected predecessor.
+ for(const e of m.protected)assert.equal(blob(reverseI2(root,e.path,reverseU01(root,e.path,reverseProduction(root,e.path,reverseB3(root,e.path))))),e.previousBlob,e.path);
 });
 test("EVENT-02: canonical contract is standalone, contains exactly 53 ordered legacy keys and retains the same alias instance",()=>{
  const c=vm.createContext({});vm.runInContext(source.replace("export const ","const ")+"\nthis.contract=GAME_EVENT;",c);
