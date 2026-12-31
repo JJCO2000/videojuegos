@@ -1,0 +1,120 @@
+{
+  "runtime": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+  "testedCommit": "98e6b9a2bf4baae83b1aa0ff5c88a7088d6c0962",
+  "run": 53045425530,
+  "job": 164254763127,
+  "results": [
+    {
+      "id": "E701",
+      "title": "Galaxy resets, emoji, initialization and bulk limit",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "emoji": true,
+            "bulk": false,
+            "manual": true,
+            "gained": 1,
+            "delta": 1
+          },
+          {
+            "emoji": false,
+            "bulk": false,
+            "manual": false,
+            "gained": 1,
+            "delta": 0
+          },
+          {
+            "emoji": true,
+            "bulk": true,
+            "manual": false,
+            "gained": 3,
+            "delta": 4
+          },
+          {
+            "emoji": false,
+            "bulk": true,
+            "manual": false,
+            "gained": 3,
+            "delta": 0
+          }
+        ],
+        "rejected": true
+      }
+    },
+    {
+      "id": "E702",
+      "title": "New Game actual carryover and reset, cosmetic chosen",
+      "status": "PASS",
+      "detail": {
+        "chosen": "cards",
+        "completions": 5,
+        "previousRunRealTime": 75,
+        "notification": true,
+        "notation": "Emoji",
+        "theme": "Normal",
+        "trace": [
+          "cosmetic",
+          "modal",
+          "quote",
+          "reset"
+        ],
+        "modalQueue": 0
+      }
+    },
+    {
+      "id": "E703",
+      "title": "Carryover without completion and classic theme",
+      "status": "PASS",
+      "detail": {
+        "completions": 2,
+        "previousRunRealTime": 30,
+        "sets": [],
+        "theme": "Normal",
+        "notation": "Scientific"
+      }
+    },
+    {
+      "id": "E704",
+      "title": "Reality animation with real DOM and controlled media/time",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "dark": true,
+            "filter": "invert(1)",
+            "timers": [
+              2000,
+              10000
+            ],
+            "plays": 2
+          },
+          {
+            "dark": false,
+            "filter": "",
+            "timers": [
+              2000,
+              10000
+            ],
+            "plays": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "E705",
+      "title": "Manual Reality actual progression and perk refresh",
+      "status": "PASS",
+      "detail": {
+        "realities": 1,
+        "trace": [
+          1
+        ],
+        "glyphs": 2
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 10,
+  "blockedMedia": 5
+}
