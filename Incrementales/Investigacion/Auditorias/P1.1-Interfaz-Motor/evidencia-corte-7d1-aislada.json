@@ -1,0 +1,1100 @@
+{
+  "baseline": "87a05d102ad4f5bc95ffb7e5796fb7164a29e257",
+  "scope": "consumer source slices, isolated dependencies; not browser integration",
+  "references": 33,
+  "covered": 33,
+  "cases": 71,
+  "hits": {
+    "G006:635:1": 1,
+    "G006:639:1": 1,
+    "G007:632:1": 4,
+    "G007:633:1": 2,
+    "G007:638:1": 4,
+    "G046:250:1": 1,
+    "G051:186:1": 6,
+    "G051:220:1": 1,
+    "G056:59:1": 1,
+    "G056:104:1": 1,
+    "G060:75:1": 4,
+    "G060:86:1": 3,
+    "G060:95:1": 1,
+    "G060:137:1": 1,
+    "G066:37:1": 1,
+    "G066:60:1": 1,
+    "G067:36:1": 1,
+    "G069:153:1": 1,
+    "G073:248:1": 2,
+    "G078:24:1": 1,
+    "G078:146:1": 2,
+    "G083:354:1": 2,
+    "G084:130:1": 2,
+    "G092:46:1": 2,
+    "G095:450:1": 2,
+    "G098:165:1": 2,
+    "G101:116:1": 1,
+    "G101:118:1": 2,
+    "G104:14:1": 2,
+    "G116:736:1": 1,
+    "G116:830:1": 2,
+    "G117:830:1": 3,
+    "G117:830:2": 2
+  },
+  "scenarios": [
+    {
+      "name": "NC solicitud bloqueada",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G060:75:1"
+      ]
+    },
+    {
+      "name": "NC solicitud créditos",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G060:75:1"
+      ]
+    },
+    {
+      "name": "NC solicitud confirmación",
+      "trace": [
+        [
+          "modal",
+          "startNormalChallenge",
+          2
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G060:75:1"
+      ]
+    },
+    {
+      "name": "NC solicitud directa",
+      "trace": [
+        [
+          "start"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G060:75:1"
+      ]
+    },
+    {
+      "name": "NC inicio bloqueado",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G060:86:1"
+      ]
+    },
+    {
+      "name": "NC inicio permitido y orden",
+      "trace": [
+        [
+          "crunch",
+          true,
+          true
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G060:86:1",
+        "G060:95:1"
+      ]
+    },
+    {
+      "name": "NC inicio en Enslaved",
+      "trace": [
+        [
+          "crunch",
+          true,
+          true
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G060:86:1"
+      ]
+    },
+    {
+      "name": "normal-challenges.js salida enslaved=false",
+      "trace": [
+        [
+          "crunch",
+          true,
+          false
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G060:137:1"
+      ]
+    },
+    {
+      "name": "infinity-challenges.js salida enslaved=false",
+      "trace": [
+        [
+          "crunch",
+          true,
+          false
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G056:104:1"
+      ]
+    },
+    {
+      "name": "IC inicio enslaved=false",
+      "trace": [
+        [
+          "crunch",
+          true,
+          true
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G056:59:1"
+      ]
+    },
+    {
+      "name": "normal-challenges.js salida enslaved=true",
+      "trace": [
+        [
+          "crunch",
+          true,
+          false
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "infinity-challenges.js salida enslaved=true",
+      "trace": [
+        [
+          "crunch",
+          true,
+          false
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "IC inicio enslaved=true",
+      "trace": [
+        [
+          "crunch",
+          true,
+          true
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "EC solicitar locked",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC solicitar running",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC solicitar credits",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC solicitar confirm",
+      "trace": [
+        [
+          "modal",
+          "startEternityChallenge",
+          6
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC solicitar direct",
+      "trace": [
+        [
+          "start"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC solicitar individualLocked",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G051:186:1"
+      ]
+    },
+    {
+      "name": "EC inicio true,false,true",
+      "trace": [
+        [
+          "ec6"
+        ],
+        [
+          "show",
+          "nc"
+        ],
+        [
+          "startEC"
+        ]
+      ],
+      "result": true,
+      "sites": [
+        "G051:220:1"
+      ]
+    },
+    {
+      "name": "EC inicio true,true,true",
+      "trace": [
+        [
+          "ec6"
+        ],
+        [
+          "startEC"
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "EC inicio true,false,false",
+      "trace": [
+        [
+          "ec6"
+        ],
+        [
+          "startEC"
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "EC inicio false,false,true",
+      "trace": [
+        [
+          "startEC"
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "ID desbloqueo 1,false,true",
+      "trace": [
+        [
+          "event",
+          "INFINITY_DIMENSION_UNLOCKED",
+          1
+        ],
+        [
+          "show",
+          "id"
+        ]
+      ],
+      "result": true,
+      "sites": [
+        "G046:250:1"
+      ]
+    },
+    {
+      "name": "ID desbloqueo 1,true,true",
+      "trace": [
+        [
+          "event",
+          "INFINITY_DIMENSION_UNLOCKED",
+          1
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "ID desbloqueo 2,false,true",
+      "trace": [
+        [
+          "event",
+          "INFINITY_DIMENSION_UNLOCKED",
+          2
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "ID desbloqueo 1,false,false",
+      "trace": [],
+      "result": false,
+      "sites": []
+    },
+    {
+      "name": "estudio dilation 1,false,false",
+      "trace": [
+        [
+          "show",
+          "dilation"
+        ],
+        [
+          "notify",
+          "dilationAfterUnlock"
+        ],
+        [
+          "subtract",
+          7
+        ]
+      ],
+      "result": true,
+      "sites": [
+        "G066:37:1"
+      ]
+    },
+    {
+      "name": "estudio dilation 1,true,false",
+      "trace": [
+        [
+          "notify",
+          "dilationAfterUnlock"
+        ],
+        [
+          "subtract",
+          7
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "estudio dilation 6,false,false",
+      "trace": [
+        [
+          "show",
+          "glyphs"
+        ],
+        [
+          "subtract",
+          7
+        ]
+      ],
+      "result": true,
+      "sites": [
+        "G066:60:1"
+      ]
+    },
+    {
+      "name": "estudio dilation 6,false,true",
+      "trace": [
+        [
+          "subtract",
+          7
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "estudio dilation 2,false,false",
+      "trace": [
+        [
+          "subtract",
+          7
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "EC estudio auto=false",
+      "trace": [
+        [
+          "show",
+          "ec"
+        ],
+        [
+          "subtract",
+          5
+        ],
+        [
+          "commitTree",
+          [
+            2
+          ]
+        ]
+      ],
+      "result": true,
+      "sites": [
+        "G067:36:1"
+      ]
+    },
+    {
+      "name": "respec auto=false",
+      "trace": [
+        [
+          "refund"
+        ],
+        [
+          "invalidateTS"
+        ],
+        [
+          "refundEC"
+        ],
+        [
+          "show",
+          "studies"
+        ],
+        [
+          "invalidateTree"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G069:153:1"
+      ]
+    },
+    {
+      "name": "EC estudio auto=true",
+      "trace": [
+        [
+          "subtract",
+          5
+        ],
+        [
+          "commitTree",
+          [
+            2
+          ]
+        ]
+      ],
+      "result": true,
+      "sites": []
+    },
+    {
+      "name": "respec auto=true",
+      "trace": [
+        [
+          "refund"
+        ],
+        [
+          "invalidateTS"
+        ],
+        [
+          "refundEC"
+        ],
+        [
+          "invalidateTree"
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "cita v abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G073:248:1"
+      ]
+    },
+    {
+      "name": "cita v abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:v"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G073:248:1"
+      ]
+    },
+    {
+      "name": "cita effarig abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G078:146:1"
+      ]
+    },
+    {
+      "name": "cita effarig abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:effarig"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G078:146:1"
+      ]
+    },
+    {
+      "name": "cita enslaved abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G083:354:1"
+      ]
+    },
+    {
+      "name": "cita enslaved abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:enslaved"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G083:354:1"
+      ]
+    },
+    {
+      "name": "cita laitela abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G084:130:1"
+      ]
+    },
+    {
+      "name": "cita laitela abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:laitela"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G084:130:1"
+      ]
+    },
+    {
+      "name": "cita ra abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G095:450:1"
+      ]
+    },
+    {
+      "name": "cita ra abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:ra"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G095:450:1"
+      ]
+    },
+    {
+      "name": "cita teresa abierta=false",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G098:165:1"
+      ]
+    },
+    {
+      "name": "cita teresa abierta=true",
+      "trace": [
+        [
+          "subscribe",
+          "TAB_CHANGED"
+        ],
+        [
+          "quote:teresa"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G098:165:1"
+      ]
+    },
+    {
+      "name": "Effarig inicia",
+      "trace": [
+        [
+          "clear"
+        ],
+        [
+          "glyphRecalc"
+        ],
+        [
+          "show",
+          "glyphs",
+          false
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G078:24:1"
+      ]
+    },
+    {
+      "name": "Pelle strike 1",
+      "trace": [
+        [
+          "strike",
+          "You encountered a Pelle Strike: test"
+        ],
+        [
+          "show",
+          "pelle"
+        ],
+        [
+          "event",
+          "PELLE_STRIKE_UNLOCKED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G092:46:1"
+      ]
+    },
+    {
+      "name": "Pelle strike 5",
+      "trace": [
+        [
+          "strike",
+          "You encountered a Pelle Strike: test"
+        ],
+        [
+          "resetDilation"
+        ],
+        [
+          "show",
+          "pelle"
+        ],
+        [
+          "event",
+          "PELLE_STRIKE_UNLOCKED"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G092:46:1"
+      ]
+    },
+    {
+      "name": "crunch true,false,false,false",
+      "trace": [
+        [
+          "complete"
+        ],
+        [
+          "show",
+          "upgrades"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G101:116:1"
+      ]
+    },
+    {
+      "name": "crunch false,true,false,false",
+      "trace": [
+        [
+          "complete"
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G101:118:1"
+      ]
+    },
+    {
+      "name": "crunch false,false,true,false",
+      "trace": [
+        [
+          "complete"
+        ],
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G101:118:1"
+      ]
+    },
+    {
+      "name": "crunch false,false,true,true",
+      "trace": [
+        [
+          "complete"
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "crunch false,false,false,false",
+      "trace": [
+        [
+          "complete"
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "eternity recompensas (segmento) 0,1",
+      "trace": [
+        [
+          "ep",
+          5
+        ],
+        [
+          "show",
+          "td"
+        ],
+        [
+          "eternities",
+          1
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G104:14:1"
+      ]
+    },
+    {
+      "name": "eternity recompensas (segmento) 0,10",
+      "trace": [
+        [
+          "ep",
+          5
+        ],
+        [
+          "show",
+          "td"
+        ],
+        [
+          "eternities",
+          10
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G104:14:1"
+      ]
+    },
+    {
+      "name": "eternity recompensas (segmento) 0,11",
+      "trace": [
+        [
+          "ep",
+          5
+        ],
+        [
+          "eternities",
+          11
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "eternity recompensas (segmento) 1,1",
+      "trace": [
+        [
+          "ep",
+          5
+        ],
+        [
+          "eternities",
+          1
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "reality upgrade 10 (segmento) true",
+      "trace": [
+        [
+          "ru10"
+        ]
+      ],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "reality upgrade 10 (segmento) false",
+      "trace": [
+        [
+          "show",
+          "am"
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G116:736:1"
+      ]
+    },
+    {
+      "name": "limpiar celestiales false,true,true",
+      "trace": [],
+      "result": {
+        "teresa": false,
+        "effarig": false,
+        "enslaved": false,
+        "v": false,
+        "ra": false,
+        "laitela": false
+      },
+      "sites": []
+    },
+    {
+      "name": "limpiar celestiales true,true,false",
+      "trace": [
+        [
+          "tabHidden"
+        ],
+        [
+          "show",
+          "enslaved"
+        ],
+        [
+          "recalc"
+        ]
+      ],
+      "result": {
+        "teresa": false,
+        "effarig": false,
+        "enslaved": true,
+        "v": false,
+        "ra": false,
+        "laitela": false
+      },
+      "sites": [
+        "G116:830:1",
+        "G117:830:1"
+      ]
+    },
+    {
+      "name": "limpiar celestiales true,false,true",
+      "trace": [
+        [
+          "tabHidden"
+        ],
+        [
+          "subHidden"
+        ],
+        [
+          "show",
+          "enslaved"
+        ],
+        [
+          "recalc"
+        ]
+      ],
+      "result": {
+        "teresa": false,
+        "effarig": false,
+        "enslaved": true,
+        "v": false,
+        "ra": false,
+        "laitela": false
+      },
+      "sites": [
+        "G116:830:1",
+        "G117:830:1",
+        "G117:830:2"
+      ]
+    },
+    {
+      "name": "limpiar celestiales true,false,false",
+      "trace": [
+        [
+          "tabHidden"
+        ],
+        [
+          "subHidden"
+        ],
+        [
+          "recalc"
+        ]
+      ],
+      "result": {
+        "teresa": false,
+        "effarig": false,
+        "enslaved": true,
+        "v": false,
+        "ra": false,
+        "laitela": false
+      },
+      "sites": [
+        "G117:830:1",
+        "G117:830:2"
+      ]
+    },
+    {
+      "name": "bucle fallback (segmento) credits",
+      "trace": [],
+      "result": null,
+      "sites": []
+    },
+    {
+      "name": "bucle fallback (segmento) none",
+      "trace": [],
+      "result": null,
+      "sites": [
+        "G007:632:1",
+        "G007:638:1"
+      ]
+    },
+    {
+      "name": "bucle fallback (segmento) tab",
+      "trace": [
+        [
+          "show",
+          "other",
+          true
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G007:632:1",
+        "G007:633:1",
+        "G007:638:1"
+      ]
+    },
+    {
+      "name": "bucle fallback (segmento) fallback",
+      "trace": [
+        [
+          "show",
+          "dimension",
+          true
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G006:635:1",
+        "G007:632:1",
+        "G007:633:1",
+        "G007:638:1"
+      ]
+    },
+    {
+      "name": "bucle fallback (segmento) sub",
+      "trace": [
+        [
+          "show",
+          "dimension",
+          true
+        ]
+      ],
+      "result": null,
+      "sites": [
+        "G006:639:1",
+        "G007:632:1",
+        "G007:638:1"
+      ]
+    }
+  ]
+}

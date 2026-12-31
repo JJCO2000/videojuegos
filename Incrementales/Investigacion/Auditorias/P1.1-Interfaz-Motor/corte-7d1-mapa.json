@@ -1,0 +1,496 @@
+[
+  {
+    "id": "G006",
+    "p": "src/motor/simulacion/game.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 635,
+        "line": 635,
+        "count": 1,
+        "cand": [
+          635
+        ],
+        "source": "else [...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);"
+      },
+      {
+        "oldLine": 639,
+        "line": 639,
+        "count": 1,
+        "cand": [
+          639
+        ],
+        "source": "[...Tab.dimensions.subtabs].reverse().find(t => !t.isPermanentlyHidden).show(true);"
+      }
+    ],
+    "sha": "9620bfaed7e3d9dcf5d4b7c062a355a6b8125d2e",
+    "oldSha": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b"
+  },
+  {
+    "id": "G007",
+    "p": "src/motor/simulacion/game.js",
+    "symbol": "Tabs",
+    "refs": 3,
+    "sites": [
+      {
+        "oldLine": 632,
+        "line": 632,
+        "count": 1,
+        "cand": [
+          632
+        ],
+        "source": "if (Tabs.current.isPermanentlyHidden) {"
+      },
+      {
+        "oldLine": 633,
+        "line": 633,
+        "count": 1,
+        "cand": [
+          633
+        ],
+        "source": "const tab = Tabs.all.reverse().find(t => !t.isPermanentlyHidden && t.id !== 10);"
+      },
+      {
+        "oldLine": 638,
+        "line": 638,
+        "count": 1,
+        "cand": [
+          638
+        ],
+        "source": "if (Tabs.current.subtabs.find(t => t.isOpen).isPermanentlyHidden) {"
+      }
+    ],
+    "sha": "9620bfaed7e3d9dcf5d4b7c062a355a6b8125d2e",
+    "oldSha": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b"
+  },
+  {
+    "id": "G046",
+    "p": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 250,
+        "line": 250,
+        "count": 1,
+        "cand": [
+          250
+        ],
+        "source": "Tab.dimensions.infinity.show();"
+      }
+    ],
+    "sha": "0695bdaac03c6c42192a0c2d3b66bc67dd399327",
+    "oldSha": "0695bdaac03c6c42192a0c2d3b66bc67dd399327"
+  },
+  {
+    "id": "G051",
+    "p": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 185,
+        "line": 186,
+        "count": 1,
+        "cand": [
+          186
+        ],
+        "source": "if (!Tab.challenges.eternity.isUnlocked || this.isRunning) return;"
+      },
+      {
+        "oldLine": 219,
+        "line": 220,
+        "count": 1,
+        "cand": [
+          220
+        ],
+        "source": "if (!auto && EnslavedProgress.challengeCombo.hasProgress) Tab.challenges.normal.show();"
+      }
+    ],
+    "sha": "cee848cd1b2779a82b1ebfc6eff806baf5769e84",
+    "oldSha": "f3bc8f97884aa9482dd1d0362f64728726c3bb52"
+  },
+  {
+    "id": "G056",
+    "p": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 59,
+        "line": 59,
+        "count": 1,
+        "cand": [
+          59,
+          104
+        ],
+        "source": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+      },
+      {
+        "oldLine": 104,
+        "line": 104,
+        "count": 1,
+        "cand": [
+          59,
+          104
+        ],
+        "source": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+      }
+    ],
+    "sha": "97daf3cc5fd1dd5bfcbf1f8aeabf72b7acac53e9",
+    "oldSha": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484"
+  },
+  {
+    "id": "G060",
+    "p": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+    "symbol": "Tab",
+    "refs": 4,
+    "sites": [
+      {
+        "oldLine": 74,
+        "line": 75,
+        "count": 1,
+        "cand": [
+          75,
+          86
+        ],
+        "source": "if (!Tab.challenges.isUnlocked) return;"
+      },
+      {
+        "oldLine": 85,
+        "line": 86,
+        "count": 1,
+        "cand": [
+          75,
+          86
+        ],
+        "source": "if (!Tab.challenges.isUnlocked) return;"
+      },
+      {
+        "oldLine": 94,
+        "line": 95,
+        "count": 1,
+        "cand": [
+          95,
+          137
+        ],
+        "source": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+      },
+      {
+        "oldLine": 136,
+        "line": 137,
+        "count": 1,
+        "cand": [
+          95,
+          137
+        ],
+        "source": "if (!Enslaved.isRunning) Tab.dimensions.antimatter.show();"
+      }
+    ],
+    "sha": "bd233c6506a35b95b330463682938f5191dfcaf4",
+    "oldSha": "458f1ae4f28953a367a134d4bbe481181afe0c31"
+  },
+  {
+    "id": "G066",
+    "p": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 36,
+        "line": 37,
+        "count": 1,
+        "cand": [
+          37
+        ],
+        "source": "Tab.eternity.dilation.show();"
+      },
+      {
+        "oldLine": 59,
+        "line": 60,
+        "count": 1,
+        "cand": [
+          60
+        ],
+        "source": "if (!Perk.autounlockReality.isBought) Tab.reality.glyphs.show();"
+      }
+    ],
+    "sha": "28488258b6d04e68702a3094bdc951d84ebc88db",
+    "oldSha": "2a1406f871abf8f836facb238f2b4d82d11f1356"
+  },
+  {
+    "id": "G067",
+    "p": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 36,
+        "line": 36,
+        "count": 1,
+        "cand": [
+          36
+        ],
+        "source": "Tab.challenges.eternity.show();"
+      }
+    ],
+    "sha": "1ab118e4a40c01e3c1d90a3398ecaf1d3c11a610",
+    "oldSha": "1ab118e4a40c01e3c1d90a3398ecaf1d3c11a610"
+  },
+  {
+    "id": "G069",
+    "p": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 153,
+        "line": 153,
+        "count": 1,
+        "cand": [
+          153
+        ],
+        "source": "Tab.eternity.studies.show();"
+      }
+    ],
+    "sha": "47cbfdabbf5ccc86b782303844ced9eb364b481b",
+    "oldSha": "47cbfdabbf5ccc86b782303844ced9eb364b481b"
+  },
+  {
+    "id": "G073",
+    "p": "src/sistemas/progresion/niveles/core/celestials/V.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 248,
+        "line": 248,
+        "count": 1,
+        "cand": [
+          248
+        ],
+        "source": "if (Tab.celestials.v.isOpen) V.quotes.initial.show();"
+      }
+    ],
+    "sha": "7e19e9ade323ce5de5e81411099811aeb6e94ded",
+    "oldSha": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238"
+  },
+  {
+    "id": "G078",
+    "p": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 24,
+        "line": 24,
+        "count": 1,
+        "cand": [
+          24
+        ],
+        "source": "Tab.reality.glyphs.show(false);"
+      },
+      {
+        "oldLine": 146,
+        "line": 146,
+        "count": 1,
+        "cand": [
+          146
+        ],
+        "source": "if (Tab.celestials.effarig.isOpen) Effarig.quotes.initial.show();"
+      }
+    ],
+    "sha": "6ee97cbf3fa6c51e67372291cdfab46495140c6f",
+    "oldSha": "6ee97cbf3fa6c51e67372291cdfab46495140c6f"
+  },
+  {
+    "id": "G083",
+    "p": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 354,
+        "line": 354,
+        "count": 1,
+        "cand": [
+          354
+        ],
+        "source": "if (Tab.celestials.enslaved.isOpen) Enslaved.quotes.initial.show();"
+      }
+    ],
+    "sha": "e588074acdef9f7d48dc0f04ca322b6cf8c89fcd",
+    "oldSha": "4a108116b162bd4a72b01ad9b28b33ed55375916"
+  },
+  {
+    "id": "G084",
+    "p": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 130,
+        "line": 130,
+        "count": 1,
+        "cand": [
+          130
+        ],
+        "source": "if (Tab.celestials.laitela.isOpen) Laitela.quotes.unlock.show();"
+      }
+    ],
+    "sha": "d6c076b2b2458000d0a9b18a7bcd051e3fdc869b",
+    "oldSha": "d6c076b2b2458000d0a9b18a7bcd051e3fdc869b"
+  },
+  {
+    "id": "G092",
+    "p": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 46,
+        "line": 46,
+        "count": 1,
+        "cand": [
+          46
+        ],
+        "source": "Tab.celestials.pelle.show();"
+      }
+    ],
+    "sha": "d18e0a15d79a47113fbe323c972cae769d472707",
+    "oldSha": "d18e0a15d79a47113fbe323c972cae769d472707"
+  },
+  {
+    "id": "G095",
+    "p": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 450,
+        "line": 450,
+        "count": 1,
+        "cand": [
+          450
+        ],
+        "source": "if (Tab.celestials.ra.isOpen) Ra.quotes.unlock.show();"
+      }
+    ],
+    "sha": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8",
+    "oldSha": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8"
+  },
+  {
+    "id": "G098",
+    "p": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 165,
+        "line": 165,
+        "count": 1,
+        "cand": [
+          165
+        ],
+        "source": "if (Tab.celestials.teresa.isOpen) Teresa.quotes.initial.show();"
+      }
+    ],
+    "sha": "6b015f7228465019594fe8d161a978a18205267c",
+    "oldSha": "fab84f3259258580b0bfbd8698e39b1864ec34ba"
+  },
+  {
+    "id": "G101",
+    "p": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 116,
+        "line": 116,
+        "count": 1,
+        "cand": [
+          116
+        ],
+        "source": "Tab.infinity.upgrades.show();"
+      },
+      {
+        "oldLine": 118,
+        "line": 118,
+        "count": 1,
+        "cand": [
+          118
+        ],
+        "source": "Tab.dimensions.antimatter.show();"
+      }
+    ],
+    "sha": "18752ac8386cc95c011ab6bc5b88374e2beecbf1",
+    "oldSha": "b55c8b0e447e689a401d9f11dff552dd921704e9"
+  },
+  {
+    "id": "G104",
+    "p": "src/sistemas/progresion/prestigio/core/eternity.js",
+    "symbol": "Tab",
+    "refs": 1,
+    "sites": [
+      {
+        "oldLine": 14,
+        "line": 14,
+        "count": 1,
+        "cand": [
+          14
+        ],
+        "source": "Tab.dimensions.time.show();"
+      }
+    ],
+    "sha": "e01ddec38d22d107d35dfe46a307ef4311c5a094",
+    "oldSha": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126"
+  },
+  {
+    "id": "G116",
+    "p": "src/sistemas/progresion/prestigio/core/reality.js",
+    "symbol": "Tab",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 735,
+        "line": 736,
+        "count": 1,
+        "cand": [
+          736
+        ],
+        "source": "else Tab.dimensions.antimatter.show();"
+      },
+      {
+        "oldLine": 829,
+        "line": 830,
+        "count": 1,
+        "cand": [
+          830
+        ],
+        "source": "if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();"
+      }
+    ],
+    "sha": "4094cdc2098b783c1d7fd9d65a5e9390f1327cbb",
+    "oldSha": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf"
+  },
+  {
+    "id": "G117",
+    "p": "src/sistemas/progresion/prestigio/core/reality.js",
+    "symbol": "Tabs",
+    "refs": 2,
+    "sites": [
+      {
+        "oldLine": 829,
+        "line": 830,
+        "count": 2,
+        "cand": [
+          830
+        ],
+        "source": "if (Tabs.current.isHidden || Tabs.current._currentSubtab.isHidden) Tab.celestials.enslaved.show();"
+      }
+    ],
+    "sha": "4094cdc2098b783c1d7fd9d65a5e9390f1327cbb",
+    "oldSha": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf"
+  }
+]
