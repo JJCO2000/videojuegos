@@ -1,7 +1,7 @@
 name: Incrementales - P1.1n certificación I2
 on:
   push:
-    branches: [p11/paquete-i2-desacoplamiento-simulacion]
+    branches: [p11/paquete-i2-desacoplamiento-simulacion-certificacion]
 permissions:
   contents: read
 jobs:
@@ -27,7 +27,7 @@ jobs:
           base="de1eaabcb1cfc2493d2eee52c138335d32370968"
           lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
           audit="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/"
-          allowed=["Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-escrituras-interfaz.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-i2.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/i2-presentacion.test.cjs"]
+          allowed=["Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-escrituras-interfaz.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-i2.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/i2-presentacion.test.cjs","Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.test.cjs"]
           changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--",lab]).decode().splitlines()
           assert set(changed)==set(allowed),changed
           old=lambda p:subprocess.check_output(["git","show",base+":"+lab+p])
