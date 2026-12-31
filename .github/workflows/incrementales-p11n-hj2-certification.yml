@@ -134,6 +134,13 @@ jobs:
           PY
       - name: Contratos históricos
         run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático de fuentes antes de instalar dependencias
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
+          audit="Incrementales/Investigacion/Auditorias"
+          test ! -d "${lab}src/adaptadores/plataforma/configuracion/node_modules"
+          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/hj2-graph"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: git diff --exit-code -- package.json package-lock.json
       - name: Escaneo estático y frontera
@@ -141,7 +148,6 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
           audit="Incrementales/Investigacion/Auditorias"
-          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/hj2-graph"
           node "$audit/P1.1-Globales/auditar-globales.cjs" "$lab" "$RUNNER_TEMP/hj2-graph" "$RUNNER_TEMP/hj2-graph/grafo.json"
           python "$audit/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/hj2-graph" > "$RUNNER_TEMP/hj2-front.txt"
           head -n 1 "$RUNNER_TEMP/hj2-front.txt"
