@@ -51,9 +51,9 @@ jobs:
           import os,json,pathlib
           log=(pathlib.Path(os.environ["RUNNER_TEMP"])/"f-runtime.txt").read_text().splitlines()
           result=json.loads(next(l.removeprefix("P03_RUNTIME_RESULT ") for l in log if l.startswith("P03_RUNTIME_RESULT ")))
-          assert len(result["results"])==31 and all(s["status"]=="PASS" for s in result["results"]) and not result["errors"],result
-          focal=[s for s in result["results"] if s["id"] in ["I82","I83","I84","I85"]]
-          assert len(focal)==4
+          assert len(result["results"])==32 and all(s["status"]=="PASS" for s in result["results"]) and not result["errors"],result
+          focal=[s for s in result["results"] if s["id"] in ["I82","I83","I84","I85","I86"]]
+          assert len(focal)==5
           for x in focal: print("F_BROWSER",json.dumps(x,separators=(",",":")))
           print("F_BROWSER_PASS",len(focal),sum(len(x["detail"]["cases"]) for x in focal))
           PY

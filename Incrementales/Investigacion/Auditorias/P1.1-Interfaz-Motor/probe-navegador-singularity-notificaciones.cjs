@@ -7,11 +7,11 @@ module.exports=async function singularityBaseline(browser,scenario,ready){
    const ok=(condition,message)=>{if(!condition)throw Error(message);};
    const same=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m+" "+JSON.stringify(a)+" != "+JSON.stringify(b));
    const original=notify.blackHole, originalTimer=window.setTimeout, originalFlag=notify.showBlackHoles, target={}, sentinel=Error("F1 sentinel");
-   const container=document.getElementById("notification-container");let trace=[],timers=[],fault=false,watch=false;
+   const container=document.getElementById("notification-container");let trace=[],timers=[],fault=false,watch=false,insideNotify=false;
    const snap=()=>({singularities:cur.value,darkEnergy:de.value,lastNotified:M.lastNotified,lastChecked:L.lastCheckedMilestones,unseen:[...M.unseenMilestones],unnotified:[...M.unnotifiedMilestones]});
    const record=(type,args=[])=>{if(watch)trace.push({type,args,state:snap()});};
-   notify.blackHole=function(...args){ok(this===notify,"receiver");record("notice",args);if(fault)throw sentinel;return original.apply(this,args);};
-   window.setTimeout=function(fn,delay,...args){if(watch){timers.push(Number(delay));return 123;}return originalTimer.call(window,fn,delay,...args);};
+   notify.blackHole=function(...args){ok(this===notify,"receiver");record("notice",args);if(fault)throw sentinel;insideNotify=true;try{return original.apply(this,args);}finally{insideNotify=false;}};
+   window.setTimeout=function(fn,delay,...args){if(watch&&insideNotify){timers.push(Number(delay));return 123;}return originalTimer.call(window,fn,delay,...args);};
    EventHub.logic.on(GAME_EVENT.SINGULARITY_RESET_BEFORE,()=>record("before"),target);
    EventHub.logic.on(GAME_EVENT.SINGULARITY_RESET_AFTER,()=>record("after"),target);
    const reset=(last,value,energy=0,checked=0)=>{watch=false;fault=false;container.replaceChildren();cur.value=value;de.value=energy;M.lastNotified=last;L.lastCheckedMilestones=checked;trace=[];timers=[];watch=true;};
@@ -58,4 +58,16 @@ module.exports=async function singularityBaseline(browser,scenario,ready){
    }finally{watch=false;notify.blackHole=original;notify.showBlackHoles=originalFlag;window.setTimeout=originalTimer;EventHub.logic.offAll(target);GameIntervals.stop();await GameUI.flushPromise;}
   },kind));
  }
+ await scenario(browser,"I86","F1 Singularity save and reload",async page=>{
+  const before=await page.evaluate(()=>{
+   GameIntervals.stop();player.options.offlineProgress=false;player.auto.autobuyersOn=false;
+   Currency.singularities.value=4;player.celestials.laitela.lastCheckedMilestones=1;SingularityMilestones.lastNotified=0;
+   GameStorage.save(true);GameIntervals.stop();
+   return {value:Currency.singularities.value,checked:player.celestials.laitela.lastCheckedMilestones,notified:SingularityMilestones.lastNotified};
+  });
+  await ready(page);
+  const after=await page.evaluate(()=>({value:Currency.singularities.value,checked:player.celestials.laitela.lastCheckedMilestones,notified:SingularityMilestones.lastNotified,unnotified:SingularityMilestones.unnotifiedMilestones.length,unseen:SingularityMilestones.unseenMilestones.length}));
+  if(before.value!==after.value||before.checked!==after.checked||after.notified!==4||after.unnotified!==0||after.unseen!==3)throw Error("Actual reload mismatch "+JSON.stringify({before,after}));
+  return {cases:[{label:"actual save and reload",before,after}]};
+ });
 };
