@@ -1,11 +1,12 @@
 const assert=require("node:assert/strict"),test=require("node:test"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const {targets,reverseHJ2,blob}=require("./revertir-hj2.cjs");
+const {reverseK2}=require("./revertir-k2.cjs");
 const root=path.resolve(__dirname,"../../.."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const port="src/motor/comandos/core/presentation-ports.js",adapter="src/interfaz/proyecciones/core/presentation-adapters.js";
 test("HJ2-01: exact predecessor blobs and no change to port or adapter",()=>{
  for(const [p,t] of Object.entries(targets))assert.equal(blob(reverseHJ2(root,p)),t.blob);
- assert.equal(blob(read(port)),"7bdc6e933383f57a86d1ea804dc1dd474c22f342");
- assert.equal(blob(read(adapter)),"5a7267be7c688c30f996a9be1bb444b9b2a804b3");
+ assert.equal(blob(reverseK2(root,port)),"7bdc6e933383f57a86d1ea804dc1dd474c22f342");
+ assert.equal(blob(reverseK2(root,adapter)),"5a7267be7c688c30f996a9be1bb444b9b2a804b3");
 });
 test("HJ2-02: success and requestUpdate resolve live receiver, forward return and synchronous exception",()=>{
  const c=vm.createContext({});vm.runInContext(read(port).replaceAll("export const ","const ")+"\nthis.v=VisualNotificationPresentation;this.e=EventPresentation;",c);
