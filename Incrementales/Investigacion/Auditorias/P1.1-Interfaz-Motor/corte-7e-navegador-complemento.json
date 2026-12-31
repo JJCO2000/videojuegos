@@ -1,0 +1,44 @@
+{
+  "runtime": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+  "testedCommit": "d77d3d9cb3613a50567c412c6501a877c42b7c00",
+  "run": 53045742779,
+  "job": 164255800339,
+  "fixtureIssue": "E708 initial snapshot aliased the live array used by unlockSet; assert used its mutated length. The corrected test copies the snapshot. The original failure is retained.",
+  "results": [
+    {
+      "id": "E706",
+      "title": "Actual galaxy autobuyer and uninitialized notation fallback",
+      "status": "PASS",
+      "detail": {
+        "uninitialized": {
+          "gained": 1,
+          "emojiDelta": 0
+        },
+        "autobuyer": {
+          "gained": 2,
+          "delta": 3
+        }
+      }
+    },
+    {
+      "id": "E707",
+      "title": "Invalid saved notation normalizes on actual load, direct invalid runtime exception",
+      "status": "PASS",
+      "detail": {
+        "normalized": "Mixed scientific",
+        "loadedAndRestarted": true,
+        "directRuntimeException": "TypeError: Cannot read properties of undefined (reading 'setAsCurrent')",
+        "classification": "normal loader repairs invalid name; direct in-memory mutation required in this probe"
+      }
+    },
+    {
+      "id": "E708",
+      "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+      "status": "FAIL",
+      "reason": "page.evaluate: Error: fallback or speedrun {\"retained\":[\"cards\"],\"record\":{\"isSegmented\":false,\"usedSTD\":false,\"startDate\":0,\"name\":\"7E fixture\",\"offlineTimeUsed\":25,\"records\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"achievementTimes\":{},\"seedSelection\":1,\"initialSeed\":0},\"completions\":4}\n    at eval (eval at evaluate (:234:30), <anonymous>:13:147)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 6,
+  "blockedMedia": 3
+}
