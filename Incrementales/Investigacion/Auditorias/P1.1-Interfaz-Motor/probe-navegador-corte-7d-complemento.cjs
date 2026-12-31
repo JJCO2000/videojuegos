@@ -52,7 +52,7 @@ module.exports=async function(browser,scenario){
   GameIntervals.stop();player.options.offlineProgress=false;player.auto.autobuyersOn=false;Quote.clearAll();Modal.hideAll();
   player.options.automaticTabSwitching=true;player.eternities=new Decimal(1);
   const study=TimeStudy.dilation;
-  player.eternityChalls.eterc11=5;player.eternityChalls.eterc12=5;Currency.timeTheorems.value=new Decimal(1000000);
+  player.eternityChalls.eterc11=5;player.eternityChalls.eterc12=5;player.timestudy.studies=[231];GameCache.timeStudies.invalidate();GameCache.currentStudyTree.invalidate();Currency.timeTheorems.add(new Decimal(1000000));
   const events=[],target={};EventHub.logic.on(GAME_EVENT.TAB_CHANGED,()=>events.push({tab:ui.view.tab,subtab:ui.view.subtab,dilation:study.isBought,reality:TimeStudy.reality.isBought}),target);
   try{
    Tab.dimensions.antimatter.show(true);events.length=0;
@@ -152,7 +152,7 @@ module.exports=async function(browser,scenario){
    if(key==="enslaved"){Teresa.pouredAmount=TeresaUnlocks.effarig.price;Teresa.checkForUnlocks();EffarigUnlock.eternity.unlock();}
    if(key==="v"||key==="ra"){Achievement(151).unlock();}
    if(key==="ra"){player.celestials.v.runUnlocks.fill(6,0,6);V.updateTotalRunUnlocks();V.checkForUnlocks();}
-   if(key==="laitela"){const u=ImaginaryUpgrade(15);player.reality.imaginaryUpgReqs|=1<<15;Currency.imaginaryMachines.value=u.cost+100;if(!u.purchase()&&!u.isBought)throw Error("IM purchase fixture");}
+   if(key==="laitela"){const u=ImaginaryUpgrade(15);player.reality.imaginaryUpgReqs|=1<<15;player.reality.iMCap=Number(u.cost)+100;Currency.imaginaryMachines.value=Number(u.cost)+100;if(!u.purchase()&&!u.isBought)throw Error("IM purchase fixture "+JSON.stringify({cost:u.cost,im:Currency.imaginaryMachines.value,available:u.isAvailableForPurchase,canBuy:u.canBeBought,cap:player.reality.iMCap,imUnlocked:MachineHandler.isIMUnlocked}));}
    Quote.clearAll();Modal.hideAll();
    const t=Tab.celestials[key],q=Quotes[key][key==="ra"||key==="laitela"?"unlock":"initial"];
    if(!Tab.celestials.isUnlocked||!t.isUnlocked)throw Error("progression gate "+key);
