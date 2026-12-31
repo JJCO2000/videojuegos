@@ -1,6 +1,7 @@
 const assert=require("node:assert/strict"),test=require("node:test"),vm=require("node:vm"),fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,"../../.."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const {baseline,reverseProduction}=require("./revertir-produccion.cjs");
+const {reverse7C2}=require("./revertir-7c2.cjs");
 const port="src/motor/comandos/core/presentation-ports.js",adapter="src/interfaz/proyecciones/core/presentation-adapters.js";
 function fixture(){
  const c=vm.createContext({wordShift:{wordCycle(){},randomCrossWords(){}},zalgo(){},FullScreenAnimationHandler:{isDisplaying:false,display(){}}});
@@ -10,7 +11,7 @@ function register(c){vm.runInContext(read(adapter).replace(/^import .*;\n/gm,"")
 test("C6B-01: exact predecessor blobs; two imports and two update invocations only",()=>{
  assert.equal(baseline.length,2);
  for(const e of baseline){
-  reverseProduction(root,e.path);const s=read(e.path);
+  reverseProduction(root,e.path);const s=reverse7C2(root,e.path);
   assert.equal(s.split("EventPresentation.requestUpdate();").length-1,1);
   assert.equal(s.split('import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";').length-1,1);
   assert(!/\bGameUI\b/.test(s));
