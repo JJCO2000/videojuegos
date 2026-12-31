@@ -1,14 +1,33 @@
 "use strict";
 const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm"), assert=require("node:assert/strict");
 const root=process.env.P11N_ROOT||path.resolve(__dirname,"../../..");
-const read=p=>fs.readFileSync(path.join(root,p),"utf8"), U="src/interfaz/proyecciones/core/", P="src/sistemas/produccion/multiplicadores/core/", R="src/sistemas/progresion/prestigio/core/", D="src/sistemas/progresion/desbloqueos/core/";
+const coverageMode=process.argv.includes("--coverage");
+const baselineForCoverage=coverageMode?JSON.parse(fs.readFileSync(process.env.P11N_BASELINE||path.join(__dirname,"corte-7c1-linea-base.json"),"utf8")):null;
+const hitMap=new Map(),expectedSites=new Set();let currentScenario;
+const rawRead=p=>fs.readFileSync(path.join(root,p),"utf8");
+function instrument(p,source){
+ if(!coverageMode)return source;
+ const lines=source.split("\n");
+ const targets=baselineForCoverage.rows.filter(r=>r.source===p);
+ for(const line of new Set(targets.flatMap(r=>r.sites.map(s=>s.line)))){
+  const original=lines[line-1],changes=[];
+  for(const r of targets){
+   const site=r.sites.find(x=>x.line===line);if(!site)continue;
+   const matches=[...original.matchAll(new RegExp("\\b"+r.symbol+"\\b","g"))];assert.equal(matches.length,site.count,r.id);
+   matches.forEach((m,i)=>{const key=r.id+":"+line+":"+(i+1);expectedSites.add(key);changes.push({at:m.index,len:m[0].length,replacement:"(globalThis.__hit("+JSON.stringify(key)+"),"+m[0]+")"});});
+  }
+  for(const c of changes.sort((a,b)=>b.at-a.at))lines[line-1]=lines[line-1].slice(0,c.at)+c.replacement+lines[line-1].slice(c.at+c.len);
+ }
+ return lines.join("\n");
+}
+const read=p=>instrument(p,rawRead(p)), U="src/interfaz/proyecciones/core/", P="src/sistemas/produccion/multiplicadores/core/", R="src/sistemas/progresion/prestigio/core/", D="src/sistemas/progresion/desbloqueos/core/";
 const clean=v=>JSON.parse(JSON.stringify(v));
 const results=[];
-function scenario(name,fn){const value=fn();results.push({name,observed:clean(value)});}
+function scenario(name,fn){currentScenario=name;const value=fn();results.push({name,observed:clean(value)});}
 function fixture(initialized=true){
  const log=[],listeners=[],state={queue:[],current:undefined,cloudConflict:[]};
  const ev=new Proxy({}, {get:(_o,k)=>String(k)});
- const globals={GameUI:{initialized},ui:{view:{modal:state}},GAME_EVENT:ev,EventHub:{ui:{
+ const globals={__hit:key=>{if(!hitMap.has(key))hitMap.set(key,new Set());hitMap.get(key).add(currentScenario);},GameUI:{initialized},ui:{view:{modal:state}},GAME_EVENT:ev,EventHub:{ui:{
    on:(e,f,owner)=>listeners.push({e,f,owner}),offAll:owner=>{for(let i=listeners.length-1;i>=0;i--)if(listeners[i].owner===owner)listeners.splice(i,1);}
  },dispatch:e=>log.push(e)}};
  const source=read(U+"modal.js");
@@ -111,7 +130,17 @@ for(const [label,existing] of [["new",false],["already",true]])scenario("G001:"+
  const f=fixture(),player={speedrun:{isUnlocked:existing}};f.c.player=player;const s=read("src/motor/estado/core/speedrun.js"),a=s.indexOf("  unlock() {"),b=s.indexOf("\n  },",a);assert.ok(a>=0&&b>a);
  vm.runInContext("this.op={"+s.slice(a,b+4)+"}",f.c);f.c.op.unlock();assert.equal(player.speedrun.isUnlocked,true);assert.equal(f.snap().current,existing?null:"MessageModal");return {state:player.speedrun,modal:f.snap()};
 });
+const oldCount=results.length;
+if(coverageMode)require(process.env.P11N_EXTENSION||"./corte-7c1-escenarios-adicionales.cjs")({fixture,scenario,read,operation,clean,assert,vm,P,R,D,U});
 const output={scenarios:results.length,results};
+if(coverageMode){
+ assert.deepEqual({scenarios:oldCount,results:results.slice(0,oldCount)},baselineForCoverage.isolated);
+ const all=baselineForCoverage.rows.flatMap(r=>r.sites.flatMap(s=>Array.from({length:s.count},(_,i)=>({id:r.id,key:r.id+":"+s.line+":"+(i+1),package:r.package,source:r.source,line:s.line,occurrence:i+1}))));
+ assert.equal(new Set(all.map(s=>s.key)).size,75);
+ output.coverage=all.map(s=>({...s,scenarios:[...(hitMap.get(s.key)||[])]}));
+ output.covered=output.coverage.filter(s=>s.scenarios.length).length;
+ assert.equal(output.covered,75,JSON.stringify(output.coverage.filter(s=>!s.scenarios.length)));
+}
 const flags=new Set(process.argv.slice(2));
 if(flags.has("--verify-base")||flags.has("--compare")){
  const baseline=JSON.parse(fs.readFileSync(process.env.P11N_BASELINE||path.join(__dirname,"corte-7c1-linea-base.json"),"utf8"));
@@ -128,7 +157,7 @@ if(flags.has("--verify-base")||flags.has("--compare")){
    assert.ok(!ids.has(r.id),r.id);ids.add(r.id);
    let count=0;
    for(const site of r.sites){
-    const line=read(r.source).split("\n")[site.line-1];
+    const line=rawRead(r.source).split("\n")[site.line-1];
     const matches=[...line.matchAll(new RegExp("\\b"+r.symbol+"\\b","g"))].length;
     assert.equal(matches,site.count,r.id+":"+site.line);count+=matches;
    }
