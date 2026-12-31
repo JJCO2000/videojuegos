@@ -1,3 +1,4 @@
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import TWEEN from "tween.js";
 
 import { ElectronRuntime, SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
@@ -83,7 +84,7 @@ export function breakInfinity() {
   player.break = !player.break;
   TabNotification.ICUnlock.tryTrigger();
   EventHub.dispatch(player.break ? GAME_EVENT.BREAK_INFINITY : GAME_EVENT.FIX_INFINITY);
-  GameUI.update();
+  EventPresentation.requestUpdate();
 }
 
 export function gainedInfinityPoints() {
@@ -409,7 +410,7 @@ export function realTimeMechanics(realDiff) {
     // Most autobuyers will only tick usefully on the very first tick, but this needs to be here in order to allow
     // the autobuyers unaffected by time storage to tick as well
     Autobuyers.tick();
-    GameUI.update();
+    EventPresentation.requestUpdate();
     return true;
   }
   return false;
@@ -429,7 +430,7 @@ export function gameLoop(passDiff, options = {}) {
   // resource generation from happening - in these cases, we have to make sure this all comes before the hibernation
   // check or else it'll attempt to run the game anyway
   if (Speedrun.isPausedAtStart() || GameEnd.creditsEverClosed) {
-    GameUI.update();
+    EventPresentation.requestUpdate();
     return;
   }
 
@@ -640,7 +641,7 @@ export function gameLoop(passDiff, options = {}) {
   }
 
   EventHub.dispatch(GAME_EVENT.GAME_TICK_AFTER);
-  GameUI.update();
+  EventPresentation.requestUpdate();
   player.lastUpdate = thisUpdate;
   PerformanceStats.end("Game Update");
 }
