@@ -1,3 +1,4 @@
+import { ModalPresentation, QuotePresentation, PrestigePresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import * as ADNotations from "@antimatter-dimensions/notations";
 
 export const NG = {
@@ -34,7 +35,7 @@ export const NG = {
 
     // Modify beaten-game quantities before doing a carryover reset
     player.records.fullGameCompletions++;
-    GlyphAppearanceHandler.unlockSet();
+    PrestigePresentation.unlockCompletionCosmetic();
     this.restartWithCarryover();
 
     // The ending animation ends at 12.5, although the value continues to increase after that. We set it to a bit above
@@ -65,8 +66,8 @@ export const NG = {
     const hasSpeedrun = player.speedrun.isUnlocked;
     const presets = JSON.stringify(player.timestudy.presets);
     const companions = JSON.stringify(Glyphs.allGlyphs.filter(g => g.type === "companion"));
-    Modal.hideAll();
-    Quote.clearAll();
+    ModalPresentation.hideAll();
+    QuotePresentation.clearAll();
     GameStorage.hardReset();
     player.options = JSON.parse(backUpOptions);
     // We need to force this one to be true because otherwise the player will be unable to select their glyphs
@@ -79,8 +80,7 @@ export const NG = {
     player.reality.automator.scripts = JSON.parse(automatorScripts);
     player.records.fullGameCompletions = fullCompletions;
     player.records.previousRunRealTime = fullTimePlayed;
-    ui.view.newUI = player.options.newUI;
-    ui.view.news = player.options.news.enabled;
+    PrestigePresentation.restoreViewOptions();
     player.reality.glyphs.cosmetics = JSON.parse(glyphCosmetics);
     player.speedrun.previousRuns = JSON.parse(speedrunRecords);
     player.speedrun.isUnlocked = hasSpeedrun;
@@ -88,8 +88,8 @@ export const NG = {
     JSON.parse(companions).forEach(g => {
       Glyphs.addToInventory(g);
     });
-    Themes.find(Theme.currentName()).set();
-    Notations.all.find(n => n.name === player.options.notation).setAsCurrent();
+    PrestigePresentation.restoreTheme();
+    TextPresentation.restoreNotation();
     ADNotations.Settings.exponentCommas.min = 10 ** player.options.notationDigits.comma;
     ADNotations.Settings.exponentCommas.max = 10 ** player.options.notationDigits.notation;
     player.lastUpdate = Date.now();

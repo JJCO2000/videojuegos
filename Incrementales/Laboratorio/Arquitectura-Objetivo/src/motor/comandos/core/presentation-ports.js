@@ -18,9 +18,9 @@ function createPort(name, methods) {
   };
 }
 
-const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "formatX", "quantify", "quantifyInt"]);
-const quotes = createPort("QuotePresentation", ["createLine", "present"]);
-const transitions = createPort("PrestigePresentation", ["isDisplaying", "play"]);
+const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "formatX", "quantify", "quantifyInt", "isEmojiNotation", "restoreNotation"]);
+const quotes = createPort("QuotePresentation", ["createLine", "present", "clearAll"]);
+const transitions = createPort("PrestigePresentation", ["isDisplaying", "play", "unlockCompletionCosmetic", "restoreViewOptions", "restoreTheme", "refreshPerkColors", "applyRealityTheme"]);
 
 export const TextPresentation = {
   register: implementation => text.register(implementation),
@@ -31,19 +31,27 @@ export const TextPresentation = {
   formatInt: (...args) => text.call("formatInt", ...args),
   formatX: (...args) => text.call("formatX", ...args),
   quantify: (...args) => text.call("quantify", ...args),
-  quantifyInt: (...args) => text.call("quantifyInt", ...args)
+  quantifyInt: (...args) => text.call("quantifyInt", ...args),
+  isEmojiNotation: () => text.call("isEmojiNotation"),
+  restoreNotation: () => text.call("restoreNotation")
 };
 
 export const QuotePresentation = {
   register: implementation => quotes.register(implementation),
   createLine: (...args) => quotes.call("createLine", ...args),
-  present: quote => quotes.call("present", quote)
+  present: quote => quotes.call("present", quote),
+  clearAll: () => quotes.call("clearAll")
 };
 
 export const PrestigePresentation = {
   register: implementation => transitions.register(implementation),
   get isDisplaying() { return transitions.call("isDisplaying"); },
-  play: kind => transitions.call("play", kind)
+  play: kind => transitions.call("play", kind),
+  unlockCompletionCosmetic: () => transitions.call("unlockCompletionCosmetic"),
+  restoreViewOptions: () => transitions.call("restoreViewOptions"),
+  restoreTheme: () => transitions.call("restoreTheme"),
+  refreshPerkColors: () => transitions.call("refreshPerkColors"),
+  applyRealityTheme: () => transitions.call("applyRealityTheme")
 };
 
 // Forward presentation effects to the existing UI queue; no queue or player state is owned here.

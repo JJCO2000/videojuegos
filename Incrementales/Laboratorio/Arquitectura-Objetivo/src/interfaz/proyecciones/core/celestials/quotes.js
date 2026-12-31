@@ -112,5 +112,6 @@ class QuoteLine {
 
 QuotePresentation.register({
   createLine: (line, parent) => new QuoteLine(line, parent),
-  present: quote => Quote.addToQueue(quote)
+  present: quote => Quote.addToQueue(quote),
+  clearAll: () => Quote.clearAll()
 });

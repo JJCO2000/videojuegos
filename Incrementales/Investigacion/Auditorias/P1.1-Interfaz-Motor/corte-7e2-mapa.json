@@ -1,0 +1,418 @@
+{
+  "baseline": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+  "certifiedBaseline": "9ba6d6c79f6ceb7e266a51b94ad0dbdaa16fa235",
+  "scope": "14 references, 10 replacements in 3 consumers, 3 existing providers",
+  "refs": [
+    {
+      "id": "G031:131",
+      "family": "G",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "historicalLine": 131,
+      "currentLine": 132,
+      "symbol": "TextPresentation",
+      "statement": "  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;",
+      "operation": "TextPresentation.isEmojiNotation",
+      "candidateLine": 132,
+      "candidateStatement": "  if (TextPresentation.isEmojiNotation()) player.requirementChecks.permanent.emojiGalaxies++;"
+    },
+    {
+      "id": "G031:171",
+      "family": "G",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "historicalLine": 171,
+      "currentLine": 172,
+      "symbol": "TextPresentation",
+      "statement": "  if (Notations.current === Notation.emoji) {",
+      "operation": "TextPresentation.isEmojiNotation",
+      "candidateLine": 172,
+      "candidateStatement": "  if (TextPresentation.isEmojiNotation()) {"
+    },
+    {
+      "id": "G032:131",
+      "family": "G",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "historicalLine": 131,
+      "currentLine": 132,
+      "symbol": "TextPresentation",
+      "statement": "  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;",
+      "operation": "TextPresentation.isEmojiNotation",
+      "candidateLine": 132,
+      "candidateStatement": "  if (TextPresentation.isEmojiNotation()) player.requirementChecks.permanent.emojiGalaxies++;"
+    },
+    {
+      "id": "G032:171",
+      "family": "G",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "historicalLine": 171,
+      "currentLine": 172,
+      "symbol": "TextPresentation",
+      "statement": "  if (Notations.current === Notation.emoji) {",
+      "operation": "TextPresentation.isEmojiNotation",
+      "candidateLine": 172,
+      "candidateStatement": "  if (TextPresentation.isEmojiNotation()) {"
+    },
+    {
+      "id": "G105:69",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 69,
+      "currentLine": 69,
+      "symbol": "QuotePresentation",
+      "statement": "    Quote.clearAll();",
+      "operation": "QuotePresentation.clearAll",
+      "candidateLine": 70,
+      "candidateStatement": "    QuotePresentation.clearAll();"
+    },
+    {
+      "id": "G106:37",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 37,
+      "currentLine": 37,
+      "symbol": "PrestigePresentation",
+      "statement": "    GlyphAppearanceHandler.unlockSet();",
+      "operation": "PrestigePresentation.unlockCompletionCosmetic",
+      "candidateLine": 38,
+      "candidateStatement": "    PrestigePresentation.unlockCompletionCosmetic();"
+    },
+    {
+      "id": "G107:68",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 68,
+      "currentLine": 68,
+      "symbol": "ModalPresentation",
+      "statement": "    Modal.hideAll();",
+      "operation": "ModalPresentation.hideAll",
+      "candidateLine": 69,
+      "candidateStatement": "    ModalPresentation.hideAll();"
+    },
+    {
+      "id": "G108:92",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 92,
+      "currentLine": 92,
+      "symbol": "TextPresentation",
+      "statement": "    Notations.all.find(n => n.name === player.options.notation).setAsCurrent();",
+      "operation": "TextPresentation.restoreNotation",
+      "candidateLine": 92,
+      "candidateStatement": "    TextPresentation.restoreNotation();"
+    },
+    {
+      "id": "G109:91",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 91,
+      "currentLine": 91,
+      "symbol": "PrestigePresentation",
+      "statement": "    Themes.find(Theme.currentName()).set();",
+      "operation": "PrestigePresentation.restoreTheme",
+      "candidateLine": 91,
+      "candidateStatement": "    PrestigePresentation.restoreTheme();"
+    },
+    {
+      "id": "G110:91",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 91,
+      "currentLine": 91,
+      "symbol": "PrestigePresentation",
+      "statement": "    Themes.find(Theme.currentName()).set();",
+      "operation": "PrestigePresentation.restoreTheme",
+      "candidateLine": 91,
+      "candidateStatement": "    PrestigePresentation.restoreTheme();"
+    },
+    {
+      "id": "G111:82",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 82,
+      "currentLine": 82,
+      "symbol": "PrestigePresentation",
+      "statement": "    ui.view.newUI = player.options.newUI;",
+      "operation": "PrestigePresentation.restoreViewOptions",
+      "candidateLine": 83,
+      "candidateStatement": "    PrestigePresentation.restoreViewOptions();"
+    },
+    {
+      "id": "G111:83",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "historicalLine": 83,
+      "currentLine": 83,
+      "symbol": "PrestigePresentation",
+      "statement": "    ui.view.news = player.options.news.enabled;",
+      "operation": "PrestigePresentation.restoreViewOptions",
+      "candidateLine": 83,
+      "candidateStatement": "    PrestigePresentation.restoreViewOptions();"
+    },
+    {
+      "id": "G112:222",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "historicalLine": 222,
+      "currentLine": 223,
+      "symbol": "PrestigePresentation",
+      "statement": "  PerkNetwork.updatePerkColor();",
+      "operation": "PrestigePresentation.refreshPerkColors",
+      "candidateLine": 223,
+      "candidateStatement": "  PrestigePresentation.refreshPerkColors();"
+    },
+    {
+      "id": "G118:230",
+      "family": "K",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "historicalLine": 230,
+      "currentLine": 231,
+      "symbol": "PrestigePresentation",
+      "statement": "  if (Theme.current().isDark()) document.getElementById(\"realityanimbg\").style.filter = \"invert(1)\";",
+      "operation": "PrestigePresentation.applyRealityTheme",
+      "candidateLine": 231,
+      "candidateStatement": "  PrestigePresentation.applyRealityTheme();"
+    }
+  ],
+  "blobs": {
+    "src/sistemas/produccion/multiplicadores/core/galaxy.js": "d0f00f4023b26dbf41858a11cf0fe41509b23bce",
+    "src/interfaz/proyecciones/core/notations.js": "3e3424a3a39a9334785e2442b3bff2b2d475a454",
+    "src/sistemas/progresion/prestigio/core/new-game.js": "da7712f67705017b8b17bc752bfa96fc33744b22",
+    "src/interfaz/proyecciones/core/celestials/quotes.js": "38956390ab4121e1f0d463804792f622aad7a935",
+    "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js": "1b6501d2c819601f22e510a7c51718f7e3f19c19",
+    "src/interfaz/proyecciones/core/modal.js": "6d6a9244920830362599027789e1a703d8e626bd",
+    "src/interfaz/proyecciones/core/themes.js": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+    "src/interfaz/proyecciones/core/ui.js": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+    "src/sistemas/progresion/prestigio/core/reality.js": "a2b53ae3e28e7cdd4bfeb828c980c8f0b7d9d950",
+    "src/interfaz/componentes/tabs/perks/PerksTab.vue": "a6687e6659c1a548da744275e2cb7bb2be76dbb9",
+    "src/interfaz/proyecciones/core/presentation-adapters.js": "9adf7b1f09c555ec562f4ebc938861dc53521f37",
+    "src/motor/comandos/core/presentation-ports.js": "e2b33110fd6a0a861f1848662732ac676a6d53c6"
+  },
+  "files": {
+    "src/interfaz/proyecciones/core/presentation-adapters.js": {
+      "before": "f418edc990090c7dbb1149162a10f31cfec52ccb",
+      "after": "9adf7b1f09c555ec562f4ebc938861dc53521f37",
+      "patches": [
+        {
+          "at": 13,
+          "before": [
+            "  quantifyInt: (...args) => quantifyInt(...args)"
+          ],
+          "after": [
+            "  quantifyInt: (...args) => quantifyInt(...args),",
+            "  // Live UI initialization matters: do not substitute the persisted notation option.",
+            "  isEmojiNotation: () => Notations.current === Notation.emoji,",
+            "  restoreNotation: () => Notations.all.find(n => n.name === player.options.notation).setAsCurrent()"
+          ]
+        },
+        {
+          "at": 31,
+          "before": [],
+          "after": [
+            "  },",
+            "  // These are synchronous prestige lifecycle effects; their authorities remain the existing providers.",
+            "  unlockCompletionCosmetic: () => GlyphAppearanceHandler.unlockSet(),",
+            "  restoreViewOptions() {",
+            "    ui.view.newUI = player.options.newUI;",
+            "    ui.view.news = player.options.news.enabled;",
+            "  },",
+            "  restoreTheme: () => Themes.find(Theme.currentName()).set(),",
+            "  refreshPerkColors: () => PerkNetwork.updatePerkColor(),",
+            "  applyRealityTheme() {",
+            "    if (Theme.current().isDark()) document.getElementById(\"realityanimbg\").style.filter = \"invert(1)\";",
+            "    else document.getElementById(\"realityanimbg\").style.filter = \"\";"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/celestials/quotes.js": {
+      "before": "642f6a75abb37cb3e30125345897ff2a390aa958",
+      "after": "38956390ab4121e1f0d463804792f622aad7a935",
+      "patches": [
+        {
+          "at": 114,
+          "before": [
+            "  present: quote => Quote.addToQueue(quote)"
+          ],
+          "after": [
+            "  present: quote => Quote.addToQueue(quote),",
+            "  clearAll: () => Quote.clearAll()"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/presentation-ports.js": {
+      "before": "6d5da28fec6f5659c5f5ddffa49c443e0128d23a",
+      "after": "e2b33110fd6a0a861f1848662732ac676a6d53c6",
+      "patches": [
+        {
+          "at": 20,
+          "before": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"formatX\", \"quantify\", \"quantifyInt\"]);",
+            "const quotes = createPort(\"QuotePresentation\", [\"createLine\", \"present\"]);",
+            "const transitions = createPort(\"PrestigePresentation\", [\"isDisplaying\", \"play\"]);"
+          ],
+          "after": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"formatX\", \"quantify\", \"quantifyInt\", \"isEmojiNotation\", \"restoreNotation\"]);",
+            "const quotes = createPort(\"QuotePresentation\", [\"createLine\", \"present\", \"clearAll\"]);",
+            "const transitions = createPort(\"PrestigePresentation\", [\"isDisplaying\", \"play\", \"unlockCompletionCosmetic\", \"restoreViewOptions\", \"restoreTheme\", \"refreshPerkColors\", \"applyRealityTheme\"]);"
+          ]
+        },
+        {
+          "at": 33,
+          "before": [
+            "  quantifyInt: (...args) => text.call(\"quantifyInt\", ...args)"
+          ],
+          "after": [
+            "  quantifyInt: (...args) => text.call(\"quantifyInt\", ...args),",
+            "  isEmojiNotation: () => text.call(\"isEmojiNotation\"),",
+            "  restoreNotation: () => text.call(\"restoreNotation\")"
+          ]
+        },
+        {
+          "at": 41,
+          "before": [
+            "  present: quote => quotes.call(\"present\", quote)"
+          ],
+          "after": [
+            "  present: quote => quotes.call(\"present\", quote),",
+            "  clearAll: () => quotes.call(\"clearAll\")"
+          ]
+        },
+        {
+          "at": 48,
+          "before": [
+            "  play: kind => transitions.call(\"play\", kind)"
+          ],
+          "after": [
+            "  play: kind => transitions.call(\"play\", kind),",
+            "  unlockCompletionCosmetic: () => transitions.call(\"unlockCompletionCosmetic\"),",
+            "  restoreViewOptions: () => transitions.call(\"restoreViewOptions\"),",
+            "  restoreTheme: () => transitions.call(\"restoreTheme\"),",
+            "  refreshPerkColors: () => transitions.call(\"refreshPerkColors\"),",
+            "  applyRealityTheme: () => transitions.call(\"applyRealityTheme\")"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "before": "640277ff05376ba0cc0f437f513da11903755738",
+      "after": "a2b53ae3e28e7cdd4bfeb828c980c8f0b7d9d950",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { NavigationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, TextPresentation, PrestigePresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 222,
+          "before": [
+            "  PerkNetwork.updatePerkColor();"
+          ],
+          "after": [
+            "  PrestigePresentation.refreshPerkColors();"
+          ]
+        },
+        {
+          "at": 230,
+          "before": [
+            "  if (Theme.current().isDark()) document.getElementById(\"realityanimbg\").style.filter = \"invert(1)\";",
+            "  else document.getElementById(\"realityanimbg\").style.filter = \"\";"
+          ],
+          "after": [
+            "  PrestigePresentation.applyRealityTheme();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/new-game.js": {
+      "before": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "after": "da7712f67705017b8b17bc752bfa96fc33744b22",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation, QuotePresentation, PrestigePresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 37,
+          "before": [
+            "    GlyphAppearanceHandler.unlockSet();"
+          ],
+          "after": [
+            "    PrestigePresentation.unlockCompletionCosmetic();"
+          ]
+        },
+        {
+          "at": 68,
+          "before": [
+            "    Modal.hideAll();",
+            "    Quote.clearAll();"
+          ],
+          "after": [
+            "    ModalPresentation.hideAll();",
+            "    QuotePresentation.clearAll();"
+          ]
+        },
+        {
+          "at": 82,
+          "before": [
+            "    ui.view.newUI = player.options.newUI;",
+            "    ui.view.news = player.options.news.enabled;"
+          ],
+          "after": [
+            "    PrestigePresentation.restoreViewOptions();"
+          ]
+        },
+        {
+          "at": 90,
+          "before": [
+            "    Themes.find(Theme.currentName()).set();",
+            "    Notations.all.find(n => n.name === player.options.notation).setAsCurrent();"
+          ],
+          "after": [
+            "    PrestigePresentation.restoreTheme();",
+            "    TextPresentation.restoreNotation();"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/galaxy.js": {
+      "before": "87a1dd79c1eba82ddb2465cdb7da14d8d1d76643",
+      "after": "d0f00f4023b26dbf41858a11cf0fe41509b23bce",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 131,
+          "before": [
+            "  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;"
+          ],
+          "after": [
+            "  if (TextPresentation.isEmojiNotation()) player.requirementChecks.permanent.emojiGalaxies++;"
+          ]
+        },
+        {
+          "at": 171,
+          "before": [
+            "  if (Notations.current === Notation.emoji) {"
+          ],
+          "after": [
+            "  if (TextPresentation.isEmojiNotation()) {"
+          ]
+        }
+      ]
+    }
+  }
+}

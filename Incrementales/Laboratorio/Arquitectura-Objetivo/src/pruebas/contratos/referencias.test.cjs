@@ -49,6 +49,8 @@ eventPresentationConsumers.add("src/sistemas/progresion/desbloqueos/core/time-st
 eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/effarig.js");
 eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js");
 eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/ra/ra.js");
+// 7E.2: one exact new import in the existing prestige consumer.
+eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/new-game.js");
 const targets=new Set([sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;

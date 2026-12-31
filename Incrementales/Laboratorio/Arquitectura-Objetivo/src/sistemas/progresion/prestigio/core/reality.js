@@ -1,4 +1,4 @@
-import { NavigationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, TextPresentation, PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -220,7 +220,7 @@ export function processManualReality(sacrifice, glyphID) {
 
   // Should be here so that the perk graphics update even when we're on the perk subtab, while also keeping its
   // relatively expensive operations off of the reality reset hot path for when realities are significantly faster
-  PerkNetwork.updatePerkColor();
+  PrestigePresentation.refreshPerkColors();
 }
 
 export function runRealityAnimation() {
@@ -228,8 +228,7 @@ export function runRealityAnimation() {
   document.getElementById("ui").style.animation = "a-realize 10s 1";
   document.getElementById("realityanimbg").style.animation = "a-realizebg 10s 1";
   document.getElementById("realityanimbg").style.display = "block";
-  if (Theme.current().isDark()) document.getElementById("realityanimbg").style.filter = "invert(1)";
-  else document.getElementById("realityanimbg").style.filter = "";
+  PrestigePresentation.applyRealityTheme();
   setTimeout(() => {
     document.getElementById("realityanimbg").play();
     document.getElementById("realityanimbg").currentTime = 0;

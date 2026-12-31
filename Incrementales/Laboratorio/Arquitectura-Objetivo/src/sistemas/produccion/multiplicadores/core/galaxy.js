@@ -1,4 +1,4 @@
-import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 export const GALAXY_TYPE = {
@@ -129,7 +129,7 @@ function galaxyReset() {
     player.dimensionBoosts = 0;
   }
   softReset(0);
-  if (Notations.current === Notation.emoji) player.requirementChecks.permanent.emojiGalaxies++;
+  if (TextPresentation.isEmojiNotation()) player.requirementChecks.permanent.emojiGalaxies++;
   // This is specifically reset here because the check is actually per-galaxy and not per-infinity
   player.requirementChecks.infinity.noSacrifice = true;
   EventHub.dispatch(GAME_EVENT.GALAXY_RESET_AFTER);
@@ -169,7 +169,7 @@ function maxBuyGalaxies(limit = Number.MAX_VALUE) {
   const newGalaxies = Math.clampMax(
     Galaxy.buyableGalaxies(Math.round(dim.totalAmount.toNumber())),
     limit);
-  if (Notations.current === Notation.emoji) {
+  if (TextPresentation.isEmojiNotation()) {
     player.requirementChecks.permanent.emojiGalaxies += newGalaxies - player.galaxies;
   }
   // Galaxy count is incremented by galaxyReset(), so add one less than we should:

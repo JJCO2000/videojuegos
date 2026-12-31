@@ -11,7 +11,10 @@ TextPresentation.register({
   formatInt: (...args) => formatInt(...args),
   formatX: (...args) => formatX(...args),
   quantify: (...args) => quantify(...args),
-  quantifyInt: (...args) => quantifyInt(...args)
+  quantifyInt: (...args) => quantifyInt(...args),
+  // Live UI initialization matters: do not substitute the persisted notation option.
+  isEmojiNotation: () => Notations.current === Notation.emoji,
+  restoreNotation: () => Notations.all.find(n => n.name === player.options.notation).setAsCurrent()
 });
 
 const animations = {
@@ -26,6 +29,18 @@ PrestigePresentation.register({
     const animation = animations[kind];
     if (!animation) throw new Error("Unknown prestige animation");
     FullScreenAnimationHandler.display(...animation);
+  },
+  // These are synchronous prestige lifecycle effects; their authorities remain the existing providers.
+  unlockCompletionCosmetic: () => GlyphAppearanceHandler.unlockSet(),
+  restoreViewOptions() {
+    ui.view.newUI = player.options.newUI;
+    ui.view.news = player.options.news.enabled;
+  },
+  restoreTheme: () => Themes.find(Theme.currentName()).set(),
+  refreshPerkColors: () => PerkNetwork.updatePerkColor(),
+  applyRealityTheme() {
+    if (Theme.current().isDark()) document.getElementById("realityanimbg").style.filter = "invert(1)";
+    else document.getElementById("realityanimbg").style.filter = "";
   }
 });
 
