@@ -1,0 +1,283 @@
+{
+  "scope": "P1.1n H/J2 R01 R14 R15",
+  "base": "9212c8aacd881df8a31df8249ea864029f243a27",
+  "candidate": "3308e86a7ced616bb4583f73f61222ea849e5228",
+  "baseline": {
+    "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-paquetes-HJ-linea-base.json",
+    "sha": "d76b958a0100038161dd830e9a51bdc6263def6f",
+    "run": 52877267966
+  },
+  "run": 52882541279,
+  "job": 163714542925,
+  "conclusion": "success",
+  "priorAttempt": {
+    "run": 52882216062,
+    "job": 163713460347,
+    "candidate": "0551cbaa750dc4d90b41cb8b78ba11fc326d0b67",
+    "reason": "scanner ran after npm ci; graph included node_modules, causing 164 lexical errors in dependencies and 171 Acorn parse errors; no runtime change in follow-up"
+  },
+  "sourceBlobs": [
+    {
+      "id": "R01",
+      "path": "src/motor/estado/core/speedrun.js",
+      "before": "3bd337d32c8463baa225d15605caad67612e6e42",
+      "after": "c725fc7067691a8b6475f955f83907aade8f717a"
+    },
+    {
+      "id": "R14",
+      "path": "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js",
+      "before": "78c6e2b2deca8483f39e9e1210dc25b4ca5d26ba",
+      "after": "aa1a26f30e00be220a9f1d73830a1ba69328140c"
+    },
+    {
+      "id": "R15",
+      "path": "src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyer.js",
+      "before": "c4da65e13bbf8908c6641d787a950adb43a49b78",
+      "after": "797e40ab00999f889b0a1cd9eae0def1d2d68cea"
+    }
+  ],
+  "counts": {
+    "isolatedExact": 228,
+    "browserFocalExact": 4,
+    "browserFocalCases": 26,
+    "contracts": 135,
+    "integralScenarios": 94,
+    "exactHistoricalSnapshotsIncludingHJ": 61,
+    "errors": 0,
+    "runtimeFilesChanged": 3,
+    "gameUIBefore": 18,
+    "gameUIAfter": 15,
+    "indebtedBefore": 10,
+    "indebtedAfter": 7,
+    "protected": 7,
+    "legitimate": 1
+  },
+  "checks": {
+    "sourceScopeExact": true,
+    "portsUnchanged": true,
+    "adaptersUnchanged": true,
+    "baselineUnchanged": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true,
+    "noNewIntermediaries": true
+  },
+  "metrics": {
+    "static": {
+      "acorn": "8.16.0",
+      "files": 743,
+      "vueWithoutScript": 0,
+      "moduleReferences": 1611,
+      "uniqueModuleEdges": 1611,
+      "externalReferences": 99,
+      "unresolved": 0,
+      "nonliteralDynamic": 0,
+      "parseErrors": 0,
+      "moduleCycles": [],
+      "subCycles": [
+        19
+      ],
+      "coreToUIReferences": 34,
+      "uiFiles": 522,
+      "uiWriteSites": 166,
+      "uiWriteFiles": 65,
+      "uiDirect": 155,
+      "uiAliasCandidates": 11,
+      "uiCategories": {
+        "preferencia": 90,
+        "otro-state-revisar": 21,
+        "progreso/configuracion-de-dominio": 55
+      },
+      "facadeCandidates": 127,
+      "templateCandidates": 0,
+      "globalFacadeReferenceSites": 2152,
+      "layerEdges": {
+        "adaptadores -> adaptadores": 34,
+        "adaptadores -> datos": 4,
+        "adaptadores -> sistemas": 2,
+        "adaptadores -> interfaz": 2,
+        "datos -> motor": 39,
+        "datos -> datos": 76,
+        "datos -> formulas": 2,
+        "datos -> adaptadores": 5,
+        "datos -> interfaz": 13,
+        "datos -> sistemas": 1,
+        "formulas -> datos": 1,
+        "interfaz -> datos": 105,
+        "interfaz -> adaptadores": 19,
+        "interfaz -> interfaz": 878,
+        "interfaz -> sistemas": 16,
+        "interfaz -> formulas": 2,
+        "interfaz -> motor": 48,
+        "motor -> datos": 16,
+        "motor -> motor": 18,
+        "motor -> sistemas": 56,
+        "motor -> adaptadores": 11,
+        "motor -> interfaz": 21,
+        "sistemas -> sistemas": 133,
+        "sistemas -> motor": 29,
+        "sistemas -> datos": 78,
+        "sistemas -> formulas": 1,
+        "sistemas -> adaptadores": 1
+      }
+    },
+    "lex": {
+      "implicitReferences": 15164,
+      "implicitPairs": 3731,
+      "additionalPairs": 3704,
+      "combinedModuleSccSizes": [
+        604
+      ],
+      "combinedSubsystemScc": [
+        [
+          "adaptadores/persistencia",
+          "adaptadores/plataforma",
+          "adaptadores/servicios",
+          "datos/dominios",
+          "datos/generales",
+          "formulas/generales",
+          "interfaz/acciones",
+          "interfaz/componentes",
+          "interfaz/proyecciones",
+          "motor/comandos",
+          "motor/estado",
+          "motor/simulacion",
+          "motor/tiempo",
+          "sistemas/automatizacion/ejecucion",
+          "sistemas/automatizacion/politicas",
+          "sistemas/economia/compras",
+          "sistemas/economia/recursos",
+          "sistemas/produccion/multiplicadores",
+          "sistemas/produccion/unidades",
+          "sistemas/progresion/desbloqueos",
+          "sistemas/progresion/niveles",
+          "sistemas/progresion/prestigio"
+        ]
+      ],
+      "status": {
+        "OWNER_CANDIDATE": 15110,
+        "UNRESOLVED_CANDIDATE": 52,
+        "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+        "MULTIPLE_PUBLICATION_SITES": 1
+      },
+      "dynamicGlobalSites": 2,
+      "errors": []
+    },
+    "crossStatic": 226,
+    "crossImplicit": 6018,
+    "crossStaticUnique": 226,
+    "crossImplicitPairs": 1879
+  },
+  "markers": [
+    "2026-12-31T01:57:34.0570949Z HJ2_SCOPE_EXACT 18 15 0 0",
+    "2026-12-31T01:57:35.7454546Z HJ2_ISOLATED_EXACT 228",
+    "2026-12-31T01:57:38.6857479Z # tests 135",
+    "2026-12-31T01:57:38.6857762Z # pass 135",
+    "2026-12-31T01:57:38.6857877Z # fail 0",
+    "2026-12-31T01:57:50.6343424Z HJ2_STATIC_ACCEPTANCE_OK",
+    "2026-12-31T01:59:33.5379626Z PRODUCTION_SNAPSHOTS_EXACT 6",
+    "2026-12-31T01:59:33.5379781Z U01_SNAPSHOTS_EXACT 6",
+    "2026-12-31T01:59:33.5379935Z VISUAL_NOTIFY_SNAPSHOTS_EXACT 5",
+    "2026-12-31T01:59:33.5380082Z N19_SNAPSHOTS_EXACT 4",
+    "2026-12-31T01:59:33.5380214Z GLYPH_SNAPSHOTS_EXACT 4",
+    "2026-12-31T01:59:33.5380349Z STUDIES_SNAPSHOTS_EXACT 5",
+    "2026-12-31T01:59:33.5380493Z B3_BROWSER_EXACT 5 25",
+    "2026-12-31T01:59:33.5434306Z C2_BROWSER_EXACT 4 18",
+    "2026-12-31T01:59:33.5580836Z D3_BROWSER_EXACT 5 25",
+    "2026-12-31T01:59:33.5692738Z E2_BROWSER_EXACT 4 25",
+    "2026-12-31T01:59:33.6003105Z F2_BROWSER_EXACT 5 27",
+    "2026-12-31T01:59:33.6146700Z G2_BROWSER_EXACT 4 25",
+    "2026-12-31T01:59:33.6250210Z HJ2_BROWSER_EXACT 4 26"
+  ],
+  "remainingRaw": [
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:86:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:412:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:432:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:643:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:892:  GameUI.notify.showBlackHoles = true;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:904:  GameUI.notify.showBlackHoles = false;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:1052:  GameUI.initialized = supportedBrowser;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:260:        if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:261:          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:268:      if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:269:        GameUI.notify.blackHole(`${this.description(true)} has activated!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:376:    GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:220:    GameUI.notify.automator(`Imported Script \"${name}\"`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:826:      GameUI.notify.error(\"Automator halted - too many consecutive no-ops detected\");",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js:351:        GameUI.notify.automator(`Automator: ${notifyText[0].image}`);"
+  ],
+  "browser": {
+    "n": 94,
+    "pass": 94,
+    "errors": 0,
+    "blockedExternal": 214,
+    "blockedMedia": 107
+  },
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Alcance y caracterizaciones acumuladas",
+      "conclusion": "success"
+    },
+    {
+      "name": "Contratos históricos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Grafo estático de fuentes antes de instalar dependencias",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Escaneo estático y frontera",
+      "conclusion": "success"
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Regresión 94 y contraste exacto H/J I91–I94",
+      "conclusion": "success"
+    },
+    {
+      "name": "Confirmar restauración exacta",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "Finite measured cases; no universal equivalence or build complete / cold start claim.",
+    "Diagnostic build uses blocked external and media resources; general offline scenarios passed, not exhaustive per-autobuyer offline routes.",
+    "Original edge cases (zero-rounded record and partial commit on notice/update failure) preserved, not fixed.",
+    "291 minus 3 = 288 historical structural candidates expected, not individually recertified."
+  ]
+}
