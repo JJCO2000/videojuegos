@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState } from "../../../../../../datos/generales/core/utils.js";
@@ -37,7 +38,7 @@ class PelleStrikeState extends BitUpgradeState {
   }
 
   onUnlock() {
-    GameUI.notify.strike(`You encountered a Pelle Strike: ${this.requirement}`);
+    VisualNotificationPresentation.strike(`You encountered a Pelle Strike: ${this.requirement}`);
     player.celestials.pelle.collapsed.rifts = false;
 
     // If it's paradox, reset the records
