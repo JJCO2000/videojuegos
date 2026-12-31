@@ -1,7 +1,5 @@
 name: Incrementales - P1.1n línea base 7C1
-on:
-  push:
-    branches: [p11/corte-7c1-linea-base-a]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
