@@ -1,3 +1,4 @@
+import { automatorBlocksMap } from "@/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js";
 import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 

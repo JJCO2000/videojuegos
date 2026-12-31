@@ -1,8 +1,10 @@
 // Exact reversal of the scoped 7F.2 runtime patches; no writes to source.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+const {reverse7G2}=require("./revertir-7g2.cjs");
 const manifest=require("../../../../../Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7f2-mapa.json");
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");};
 function reverse7F2(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+ s=reverse7G2(root,p,s);
  const e=manifest.files[p];if(!e)return s;
  if(blob(s)===e.before)return s;
  assert.equal(blob(s),e.after,p+" exact 7F2 candidate");

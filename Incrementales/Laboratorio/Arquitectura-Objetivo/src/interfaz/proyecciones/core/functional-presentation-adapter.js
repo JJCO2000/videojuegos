@@ -17,5 +17,23 @@ FunctionalPresentation.register({
   // Use the existing live UI input state; never keep another timestamp or modifier state.
   getLastClickTime: () => ui.lastClickTime,
   setLastClickTime(time) { ui.lastClickTime = time; },
-  isShiftDown: () => ui.view.shiftDown
+  isShiftDown: () => ui.view.shiftDown,
+  // Live editor projection only. Limits, history, persistence and mode transitions remain in AutomatorData/Backend.
+  automatorDraftLength: mode => mode === AUTOMATOR_TYPE.TEXT
+    ? AutomatorTextUI.editor?.getDoc().getValue().length ?? 0
+    : BlockAutomator.parseLines(BlockAutomator.lines).join("\n").length,
+  automatorEditorIsActive: () => Tabs.current._currentSubtab.name === "Automator",
+  applyAutomatorEditorText(mode, content) {
+    if (mode === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(content);
+    else BlockAutomator.updateEditor(content);
+  },
+  automatorBlockLineNumber: line => BlockAutomator.lineNumber(line),
+  saveAutomatorBlockDraft: () => BlockAutomator.parseTextFromBlocks(),
+  readAutomatorTextDraft: () => AutomatorTextUI.editor.getDoc().getValue(),
+  scrollAutomatorToRawLine: line => AutomatorScroller.scrollToRawLine(line),
+  clearAutomatorHighlights: () => AutomatorHighlighter.clearAllHighlightedLines(),
+  clearAutomatorEditor(mode) {
+    if (mode === AUTOMATOR_TYPE.BLOCK) BlockAutomator.clearEditor();
+    else AutomatorTextUI.clearEditor();
+  }
 });

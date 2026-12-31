@@ -1,3 +1,4 @@
+import { FunctionalPresentation } from "@/motor/comandos/core/functional-presentation.js";
 import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 import { TimeStudyPresets } from "@/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js";
@@ -257,9 +258,7 @@ export const AutomatorData = {
   // any changes made after getting above either limit will never be saved. Note that if the player is on the automator
   // subtab before the automator is unlocked, editor is undefined
   singleScriptCharacters() {
-    return player.reality.automator.type === AUTOMATOR_TYPE.TEXT
-      ? AutomatorTextUI.editor?.getDoc().getValue().length ?? 0
-      : BlockAutomator.parseLines(BlockAutomator.lines).join("\n").length;
+    return FunctionalPresentation.automatorDraftLength(player.reality.automator.type);
   },
   totalScriptCharacters() {
     return Object.values(player.reality.automator.scripts)
@@ -301,18 +300,17 @@ export const AutomatorData = {
   // could in principle be combined into one function to reduce boilerplace, but keeping them
   // separate is probably more readable externally
   undoScriptEdit() {
-    if (this.undoBuffer.length === 0 || Tabs.current._currentSubtab.name !== "Automator") return;
+    if (this.undoBuffer.length === 0 || !FunctionalPresentation.automatorEditorIsActive()) return;
 
     const undoContent = this.undoBuffer.pop();
     this.pushRedoData(this.currentScriptText());
     player.reality.automator.scripts[this.scriptIndex()].content = undoContent;
 
     AutomatorBackend.saveScript(this.scriptIndex(), undoContent);
-    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(undoContent);
-    else BlockAutomator.updateEditor(undoContent);
+    FunctionalPresentation.applyAutomatorEditorText(player.reality.automator.type, undoContent);
   },
   redoScriptEdit() {
-    if (this.redoBuffer.length === 0 || Tabs.current._currentSubtab.name !== "Automator") return;
+    if (this.redoBuffer.length === 0 || !FunctionalPresentation.automatorEditorIsActive()) return;
 
     const redoContent = this.redoBuffer.pop();
     // We call this with a value which is always higher than said threshold, forcing the current text to be pushed
@@ -320,95 +318,7 @@ export const AutomatorData = {
     player.reality.automator.scripts[this.scriptIndex()].content = redoContent;
 
     AutomatorBackend.saveScript(this.scriptIndex(), redoContent);
-    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(redoContent);
-    else BlockAutomator.updateEditor(redoContent);
-  }
-};
-
-export const LineEnum = { Active: "active", Event: "event", Error: "error" };
-
-// Manages line highlighting in a way which is agnostic to the current editor mode (line or block). Ironically this is
-// actually easier to manage in block mode as the Vue components render each line individually and we can just
-// conditionally add classes in the template. The highlighting in text mode needs to be spliced and removed inline
-// within the CodeMirror editor
-export const AutomatorHighlighter = {
-  lines: {
-    active: -1,
-    event: -1,
-    error: -1,
-  },
-
-  updateHighlightedLine(line, key) {
-    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT && line !== -1) {
-      if (!AutomatorTextUI.editor) return;
-      this.removeHighlightedTextLine(key);
-      this.addHighlightedTextLine(line, key);
-    } else {
-      this.lines[key] = line;
-    }
-  },
-
-  // We need to specifically remove the highlighting class from the old line before splicing it in for the new line
-  removeHighlightedTextLine(key) {
-    const removedLine = this.lines[key] - 1;
-    AutomatorTextUI.editor.removeLineClass(removedLine, "background", `c-automator-editor__${key}-line`);
-    AutomatorTextUI.editor.removeLineClass(removedLine, "gutter", `c-automator-editor__${key}-line-gutter`);
-    this.lines[key] = -1;
-  },
-  addHighlightedTextLine(line, key) {
-    AutomatorTextUI.editor.addLineClass(line - 1, "background", `c-automator-editor__${key}-line`);
-    AutomatorTextUI.editor.addLineClass(line - 1, "gutter", `c-automator-editor__${key}-line-gutter`);
-    this.lines[key] = line;
-  },
-
-  clearAllHighlightedLines() {
-    for (const lineType of Object.values(LineEnum)) {
-      if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT && AutomatorTextUI.editor) {
-        for (let line = 0; line < AutomatorTextUI.editor.doc.size; line++) {
-          AutomatorTextUI.editor.removeLineClass(line, "background", `c-automator-editor__${lineType}-line`);
-          AutomatorTextUI.editor.removeLineClass(line, "gutter", `c-automator-editor__${lineType}-line-gutter`);
-        }
-      }
-      this.lines[lineType] = -1;
-    }
-  }
-};
-
-// Manages line highlighting in a way which is agnostic to the current editor mode (line or block)
-export const AutomatorScroller = {
-  // Block editor counts lines differently due to modified loop structure; this method handles that internally
-  scrollToRawLine(line) {
-    const targetLine = player.reality.automator.type === AUTOMATOR_TYPE.TEXT
-      ? line
-      : AutomatorBackend.translateLineNumber(line);
-    this.scrollToLine(targetLine);
-  },
-
-  scrollToLine(line) {
-    let editor, textHeight, lineToScroll;
-    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) {
-      // We can't use CodeMirror's scrollIntoView() method as that forces the entire viewport to keep the line in view.
-      // This can potentially cause a softlock with "follow execution" enabled on sufficiently short screens.
-      editor = document.querySelector(".CodeMirror-scroll");
-      textHeight = AutomatorTextUI.editor.defaultTextHeight();
-      lineToScroll = line + 1;
-    } else {
-      editor = BlockAutomator.editor;
-      textHeight = 34.5;
-      lineToScroll = line;
-    }
-
-    // In both cases we might potentially try to scroll before the editor has properly initialized (ie. the automator
-    // itself ends up loading up faster than the editor UI element)
-    if (!editor) return;
-
-    const paddedHeight = editor.clientHeight - 40;
-    const newScrollPos = textHeight * (lineToScroll - 1);
-    if (newScrollPos > editor.scrollTop + paddedHeight) editor.scrollTo(0, newScrollPos - paddedHeight);
-    if (newScrollPos < editor.scrollTop) editor.scrollTo(0, newScrollPos);
-    if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {
-      BlockAutomator.gutter.style.bottom = `${editor.scrollTop}px`;
-    }
+    FunctionalPresentation.applyAutomatorEditorText(player.reality.automator.type, redoContent);
   }
 };
 
@@ -471,7 +381,7 @@ export const AutomatorBackend = {
   // to make sure the player is presented with the correct line number
   translateLineNumber(num) {
     if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) return num;
-    return BlockAutomator.lineNumber(num);
+    return FunctionalPresentation.automatorBlockLineNumber(num);
   },
 
   get currentLineNumber() {
@@ -768,7 +678,7 @@ export const AutomatorBackend = {
         stack = AutomatorBackend.stack.top;
         // If single step completes the last line and repeat is off, the command stack will be empty and
         // scrolling will cause an error
-        if (stack && this.state.followExecution) AutomatorScroller.scrollToRawLine(stack.lineNumber);
+        if (stack && this.state.followExecution) FunctionalPresentation.scrollAutomatorToRawLine(stack.lineNumber);
         this.state.mode = AUTOMATOR_MODE.PAUSE;
         return;
       case AUTOMATOR_MODE.RUN:
@@ -992,7 +902,7 @@ export const AutomatorBackend = {
     const state = this.state;
     const focusedScript = state.topLevelScript === state.editorScript;
     if (focusedScript && this.isRunning && state.followExecution) {
-      AutomatorScroller.scrollToRawLine(AutomatorBackend.stack.top.lineNumber);
+      FunctionalPresentation.scrollAutomatorToRawLine(AutomatorBackend.stack.top.lineNumber);
     }
   },
 
@@ -1005,7 +915,7 @@ export const AutomatorBackend = {
     this.stack.clear();
     this.state.mode = AUTOMATOR_MODE.PAUSE;
     this.hasJustCompleted = true;
-    AutomatorHighlighter.clearAllHighlightedLines();
+    FunctionalPresentation.clearAutomatorHighlights();
   },
 
   pause() {
@@ -1042,29 +952,25 @@ export const AutomatorBackend = {
     if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {
       // When recovering an unparseable saved block script, its text is authoritative. Never
       // overwrite it with stale or empty editor blocks during the fallback.
-      if (!preserveText) BlockAutomator.parseTextFromBlocks();
+      if (!preserveText) FunctionalPresentation.saveAutomatorBlockDraft();
       player.reality.automator.type = AUTOMATOR_TYPE.TEXT;
       if (preserveText) {
         this.findScript(scriptID)?.compile();
         AutomatorData.needsRecompile = true;
       }
     } else {
-      const toConvert = AutomatorTextUI.editor.getDoc().getValue();
-      // Needs to be called to update the lines prop in the BlockAutomator object
-      BlockAutomator.updateEditor(toConvert);
+      const toConvert = FunctionalPresentation.readAutomatorTextDraft();
+      // Update the block editor before saving and changing modes.
+      FunctionalPresentation.applyAutomatorEditorText(AUTOMATOR_TYPE.BLOCK, toConvert);
       AutomatorBackend.saveScript(scriptID, toConvert);
       player.reality.automator.type = AUTOMATOR_TYPE.BLOCK;
     }
-    AutomatorHighlighter.clearAllHighlightedLines();
+    FunctionalPresentation.clearAutomatorHighlights();
     EventHub.ui.dispatch(GAME_EVENT.AUTOMATOR_TYPE_CHANGED);
   },
 
   clearEditor() {
-    if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {
-      BlockAutomator.clearEditor();
-    } else {
-      AutomatorTextUI.clearEditor();
-    }
+    FunctionalPresentation.clearAutomatorEditor(player.reality.automator.type);
   },
 
   stack: {

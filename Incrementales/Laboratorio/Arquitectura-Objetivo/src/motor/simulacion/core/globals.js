@@ -38,6 +38,7 @@ export * from "../../../sistemas/progresion/niveles/core/celestials/pelle/game-e
 export * from "../../../sistemas/progresion/niveles/core/celestials/celestials.js";
 
 export * from "../../../sistemas/automatizacion/ejecucion/core/automator/index.js";
+export * from "../../../interfaz/proyecciones/core/automator-editor-presentation.js";
 
 export * from "../../estado/core/player-progress.js";
 export * from "../../../interfaz/proyecciones/core/modal.js";

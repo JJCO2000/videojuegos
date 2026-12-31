@@ -1,3 +1,4 @@
+import { UIID } from "@/datos/generales/core/ui-id.js";
 import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { lexer, tokenMap as T } from "./lexer";
 import { AutomatorCommands } from "./automator-commands";

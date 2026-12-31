@@ -37,6 +37,9 @@ function automatorFixture() {
     GAME_EVENT: { AUTOMATOR_SAVE_CHANGED: "save", AUTOMATOR_CONSTANT_CHANGED: "constant", AUTOMATOR_TYPE_CHANGED: "type" },
     AUTOMATOR_TYPE: { TEXT: 0, BLOCK: 1 }, Tutorial: { moveOn() {} }, TUTORIAL_STATE: { AUTOMATOR: 1 },
     AutomatorHighlighter: { clearAllHighlightedLines() {} }, BlockAutomator: { parseTextFromBlocks() { scripts[1].content = ""; } } });
+  for (const file of ["src/motor/comandos/core/functional-presentation.js", "src/interfaz/proyecciones/core/functional-presentation-adapter.js"]) {
+    vm.runInContext(load(file).s.replace(/^import .*;\n/gm, "").replace(/^export /gm, ""), c);
+  }
   const data = evalObject(f, "AutomatorData", c);
   c.AutomatorData = data;
   const backend = evalObject(f, "AutomatorBackend", c);

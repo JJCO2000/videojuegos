@@ -1,6 +1,6 @@
 // Neutral synchronous boundary. The adapter observes live UI state; the port stores no player or view data.
 let implementation;
-const operations = ["effectiveNotationIsPainful", "statisticsAreOpen", "requestGlyphWeightsPanel", "requestGlyphSidebarPanel", "tutorialEffectIsActive", "setTutorialActive", "advanceTutorialState", "getLastClickTime", "setLastClickTime", "isShiftDown"];
+const operations = ["effectiveNotationIsPainful", "statisticsAreOpen", "requestGlyphWeightsPanel", "requestGlyphSidebarPanel", "tutorialEffectIsActive", "setTutorialActive", "advanceTutorialState", "getLastClickTime", "setLastClickTime", "isShiftDown", "automatorDraftLength", "automatorEditorIsActive", "applyAutomatorEditorText", "automatorBlockLineNumber", "saveAutomatorBlockDraft", "readAutomatorTextDraft", "scrollAutomatorToRawLine", "clearAutomatorHighlights", "clearAutomatorEditor"];
 function adapter() {
   if (!implementation) throw new Error("Functional presentation adapter not registered");
   return implementation;
@@ -22,5 +22,14 @@ export const FunctionalPresentation = Object.freeze({
   advanceTutorialState() { adapter().advanceTutorialState(); },
   getLastClickTime() { return adapter().getLastClickTime(); },
   setLastClickTime(time) { adapter().setLastClickTime(time); },
-  isShiftDown() { return adapter().isShiftDown(); }
+  isShiftDown() { return adapter().isShiftDown(); },
+  automatorDraftLength(mode) { return adapter().automatorDraftLength(mode); },
+  automatorEditorIsActive() { return adapter().automatorEditorIsActive(); },
+  applyAutomatorEditorText(mode, content) { return adapter().applyAutomatorEditorText(mode, content); },
+  automatorBlockLineNumber(line) { return adapter().automatorBlockLineNumber(line); },
+  saveAutomatorBlockDraft() { return adapter().saveAutomatorBlockDraft(); },
+  readAutomatorTextDraft() { return adapter().readAutomatorTextDraft(); },
+  scrollAutomatorToRawLine(line) { return adapter().scrollAutomatorToRawLine(line); },
+  clearAutomatorHighlights() { return adapter().clearAutomatorHighlights(); },
+  clearAutomatorEditor(mode) { return adapter().clearAutomatorEditor(mode); }
 });

@@ -29,7 +29,7 @@ const themeOwner='src/motor/estado/core/theme-unlocks.js',themeConsumers=new Set
 const newsConsumer='src/datos/dominios/progresion/core/secret-formula/achievements/normal-achievements.js';
 const presetOwner="src/sistemas/progresion/desbloqueos/core/time-studies/time-study-presets.js",presetConsumers=new Set(["src/interfaz/componentes/tabs/time-studies/tt-shop/TimeStudySaveLoadButton.vue", "src/interfaz/componentes/modals/StudyStringModal.vue", "src/interfaz/componentes/modals/AutomatorScriptTemplate.vue", "src/interfaz/componentes/modals/ImportAutomatorDataModal.vue", "src/interfaz/componentes/modals/ImportTimeStudyConstants.vue", "src/interfaz/componentes/tabs/automator/AutomatorDataTransferSingleEntry.vue", "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js"]);
 const functionalPort="src/motor/comandos/core/functional-presentation.js",functionalAdapter="src/interfaz/proyecciones/core/functional-presentation-adapter.js";
-const functionalConsumers=new Set(["src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js","src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js"]);
+const functionalConsumers=new Set(["src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js","src/datos/dominios/progresion/core/secret-formula/achievements/secret-achievements.js","src/datos/dominios/progresion/core/secret-formula/celestials/effarig.js"]);
 const sidebarSelection="src/motor/estado/core/glyph-sidebar-selection.js",newsTextOwner="src/motor/estado/core/news-text-interactions.js";
 const sidebarComponent="src/interfaz/componentes/tabs/glyphs/sidebar/GlyphTabSidebar.vue",newsCatalog="src/interfaz/proyecciones/core/secret-formula/news.js";
 // P1.1n C5: twenty-six mapped consumers (including C6C.8 glyphs, A2 studies, B3, C2, D3, E2, F2, G2, H/J2, K2, I2); the adapter is an existing P1.1f module.
@@ -54,7 +54,15 @@ eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/new-game.
 const tutorialOwner="src/motor/estado/core/tutorial.js",tutorialFacade="src/interfaz/proyecciones/core/tutorial.js";
 functionalConsumers.add("src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js");
 functionalConsumers.add("src/sistemas/progresion/prestigio/core/reality.js");
-const targets=new Set([tutorialOwner,sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
+const g7Edges=new Map([
+ ["src/motor/simulacion/core/globals.js",["src/interfaz/proyecciones/core/automator-editor-presentation.js"]],
+ ["src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",["src/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js"]],
+ ["src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",["src/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js"]],
+ ["src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",["src/datos/generales/core/ui-id.js"]],
+ ["src/interfaz/proyecciones/core/ui.js",["src/datos/generales/core/ui-id.js"]]
+]);
+const g7Owners=new Set([...g7Edges.values()].flat());
+const targets=new Set([...g7Owners,tutorialOwner,sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -95,7 +103,8 @@ test('P0.1: all original internal references preserve their exact destination; S
   assert.equal(now.filter(a=>a===newsTextOwner).length,d===newsCatalog?1:0,d+" news text owner");
   if(eventPresentationConsumers.has(d))assert.equal(now.filter(a=>a===eventPresentationPort).length,1,d+' presentation port');
   assert.equal(now.filter(a=>a===tutorialOwner).length,(d===tutorialFacade||d===globals)?1:0,d+" tutorial owner");
-  const priorNow=now.filter(a=>!(d===tutorialFacade&&a===tutorialOwner)).map(a=>d===globals&&a===tutorialOwner?tutorialFacade:a).filter(a=>!(eventPresentationConsumers.has(d)&&a===eventPresentationPort)).filter(a=>a!==sidebarSelection&&a!==newsTextOwner&&a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
+  assert.deepEqual(now.filter(a=>g7Owners.has(a)),g7Edges.get(d)||[],d+" 7G.2 ownership");
+  const priorNow=now.filter(a=>!g7Owners.has(a)).filter(a=>!(d===tutorialFacade&&a===tutorialOwner)).map(a=>d===globals&&a===tutorialOwner?tutorialFacade:a).filter(a=>!(eventPresentationConsumers.has(d)&&a===eventPresentationPort)).filter(a=>a!==sidebarSelection&&a!==newsTextOwner&&a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});

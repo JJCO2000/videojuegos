@@ -159,10 +159,7 @@ export const GameUI = {
   }
 };
 
-export const UIID = (function() {
-  let id = 0;
-  return { next: () => id++ };
-}());
+export { UIID } from "@/datos/generales/core/ui-id.js";
 
 VTooltip.options.defaultClass = "general-tooltip";
 VTooltip.options.popover.defaultBaseClass = "general-tooltip";

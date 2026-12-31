@@ -1,0 +1,546 @@
+{
+  "base": "8d3826885b840939047e68f6ce1665e48c28085f",
+  "files": {
+    "src/motor/simulacion/core/globals.js": {
+      "before": "7f064a0c4d1cc2fac866b46a681f325cdb7fc1c7",
+      "after": "fa51a751557d2fa1dc2352dfac2384afafeda093",
+      "patches": [
+        {
+          "at": 40,
+          "before": [],
+          "after": [
+            "export * from \"../../../interfaz/proyecciones/core/automator-editor-presentation.js\";"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/functional-presentation.js": {
+      "before": "0235431e482454f0ab48df5fd1e0c234b59a3f8a",
+      "after": "2a72e60c1760befcd64b777f9e7439155e8139ae",
+      "patches": [
+        {
+          "at": 2,
+          "before": [
+            "const operations = [\"effectiveNotationIsPainful\", \"statisticsAreOpen\", \"requestGlyphWeightsPanel\", \"requestGlyphSidebarPanel\", \"tutorialEffectIsActive\", \"setTutorialActive\", \"advanceTutorialState\", \"getLastClickTime\", \"setLastClickTime\", \"isShiftDown\"];"
+          ],
+          "after": [
+            "const operations = [\"effectiveNotationIsPainful\", \"statisticsAreOpen\", \"requestGlyphWeightsPanel\", \"requestGlyphSidebarPanel\", \"tutorialEffectIsActive\", \"setTutorialActive\", \"advanceTutorialState\", \"getLastClickTime\", \"setLastClickTime\", \"isShiftDown\", \"automatorDraftLength\", \"automatorEditorIsActive\", \"applyAutomatorEditorText\", \"automatorBlockLineNumber\", \"saveAutomatorBlockDraft\", \"readAutomatorTextDraft\", \"scrollAutomatorToRawLine\", \"clearAutomatorHighlights\", \"clearAutomatorEditor\"];"
+          ]
+        },
+        {
+          "at": 24,
+          "before": [
+            "  isShiftDown() { return adapter().isShiftDown(); }"
+          ],
+          "after": [
+            "  isShiftDown() { return adapter().isShiftDown(); },",
+            "  automatorDraftLength(mode) { return adapter().automatorDraftLength(mode); },",
+            "  automatorEditorIsActive() { return adapter().automatorEditorIsActive(); },",
+            "  applyAutomatorEditorText(mode, content) { return adapter().applyAutomatorEditorText(mode, content); },",
+            "  automatorBlockLineNumber(line) { return adapter().automatorBlockLineNumber(line); },",
+            "  saveAutomatorBlockDraft() { return adapter().saveAutomatorBlockDraft(); },",
+            "  readAutomatorTextDraft() { return adapter().readAutomatorTextDraft(); },",
+            "  scrollAutomatorToRawLine(line) { return adapter().scrollAutomatorToRawLine(line); },",
+            "  clearAutomatorHighlights() { return adapter().clearAutomatorHighlights(); },",
+            "  clearAutomatorEditor(mode) { return adapter().clearAutomatorEditor(mode); }"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js": {
+      "before": "7a7eb9f2586e9de0a16624eab8d06b983640607d",
+      "after": "7a62d29921350a5c437177f2437421abc9f52fb9",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { automatorBlocksMap } from \"@/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js\";"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js": {
+      "before": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "after": "2e78a42c85a57bdbbe7535b6cfb60332c93b183e",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";"
+          ]
+        },
+        {
+          "at": 260,
+          "before": [
+            "    return player.reality.automator.type === AUTOMATOR_TYPE.TEXT",
+            "      ? AutomatorTextUI.editor?.getDoc().getValue().length ?? 0",
+            "      : BlockAutomator.parseLines(BlockAutomator.lines).join(\"\\n\").length;"
+          ],
+          "after": [
+            "    return FunctionalPresentation.automatorDraftLength(player.reality.automator.type);"
+          ]
+        },
+        {
+          "at": 302,
+          "before": [
+            "    if (this.undoBuffer.length === 0 || Tabs.current._currentSubtab.name !== \"Automator\") return;"
+          ],
+          "after": [
+            "    if (this.undoBuffer.length === 0 || !FunctionalPresentation.automatorEditorIsActive()) return;"
+          ]
+        },
+        {
+          "at": 309,
+          "before": [
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(undoContent);",
+            "    else BlockAutomator.updateEditor(undoContent);"
+          ],
+          "after": [
+            "    FunctionalPresentation.applyAutomatorEditorText(player.reality.automator.type, undoContent);"
+          ]
+        },
+        {
+          "at": 312,
+          "before": [
+            "    if (this.redoBuffer.length === 0 || Tabs.current._currentSubtab.name !== \"Automator\") return;"
+          ],
+          "after": [
+            "    if (this.redoBuffer.length === 0 || !FunctionalPresentation.automatorEditorIsActive()) return;"
+          ]
+        },
+        {
+          "at": 320,
+          "before": [
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(redoContent);",
+            "    else BlockAutomator.updateEditor(redoContent);",
+            "  }",
+            "};",
+            "",
+            "export const LineEnum = { Active: \"active\", Event: \"event\", Error: \"error\" };",
+            "",
+            "// Manages line highlighting in a way which is agnostic to the current editor mode (line or block). Ironically this is",
+            "// actually easier to manage in block mode as the Vue components render each line individually and we can just",
+            "// conditionally add classes in the template. The highlighting in text mode needs to be spliced and removed inline",
+            "// within the CodeMirror editor",
+            "export const AutomatorHighlighter = {",
+            "  lines: {",
+            "    active: -1,",
+            "    event: -1,",
+            "    error: -1,",
+            "  },",
+            "",
+            "  updateHighlightedLine(line, key) {",
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT && line !== -1) {",
+            "      if (!AutomatorTextUI.editor) return;",
+            "      this.removeHighlightedTextLine(key);",
+            "      this.addHighlightedTextLine(line, key);",
+            "    } else {",
+            "      this.lines[key] = line;",
+            "    }",
+            "  },",
+            "",
+            "  // We need to specifically remove the highlighting class from the old line before splicing it in for the new line",
+            "  removeHighlightedTextLine(key) {",
+            "    const removedLine = this.lines[key] - 1;",
+            "    AutomatorTextUI.editor.removeLineClass(removedLine, \"background\", `c-automator-editor__${key}-line`);",
+            "    AutomatorTextUI.editor.removeLineClass(removedLine, \"gutter\", `c-automator-editor__${key}-line-gutter`);",
+            "    this.lines[key] = -1;",
+            "  },",
+            "  addHighlightedTextLine(line, key) {",
+            "    AutomatorTextUI.editor.addLineClass(line - 1, \"background\", `c-automator-editor__${key}-line`);",
+            "    AutomatorTextUI.editor.addLineClass(line - 1, \"gutter\", `c-automator-editor__${key}-line-gutter`);",
+            "    this.lines[key] = line;",
+            "  },",
+            "",
+            "  clearAllHighlightedLines() {",
+            "    for (const lineType of Object.values(LineEnum)) {",
+            "      if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT && AutomatorTextUI.editor) {",
+            "        for (let line = 0; line < AutomatorTextUI.editor.doc.size; line++) {",
+            "          AutomatorTextUI.editor.removeLineClass(line, \"background\", `c-automator-editor__${lineType}-line`);",
+            "          AutomatorTextUI.editor.removeLineClass(line, \"gutter\", `c-automator-editor__${lineType}-line-gutter`);",
+            "        }",
+            "      }",
+            "      this.lines[lineType] = -1;",
+            "    }",
+            "  }",
+            "};",
+            "",
+            "// Manages line highlighting in a way which is agnostic to the current editor mode (line or block)",
+            "export const AutomatorScroller = {",
+            "  // Block editor counts lines differently due to modified loop structure; this method handles that internally",
+            "  scrollToRawLine(line) {",
+            "    const targetLine = player.reality.automator.type === AUTOMATOR_TYPE.TEXT",
+            "      ? line",
+            "      : AutomatorBackend.translateLineNumber(line);",
+            "    this.scrollToLine(targetLine);",
+            "  },",
+            "",
+            "  scrollToLine(line) {",
+            "    let editor, textHeight, lineToScroll;",
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.TEXT) {",
+            "      // We can't use CodeMirror's scrollIntoView() method as that forces the entire viewport to keep the line in view.",
+            "      // This can potentially cause a softlock with \"follow execution\" enabled on sufficiently short screens.",
+            "      editor = document.querySelector(\".CodeMirror-scroll\");",
+            "      textHeight = AutomatorTextUI.editor.defaultTextHeight();",
+            "      lineToScroll = line + 1;",
+            "    } else {",
+            "      editor = BlockAutomator.editor;",
+            "      textHeight = 34.5;",
+            "      lineToScroll = line;",
+            "    }",
+            "",
+            "    // In both cases we might potentially try to scroll before the editor has properly initialized (ie. the automator",
+            "    // itself ends up loading up faster than the editor UI element)",
+            "    if (!editor) return;",
+            "",
+            "    const paddedHeight = editor.clientHeight - 40;",
+            "    const newScrollPos = textHeight * (lineToScroll - 1);",
+            "    if (newScrollPos > editor.scrollTop + paddedHeight) editor.scrollTo(0, newScrollPos - paddedHeight);",
+            "    if (newScrollPos < editor.scrollTop) editor.scrollTo(0, newScrollPos);",
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {",
+            "      BlockAutomator.gutter.style.bottom = `${editor.scrollTop}px`;",
+            "    }"
+          ],
+          "after": [
+            "    FunctionalPresentation.applyAutomatorEditorText(player.reality.automator.type, redoContent);"
+          ]
+        },
+        {
+          "at": 383,
+          "before": [
+            "    return BlockAutomator.lineNumber(num);"
+          ],
+          "after": [
+            "    return FunctionalPresentation.automatorBlockLineNumber(num);"
+          ]
+        },
+        {
+          "at": 680,
+          "before": [
+            "        if (stack && this.state.followExecution) AutomatorScroller.scrollToRawLine(stack.lineNumber);"
+          ],
+          "after": [
+            "        if (stack && this.state.followExecution) FunctionalPresentation.scrollAutomatorToRawLine(stack.lineNumber);"
+          ]
+        },
+        {
+          "at": 904,
+          "before": [
+            "      AutomatorScroller.scrollToRawLine(AutomatorBackend.stack.top.lineNumber);"
+          ],
+          "after": [
+            "      FunctionalPresentation.scrollAutomatorToRawLine(AutomatorBackend.stack.top.lineNumber);"
+          ]
+        },
+        {
+          "at": 917,
+          "before": [
+            "    AutomatorHighlighter.clearAllHighlightedLines();"
+          ],
+          "after": [
+            "    FunctionalPresentation.clearAutomatorHighlights();"
+          ]
+        },
+        {
+          "at": 954,
+          "before": [
+            "      if (!preserveText) BlockAutomator.parseTextFromBlocks();"
+          ],
+          "after": [
+            "      if (!preserveText) FunctionalPresentation.saveAutomatorBlockDraft();"
+          ]
+        },
+        {
+          "at": 961,
+          "before": [
+            "      const toConvert = AutomatorTextUI.editor.getDoc().getValue();",
+            "      // Needs to be called to update the lines prop in the BlockAutomator object",
+            "      BlockAutomator.updateEditor(toConvert);"
+          ],
+          "after": [
+            "      const toConvert = FunctionalPresentation.readAutomatorTextDraft();",
+            "      // Update the block editor before saving and changing modes.",
+            "      FunctionalPresentation.applyAutomatorEditorText(AUTOMATOR_TYPE.BLOCK, toConvert);"
+          ]
+        },
+        {
+          "at": 967,
+          "before": [
+            "    AutomatorHighlighter.clearAllHighlightedLines();"
+          ],
+          "after": [
+            "    FunctionalPresentation.clearAutomatorHighlights();"
+          ]
+        },
+        {
+          "at": 972,
+          "before": [
+            "    if (player.reality.automator.type === AUTOMATOR_TYPE.BLOCK) {",
+            "      BlockAutomator.clearEditor();",
+            "    } else {",
+            "      AutomatorTextUI.clearEditor();",
+            "    }"
+          ],
+          "after": [
+            "    FunctionalPresentation.clearAutomatorEditor(player.reality.automator.type);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js": {
+      "before": "f781dadfd87e4254640daa5899ed69cbc4d63afe",
+      "after": "8c5ee9e695d095edef098802b04d14520765f43b",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { UIID } from \"@/datos/generales/core/ui-id.js\";"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue": {
+      "before": "1aa7ea713031daebd488e77b253d366332280091",
+      "after": "72f49c934ce4a3f17f60b573b9097e4b0a35be69",
+      "patches": [
+        {
+          "at": 2,
+          "before": [],
+          "after": [
+            "",
+            "import { automatorBlocks, automatorBlocksMap } from \"@/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js\";"
+          ]
+        },
+        {
+          "at": 33,
+          "before": [
+            "const AUTOMATOR_BLOCKS_COMPARISON_OPERATORS = [\"<\", \">\", \">=\", \"<=\"];",
+            "const AUTOMATOR_BLOCKS_COMPARISON_CURRENCIES = [",
+            "  \"AM\", \"IP\", \"EP\", \"RM\", \"INFINITIES\", \"BANKED INFINITIES\", \"ETERNITIES\", \"REALITIES\",",
+            "  \"PENDING IP\", \"PENDING EP\", \"PENDING TP\", \"PENDING RM\", \"PENDING GLYPH LEVEL\",",
+            "  \"DT\", \"TP\", \"RG\", \"REP\", \"TT\", \"TOTAL TT\", \"SPENT TT\", \"TOTAL COMPLETIONS\", \"PENDING COMPLETIONS\",",
+            "  \"EC1 COMPLETIONS\", \"EC2 COMPLETIONS\", \"EC3 COMPLETIONS\", \"EC4 COMPLETIONS\",",
+            "  \"EC5 COMPLETIONS\", \"EC6 COMPLETIONS\", \"EC7 COMPLETIONS\", \"EC8 COMPLETIONS\",",
+            "  \"EC9 COMPLETIONS\", \"EC10 COMPLETIONS\", \"EC11 COMPLETIONS\", \"EC12 COMPLETIONS\",",
+            "];",
+            "",
+            "const AUTOMATOR_BLOCKS_RESETS = [\"INFINITY\", \"ETERNITY\", \"REALITY\"];",
+            "",
+            "/**",
+            " *  @property {String} cmd          Name of automator command",
+            " *  @property {String} alias        Displayed name of automator command, acting as a more natural-sounding variant. Uses",
+            " *    cmd if undefined.",
+            " *  @property {Array: String} allowedPatterns   Allowed patterns for input types, specified single-capital-letter props",
+            " *  @property {Array: String} [A-Z]             Classes of allowed inputs, to be used in allowedPatterns. Note that",
+            " *    elements which begin with an asterisk are replaced with text inputs upon selection, and single-entry classes will",
+            " *    be automatically replaced with a text input or unmodifiable text as appropriate",
+            " *  @property {Array: String} targets           List of keys to be used for assigning inputs to props of automator",
+            " *    commands. Each entry is associated with the index of the character in allowedPatterns",
+            " *  @property {Boolean} nested      Whether or not the command is the header of a loop in the automator",
+            " *  @property {Boolean} canWait     Whether or not the command can be run in a non-blocking way",
+            " *  @property {Boolean} canRespec   Whether or not the command has an associated respec option",
+            " *  @property {Function @return Boolean} isUnlocked    Function returning the unlock state of the command; if false,",
+            " *    the command will not appear. Assumed to be true if prop is not present",
+            " */",
+            "export const automatorBlocks = [",
+            "  {",
+            "    cmd: \"STUDIES RESPEC\",",
+            "    alias: \"RESPEC TIME STUDIES\"",
+            "  }, {",
+            "    cmd: \"STUDIES LOAD\",",
+            "    alias: \"LOAD STUDY PRESET\",",
+            "    allowedPatterns: [\"AB\"],",
+            "    A: [\"ID\", \"NAME\"],",
+            "    B: [\"*\"],",
+            "    targets: [\"singleSelectionInput\", \"singleTextInput\"],",
+            "    canWait: true",
+            "  }, {",
+            "    cmd: \"STUDIES PURCHASE\",",
+            "    alias: \"PURCHASE STUDIES\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"*\"],",
+            "    targets: [\"singleTextInput\"],",
+            "    canWait: true",
+            "  }, {",
+            "    cmd: \"INFINITY\",",
+            "    canWait: true",
+            "  }, {",
+            "    cmd: \"ETERNITY\",",
+            "    canRespec: true,",
+            "    canWait: true",
+            "  }, {",
+            "    cmd: \"REALITY\",",
+            "    canRespec: true,",
+            "    canWait: true,",
+            "    isUnlocked: () => RealityUpgrade(25).isBought",
+            "  }, {",
+            "    cmd: \"UNLOCK\",",
+            "    allowedPatterns: [\"AB\", \"C\"],",
+            "    A: [\"EC\"],",
+            "    B: [\"*\"],",
+            "    C: [\"DILATION\"],",
+            "    targets: [\"singleSelectionInput\", \"singleTextInput\"],",
+            "    canWait: true",
+            "  }, {",
+            "    cmd: \"START\",",
+            "    allowedPatterns: [\"AB\", \"C\"],",
+            "    A: [\"EC\"],",
+            "    B: [\"*\"],",
+            "    C: [\"DILATION\"],",
+            "    targets: [\"singleSelectionInput\", \"singleTextInput\"],",
+            "  }, {",
+            "    cmd: \"AUTO\",",
+            "    alias: \"CHANGE AUTOBUYER SETTING\",",
+            "    allowedPatterns: [\"AB\"],",
+            "    A: AUTOMATOR_BLOCKS_RESETS,",
+            "    B: [\"ON\", \"OFF\", \"* AUTOBUYER SETTING\"],",
+            "    targets: [\"singleSelectionInput\", \"singleTextInput\"],",
+            "  }, {",
+            "    cmd: \"BLACK HOLE\",",
+            "    alias: \"TURN BLACK HOLE\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"ON\", \"OFF\"],",
+            "    targets: [\"singleSelectionInput\"],",
+            "    isUnlocked: () => BlackHole(1).isUnlocked",
+            "  }, {",
+            "    cmd: \"STORE GAME TIME\",",
+            "    alias: \"SET GAME TIME STORAGE TO\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"ON\", \"OFF\", \"USE\"],",
+            "    targets: [\"singleSelectionInput\"],",
+            "    isUnlocked: () => Enslaved.isUnlocked",
+            "  }, {",
+            "    cmd: \"NOTIFY\",",
+            "    alias: \"GAME NOTIFICATION:\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"*\"],",
+            "    targets: [\"singleTextInput\"],",
+            "  }, {",
+            "    cmd: \"COMMENT\",",
+            "    alias: \"NOTE:\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"*\"],",
+            "    targets: [\"singleTextInput\"],",
+            "  }, {",
+            "    cmd: \"WAIT\",",
+            "    alias: \"PAUSE AUTOMATOR UNTIL\",",
+            "    allowedPatterns: [\"A\", \"DE\", \"BCB\"],",
+            "    A: AUTOMATOR_BLOCKS_RESETS,",
+            "    B: [...AUTOMATOR_BLOCKS_COMPARISON_CURRENCIES, \"* SPECIFIED CONSTANT\"],",
+            "    C: AUTOMATOR_BLOCKS_COMPARISON_OPERATORS,",
+            "    D: [\"BLACK HOLE\"],",
+            "    E: [\"OFF\", \"BH1\", \"BH2\"],",
+            "    targets: [\"genericInput1\", \"compOperator\", \"genericInput2\"]",
+            "  }, {",
+            "    cmd: \"PAUSE\",",
+            "    alias: \"PAUSE AUTOMATOR FOR\",",
+            "    allowedPatterns: [\"A\"],",
+            "    A: [\"*\"],",
+            "    targets: [\"singleTextInput\"],",
+            "  }, {",
+            "    cmd: \"IF\",",
+            "    alias: \"ENTER BLOCK IF\",",
+            "    allowedPatterns: [\"ABA\"],",
+            "    A: [...AUTOMATOR_BLOCKS_COMPARISON_CURRENCIES, \"* SPECIFIED CONSTANT\"],",
+            "    B: AUTOMATOR_BLOCKS_COMPARISON_OPERATORS,",
+            "    targets: [\"genericInput1\", \"compOperator\", \"genericInput2\"],",
+            "    nested: true",
+            "  }, {",
+            "    cmd: \"UNTIL\",",
+            "    alias: \"REPEAT BLOCK UNTIL\",",
+            "    allowedPatterns: [\"A\", \"BCB\"],",
+            "    A: AUTOMATOR_BLOCKS_RESETS,",
+            "    B: [...AUTOMATOR_BLOCKS_COMPARISON_CURRENCIES, \"* SPECIFIED CONSTANT\"],",
+            "    C: AUTOMATOR_BLOCKS_COMPARISON_OPERATORS,",
+            "    targets: [\"genericInput1\", \"compOperator\", \"genericInput2\"],",
+            "    nested: true",
+            "  }, {",
+            "    cmd: \"WHILE\",",
+            "    alias: \"REPEAT BLOCK WHILE\",",
+            "    allowedPatterns: [\"ABA\"],",
+            "    A: [...AUTOMATOR_BLOCKS_COMPARISON_CURRENCIES, \"* SPECIFIED CONSTANT\"],",
+            "    B: AUTOMATOR_BLOCKS_COMPARISON_OPERATORS,",
+            "    targets: [\"genericInput1\", \"compOperator\", \"genericInput2\"],",
+            "    nested: true",
+            "  }, {",
+            "    cmd: \"BLOB\"",
+            "  }, {",
+            "    cmd: \"STOP\",",
+            "    alias: \"STOP EXECUTION\"",
+            "  }",
+            "];"
+          ],
+          "after": []
+        },
+        {
+          "at": 35,
+          "before": [
+            "export const automatorBlocksMap = automatorBlocks.mapToObject(b => b.cmd, b => b);"
+          ],
+          "after": [
+            "export { automatorBlocks, automatorBlocksMap };"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/ui.js": {
+      "before": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "after": "da8bbe46d91f69c7fca1ff2db6198a77ca78fdb7",
+      "patches": [
+        {
+          "at": 161,
+          "before": [
+            "export const UIID = (function() {",
+            "  let id = 0;",
+            "  return { next: () => id++ };",
+            "}());"
+          ],
+          "after": [
+            "export { UIID } from \"@/datos/generales/core/ui-id.js\";"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/functional-presentation-adapter.js": {
+      "before": "2d20144e59bb7983ab5cd84206a46fb22c216a0f",
+      "after": "028fea40090e5ec851af0968a8496be44cfaa780",
+      "patches": [
+        {
+          "at": 19,
+          "before": [
+            "  isShiftDown: () => ui.view.shiftDown"
+          ],
+          "after": [
+            "  isShiftDown: () => ui.view.shiftDown,",
+            "  // Live editor projection only. Limits, history, persistence and mode transitions remain in AutomatorData/Backend.",
+            "  automatorDraftLength: mode => mode === AUTOMATOR_TYPE.TEXT",
+            "    ? AutomatorTextUI.editor?.getDoc().getValue().length ?? 0",
+            "    : BlockAutomator.parseLines(BlockAutomator.lines).join(\"\\n\").length,",
+            "  automatorEditorIsActive: () => Tabs.current._currentSubtab.name === \"Automator\",",
+            "  applyAutomatorEditorText(mode, content) {",
+            "    if (mode === AUTOMATOR_TYPE.TEXT) AutomatorTextUI.editor.setValue(content);",
+            "    else BlockAutomator.updateEditor(content);",
+            "  },",
+            "  automatorBlockLineNumber: line => BlockAutomator.lineNumber(line),",
+            "  saveAutomatorBlockDraft: () => BlockAutomator.parseTextFromBlocks(),",
+            "  readAutomatorTextDraft: () => AutomatorTextUI.editor.getDoc().getValue(),",
+            "  scrollAutomatorToRawLine: line => AutomatorScroller.scrollToRawLine(line),",
+            "  clearAutomatorHighlights: () => AutomatorHighlighter.clearAllHighlightedLines(),",
+            "  clearAutomatorEditor(mode) {",
+            "    if (mode === AUTOMATOR_TYPE.BLOCK) BlockAutomator.clearEditor();",
+            "    else AutomatorTextUI.clearEditor();",
+            "  }"
+          ]
+        }
+      ]
+    }
+  },
+  "newFiles": {
+    "src/datos/generales/core/ui-id.js": "74c32417350e4d8852b3c436189b867e31d0ac8c",
+    "src/sistemas/automatizacion/politicas/core/automator/automator-block-catalog.js": "dd04fffdda3956fc4ca058f86895eccd75e2d88b",
+    "src/interfaz/proyecciones/core/automator-editor-presentation.js": "74fba0bb9a65fea9d23ceedbe3f060b86c44876d"
+  }
+}
