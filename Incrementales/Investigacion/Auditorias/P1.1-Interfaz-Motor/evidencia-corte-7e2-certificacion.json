@@ -1,0 +1,348 @@
+{
+  "scope": "P1.1n — 7E.2: 14 historical references G/K, 10 synchronous operations at consumer call sites, no functional correction",
+  "baseline": "9ba6d6c79f6ceb7e266a51b94ad0dbdaa16fa235",
+  "runtimeCandidate": "ac31e0f34820da17fef9f7af1bec02ac2513a3c8",
+  "contractReconciled": "99b7c5c6180e25d9095374f830758578bba5e9f6",
+  "branch": "p11/corte-7e2-desacoplamiento-gk",
+  "inventory": {
+    "refs": 14,
+    "consumerFiles": 3,
+    "runtimeFilesChanged": 6,
+    "newIndependentPorts": 0,
+    "exactReverse": 6,
+    "isolatedExact": 20,
+    "individualExecutions": 72
+  },
+  "combined": {
+    "run": 53046825009,
+    "job": 164259382825,
+    "initialOverall": "failure: LAYER-03/04 old mock adapters did not implement added mandatory methods",
+    "isolated": "PASS",
+    "graph": "PASS",
+    "browser": "PASS",
+    "initialContracts": {
+      "pass": 143,
+      "total": 145,
+      "fail": 2
+    },
+    "browserCount": 138,
+    "browserPass": 138,
+    "uncaughtPageErrors": [],
+    "exactComparisons": {
+      "historic": 75,
+      "familyC": 22,
+      "familiesGK": 8,
+      "diffs": 0
+    },
+    "g101": {
+      "id": "I129",
+      "title": "G101 persisted current-format save with legacy field string",
+      "status": "PASS",
+      "detail": {
+        "loaded": {
+          "version": 25,
+          "legacyOwn": true,
+          "legacyType": "string",
+          "legacyValue": "0",
+          "infinities": "0",
+          "unlocked": false
+        },
+        "calls": [
+          {
+            "infinities": "1",
+            "unlocked": false,
+            "legacy": "0"
+          }
+        ],
+        "after": {
+          "infinities": "1",
+          "unlocked": false,
+          "tab": "options",
+          "subtab": "saving"
+        },
+        "exception": "TypeError: Cannot read properties of undefined (reading 'isAvailable')",
+        "classification": "reachable via loaded noncanonical save"
+      }
+    },
+    "focal": [
+      {
+        "id": "E701",
+        "title": "Galaxy resets, emoji, initialization and bulk limit",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "emoji": true,
+              "bulk": false,
+              "manual": true,
+              "gained": 1,
+              "delta": 1
+            },
+            {
+              "emoji": false,
+              "bulk": false,
+              "manual": false,
+              "gained": 1,
+              "delta": 0
+            },
+            {
+              "emoji": true,
+              "bulk": true,
+              "manual": false,
+              "gained": 3,
+              "delta": 4
+            },
+            {
+              "emoji": false,
+              "bulk": true,
+              "manual": false,
+              "gained": 3,
+              "delta": 0
+            }
+          ],
+          "rejected": true
+        }
+      },
+      {
+        "id": "E702",
+        "title": "New Game actual carryover and reset, cosmetic chosen",
+        "status": "PASS",
+        "detail": {
+          "chosen": "cards",
+          "completions": 5,
+          "previousRunRealTime": 75,
+          "notification": true,
+          "notation": "Emoji",
+          "theme": "Normal",
+          "trace": [
+            "cosmetic",
+            "modal",
+            "quote",
+            "reset"
+          ],
+          "modalQueue": 0
+        }
+      },
+      {
+        "id": "E703",
+        "title": "Carryover without completion and classic theme",
+        "status": "PASS",
+        "detail": {
+          "completions": 2,
+          "previousRunRealTime": 30,
+          "sets": [],
+          "theme": "Normal",
+          "notation": "Scientific"
+        }
+      },
+      {
+        "id": "E704",
+        "title": "Reality animation with real DOM and controlled media/time",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "dark": true,
+              "filter": "invert(1)",
+              "timers": [
+                2000,
+                10000
+              ],
+              "plays": 2
+            },
+            {
+              "dark": false,
+              "filter": "",
+              "timers": [
+                2000,
+                10000
+              ],
+              "plays": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "E705",
+        "title": "Manual Reality actual progression and perk refresh",
+        "status": "PASS",
+        "detail": {
+          "realities": 1,
+          "trace": [
+            1
+          ],
+          "glyphs": 2
+        }
+      },
+      {
+        "id": "E706",
+        "title": "Actual galaxy autobuyer and uninitialized notation fallback",
+        "status": "PASS",
+        "detail": {
+          "uninitialized": {
+            "gained": 1,
+            "emojiDelta": 0
+          },
+          "autobuyer": {
+            "gained": 2,
+            "delta": 3
+          }
+        }
+      },
+      {
+        "id": "E707",
+        "title": "Invalid saved notation normalizes on actual load, direct invalid runtime exception",
+        "status": "PASS",
+        "detail": {
+          "normalized": "Mixed scientific",
+          "loadedAndRestarted": true,
+          "directRuntimeException": "TypeError: Cannot read properties of undefined (reading 'setAsCurrent')",
+          "classification": "normal loader repairs invalid name; direct in-memory mutation required in this probe"
+        }
+      },
+      {
+        "id": "E708",
+        "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+        "status": "PASS",
+        "detail": {
+          "invalidSelectionNoMutation": true,
+          "allUnlockedNoMutation": true,
+          "fallback": "cards",
+          "speedrunRecord": "7E fixture",
+          "completions": 4
+        }
+      }
+    ]
+  },
+  "contractReconciliation": {
+    "run": 53047093945,
+    "job": 164260247983,
+    "passed": 146,
+    "total": 146,
+    "failed": 0,
+    "runtimeIdentityVerified": true,
+    "change": "Extend mock implementations with mandatory operations that throw if unexpectedly invoked; preserve their old assertions; add explicit candidate contract test with live provider mocks, call receivers, order and exception propagation. Runtime unchanged."
+  },
+  "metrics": {
+    "previous": {
+      "crossImplicit": 5865,
+      "crossStatic": 226,
+      "staticModuleReferences": 1633,
+      "implicitReferences": 15033,
+      "uiWriteSites": 166
+    },
+    "current": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1634,
+        "uniqueModuleEdges": 1634,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          20
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2161,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 19,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> motor": 51,
+          "sistemas -> datos": 78,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15029,
+        "implicitPairs": 3671,
+        "additionalPairs": 3644,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 14975,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 5854,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1811
+    }
+  },
+  "findings": {
+    "G101_116": "Unchanged exception, independent intervention",
+    "emojiBulk": "E701 +3 galaxies => +4 emoji count; E706 automatic +2 => +3; preserve, independent intervention",
+    "invalidNotation": "E707 normal save load normalizes; direct in-memory invalid value throws same TypeError; no silent correction"
+  },
+  "verdict": "CERTIFICADO_EN_ALCANCE_PROBADO",
+  "limitations": "Exact tested scenarios and source scope, not exhaustive. Historical subsystem SCC remains. Animation media/time controlled in focal probe. No merge to main. D/I and evidence/exception families remain pending."
+}
