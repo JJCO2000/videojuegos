@@ -1,0 +1,211 @@
+{
+  "phase": "P1.1n Corte 7C.2",
+  "status": "CERRADO_CERTIFICADO_EN_ALCANCE_PROBADO",
+  "date": "2026-12-31",
+  "predecessor": "246b254b5c8726f18d989583206123f76b7c3e7c",
+  "candidateRuntimeCommit": "444fb208280fd2da1afa47d757f4fbb2faf5e58c",
+  "certifiedCommit": "97e681f1b8dc5f1cbdbb554e5534473b944ab334",
+  "branch": "p11/corte-7c2-desacoplamiento-a",
+  "certification": {
+    "run": 53005902763,
+    "job": 164123397600,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+        "conclusion": "success"
+      },
+      {
+        "name": "Comparación independiente B y F contra la línea base certificada",
+        "conclusion": "success"
+      },
+      {
+        "name": "Equivalencia exacta de la familia A y cobertura 75/75",
+        "conclusion": "success"
+      },
+      {
+        "name": "Contratos históricos y nuevos límites",
+        "conclusion": "success"
+      },
+      {
+        "name": "Grafo estático de fuentes antes de instalar dependencias",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run git diff --exit-code -- package.json package-lock.json",
+        "conclusion": "success"
+      },
+      {
+        "name": "Escaneo estático y frontera",
+        "conclusion": "success"
+      },
+      {
+        "name": "Instalar navegador aislado",
+        "conclusion": "success"
+      },
+      {
+        "name": "Regresión acumulada y contraste exacto 7C I106–I108",
+        "conclusion": "success"
+      },
+      {
+        "name": "Confirmar restauración exacta",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "initialAttempt": {
+    "run": 53005760815,
+    "conclusion": "failure",
+    "historicalContracts": {
+      "passed": 143,
+      "total": 145
+    },
+    "failures": [
+      "I2-01 verificaba blob completo de Enslaved sin descontar cambios autorizados 7C2",
+      "C6B-01 exigía importación antigua completa sin descontar 7C2"
+    ],
+    "resolution": "Reconciliación exacta de las dos verificaciones utilizando reverse7C2, no se modificó runtime ni se relajaron aserciones."
+  },
+  "implementation": {
+    "references": 75,
+    "modal": 39,
+    "text": 36,
+    "consumers": 26,
+    "boundaryFiles": 2,
+    "newImports": 8,
+    "newPorts": 1,
+    "reusedPorts": 1,
+    "modalAuthority": "Modal original: conserva cola, prioridad, cierre, callbacks, decisiones y proveedor real. El puerto síncrono únicamente delega show(kind,...args) y hideAll(). No hay estado de juego ni copia de reglas.",
+    "formatter": "TextPresentation amplía formatX y reutiliza format, formatInt, quantify, quantifyInt. format.js permanece intacto.",
+    "exactReversal": "src/pruebas/contratos/revertir-7c2.cjs y corte-7c2-mapa.json: hashes de 28 archivos restaurados a 7C1"
+  },
+  "validation": {
+    "isolated": 131,
+    "isolatedExact": true,
+    "siteCoverage": 75,
+    "repeatExact": true,
+    "contracts": 145,
+    "contractsPassed": 145,
+    "browser": 108,
+    "browserPassed": 108,
+    "browserErrors": 0,
+    "browserFocal": [
+      {
+        "id": "I106",
+        "title": "7C glyph delete cancellation and confirmation",
+        "status": "PASS",
+        "detail": {
+          "before": {
+            "id": 777,
+            "inventory": [
+              777
+            ]
+          },
+          "cancelled": [
+            777
+          ],
+          "accepted": []
+        }
+      },
+      {
+        "id": "I107",
+        "title": "7C Normal Challenge actual cancel and accept",
+        "status": "PASS",
+        "detail": {
+          "before": {
+            "challenge": 0,
+            "am": "10"
+          },
+          "cancelled": {
+            "challenge": 0,
+            "am": "10"
+          },
+          "accepted": {
+            "challenge": 2,
+            "am": "10"
+          }
+        }
+      },
+      {
+        "id": "I108",
+        "title": "7C report: Speedrun unlock and actual modal queue priority",
+        "status": "PASS",
+        "detail": {
+          "unlock": true,
+          "priority": 1,
+          "final": "middle"
+        }
+      }
+    ],
+    "exactHistoricalBrowserSnapshots": 72,
+    "exactNewBrowserSnapshots": 3,
+    "bf": {
+      "B": 58,
+      "F": 125,
+      "exact": true
+    },
+    "static": {
+      "files": 743,
+      "cycles": 0,
+      "unresolved": 0,
+      "parseErrors": 0,
+      "nonliteralDynamic": 0,
+      "referencesBefore": 1620,
+      "referencesAfter": 1628,
+      "crossStaticBefore": 226,
+      "crossStaticAfter": 226,
+      "crossImplicitBefore": 5977,
+      "crossImplicitAfter": 5902,
+      "lexicalCandidates": {
+        "OWNER_CANDIDATE": 15002,
+        "UNRESOLVED_CANDIDATE": 52,
+        "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+        "MULTIPLE_PUBLICATION_SITES": 1
+      },
+      "dynamicGlobalSites": 2
+    }
+  },
+  "inventory": {
+    "startingStructural": 281,
+    "retired7B": 34,
+    "retired7C": 75,
+    "totalRetired": 109,
+    "remaining": 172,
+    "startingFirm": 182,
+    "remainingFirm": 73,
+    "additionalEvidence": 64,
+    "projection": 28,
+    "protectionProposed": 7
+  },
+  "limitations": [
+    "Cierre de la familia A dentro de escenarios probados, no certificación matemática universal ni cierre global de P1.1n.",
+    "Cobertura 75/75 medida en VM con dependencias controladas; navegador ejecuta 3 casos A focales y 105 históricos. Los 75 sitios no se prueban individualmente en navegador.",
+    "Persisten 172 referencias estructurales, los candidatos históricos pendientes de resolución y ciclos combinados por globales. Ciclos estáticos entre módulos = 0 no significa ausencia global de ciclos implícitos.",
+    "Rama principal no fusionada. No se intervienen M, J ni otros paquetes."
+  ],
+  "next": "Preparar próximo paquete compatible, sin iniciar intervención de C/D/K hasta contrastar inventario y priorización."
+}
