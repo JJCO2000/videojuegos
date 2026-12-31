@@ -1,0 +1,131 @@
+{
+  "references": [
+    {
+      "id": "G017:215",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:250",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:265",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:280",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:329",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:358",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:424",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:485",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:514",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:550",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:593",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:680",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:766",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:784",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:820",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:858",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:925",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:934",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:976",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:1018",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:1060",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:1084",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G017:1105",
+      "owner": "blockify",
+      "executionCompiler": false
+    },
+    {
+      "id": "G023:491",
+      "owner": "Blockifier",
+      "executionCompiler": false
+    }
+  ],
+  "providers": {
+    "catalogue": 1,
+    "mapDefinition": 1,
+    "clone": 1,
+    "idDefinition": 1
+  },
+  "decision": "retain conversion semantics; relocate the single catalogue/map and shared sequence, not execution rules"
+}

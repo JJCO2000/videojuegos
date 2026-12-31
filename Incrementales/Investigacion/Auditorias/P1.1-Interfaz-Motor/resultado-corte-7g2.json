@@ -1,0 +1,729 @@
+{
+  "scope": "controlled original consumer and provider bodies; browser evidence 7G.1 reused separately",
+  "sourceBlobs": {
+    "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+    "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue": "3f670b574c7f88d6d29377fe6f56548e5df0dc06",
+    "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue": "88bb361532be6679be2d5806750367d8acaeb254",
+    "src/interfaz/proyecciones/core/tabs.js": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+    "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js": "7a7eb9f2586e9de0a16624eab8d06b983640607d",
+    "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue": "1aa7ea713031daebd488e77b253d366332280091",
+    "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js": "f781dadfd87e4254640daa5899ed69cbc4d63afe",
+    "src/interfaz/proyecciones/core/ui.js": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217"
+  },
+  "coverage": [
+    {
+      "id": "G012:262#1",
+      "package": "borrador",
+      "scenarios": [
+        "borrador bloques anidados"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:262#2",
+      "package": "borrador",
+      "scenarios": [
+        "borrador bloques anidados"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:312",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:324",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:396",
+      "package": "scroll",
+      "scenarios": [
+        "scroll bloques y línea cero"
+      ],
+      "hits": 3
+    },
+    {
+      "id": "G012:410",
+      "package": "scroll",
+      "scenarios": [
+        "scroll bloques y línea cero"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G012:474",
+      "package": "linea-log",
+      "scenarios": [
+        "scroll bloques y línea cero"
+      ],
+      "hits": 5
+    },
+    {
+      "id": "G012:1045",
+      "package": "conversion",
+      "scenarios": [
+        "conversión normal y recuperación"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:1054",
+      "package": "conversion",
+      "scenarios": [
+        "conversión normal y recuperación"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G012:1064",
+      "package": "limpieza",
+      "scenarios": [
+        "limpieza texto existente y sin editor; bloque diferido"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G013:261",
+      "package": "borrador",
+      "scenarios": [
+        "borrador texto y límites",
+        "guardado real: límites, compilación y parada controlada"
+      ],
+      "hits": 11
+    },
+    {
+      "id": "G013:311",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G013:323",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G013:343",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques"
+      ],
+      "hits": 3
+    },
+    {
+      "id": "G013:354",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G013:355",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G013:359",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G013:360",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G013:366",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques",
+        "conversión normal y recuperación"
+      ],
+      "hits": 12
+    },
+    {
+      "id": "G013:367",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques",
+        "conversión normal y recuperación"
+      ],
+      "hits": 27
+    },
+    {
+      "id": "G013:368",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques",
+        "conversión normal y recuperación"
+      ],
+      "hits": 18
+    },
+    {
+      "id": "G013:369",
+      "package": "resaltado",
+      "scenarios": [
+        "resaltado texto y bloques",
+        "conversión normal y recuperación"
+      ],
+      "hits": 18
+    },
+    {
+      "id": "G013:393",
+      "package": "scroll",
+      "scenarios": [
+        "scroll texto y temprano"
+      ],
+      "hits": 4
+    },
+    {
+      "id": "G013:1052",
+      "package": "conversion",
+      "scenarios": [
+        "conversión normal y recuperación"
+      ],
+      "hits": 1
+    },
+    {
+      "id": "G013:1066",
+      "package": "limpieza",
+      "scenarios": [
+        "limpieza texto existente y sin editor; bloque diferido"
+      ],
+      "hits": 2
+    },
+    {
+      "id": "G014:304",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 4
+    },
+    {
+      "id": "G014:315",
+      "package": "undo-redo",
+      "scenarios": [
+        "undo redo bloque y texto con guardas"
+      ],
+      "hits": 4
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "borrador texto y límites",
+      "result": [
+        10000,
+        60000,
+        false,
+        0
+      ],
+      "trace": []
+    },
+    {
+      "name": "borrador bloques anidados",
+      "result": "IF {\n\t// test\n}",
+      "trace": []
+    },
+    {
+      "name": "undo redo bloque y texto con guardas",
+      "result": "after",
+      "trace": [
+        [
+          "save",
+          1,
+          "before",
+          0,
+          "before"
+        ],
+        [
+          "text",
+          "before"
+        ],
+        [
+          "save",
+          1,
+          "after",
+          0,
+          "after"
+        ],
+        [
+          "text",
+          "after"
+        ],
+        [
+          "save",
+          1,
+          "before",
+          1,
+          "before"
+        ],
+        [
+          "blockify",
+          "before"
+        ],
+        [
+          "save",
+          1,
+          "after",
+          1,
+          "after"
+        ],
+        [
+          "blockify",
+          "after"
+        ]
+      ]
+    },
+    {
+      "name": "resaltado texto y bloques",
+      "result": {
+        "active": -1,
+        "event": -1,
+        "error": -1
+      },
+      "trace": [
+        [
+          "remove",
+          -2,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          -2,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "add",
+          1,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "add",
+          1,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "add",
+          0,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "add",
+          0,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__event-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__event-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__event-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__event-line-gutter"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__error-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__error-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__error-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__error-line-gutter"
+        ]
+      ]
+    },
+    {
+      "name": "scroll texto y temprano",
+      "result": {
+        "early": "TypeError",
+        "position": 20
+      },
+      "trace": [
+        [
+          "text-scroll",
+          100
+        ],
+        [
+          "text-scroll",
+          20
+        ]
+      ]
+    },
+    {
+      "name": "scroll bloques y línea cero",
+      "result": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "trace": [
+        [
+          "block-scroll",
+          181.5
+        ],
+        [
+          "block-scroll",
+          34.5
+        ]
+      ]
+    },
+    {
+      "name": "conversión normal y recuperación",
+      "result": {
+        "toBlock": [
+          [
+            "tutorial"
+          ],
+          [
+            "blockify",
+            "notify test"
+          ],
+          [
+            "save",
+            1,
+            "notify test",
+            0,
+            "after"
+          ],
+          [
+            "event",
+            "changed",
+            1
+          ]
+        ],
+        "normal": [
+          [
+            "tutorial"
+          ],
+          [
+            "save",
+            1,
+            "// notify test",
+            1,
+            "notify test"
+          ],
+          [
+            "remove",
+            0,
+            "background",
+            "c-automator-editor__active-line"
+          ],
+          [
+            "remove",
+            0,
+            "gutter",
+            "c-automator-editor__active-line-gutter"
+          ],
+          [
+            "remove",
+            1,
+            "background",
+            "c-automator-editor__active-line"
+          ],
+          [
+            "remove",
+            1,
+            "gutter",
+            "c-automator-editor__active-line-gutter"
+          ],
+          [
+            "remove",
+            0,
+            "background",
+            "c-automator-editor__event-line"
+          ],
+          [
+            "remove",
+            0,
+            "gutter",
+            "c-automator-editor__event-line-gutter"
+          ],
+          [
+            "remove",
+            1,
+            "background",
+            "c-automator-editor__event-line"
+          ],
+          [
+            "remove",
+            1,
+            "gutter",
+            "c-automator-editor__event-line-gutter"
+          ],
+          [
+            "remove",
+            0,
+            "background",
+            "c-automator-editor__error-line"
+          ],
+          [
+            "remove",
+            0,
+            "gutter",
+            "c-automator-editor__error-line-gutter"
+          ],
+          [
+            "remove",
+            1,
+            "background",
+            "c-automator-editor__error-line"
+          ],
+          [
+            "remove",
+            1,
+            "gutter",
+            "c-automator-editor__error-line-gutter"
+          ],
+          [
+            "event",
+            "changed",
+            0
+          ]
+        ],
+        "preserved": "unparseable"
+      },
+      "trace": [
+        [
+          "tutorial"
+        ],
+        [
+          "compile"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__active-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__active-line-gutter"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__event-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__event-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__event-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__event-line-gutter"
+        ],
+        [
+          "remove",
+          0,
+          "background",
+          "c-automator-editor__error-line"
+        ],
+        [
+          "remove",
+          0,
+          "gutter",
+          "c-automator-editor__error-line-gutter"
+        ],
+        [
+          "remove",
+          1,
+          "background",
+          "c-automator-editor__error-line"
+        ],
+        [
+          "remove",
+          1,
+          "gutter",
+          "c-automator-editor__error-line-gutter"
+        ],
+        [
+          "event",
+          "changed",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "limpieza texto existente y sin editor; bloque diferido",
+      "result": {
+        "text": "",
+        "blocks": 0
+      },
+      "trace": [
+        [
+          "text",
+          ""
+        ],
+        [
+          "history"
+        ],
+        [
+          "gutter",
+          "gutterId"
+        ],
+        [
+          "text",
+          ""
+        ],
+        [
+          "history"
+        ],
+        [
+          "gutter",
+          "gutterId"
+        ]
+      ]
+    },
+    {
+      "name": "guardado real: límites, compilación y parada controlada",
+      "result": {
+        "saved": "valid",
+        "blockedLength": 10001,
+        "stopCalls": 2
+      },
+      "trace": [
+        [
+          "compile-real-call",
+          5
+        ],
+        [
+          "compile-real-call",
+          5
+        ],
+        [
+          "stop"
+        ],
+        [
+          "compile-real-call",
+          5
+        ],
+        [
+          "stop"
+        ]
+      ]
+    }
+  ]
+}

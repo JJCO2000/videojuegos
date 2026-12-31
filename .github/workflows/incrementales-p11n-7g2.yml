@@ -1,0 +1,38 @@
+name: Incrementales - P1.1n 7G.2 preparacion
+on:
+  push:
+    branches: [p11/corte-7g2-preparacion-automator]
+    paths:
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-corte-7g2.cjs'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/resultado-corte-7g2.json'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/verificar-ubicacion-corte-7g2.cjs'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/ubicacion-corte-7g2.json'
+      - '.github/workflows/incrementales-p11n-7g2.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Verify unchanged runtime, individual baseline and conversion ownership
+        run: |
+          set -euo pipefail
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          git diff --exit-code 024a5ad241a953406a48e68c2dff6406638a52a0 HEAD -- "$lab"
+          git diff --exit-code cf8029de26a609f08d7eaee95ddd1111a3dd6f4b HEAD -- "$lab"
+          node "$audit/verificar-corte-7g1.cjs" "$lab"
+          node "$audit/probe-corte-7g2.cjs" "$lab" > "$RUNNER_TEMP/baseline.json"
+          cmp "$audit/resultado-corte-7g2.json" "$RUNNER_TEMP/baseline.json"
+          node "$audit/verificar-ubicacion-corte-7g2.cjs" "$lab" > "$RUNNER_TEMP/ownership.json"
+          cmp "$audit/ubicacion-corte-7g2.json" "$RUNNER_TEMP/ownership.json"
+          node -e 'const a=require("./"+process.argv[1]),b=require("./"+process.argv[2]);console.log("7G2",a.coverage.length,"direct references",a.scenarios.length,"isolated scenarios",b.references.length,"conversion locations");' "$audit/resultado-corte-7g2.json" "$audit/ubicacion-corte-7g2.json"
+          git diff --exit-code
