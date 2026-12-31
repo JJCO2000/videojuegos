@@ -1,0 +1,6858 @@
+{
+  "scope": "P1.1n G1 N20 Pelle Strikes baseline",
+  "base": "6b915395730071777f0cda78ae1ba34cd758bfde",
+  "candidate": "7ce804be845ea6ccc7d97c4223b5894635f68b0f",
+  "run": 52874021610,
+  "job": 163686255936,
+  "conclusion": "success",
+  "counts": {
+    "isolated": 100,
+    "browser": 4,
+    "browserActions": 25,
+    "contracts": 131,
+    "integralScenarios": 31,
+    "errors": 0,
+    "runtimeFilesChanged": 0,
+    "groupedClosed": 19,
+    "groupedTotal": 20
+  },
+  "checks": {
+    "runtimeUnchanged": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true
+  },
+  "sourceBlobs": [
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "sha": "3720c1087d6844edda6fc7a82e3040481d13258b"
+    },
+    {
+      "path": "src/sistemas/progresion/desbloqueos/core/game-mechanics/bit-upgrade-state.js",
+      "sha": "66a42e0eef9b2f3628e9c491f64957c99df9a130"
+    },
+    {
+      "path": "src/datos/dominios/progresion/core/secret-formula/celestials/strikes.js",
+      "sha": "4a40ac5dfefe6329252b1ef7dcc82c8c8587bbae"
+    },
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "sha": "9c932905ce677ff6070818d665ed3472cd5ae87d"
+    },
+    {
+      "path": "src/sistemas/economia/recursos/core/currency.js",
+      "sha": "a1cff9790fd6679d62b4c6a6200790f8e095fcc0"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/notify.js",
+      "sha": "0b9e7a875921b5c3d957c6780e452115142ff869"
+    },
+    {
+      "path": "src/motor/comandos/core/event-hub.js",
+      "sha": "febba5e906032b2daefa8cd7fe7fdb95cb848117"
+    },
+    {
+      "path": "src/pruebas/integrales/p03-runtime.cjs",
+      "sha": "f4a5b2a38086eba222ad8129dfa33e6d0020c724"
+    }
+  ],
+  "markers": [
+    "2026-12-31T00:52:46.0527584Z G_ISOLATED_PASS 100",
+    "2026-12-31T00:52:49.0669777Z # tests 131",
+    "2026-12-31T00:52:49.0670204Z # pass 131",
+    "2026-12-31T00:52:49.0670403Z # fail 0",
+    "2026-12-31T00:54:17.4478876Z G_BROWSER_PASS 4 25"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Alcance y caracterización aislada",
+      "conclusion": "success"
+    },
+    {
+      "name": "Contratos históricos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Línea base en navegador",
+      "conclusion": "success"
+    },
+    {
+      "name": "Restauración exacta",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "upstreamTriggerReferences": [
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-37-        animateAndDilate();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-38-      } else {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-39-        startDilatedEternity();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue:40:        if (Pelle.isDoomed) PelleStrikes.dilation.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-41-      }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-42-    },",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/modals/prestige/EnterDilationModal.vue-43-  },",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-13-  onPurchased() {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-14-    if (this.id === \"postGalaxy\") {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-15-      SpeedrunMilestones(7).tryComplete();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js:16:      PelleStrikes.powerGalaxies.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-17-    }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-18-  }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/break-infinity-upgrades.js-19-}",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-65-      purchased = true;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-66-    }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-67-    if (purchased) player.requirementChecks.reality.noPurchasedTT = false;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js:68:    if (TimeTheorems.totalPurchased() > 114) PelleStrikes.ECs.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-69-    return purchased;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-70-  }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/desbloqueos/core/time-theorems.js-71-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-57-  if (Player.canCrunch) {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-58-    EventHub.dispatch(GAME_EVENT.BIG_CRUNCH_BEFORE);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-59-    bigCrunchGiveRewards();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js:60:    if (Pelle.isDoomed) PelleStrikes.infinity.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-61-  }",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-62-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/big-crunch.js-63-  bigCrunchResetValues(enteringAntimatterChallenge);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-7-  PrestigePresentation.play(\"dilate\");",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-8-  setTimeout(() => {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-9-    startDilatedEternity();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js:10:    if (Pelle.isDoomed) PelleStrikes.dilation.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-11-  }, 1000);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-12-}",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-13-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-50-  Achievement(136).unlock();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-51-  eternity(false, auto, { switchingDilation: true });",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-52-  player.dilation.active = true;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js:53:  if (Pelle.isDoomed) PelleStrikes.dilation.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-54-  return true;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-55-}",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/dilation.js-56-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-141-  Currency.antimatter.reset();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-142-  ECTimeStudyState.invalidateCachedRequirements();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-143-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js:144:  PelleStrikes.eternity.trigger();",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-145-",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-146-  EventHub.dispatch(GAME_EVENT.ETERNITY_RESET_AFTER);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/progresion/prestigio/core/eternity.js-147-  return true;"
+  ],
+  "isolated": [
+    {
+      "id": 1,
+      "doomed": false,
+      "already": false,
+      "fault": "",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": false,
+      "fault": "event",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": true,
+      "fault": "",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": false,
+      "already": true,
+      "fault": "event",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": false,
+      "fault": "",
+      "requirement": "Reach Infinity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Infinity"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Reach Infinity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Infinity"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Reach Infinity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Infinity"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Reach Infinity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Infinity"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": false,
+      "fault": "event",
+      "requirement": "Reach Infinity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Infinity"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 130,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": true,
+      "fault": "",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 1,
+      "doomed": true,
+      "already": true,
+      "fault": "event",
+      "requirement": "Reach Infinity",
+      "eligible": false,
+      "before": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 130,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 130,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": false,
+      "fault": "",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": false,
+      "fault": "event",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": true,
+      "fault": "",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": false,
+      "already": true,
+      "fault": "event",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": false,
+      "fault": "",
+      "requirement": "Power-up Galaxies",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Power-up Galaxies"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Power-up Galaxies",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Power-up Galaxies"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Power-up Galaxies",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Power-up Galaxies"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Power-up Galaxies",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Power-up Galaxies"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": false,
+      "fault": "event",
+      "requirement": "Power-up Galaxies",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Power-up Galaxies"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 132,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": true,
+      "fault": "",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 2,
+      "doomed": true,
+      "already": true,
+      "fault": "event",
+      "requirement": "Power-up Galaxies",
+      "eligible": false,
+      "before": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 132,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 132,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": false,
+      "fault": "",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": false,
+      "fault": "event",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": true,
+      "fault": "",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": false,
+      "already": true,
+      "fault": "event",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": false,
+      "fault": "",
+      "requirement": "Reach Eternity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Eternity"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Reach Eternity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Eternity"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Reach Eternity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Eternity"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Reach Eternity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Eternity"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": false,
+      "fault": "event",
+      "requirement": "Reach Eternity",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Reach Eternity"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 136,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": true,
+      "fault": "",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 3,
+      "doomed": true,
+      "already": true,
+      "fault": "event",
+      "requirement": "Reach Eternity",
+      "eligible": false,
+      "before": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 136,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 136,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": false,
+      "fault": "",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": false,
+      "fault": "notice",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": false,
+      "fault": "reset",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": false,
+      "fault": "tab",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": false,
+      "fault": "event",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": true,
+      "fault": "",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": true,
+      "fault": "notice",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": true,
+      "fault": "reset",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": true,
+      "fault": "tab",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": false,
+      "already": true,
+      "fault": "event",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": false,
+      "fault": "",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: strikes:004:requirementDescription"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": false,
+      "fault": "notice",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: strikes:004:requirementDescription"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": false,
+      "fault": "reset",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: strikes:004:requirementDescription"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": false,
+      "fault": "tab",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: strikes:004:requirementDescription"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": false,
+      "fault": "event",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: strikes:004:requirementDescription"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 144,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": true,
+      "fault": "",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": true,
+      "fault": "notice",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": true,
+      "fault": "reset",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": true,
+      "fault": "tab",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 4,
+      "doomed": true,
+      "already": true,
+      "fault": "event",
+      "requirement": "strikes:004:requirementDescription",
+      "eligible": false,
+      "before": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 144,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 144,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": false,
+      "fault": "",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": false,
+      "fault": "event",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 128,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": true,
+      "fault": "",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": false,
+      "already": true,
+      "fault": "event",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": false,
+      "fault": "",
+      "requirement": "Dilate Time",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": false,
+        "resource": 0
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Dilate Time"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "reset",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 0
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 0
+          }
+        }
+      ],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": false,
+          "resource": 0
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": false,
+      "fault": "notice",
+      "requirement": "Dilate Time",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Dilate Time"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": false,
+      "fault": "reset",
+      "requirement": "Dilate Time",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": false,
+        "resource": 123
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Dilate Time"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "reset",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": false,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": false,
+      "fault": "tab",
+      "requirement": "Dilate Time",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": false,
+        "resource": 0
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Dilate Time"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "reset",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 0
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": false,
+          "resource": 0
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": false,
+      "fault": "event",
+      "requirement": "Dilate Time",
+      "eligible": true,
+      "before": {
+        "bits": 128,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": false,
+        "resource": 0
+      },
+      "trace": [
+        {
+          "stage": "bit",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "notice",
+          "args": [
+            "You encountered a Pelle Strike: Dilate Time"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": true,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "expand",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "reset",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 123
+          }
+        },
+        {
+          "stage": "tab",
+          "args": [],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 0
+          }
+        },
+        {
+          "stage": "event",
+          "args": [
+            "PELLE_STRIKE_UNLOCKED"
+          ],
+          "state": {
+            "bits": 160,
+            "collapsed": false,
+            "resource": 0
+          }
+        }
+      ],
+      "error": "G1 sentinel",
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": false,
+          "resource": 0
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": true,
+      "fault": "",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": true,
+      "fault": "notice",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": true,
+      "fault": "reset",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": true,
+      "fault": "tab",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    },
+    {
+      "id": 5,
+      "doomed": true,
+      "already": true,
+      "fault": "event",
+      "requirement": "Dilate Time",
+      "eligible": false,
+      "before": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "after": {
+        "bits": 160,
+        "collapsed": true,
+        "resource": 123
+      },
+      "trace": [],
+      "error": null,
+      "retry": {
+        "after": {
+          "bits": 160,
+          "collapsed": true,
+          "resource": 123
+        },
+        "trace": []
+      }
+    }
+  ],
+  "browser": [
+    {
+      "id": "I87",
+      "title": "G1 Pelle strikes guards",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "not doomed",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": false,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 0,
+                "collapsed": true,
+                "doomed": false,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "already obtained",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": false,
+            "before": {
+              "bits": 2,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 2,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 2,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "eligible, unrelated bit",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": true,
+            "before": {
+              "bits": 128,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 130,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 4,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach Infinity"
+                ],
+                "state": {
+                  "bits": 130,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 130,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 130,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 130,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 4,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Reach Infinity"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 130,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 4,
+                "unlocked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "not doomed",
+            "id": 2,
+            "requirement": "Power-up Galaxies",
+            "eligible": false,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 0,
+                "collapsed": true,
+                "doomed": false,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "already obtained",
+            "id": 2,
+            "requirement": "Power-up Galaxies",
+            "eligible": false,
+            "before": {
+              "bits": 4,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 4,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 4,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "eligible, unrelated bit",
+            "id": 2,
+            "requirement": "Power-up Galaxies",
+            "eligible": true,
+            "before": {
+              "bits": 128,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 132,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 8,
+              "unlocked": [
+                false,
+                true,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Power-up Galaxies"
+                ],
+                "state": {
+                  "bits": 132,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 132,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 132,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 132,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 8,
+                  "unlocked": [
+                    false,
+                    true,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Power-up Galaxies"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 132,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 8,
+                "unlocked": [
+                  false,
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "not doomed",
+            "id": 3,
+            "requirement": "Reach Eternity",
+            "eligible": false,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 0,
+                "collapsed": true,
+                "doomed": false,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "already obtained",
+            "id": 3,
+            "requirement": "Reach Eternity",
+            "eligible": false,
+            "before": {
+              "bits": 8,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                true,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 8,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                true,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 8,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "eligible, unrelated bit",
+            "id": 3,
+            "requirement": "Reach Eternity",
+            "eligible": true,
+            "before": {
+              "bits": 128,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 136,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 16,
+              "unlocked": [
+                false,
+                false,
+                true,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach Eternity"
+                ],
+                "state": {
+                  "bits": 136,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    true,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 136,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    true,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 136,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    true,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 136,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 16,
+                  "unlocked": [
+                    false,
+                    false,
+                    true,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Reach Eternity"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 136,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 16,
+                "unlocked": [
+                  false,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "not doomed",
+            "id": 4,
+            "requirement": "Reach 115 TT",
+            "eligible": false,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 0,
+                "collapsed": true,
+                "doomed": false,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "already obtained",
+            "id": 4,
+            "requirement": "Reach 115 TT",
+            "eligible": false,
+            "before": {
+              "bits": 16,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                true,
+                false
+              ]
+            },
+            "after": {
+              "bits": 16,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                true,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 16,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "eligible, unrelated bit",
+            "id": 4,
+            "requirement": "Reach 115 TT",
+            "eligible": true,
+            "before": {
+              "bits": 128,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 144,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 32,
+              "unlocked": [
+                false,
+                false,
+                false,
+                true,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach 115 TT"
+                ],
+                "state": {
+                  "bits": 144,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    true,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 144,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    true,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 144,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    true,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 144,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 32,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    true,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Reach 115 TT"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 144,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 32,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "not doomed",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": false,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": false,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 0,
+                "collapsed": true,
+                "doomed": false,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "already obtained",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": false,
+            "before": {
+              "bits": 32,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "after": {
+              "bits": 32,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 32,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "eligible, unrelated bit",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 128,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 160,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+180000",
+              "ip": "1e+60000",
+              "epRecord": "1e+1050",
+              "ep": "0",
+              "maxEP": "0",
+              "tabOpen": false,
+              "quoteBits": 64,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 160,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "reset",
+                "args": [],
+                "state": {
+                  "bits": 160,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 160,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 160,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 160,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 64,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Dilate Time"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 160,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+180000",
+                "ip": "1e+60000",
+                "epRecord": "1e+1050",
+                "ep": "0",
+                "maxEP": "0",
+                "tabOpen": false,
+                "quoteBits": 64,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "I88",
+      "title": "G1 Pelle strikes faults",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "fault notice",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 2,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach Infinity"
+                ],
+                "state": {
+                  "bits": 2,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 2,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault tab",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 2,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach Infinity"
+                ],
+                "state": {
+                  "bits": 2,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 2,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Reach Infinity"
+            ],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 2,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault event",
+            "id": 1,
+            "requirement": "Reach Infinity",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 2,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Reach Infinity"
+                ],
+                "state": {
+                  "bits": 2,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 2,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 2,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Reach Infinity"
+            ],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 2,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault notice",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 32,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 32,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [],
+            "dom": [],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 32,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault reset",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 32,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 32,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "reset",
+                "args": [],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Dilate Time"
+            ],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 32,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault tab",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 32,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+180000",
+              "ip": "1e+60000",
+              "epRecord": "1e+1050",
+              "ep": "0",
+              "maxEP": "0",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 32,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "reset",
+                "args": [],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Dilate Time"
+            ],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 32,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+180000",
+                "ip": "1e+60000",
+                "epRecord": "1e+1050",
+                "ep": "0",
+                "maxEP": "0",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fault event",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 0,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "after": {
+              "bits": 32,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+180000",
+              "ip": "1e+60000",
+              "epRecord": "1e+1050",
+              "ep": "0",
+              "maxEP": "0",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 32,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "reset",
+                "args": [],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 32,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Dilate Time"
+            ],
+            "error": "G1 sentinel",
+            "retry": {
+              "after": {
+                "bits": 32,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+180000",
+                "ip": "1e+60000",
+                "epRecord": "1e+1050",
+                "ep": "0",
+                "maxEP": "0",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "I89",
+      "title": "G1 Pelle strikes dilationResources",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "fifth strike after earlier strikes",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": true,
+            "before": {
+              "bits": 30,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                true,
+                true,
+                true,
+                false
+              ]
+            },
+            "after": {
+              "bits": 62,
+              "collapsed": false,
+              "doomed": true,
+              "am": "1e+180000",
+              "ip": "1e+60000",
+              "epRecord": "1e+1050",
+              "ep": "0",
+              "maxEP": "0",
+              "tabOpen": false,
+              "quoteBits": 124,
+              "unlocked": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "trace": [
+              {
+                "stage": "notice",
+                "args": [
+                  "You encountered a Pelle Strike: Dilate Time"
+                ],
+                "state": {
+                  "bits": 62,
+                  "collapsed": true,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "reset",
+                "args": [],
+                "state": {
+                  "bits": 62,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+190000",
+                  "ip": "1e+65000",
+                  "epRecord": "1e+1300",
+                  "ep": "1e+1200",
+                  "maxEP": "1e+1400",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "tab",
+                "args": [],
+                "state": {
+                  "bits": 62,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "event",
+                "args": [
+                  "PELLE_STRIKE_UNLOCKED"
+                ],
+                "state": {
+                  "bits": 62,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 0,
+                  "unlocked": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "stage": "logic",
+                "args": [],
+                "state": {
+                  "bits": 62,
+                  "collapsed": false,
+                  "doomed": true,
+                  "am": "1e+180000",
+                  "ip": "1e+60000",
+                  "epRecord": "1e+1050",
+                  "ep": "0",
+                  "maxEP": "0",
+                  "tabOpen": false,
+                  "quoteBits": 124,
+                  "unlocked": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              }
+            ],
+            "timers": [
+              500,
+              2000
+            ],
+            "dom": [
+              "You encountered a Pelle Strike: Dilate Time"
+            ],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 62,
+                "collapsed": false,
+                "doomed": true,
+                "am": "1e+180000",
+                "ip": "1e+60000",
+                "epRecord": "1e+1050",
+                "ep": "0",
+                "maxEP": "0",
+                "tabOpen": false,
+                "quoteBits": 124,
+                "unlocked": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          },
+          {
+            "label": "fifth strike duplicate",
+            "id": 5,
+            "requirement": "Dilate Time",
+            "eligible": false,
+            "before": {
+              "bits": 62,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "after": {
+              "bits": 62,
+              "collapsed": true,
+              "doomed": true,
+              "am": "1e+190000",
+              "ip": "1e+65000",
+              "epRecord": "1e+1300",
+              "ep": "1e+1200",
+              "maxEP": "1e+1400",
+              "tabOpen": false,
+              "quoteBits": 0,
+              "unlocked": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "trace": [],
+            "timers": [],
+            "dom": [],
+            "error": null,
+            "retry": {
+              "after": {
+                "bits": 62,
+                "collapsed": true,
+                "doomed": true,
+                "am": "1e+190000",
+                "ip": "1e+65000",
+                "epRecord": "1e+1300",
+                "ep": "1e+1200",
+                "maxEP": "1e+1400",
+                "tabOpen": false,
+                "quoteBits": 0,
+                "unlocked": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "trace": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "I90",
+      "title": "G1 Pelle strike save and reload",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "label": "actual save and reload",
+            "before": {
+              "bits": 2,
+              "collapsed": false,
+              "hasStrike": true,
+              "ep": "0"
+            },
+            "after": {
+              "bits": 2,
+              "collapsed": false,
+              "hasStrike": true,
+              "ep": "0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "scenarios": 31,
+    "errors": [],
+    "failed": []
+  },
+  "limitations": [
+    "Isolated tests use extracted actual strike and bit-upgrade classes and catalog with dependency doubles, including a deterministic formatter for requirement 4; browser uses actual catalog, resources and provider.",
+    "All five direct triggers tested in browser; upstream prestige/purchase routes inspected statically, not all executed end to end. Seven call sites including three dilation paths; no new authority or change to those paths.",
+    "Injected faults before the selected operation, not every possible internal partial failure; original partial commit and retry suppression intentional to preserve existing behavior, not proposed fix.",
+    "General offline regression passed; no dedicated N20 elapsed-time simulation. F2 accumulated exact snapshots remain certified; G1 ran core scenarios plus new probes, not all 86 scenarios."
+  ]
+}
