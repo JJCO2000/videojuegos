@@ -40,7 +40,7 @@ jobs:
         run: |
           set -o pipefail
           runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
-          export F7_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs"
+          export F7_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs"
           cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
           trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
           python - "$runner" <<'PY'

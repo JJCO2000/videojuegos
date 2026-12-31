@@ -2,8 +2,8 @@
   "baseline": "7a48b9d490fc20adf51ab5568a7168274f901782",
   "coverage": {
     "G008:476": 6,
-    "G015:1041": 4,
-    "G016:1041": 4,
+    "G015:1041": 5,
+    "G016:1041": 5,
     "G028:229": 1,
     "G029:229": 1,
     "G033:157": 1,
@@ -307,6 +307,30 @@
         10,
         [
           "compile",
+          "clear",
+          "event"
+        ]
+      ]
+    },
+    {
+      "name": "automator text to blocks with authoritative editor text",
+      "detail": [
+        6,
+        true,
+        0,
+        0,
+        0,
+        10,
+        [
+          [
+            "update",
+            "fixture text"
+          ],
+          [
+            "save",
+            7,
+            "fixture text"
+          ],
           "clear",
           "event"
         ]
