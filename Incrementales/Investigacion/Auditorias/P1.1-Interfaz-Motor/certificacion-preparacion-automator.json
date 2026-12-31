@@ -1,0 +1,42 @@
+{
+  "schema": "P1.1n-7G.2-preparation-certification",
+  "base": "024a5ad241a953406a48e68c2dff6406638a52a0",
+  "runtimeBase": "cf8029de26a609f08d7eaee95ddd1111a3dd6f4b",
+  "validatedCommit": "5c178892c589d26843f1acf92d956cf93a0086b7",
+  "workflow": {
+    "runId": 53054208937,
+    "jobId": 164283553411,
+    "conclusion": "success",
+    "step": "Verify unchanged runtime, individual baseline and conversion ownership",
+    "logSummary": "7G2 27 direct references 9 isolated scenarios 24 conversion locations"
+  },
+  "individual": {
+    "references": 27,
+    "scenarios": 9,
+    "hits": 131,
+    "exactReplay": true
+  },
+  "location": {
+    "catalogue": 23,
+    "identity": 1,
+    "exactReplay": true
+  },
+  "browserEvidenceReused": {
+    "runs": [
+      53052567457,
+      53052849484
+    ],
+    "passedScenarios": 5,
+    "reason": "identical runtime; first-run fixture failure superseded by complement"
+  },
+  "runtimeModifiedFiles": 0,
+  "status": "PREPARATION_CERTIFIED_IMPLEMENTATION_NOT_STARTED",
+  "protected": [
+    "G101:116",
+    "emoji extra increment",
+    "7G-F01",
+    "7G-F02",
+    "main"
+  ],
+  "scope": "controlled coverage and reused real-browser evidence, not post-change equivalence"
+}
