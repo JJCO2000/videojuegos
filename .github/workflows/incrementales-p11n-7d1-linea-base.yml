@@ -1,4 +1,4 @@
-name: Incrementales - P1.1n Corte 7D.1 complemento integral C
+name: Incrementales - P1.1n Corte 7D.1 alcanzabilidad G101
 on:
   push:
     branches: [p11/corte-7d1-linea-base-c]
@@ -23,17 +23,21 @@ jobs:
       - name: Verificar fuentes intactas y sintaxis
         run: |
           git diff --exit-code 87a05d102ad4f5bc95ffb7e5796fb7164a29e257 HEAD -- "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src"
-          node --check "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
+          node --check "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs"
+      - name: Rastrear normalización del contador legado
+        run: |
+          root="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src"
+          git grep -n -E 'delete .*infinitied|infinitied.*infinities|infinities.*infinitied|deepmerge.*player|loadPlayer\(' -- "$root" || true
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Instalar navegador aislado
         run: |
           npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Reintento final I115
+      - name: Prueba focal G101 I127-I130
         run: |
           set -o pipefail
           runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
-          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
+          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs"
           cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
           trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
           python - "$runner" <<'PY'
@@ -42,7 +46,7 @@ jobs:
           a="async function scenario(browser,id,title,fn) {"
           b=" } finally {await browser.close();server.close();}"
           assert s.count(a)==s.count(b)==1
-          s=s.replace(a,a+'\n  if(!["I115"].includes(id))return;')
+          s=s.replace(a,a+'\n  if(!["I127","I128","I129","I130"].includes(id))return;')
           s=s.replace(b,'  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n'+b)
           p.write_text(s)
           PY
@@ -52,7 +56,7 @@ jobs:
           lines=(pathlib.Path(os.environ["RUNNER_TEMP"])/"focal.txt").read_text().splitlines()
           result=json.loads(next(x for x in lines if x.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
           print("7D_FOCAL",json.dumps(result,separators=(",",":")))
-          assert sorted(x["id"] for x in result["results"])==["I115"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          assert sorted(x["id"] for x in result["results"])==["I127","I128","I129","I130"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
           PY
       - name: Verificar runtime intacto
         if: always()
