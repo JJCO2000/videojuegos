@@ -1,11 +1,13 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const manifest=require("./escrituras-interfaz.json");
+const {reverseHJ2}=require("./revertir-hj2.cjs");
 const {reverseProduction}=require("./revertir-produccion.cjs");
 const {reverseU01}=require("./revertir-u01.cjs");
 const {target:n19Target,reverseN19}=require("./revertir-n19.cjs");
 const {reverseRuntimeProbe}=require("./revertir-eventos-economia.cjs");
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");};
 function reversePresentationWrites(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+ s=reverseHJ2(root,p,s);
  s=reverseU01(root,p,reverseProduction(root,p,s));
  if(p===n19Target)s=reverseN19(root,p,s);
  if(p==='src/pruebas/integrales/p03-runtime.cjs')s=reverseRuntimeProbe(s);
