@@ -1,0 +1,210 @@
+{
+  "phase": "P1.1n 7C.1",
+  "status": "CERTIFICADA_EN_ALCANCE_DE_PRUEBAS_DEFINIDO",
+  "date": "2026-12-31",
+  "baselineRuntimeCommit": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "branch": "p11/corte-7c1-linea-base-a",
+  "isolated": {
+    "original": 65,
+    "additional": 66,
+    "scenarios": 131,
+    "sourceSites": 75,
+    "packageCoverage": {
+      "Glifos": 19,
+      "Retos, prestigio y producción": 28,
+      "Reportes y mensajes": 28
+    },
+    "oldSnapshotsExact": true,
+    "repeatExact": true,
+    "coverageMethod": "Instrumentación temporal de cada ocurrencia lexical en código cargado en VM, con identificador grupo:línea:ordinal y trazabilidad escenario. No se modifica código runtime. Dependencias controladas.",
+    "evidence": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-cobertura.json"
+  },
+  "history": {
+    "contracts": 142,
+    "pass": 142,
+    "bf": {
+      "B": 58,
+      "F": 125,
+      "exact": true
+    },
+    "browserBaseline": 105,
+    "browserPass": 105,
+    "exactSnapshots": 72,
+    "comparisons": [
+      {
+        "p": "evidencia-corte-6B-linea-base.json",
+        "n": 6,
+        "same": true
+      },
+      {
+        "p": "evidencia-corte-6C-U01-linea-base.json",
+        "n": 6,
+        "same": true
+      },
+      {
+        "p": "evidencia-corte-6C-notificaciones-visuales-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-corte-6C-N19-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-corte-6C-N01-N02-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-A-N09-N11-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-B-N03-N06-N08-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-C1-N21-N23-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-D1-D2-N12-N16-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-E1-N07-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-F1-N17-N18-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-G1-N20-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquetes-HJ-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-K1-automator-linea-base.json",
+        "n": 4,
+        "same": true
+      },
+      {
+        "p": "evidencia-paquete-I1-simulacion-linea-base.json",
+        "n": 5,
+        "same": true
+      },
+      {
+        "p": "evidencia-corte-7B1-linea-base.json",
+        "n": 2,
+        "same": true
+      }
+    ]
+  },
+  "browser": {
+    "first": {
+      "run": 53003663303,
+      "job": 164115852091,
+      "commit": "07b354c9637e57896850d2c06cf19d845064f51c",
+      "conclusion": "failure",
+      "total": 108,
+      "pass": 107,
+      "errors": 0,
+      "focus": [
+        {
+          "id": "I106",
+          "title": "7C glyph delete cancellation and confirmation",
+          "status": "FAIL",
+          "reason": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Cancel', exact: true }) to be visible\n"
+        },
+        {
+          "id": "I107",
+          "title": "7C Normal Challenge actual cancel and accept",
+          "status": "PASS",
+          "detail": {
+            "before": {
+              "challenge": 0,
+              "am": "10"
+            },
+            "cancelled": {
+              "challenge": 0,
+              "am": "10"
+            },
+            "accepted": {
+              "challenge": 2,
+              "am": "10"
+            }
+          }
+        },
+        {
+          "id": "I108",
+          "title": "7C report: Speedrun unlock and actual modal queue priority",
+          "status": "PASS",
+          "detail": {
+            "unlock": true,
+            "priority": 1,
+            "final": "middle"
+          }
+        }
+      ]
+    },
+    "retry": {
+      "run": 53004249824,
+      "job": 164117871835,
+      "commit": "2576dfe3d833114796fbf4c8e3774897b6dfdd02",
+      "conclusion": "success",
+      "total": 1,
+      "errors": 0,
+      "focus": [
+        {
+          "id": "I106",
+          "title": "7C glyph delete cancellation and confirmation",
+          "status": "PASS",
+          "detail": {
+            "before": {
+              "id": 777,
+              "inventory": [
+                777
+              ]
+            },
+            "cancelled": [
+              777
+            ],
+            "accepted": []
+          }
+        }
+      ],
+      "fixtureChange": "Esperar GameUI.flushPromise después de refresh de inventario y antes de abrir el modal; no se alteró el proveedor, consumidor, aserción ni estado económico esperado."
+    },
+    "combined": {
+      "uniqueScenarios": 108,
+      "passed": 108,
+      "errors": 0,
+      "oneSingleExecutionPassing108": false,
+      "regressionRetained": true
+    }
+  },
+  "scope": {
+    "runtimeModified": false,
+    "originalCopiesModified": false,
+    "mainMerged": false,
+    "next": "No se inicia 7C.2; solicitar autorización o instrucciones para intervención.",
+    "limitations": [
+      "75/75 fueron ejecutadas en VM con dependencias controladas; no 75/75 en navegador; tres escenarios reales focales prueban decisiones y reportes, los 105 históricos son regresión.",
+      "No prueba todos los estados posibles, errores arbitrarios, rutas comerciales o cada combinación de opciones de confirmación, ni certifica equivalencia después de un cambio futuro. Las referencias M y protegidas quedan fuera.",
+      "Primera CI fallida por I106 (selector no visible); ajuste de preparación y reintento exclusivo aprobados. Los resultados 107 y 1 se combinan entre ejecuciones con runtime idéntico, no se declara una CI única 108/108."
+    ]
+  }
+}
