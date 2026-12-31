@@ -1,0 +1,833 @@
+{
+  "cut": "P1.1n 7D.1",
+  "status": "bounded baseline certified for executed scenarios; full integral coverage not certified",
+  "baseline": "87a05d102ad4f5bc95ffb7e5796fb7164a29e257",
+  "previousEvidence": "037944a2a29bca5ab35055f739a3d30fd33d5ff6",
+  "previousBrowser": 3,
+  "previousIsolated": {
+    "passed": 71,
+    "sites": 33
+  },
+  "supplement": {
+    "distinct": 15,
+    "passed": 15,
+    "results": [
+      {
+        "id": "I112",
+        "title": "Infinity dimension unlock, navigation and rejection",
+        "status": "PASS",
+        "detail": {
+          "unlocked": true,
+          "ipUnchanged": true,
+          "repeatNoNavigation": true
+        }
+      },
+      {
+        "id": "I113",
+        "title": "Crunch and Infinity Challenge real transitions",
+        "status": "PASS",
+        "detail": {
+          "firstCrunchEvents": [
+            [
+              "dimensions",
+              "antimatter"
+            ]
+          ],
+          "icStart": true,
+          "icExit": true
+        }
+      },
+      {
+        "id": "I114",
+        "title": "EC study, manual/automatic purchase and respec",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "auto": false,
+              "purchased": [
+                "challenges",
+                "eternity"
+              ],
+              "respec": [
+                "eternity",
+                "studies"
+              ]
+            },
+            {
+              "auto": true,
+              "purchased": [
+                "dimensions",
+                "antimatter"
+              ],
+              "respec": [
+                "dimensions",
+                "antimatter"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "I115",
+        "title": "Dilation and reality studies actual purchase ordering",
+        "status": "PASS",
+        "detail": {
+          "dilation": [
+            {
+              "tab": "eternity",
+              "subtab": "studies",
+              "dilation": false,
+              "reality": false
+            }
+          ],
+          "quietNoNavigation": true,
+          "reality": [
+            {
+              "tab": "reality",
+              "subtab": "glyphs",
+              "dilation": true,
+              "reality": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "I116",
+        "title": "First Eternity and Reality reset navigation",
+        "status": "PASS",
+        "detail": {
+          "first": [
+            {
+              "tab": "dimensions",
+              "subtab": "antimatter",
+              "eternities": "0"
+            }
+          ],
+          "reset": [
+            {
+              "tab": "dimensions",
+              "subtab": "antimatter",
+              "eternities": "0"
+            }
+          ],
+          "withRU10": []
+        }
+      },
+      {
+        "id": "I117",
+        "title": "Game loop contingency using real visibility provider",
+        "status": "PASS",
+        "detail": {
+          "tabFallback": true,
+          "allHiddenExceptShop": true,
+          "subtabFallback": true,
+          "reverseMutation": true,
+          "fixture": "transient hideAt thresholds; real gameLoop"
+        }
+      },
+      {
+        "id": "I118",
+        "title": "Enslaved exit hidden tab/subtab and Effarig initialization",
+        "status": "PASS",
+        "detail": {
+          "hiddenTab": true,
+          "hiddenSubtab": true,
+          "visibleNoNavigation": true,
+          "effarig": true
+        }
+      },
+      {
+        "id": "I119",
+        "title": "EC request gate and Enslaved combination",
+        "status": "PASS",
+        "detail": {
+          "lockedRejected": true,
+          "comboNavigation": true
+        }
+      },
+      {
+        "id": "I120",
+        "title": "Pelle strike navigation and actual event",
+        "status": "PASS",
+        "detail": {
+          "strike": true,
+          "once": true
+        }
+      },
+      {
+        "id": "I121",
+        "title": "Quote through actual unlocked subtab: teresa",
+        "status": "PASS",
+        "detail": {
+          "key": "teresa",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      },
+      {
+        "id": "I122",
+        "title": "Quote through actual unlocked subtab: effarig",
+        "status": "PASS",
+        "detail": {
+          "key": "effarig",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      },
+      {
+        "id": "I123",
+        "title": "Quote through actual unlocked subtab: enslaved",
+        "status": "PASS",
+        "detail": {
+          "key": "enslaved",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      },
+      {
+        "id": "I124",
+        "title": "Quote through actual unlocked subtab: v",
+        "status": "PASS",
+        "detail": {
+          "key": "v",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      },
+      {
+        "id": "I125",
+        "title": "Quote through actual unlocked subtab: ra",
+        "status": "PASS",
+        "detail": {
+          "key": "ra",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      },
+      {
+        "id": "I126",
+        "title": "Quote through actual unlocked subtab: laitela",
+        "status": "PASS",
+        "detail": {
+          "key": "laitela",
+          "realTabShow": true,
+          "actualQuoteBit": true,
+          "deduplicated": true,
+          "fixture": "synthetic progression prerequisites, no direct view coordinates"
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "commit": "db0b7029b169f3e313205c067d55e9dc87ad99e3",
+        "run": 53015950845,
+        "job": 164157058294,
+        "result": {
+          "results": [
+            {
+              "id": "I112",
+              "title": "Infinity dimension unlock, navigation and rejection",
+              "status": "PASS",
+              "detail": {
+                "unlocked": true,
+                "ipUnchanged": true,
+                "repeatNoNavigation": true
+              }
+            },
+            {
+              "id": "I113",
+              "title": "Crunch and Infinity Challenge real transitions",
+              "status": "PASS",
+              "detail": {
+                "firstCrunchEvents": [
+                  [
+                    "dimensions",
+                    "antimatter"
+                  ]
+                ],
+                "icStart": true,
+                "icExit": true
+              }
+            },
+            {
+              "id": "I114",
+              "title": "EC study, manual/automatic purchase and respec",
+              "status": "PASS",
+              "detail": {
+                "cases": [
+                  {
+                    "auto": false,
+                    "purchased": [
+                      "challenges",
+                      "eternity"
+                    ],
+                    "respec": [
+                      "eternity",
+                      "studies"
+                    ]
+                  },
+                  {
+                    "auto": true,
+                    "purchased": [
+                      "dimensions",
+                      "antimatter"
+                    ],
+                    "respec": [
+                      "dimensions",
+                      "antimatter"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "I115",
+              "title": "Dilation and reality studies actual purchase ordering",
+              "status": "FAIL",
+              "reason": "page.evaluate: Error: dilation fixture requirement function(){var e=Currency.timeTheorems.max.gte(TimeStudy.dilation.totalTimeTheoremRequirement);if(Ra.unlocks.autoUnlockDilation.canBeApplied&&e&&!isInCelestialReality()&&!Pelle.isDoomed)return!0;var t=[231,232,233,234].some((function(e){return TimeStudy(e).isBought}));if(Perk.bypassECDilation.canBeApplied)return t;var n=EternityChallenge(11).isFullyCompleted&&EternityChallenge(12).isFullyCompleted;return t&&n&&e}\n    at eval (eval at evaluate (:234:30), <anonymous>:9:32)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+            },
+            {
+              "id": "I116",
+              "title": "First Eternity and Reality reset navigation",
+              "status": "PASS",
+              "detail": {
+                "first": [
+                  {
+                    "tab": "dimensions",
+                    "subtab": "antimatter",
+                    "eternities": "0"
+                  }
+                ],
+                "reset": [
+                  {
+                    "tab": "dimensions",
+                    "subtab": "antimatter",
+                    "eternities": "0"
+                  }
+                ],
+                "withRU10": []
+              }
+            },
+            {
+              "id": "I117",
+              "title": "Game loop contingency using real visibility provider",
+              "status": "PASS",
+              "detail": {
+                "tabFallback": true,
+                "allHiddenExceptShop": true,
+                "subtabFallback": true,
+                "reverseMutation": true,
+                "fixture": "transient hideAt thresholds; real gameLoop"
+              }
+            },
+            {
+              "id": "I118",
+              "title": "Enslaved exit hidden tab/subtab and Effarig initialization",
+              "status": "PASS",
+              "detail": {
+                "hiddenTab": true,
+                "hiddenSubtab": true,
+                "visibleNoNavigation": true,
+                "effarig": true
+              }
+            },
+            {
+              "id": "I119",
+              "title": "EC request gate and Enslaved combination",
+              "status": "PASS",
+              "detail": {
+                "lockedRejected": true,
+                "comboNavigation": true
+              }
+            },
+            {
+              "id": "I120",
+              "title": "Pelle strike navigation and actual event",
+              "status": "PASS",
+              "detail": {
+                "strike": true,
+                "once": true
+              }
+            },
+            {
+              "id": "I121",
+              "title": "Quote through actual unlocked subtab: teresa",
+              "status": "PASS",
+              "detail": {
+                "key": "teresa",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            },
+            {
+              "id": "I122",
+              "title": "Quote through actual unlocked subtab: effarig",
+              "status": "PASS",
+              "detail": {
+                "key": "effarig",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            },
+            {
+              "id": "I123",
+              "title": "Quote through actual unlocked subtab: enslaved",
+              "status": "PASS",
+              "detail": {
+                "key": "enslaved",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            },
+            {
+              "id": "I124",
+              "title": "Quote through actual unlocked subtab: v",
+              "status": "PASS",
+              "detail": {
+                "key": "v",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            },
+            {
+              "id": "I125",
+              "title": "Quote through actual unlocked subtab: ra",
+              "status": "PASS",
+              "detail": {
+                "key": "ra",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            },
+            {
+              "id": "I126",
+              "title": "Quote through actual unlocked subtab: laitela",
+              "status": "FAIL",
+              "reason": "page.evaluate: Error: IM purchase fixture\n    at eval (eval at evaluate (:234:30), <anonymous>:8:172)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 30,
+          "blockedMedia": 15
+        }
+      },
+      {
+        "commit": "fb0237920a33e307aa17c4a1698f7b2d6cc37080",
+        "run": 53016281232,
+        "job": 164158157051,
+        "result": {
+          "results": [
+            {
+              "id": "I115",
+              "title": "Dilation and reality studies actual purchase ordering",
+              "status": "FAIL",
+              "reason": "page.evaluate: Error: reality study fixture requirement function(){return TimeStudy.timeDimension(8).isBought&&player.records.thisReality.maxEP.exponent>=4e3&&(Perk.firstPerk.isBought||Achievements.preReality.every((function(e){return e.isUnlocked})))&&!Pelle.isDoomed}\n    at eval (eval at evaluate (:234:30), <anonymous>:18:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+            },
+            {
+              "id": "I126",
+              "title": "Quote through actual unlocked subtab: laitela",
+              "status": "PASS",
+              "detail": {
+                "key": "laitela",
+                "realTabShow": true,
+                "actualQuoteBit": true,
+                "deduplicated": true,
+                "fixture": "synthetic progression prerequisites, no direct view coordinates"
+              }
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 4,
+          "blockedMedia": 2
+        }
+      },
+      {
+        "commit": "19b21fc78d21817a8094f8df7c0a96a81af22a93",
+        "run": 53016529291,
+        "job": 164158972145,
+        "result": {
+          "results": [
+            {
+              "id": "I115",
+              "title": "Dilation and reality studies actual purchase ordering",
+              "status": "PASS",
+              "detail": {
+                "dilation": [
+                  {
+                    "tab": "eternity",
+                    "subtab": "studies",
+                    "dilation": false,
+                    "reality": false
+                  }
+                ],
+                "quietNoNavigation": true,
+                "reality": [
+                  {
+                    "tab": "reality",
+                    "subtab": "glyphs",
+                    "dilation": true,
+                    "reality": false
+                  }
+                ]
+              }
+            }
+          ],
+          "errors": [],
+          "blockedExternal": 2,
+          "blockedMedia": 1
+        }
+      }
+    ]
+  },
+  "runtimeChangedFiles": 0,
+  "sites": [
+    {
+      "id": "G006:635:1",
+      "path": "src/motor/simulacion/game.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I117"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G006:639:1",
+      "path": "src/motor/simulacion/game.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I117"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G007:632:1",
+      "path": "src/motor/simulacion/game.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I117"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G007:633:1",
+      "path": "src/motor/simulacion/game.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I117"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G007:638:1",
+      "path": "src/motor/simulacion/game.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I117"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G046:250:1",
+      "path": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I112"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G051:186:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I119"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G051:220:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I119"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G056:59:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I113"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G056:104:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I113"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G060:75:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I109"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G060:86:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I109"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G060:95:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I109"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G060:137:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I109"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G066:37:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I115"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G066:60:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I115"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G067:36:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I114"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G069:153:1",
+      "path": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I114"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G073:248:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I124"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G078:24:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I118"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G078:146:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I122"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G083:354:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I123"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G084:130:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I126"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G092:46:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I120"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G095:450:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I125"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G098:165:1",
+      "path": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I121"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G101:116:1",
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I113"
+      ],
+      "browserEvidence": "not-positive-observed; first crunch instead navigated to antimatter; isolated only"
+    },
+    {
+      "id": "G101:118:1",
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I113"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G104:14:1",
+      "path": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I116"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G116:736:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I116"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G116:830:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I118"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G117:830:1",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I118"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    },
+    {
+      "id": "G117:830:2",
+      "path": "src/sistemas/progresion/prestigio/core/reality.js",
+      "isolation": "covered",
+      "browserScenario": [
+        "I118"
+      ],
+      "browserEvidence": "behavioral observation, not bytecode counters"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G101:116:1",
+      "status": "open-reachability",
+      "observation": "first crunch actually emits dimensions/antimatter; award added before firstInfinity predicate; no positive browser evidence for upgrades branch; not enough to assert globally unreachable",
+      "decision": "preserve; classify reachability before 7D.2"
+    },
+    {
+      "id": "G104:14:1",
+      "status": "observed",
+      "observation": "first Eternity TAB_CHANGED before count increases; actual antimatter subtab"
+    },
+    {
+      "id": "G066:37:1",
+      "status": "observed",
+      "observation": "manual dilation purchase TAB_CHANGED before study bought, actual eternity/studies; quiet no navigation"
+    },
+    {
+      "id": "G066:60:1",
+      "status": "observed",
+      "observation": "reality glyphs event before study bought"
+    }
+  ],
+  "limits": [
+    "Browser probes use synthetic progression prerequisites and real handlers; not full playthrough.",
+    "No browser lexical instrumentation; sites mapped by observed real behavior, not browser hit counts.",
+    "I117 temporarily sets actual tab hideAt thresholds; no game-end natural progression.",
+    "Positive G101:116 remains isolated only; no blanket equivalence claim.",
+    "Previous 108 integration runs and 145 contracts reused because runtime unchanged. No consumer changes or 7D.2."
+  ]
+}
