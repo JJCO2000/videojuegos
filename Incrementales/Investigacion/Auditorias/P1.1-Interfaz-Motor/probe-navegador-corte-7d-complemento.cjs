@@ -63,7 +63,7 @@ module.exports=async function(browser,scenario){
    const dilation=events.slice();player.dilation.studies=[];Currency.timeTheorems.value=new Decimal(1000000);
    Tab.dimensions.antimatter.show(true);events.length=0;
    if(!study.purchase(true)||!study.isBought||events.length)throw Error("quiet dilation");
-   player.realities=1;player.dilation.studies=[1,2,3,4,5];Currency.eternityPoints.value=new Decimal("1e8000");Currency.timeTheorems.value=new Decimal(1000000);
+   player.realities=1;player.dilation.studies=[1,2,3,4,5];Currency.eternityPoints.value=new Decimal("1e8000");player.records.thisReality.maxEP=new Decimal("1e8000");player.reality.perks.add(Perk.firstPerk.id);Currency.timeTheorems.value=new Decimal(1000000);
    const reality=TimeStudy.reality;events.length=0;
    if(!reality.canBeBought)throw Error("reality study fixture requirement "+reality.config.requirement.toString());
    if(!reality.purchase(false)||!reality.isBought||!Tab.reality.glyphs.isOpen||events.length!==1||events[0].reality)throw Error("reality study navigation "+JSON.stringify(events));
