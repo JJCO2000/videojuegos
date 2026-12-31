@@ -1,0 +1,2234 @@
+{
+  "phase": "P1.1n 7C.1",
+  "status": "PARCIAL_NO_CERTIFICADO",
+  "baselineCommit": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "inventoryBlob": "8465904d6b3d5aad7f1cae75516c1da709285aba",
+  "counts": {
+    "Reportes y mensajes": 28,
+    "Retos, prestigio y producción": 28,
+    "Glifos": 19
+  },
+  "groups": 38,
+  "references": 75,
+  "blobs": {
+    "src/interfaz/proyecciones/core/format.js": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+    "src/sistemas/produccion/multiplicadores/core/dimboost.js": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+    "src/motor/simulacion/game.js": "48b7a5c58bd176de79b59806d2c0f1adc7fec4ba",
+    "src/sistemas/progresion/desbloqueos/core/perks.js": "70b01890749d40f488d3cb36da38d82cb8111aed",
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+    "src/interfaz/proyecciones/core/modal.js": "6d6a9244920830362599027789e1a703d8e626bd",
+    "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js": "057db093f708606ccb96975cc33de444d45fedd7",
+    "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js": "90d1778a7721f3ce8cc87a070652ceefc5f2597f",
+    "src/motor/estado/core/speedrun.js": "c725fc7067691a8b6475f955f83907aade8f717a",
+    "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js": "7cd91a01b2269ae9913292ab3f03a03d38616cef",
+    "src/sistemas/progresion/prestigio/core/eternity.js": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+    "src/sistemas/progresion/desbloqueos/core/time-theorems.js": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+    "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js": "fc0adac7b33cee53e5bc04eea2d196b3a75281db",
+    "src/sistemas/progresion/niveles/core/celestials/V.js": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+    "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+    "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+    "src/sistemas/progresion/desbloqueos/core/normal-challenges.js": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+    "src/sistemas/progresion/prestigio/core/dilation.js": "83bd8276787cfa534a9f9975359992dc66d3c6e9",
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": "c6d6f960b0358075d929036f93c2f55e25b6fa77",
+    "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js": "64efdb234393a468d15c444641ded17cb2bc6e30",
+    "src/sistemas/produccion/multiplicadores/core/replicanti.js": "8797b25469542c78484f1d462479d11dc2d06eb2",
+    "src/sistemas/progresion/prestigio/core/reality.js": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+    "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+    "src/sistemas/progresion/prestigio/core/sacrifice.js": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+    "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+    "src/sistemas/progresion/niveles/core/celestials/teresa.js": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+    "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+    "src/sistemas/produccion/multiplicadores/core/galaxy.js": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+    "src/interfaz/componentes/modals/glyph-management/DeleteGlyphModal.vue": "b7897b6d391c44455a8a1136d6d06324ddb3a0a8",
+    "src/interfaz/componentes/modals/prestige/DimensionBoostModal.vue": "89babee0f9c9931995d5ecd7deda9101d4e0219d",
+    "src/interfaz/componentes/modals/UpgradeMechanicLockModal.vue": "3e0a05653dad37507290a173c71fd064e83443d6",
+    "src/interfaz/componentes/modals/prestige/EternityModal.vue": "2ece04fe6cee5681cbe4ec0e00f77d1675f89c3b",
+    "src/interfaz/componentes/modals/glyph-management/SacrificeGlyphModal.vue": "f7c0c273752b13c9c4c7629c7eb612d10da069ce",
+    "src/interfaz/componentes/modals/ReplaceGlyphModal.vue": "258705e3d3bd3f3bc061d748646ec20bb7c3b0c3",
+    "src/interfaz/componentes/modals/prestige/EnterDilationModal.vue": "b77fb8391b053e565d67cb5dcce827e804c0d1fa",
+    "src/interfaz/componentes/modals/SacrificeModal.vue": "9867bca41addbf42ff83b4caf96518d45a846525",
+    "src/interfaz/componentes/modals/MessageModal.vue": "1aca431110ebea6beb8972873f5638e7b4def227",
+    "src/interfaz/componentes/modals/challenges/EternityChallengeStartModal.vue": "3902f2f6a4d03bf0347d69bd481a83f664aeb53e",
+    "src/interfaz/componentes/modals/prestige/ExitDilationModal.vue": "5464c6c2fb4b0c3df4e8ec454a6213a4db9737e3",
+    "src/interfaz/componentes/modals/challenges/InfinityChallengeStartModal.vue": "ac39fcd2eef4c87245ea6851a040dbe2ee78660b",
+    "src/interfaz/componentes/modals/prestige/AntimatterGalaxyModal.vue": "4aae869fe6cbafe3e568647f803a854c0945f759",
+    "src/interfaz/componentes/modals/glyph-management/DeleteCompanionGlyphModal.vue": "1c9b292ee9fa8ee635ef7d921dcf06873b2ed677",
+    "src/interfaz/componentes/modals/prestige/BigCrunchModal.vue": "19eb97e237f5efb0dfd0ad5ea39c67125ca549b7",
+    "src/interfaz/componentes/modals/challenges/NormalChallengeStartModal.vue": "563c6903edd6c151a126348cd4992bd9ee067761",
+    "src/interfaz/componentes/modals/prestige/ReplicantiGalaxyModal.vue": "883fa4d0cb2938b434c44a78583d7e8dab549b3f",
+    "src/interfaz/componentes/modals/glyph-management/RefineGlyphModal.vue": "04e08352e1ab8b722f5a9eefab1a5b98b743120d",
+    "src/interfaz/componentes/modals/ModalWrapperChoice.vue": "ed5d5b1649adb7b82d6dc25a1aa74d5e3d3816a0",
+    "src/interfaz/componentes/modals/prestige/ResetModal.vue": "86292c56d7526450a08055d94724159881253eed"
+  },
+  "rows": [
+    {
+      "id": "G001",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/estado/core/speedrun.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "c725fc7067691a8b6475f955f83907aade8f717a",
+      "baselineBlob": "c725fc7067691a8b6475f955f83907aade8f717a",
+      "sites": [
+        {
+          "oldLine": 9,
+          "line": 9,
+          "count": 1
+        }
+      ],
+      "contract": "Desbloqueado/no desbloqueado; aviso antes de escritura; llamada repetida sin aviso."
+    },
+    {
+      "id": "G002-A",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "symbol": "formatInt",
+      "refs": 11,
+      "oldBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "baselineBlob": "48b7a5c58bd176de79b59806d2c0f1adc7fec4ba",
+      "sites": [
+        {
+          "oldLine": 761,
+          "line": 761,
+          "count": 1
+        },
+        {
+          "oldLine": 762,
+          "line": 762,
+          "count": 1
+        },
+        {
+          "oldLine": 767,
+          "line": 767,
+          "count": 1
+        },
+        {
+          "oldLine": 773,
+          "line": 773,
+          "count": 1
+        },
+        {
+          "oldLine": 774,
+          "line": 774,
+          "count": 1
+        },
+        {
+          "oldLine": 779,
+          "line": 779,
+          "count": 1
+        },
+        {
+          "oldLine": 797,
+          "line": 797,
+          "count": 1
+        },
+        {
+          "oldLine": 800,
+          "line": 800,
+          "count": 1
+        },
+        {
+          "oldLine": 802,
+          "line": 802,
+          "count": 1
+        },
+        {
+          "oldLine": 803,
+          "line": 803,
+          "count": 1
+        },
+        {
+          "oldLine": 806,
+          "line": 806,
+          "count": 1
+        }
+      ],
+      "contract": "Mejora/no mejora; primer intento vs posteriores, <30 y >=30, dimensiones 1/2/3/8/otras; formato y argumentos; guardar set y milestone por separado."
+    },
+    {
+      "id": "G003",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "symbol": "formatX",
+      "refs": 4,
+      "oldBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "baselineBlob": "48b7a5c58bd176de79b59806d2c0f1adc7fec4ba",
+      "sites": [
+        {
+          "oldLine": 755,
+          "line": 755,
+          "count": 1
+        },
+        {
+          "oldLine": 756,
+          "line": 756,
+          "count": 1
+        },
+        {
+          "oldLine": 795,
+          "line": 795,
+          "count": 1
+        },
+        {
+          "oldLine": 798,
+          "line": 798,
+          "count": 1
+        }
+      ],
+      "contract": "Multiplicador anterior/nuevo; formato con precisión explícita y sufijos de dimensiones 1/2."
+    },
+    {
+      "id": "G004",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "baselineBlob": "48b7a5c58bd176de79b59806d2c0f1adc7fec4ba",
+      "sites": [
+        {
+          "oldLine": 787,
+          "line": 787,
+          "count": 1
+        }
+      ],
+      "contract": "Mensaje prioridad 2 después de registro/milestone; sin completar no se abre."
+    },
+    {
+      "id": "G027",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "baselineBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "sites": [
+        {
+          "oldLine": 220,
+          "line": 220,
+          "count": 1
+        }
+      ],
+      "contract": "Requisitos, límite, créditos cerrados, confirmación activada/desactivada; preservar bulk y confirmación/cancelación."
+    },
+    {
+      "id": "G030",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "baselineBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "sites": [
+        {
+          "oldLine": 145,
+          "line": 145,
+          "count": 1
+        }
+      ],
+      "contract": "Requisitos, créditos, lock RU7, bulk con/sin milestone; preservar bulk efectivo, confirmación/cancelación."
+    },
+    {
+      "id": "G036",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "symbol": "format",
+      "refs": 1,
+      "oldBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "baselineBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "sites": [
+        {
+          "oldLine": 825,
+          "line": 825,
+          "count": 1
+        }
+      ],
+      "contract": "Inventario con espacio y 0–4/5+ malditos; toast y ninguna creación si límite."
+    },
+    {
+      "id": "G037",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "symbol": "formatInt",
+      "refs": 1,
+      "oldBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "baselineBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "sites": [
+        {
+          "oldLine": 280,
+          "line": 280,
+          "count": 1
+        }
+      ],
+      "contract": "RU9 activo, compañeros y segundo glifo; nivel <3 y >=3; formato del umbral y no equipar si bloqueado."
+    },
+    {
+      "id": "G038",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "symbol": "quantifyInt",
+      "refs": 1,
+      "oldBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "baselineBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "sites": [
+        {
+          "oldLine": 359,
+          "line": 359,
+          "count": 1
+        }
+      ],
+      "contract": "Desequipado incompleto, realidad rápida <3000 ms, destino protegido/no protegido, espacio alterno, singular/plural; timer 50 ms."
+    },
+    {
+      "id": "G039",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "symbol": "Modal",
+      "refs": 6,
+      "oldBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "baselineBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "sites": [
+        {
+          "oldLine": 304,
+          "line": 304,
+          "count": 1
+        },
+        {
+          "oldLine": 321,
+          "line": 321,
+          "count": 1
+        },
+        {
+          "oldLine": 329,
+          "line": 329,
+          "count": 1
+        },
+        {
+          "oldLine": 359,
+          "line": 359,
+          "count": 1
+        },
+        {
+          "oldLine": 819,
+          "line": 819,
+          "count": 1
+        },
+        {
+          "oldLine": 887,
+          "line": 887,
+          "count": 1
+        }
+      ],
+      "contract": "Duplicado de tipo especial en hueco vacío/ocupado, reemplazo con/sin confirmación, inventario lleno, aviso diferido, fallo respec; eventos y flags."
+    },
+    {
+      "id": "G040",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "symbol": "Modal",
+      "refs": 4,
+      "oldBlob": "64efdb234393a468d15c444641ded17cb2bc6e30",
+      "baselineBlob": "64efdb234393a468d15c444641ded17cb2bc6e30",
+      "sites": [
+        {
+          "oldLine": 26,
+          "line": 26,
+          "count": 1
+        },
+        {
+          "oldLine": 43,
+          "line": 43,
+          "count": 1
+        },
+        {
+          "oldLine": 61,
+          "line": 61,
+          "count": 1
+        },
+        {
+          "oldLine": 125,
+          "line": 125,
+          "count": 1
+        }
+      ],
+      "contract": "Companion, cursed, normal, fuerza, opciones de borrado/sacrificio/refino, fallback y Pelle; identidad, índices, ganancia, recurso, cap; cancelar no aplica."
+    },
+    {
+      "id": "G041",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "8797b25469542c78484f1d462479d11dc2d06eb2",
+      "baselineBlob": "8797b25469542c78484f1d462479d11dc2d06eb2",
+      "sites": [
+        {
+          "oldLine": 54,
+          "line": 54,
+          "count": 1
+        }
+      ],
+      "contract": "Límite de RG, lock RU6, confirmar/no confirmar; ruta manual y reset sólo al aceptar."
+    },
+    {
+      "id": "G047",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "fc0adac7b33cee53e5bc04eea2d196b3a75281db",
+      "baselineBlob": "fc0adac7b33cee53e5bc04eea2d196b3a75281db",
+      "sites": [
+        {
+          "oldLine": 65,
+          "line": 65,
+          "count": 1
+        }
+      ],
+      "contract": "Logro 55 primera vez antes/después de Reality; avisar después de escribir bit; otros id no abren."
+    },
+    {
+      "id": "G048",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "symbol": "quantify",
+      "refs": 2,
+      "oldBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "baselineBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "sites": [
+        {
+          "oldLine": 262,
+          "line": 262,
+          "count": 1
+        },
+        {
+          "oldLine": 270,
+          "line": 270,
+          "count": 1
+        }
+      ],
+      "contract": "EC12 fallo manual/auto; valor de restricción y argumentos de quantify; salida previa y evento posterior."
+    },
+    {
+      "id": "G049",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "symbol": "quantifyInt",
+      "refs": 2,
+      "oldBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "baselineBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "sites": [
+        {
+          "oldLine": 257,
+          "line": 257,
+          "count": 1
+        },
+        {
+          "oldLine": 267,
+          "line": 267,
+          "count": 1
+        }
+      ],
+      "contract": "EC4 fallo manual/auto; valor de restricción e inflexión; salida previa y evento posterior."
+    },
+    {
+      "id": "G050",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "baselineBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "sites": [
+        {
+          "oldLine": 191,
+          "line": 191,
+          "count": 1
+        },
+        {
+          "oldLine": 272,
+          "line": 272,
+          "count": 1
+        }
+      ],
+      "contract": "EC entrada disponible/no disponible, reto activo, créditos, confirmación; fallo EC4/12 y closeEvent, prioridad 1."
+    },
+    {
+      "id": "G052",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "baselineBlob": "057db093f708606ccb96975cc33de444d45fedd7",
+      "sites": [
+        {
+          "oldLine": 66,
+          "line": 66,
+          "count": 1
+        }
+      ],
+      "contract": "Lock imaginario posible/no posible, disponible/no disponible; conservar upgrade por identidad y specialLockText; aceptar sólo desactiva lock."
+    },
+    {
+      "id": "G054",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "baselineBlob": "90d1778a7721f3ce8cc87a070652ceefc5f2597f",
+      "sites": [
+        {
+          "oldLine": 50,
+          "line": 50,
+          "count": 1
+        }
+      ],
+      "contract": "IC disponible/no disponible, créditos cerrados, confirmación; aceptar start() y cancelar sin reset."
+    },
+    {
+      "id": "G057",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "symbol": "format",
+      "refs": 2,
+      "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+      "sites": [
+        {
+          "oldLine": 18,
+          "line": 19,
+          "count": 1
+        },
+        {
+          "oldLine": 19,
+          "line": 20,
+          "count": 1
+        }
+      ],
+      "contract": "NC11 materia > antimateria, no Crunch; capturar valores ANTES de softReset y formato (2,2); si guardas fallan no mensaje."
+    },
+    {
+      "id": "G058",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+      "sites": [
+        {
+          "oldLine": 18,
+          "line": 19,
+          "count": 1
+        },
+        {
+          "oldLine": 80,
+          "line": 81,
+          "count": 1
+        }
+      ],
+      "contract": "NC11 mensaje tras reset con cierre por Crunch; inicio NC por id, guardas, confirmar/cancelar."
+    },
+    {
+      "id": "G061",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "70b01890749d40f488d3cb36da38d82cb8111aed",
+      "baselineBlob": "70b01890749d40f488d3cb36da38d82cb8111aed",
+      "sites": [
+        {
+          "oldLine": 90,
+          "line": 90,
+          "count": 1
+        },
+        {
+          "oldLine": 92,
+          "line": 92,
+          "count": 1
+        }
+      ],
+      "contract": "Perks válidos, inválidos con puntos suficientes/insuficientes; orden respec/compras/aviso."
+    },
+    {
+      "id": "G062",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "7cd91a01b2269ae9913292ab3f03a03d38616cef",
+      "baselineBlob": "7cd91a01b2269ae9913292ab3f03a03d38616cef",
+      "sites": [
+        {
+          "oldLine": 74,
+          "line": 74,
+          "count": 1
+        }
+      ],
+      "contract": "Lock realidad posible/no posible y disponible/no disponible; identidad, specialLockText; aceptar sólo desactiva lock."
+    },
+    {
+      "id": "G063",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "symbol": "format",
+      "refs": 3,
+      "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+      "sites": [
+        {
+          "oldLine": 53,
+          "line": 54,
+          "count": 1
+        },
+        {
+          "oldLine": 54,
+          "line": 55,
+          "count": 1
+        },
+        {
+          "oldLine": 56,
+          "line": 57,
+          "count": 1
+        }
+      ],
+      "contract": "Estudio 6, primera Reality o no; tres formatos, valores string exactos, prioridad 3."
+    },
+    {
+      "id": "G064",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+      "sites": [
+        {
+          "oldLine": 53,
+          "line": 54,
+          "count": 1
+        }
+      ],
+      "contract": "Primera Reality: aviso antes de evento y compra; posterior no aviso; no cambiar condiciones."
+    },
+    {
+      "id": "G070",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "symbol": "formatInt",
+      "refs": 1,
+      "oldBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "baselineBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "sites": [
+        {
+          "oldLine": 116,
+          "line": 116,
+          "count": 1
+        }
+      ],
+      "contract": "Compra TT sin primer TD y antes de Reality: formato 1 manual; automático sin aviso."
+    },
+    {
+      "id": "G071",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "baselineBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "sites": [
+        {
+          "oldLine": 116,
+          "line": 116,
+          "count": 1
+        }
+      ],
+      "contract": "TT permitida/no permitida manual/auto; retornos true/false y closeEvent."
+    },
+    {
+      "id": "G072",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "symbol": "formatInt",
+      "refs": 1,
+      "oldBlob": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+      "baselineBlob": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+      "sites": [
+        {
+          "oldLine": 89,
+          "line": 89,
+          "count": 1
+        }
+      ],
+      "contract": "Tier V nuevo y múltiple, hard/no hard; aviso después de incremento y antes de actualización/citas."
+    },
+    {
+      "id": "G081",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "symbol": "formatX",
+      "refs": 2,
+      "oldBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "baselineBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "sites": [
+        {
+          "oldLine": 210,
+          "line": 210,
+          "count": 1
+        },
+        {
+          "oldLine": 216,
+          "line": 216,
+          "count": 1
+        }
+      ],
+      "contract": "Feel Eternity primera/repetida; formato de máximo constante."
+    },
+    {
+      "id": "G082",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "baselineBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "sites": [
+        {
+          "oldLine": 209,
+          "line": 209,
+          "count": 1
+        },
+        {
+          "oldLine": 215,
+          "line": 215,
+          "count": 1
+        }
+      ],
+      "contract": "Primer uso da progreso y cambia flag antes de avisar; siguiente no vuelve a dar progreso; cierre Reality y prioridad 1."
+    },
+    {
+      "id": "G085",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "symbol": "formatInt",
+      "refs": 1,
+      "oldBlob": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+      "baselineBlob": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+      "sites": [
+        {
+          "oldLine": 288,
+          "line": 288,
+          "count": 1
+        }
+      ],
+      "contract": "0/1/varios milestones; sólo varios formatean; actualizar lastNotified después del aviso."
+    },
+    {
+      "id": "G088",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "symbol": "formatInt",
+      "refs": 1,
+      "oldBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "baselineBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "sites": [
+        {
+          "oldLine": 80,
+          "line": 80,
+          "count": 1
+        }
+      ],
+      "contract": "Pelle: espacio libre <5 tras limpieza; formato 5 y llamada numérica histórica."
+    },
+    {
+      "id": "G091",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "symbol": "Modal",
+      "refs": 4,
+      "oldBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "baselineBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "sites": [
+        {
+          "oldLine": 71,
+          "line": 71,
+          "count": 1
+        },
+        {
+          "oldLine": 72,
+          "line": 72,
+          "count": 1
+        },
+        {
+          "oldLine": 78,
+          "line": 78,
+          "count": 1
+        },
+        {
+          "oldLine": 79,
+          "line": 79,
+          "count": 1
+        }
+      ],
+      "contract": "Pelle ya doomed, desequipar falla, espacio <5, éxito: limpia, hideAll antes del aviso; ninguna transición si falla (no asumir ausencia de limpieza previa)."
+    },
+    {
+      "id": "G097",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "symbol": "quantifyInt",
+      "refs": 1,
+      "oldBlob": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+      "baselineBlob": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+      "sites": [
+        {
+          "oldLine": 120,
+          "line": 120,
+          "count": 1
+        }
+      ],
+      "contract": "Teresa id5 no doomed, inventario 0/1/varios; crear antes de toast con cantidad."
+    },
+    {
+      "id": "G099",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "baselineBlob": "c6d6f960b0358075d929036f93c2f55e25b6fa77",
+      "sites": [
+        {
+          "oldLine": 35,
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "contract": "No Crunch, créditos, primera Infinity, Infinity sin break y break; confirmar/opción desactivada."
+    },
+    {
+      "id": "G102",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "83bd8276787cfa534a9f9975359992dc66d3c6e9",
+      "baselineBlob": "83bd8276787cfa534a9f9975359992dc66d3c6e9",
+      "sites": [
+        {
+          "oldLine": 28,
+          "line": 28,
+          "count": 1
+        },
+        {
+          "oldLine": 35,
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "contract": "Dilation no disponible/Pelle bloqueado; entrada/salida activa; confirmar > animación > directo y args; cancelar no ejecuta."
+    },
+    {
+      "id": "G103",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "symbol": "Modal",
+      "refs": 2,
+      "oldBlob": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+      "baselineBlob": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+      "sites": [
+        {
+          "oldLine": 229,
+          "line": 229,
+          "count": 1
+        },
+        {
+          "oldLine": 231,
+          "line": 231,
+          "count": 1
+        }
+      ],
+      "contract": "Prioridad salida de dilación sobre Eternity; si no confirmar animación; aceptar/cancelar por componente."
+    },
+    {
+      "id": "G113",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "format",
+      "refs": 2,
+      "oldBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "baselineBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "sites": [
+        {
+          "oldLine": 339,
+          "line": 339,
+          "count": 2
+        }
+      ],
+      "contract": "Reality Teresa mejora/no mejora; dos formatos (2,2) sólo cuando mejora; aviso antes de actualización récord; no vincular formato al cálculo."
+    },
+    {
+      "id": "G123",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "symbol": "Modal",
+      "refs": 1,
+      "oldBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "baselineBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "sites": [
+        {
+          "oldLine": 146,
+          "line": 146,
+          "count": 1
+        }
+      ],
+      "contract": "Sacrificio visible y permitido, no visible/imposible, confirmar o directo; aceptar/cancelar."
+    }
+  ],
+  "limitations": [
+    "Verificación lexical por ubicación exacta, no nuevo escaneo global ni certificación de las 75 referencias en runtime.",
+    "Se ejecutan escenarios aislados con GameUI, EventHub, componentes importados y dependencias del motor sustituidos en el contexto VM; preservan código de los consumidores seleccionados y Modal real, no prueban Vue, tiempos reales, guardados ni semántica completa de los motores.",
+    "Los casos de la matriz son obligaciones de prueba, no resultados dinámicos implícitos. Los escenarios ejecutados no certifican cobertura individual por sitio; falta instrumentación y navegador.",
+    "M y sitios protegidos de simulación/fin de juego excluidos. Sin cambios de runtime."
+  ],
+  "isolated": {
+    "scenarios": 65,
+    "results": [
+      {
+        "name": "provider:not initialized",
+        "observed": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        }
+      },
+      {
+        "name": "provider:priority dedup and payload",
+        "observed": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ],
+            [
+              "DeleteGlyphModal",
+              1,
+              {
+                "idx": 2
+              }
+            ],
+            [
+              "DimensionBoostModal",
+              1,
+              {
+                "bulk": true
+              }
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "probe",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "DeleteGlyphModal"
+            ],
+            [
+              "DIMBOOST_AFTER",
+              "DimensionBoostModal"
+            ],
+            [
+              "GALAXY_RESET_AFTER",
+              "DimensionBoostModal"
+            ],
+            [
+              "BIG_CRUNCH_AFTER",
+              "DimensionBoostModal"
+            ],
+            [
+              "ETERNITY_RESET_AFTER",
+              "DimensionBoostModal"
+            ],
+            [
+              "REALITY_RESET_AFTER",
+              "DimensionBoostModal"
+            ],
+            [
+              "GLYPHS_CHANGED",
+              "DeleteGlyphModal"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "provider:message priority legacy behavior",
+        "observed": {
+          "before": {
+            "queue": [
+              [
+                "MessageModal",
+                2,
+                {}
+              ]
+            ],
+            "current": "MessageModal",
+            "messagePriority": 1,
+            "message": "middle",
+            "events": []
+          },
+          "after": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": "middle",
+            "events": []
+          }
+        }
+      },
+      {
+        "name": "provider:numeric second argument legacy",
+        "observed": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "probe",
+          "events": []
+        }
+      },
+      {
+        "name": "provider:prestige closure while underneath",
+        "observed": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 3,
+          "message": "probe",
+          "events": []
+        }
+      },
+      {
+        "name": "provider:nonprestige event closure",
+        "observed": {
+          "queue": [
+            [
+              "ReplaceGlyphModal",
+              1,
+              {
+                "targetSlot": 2,
+                "inventoryIndex": 3
+              }
+            ]
+          ],
+          "current": "ReplaceGlyphModal",
+          "messagePriority": null,
+          "message": null,
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "ReplaceGlyphModal"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "provider:challenge id transformation",
+        "observed": {
+          "queue": [
+            [
+              "EternityChallengeStartModal",
+              0,
+              {
+                "id": 12
+              }
+            ]
+          ],
+          "current": "EternityChallengeStartModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        }
+      },
+      {
+        "name": "provider:hide all",
+        "observed": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": "probe",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "SacrificeGlyphModal"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G027:confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "DimensionBoostModal",
+                1,
+                {
+                  "bulk": true
+                }
+              ]
+            ],
+            "current": "DimensionBoostModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "DIMBOOST_AFTER",
+                "DimensionBoostModal"
+              ],
+              [
+                "GALAXY_RESET_AFTER",
+                "DimensionBoostModal"
+              ],
+              [
+                "BIG_CRUNCH_AFTER",
+                "DimensionBoostModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "DimensionBoostModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "DimensionBoostModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G027:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "boost",
+              false
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G027:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G027:end",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G027:limit",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G030:confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "AntimatterGalaxyModal",
+                1,
+                {
+                  "bulk": true
+                }
+              ]
+            ],
+            "current": "AntimatterGalaxyModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "GALAXY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "BIG_CRUNCH_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G030:no bulk milestone",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "AntimatterGalaxyModal",
+                1,
+                {
+                  "bulk": false
+                }
+              ]
+            ],
+            "current": "AntimatterGalaxyModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "GALAXY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "BIG_CRUNCH_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "AntimatterGalaxyModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G030:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "galaxy",
+              false
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G030:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G030:locked",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "lock"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G041:confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "ReplicantiGalaxyModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "ReplicantiGalaxyModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "ETERNITY_RESET_AFTER",
+                "ReplicantiGalaxyModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "ReplicantiGalaxyModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G041:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "rg",
+              false
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G041:locked",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "lock"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G041:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G099:first",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "BigCrunchModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "BigCrunchModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "BIG_CRUNCH_AFTER",
+                "BigCrunchModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "BigCrunchModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "BigCrunchModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G099:broken",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "BigCrunchModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "BigCrunchModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "BIG_CRUNCH_AFTER",
+                "BigCrunchModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "BigCrunchModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "BigCrunchModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G099:unlocked unbroken",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "crunch"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G099:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "crunch"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G099:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G099:end",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G102:confirm enter",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "EnterDilationModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "EnterDilationModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "REALITY_RESET_AFTER",
+                "EnterDilationModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G102:confirm exit",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "ExitDilationModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "ExitDilationModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "REALITY_RESET_AFTER",
+                "ExitDilationModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G102:animate enter",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "animateEnter"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G102:animate exit",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "animateExit"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G102:direct enter",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "enter"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G102:direct exit",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "eternity",
+              false,
+              false,
+              {
+                "switchingDilation": true
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G102:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G102:doomed",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G103:exit wins",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "ExitDilationModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "ExitDilationModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "REALITY_RESET_AFTER",
+                "ExitDilationModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G103:eternity",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "EternityModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "EternityModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "ETERNITY_RESET_AFTER",
+                "EternityModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "EternityModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G103:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "eternity"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G123:confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "SacrificeModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "SacrificeModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "DIMBOOST_AFTER",
+                "SacrificeModal"
+              ],
+              [
+                "GALAXY_RESET_AFTER",
+                "SacrificeModal"
+              ],
+              [
+                "BIG_CRUNCH_AFTER",
+                "SacrificeModal"
+              ],
+              [
+                "ETERNITY_RESET_AFTER",
+                "SacrificeModal"
+              ],
+              [
+                "REALITY_RESET_AFTER",
+                "SacrificeModal"
+              ]
+            ]
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G123:direct",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "sacrifice"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "G123:guard",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G123:hidden",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G040:companion",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "DeleteCompanionGlyphModal",
+                1,
+                {}
+              ]
+            ],
+            "current": "DeleteCompanionGlyphModal",
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": true
+        }
+      },
+      {
+        "name": "G040:cursed",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "remove",
+              7
+            ]
+          ],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": true
+        }
+      },
+      {
+        "name": "G040:delete confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "DeleteGlyphModal",
+                1,
+                {
+                  "idx": 7
+                }
+              ]
+            ],
+            "current": "DeleteGlyphModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "GLYPHS_CHANGED",
+                "DeleteGlyphModal"
+              ]
+            ]
+          },
+          "actions": [],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:delete forced",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "remove",
+              7
+            ]
+          ],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:sacrifice confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "SacrificeGlyphModal",
+                1,
+                {
+                  "idx": 7,
+                  "gain": 5
+                }
+              ]
+            ],
+            "current": "SacrificeGlyphModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "GLYPHS_CHANGED",
+                "SacrificeGlyphModal"
+              ]
+            ]
+          },
+          "actions": [],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:sacrifice forced",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "invalidate"
+            ],
+            [
+              "remove",
+              7
+            ]
+          ],
+          "sac": {
+            "power": 7
+          },
+          "events": [
+            "GLYPH_SACRIFICED"
+          ],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:refine confirm",
+        "observed": {
+          "modal": {
+            "queue": [
+              [
+                "RefineGlyphModal",
+                1,
+                {
+                  "idx": 7,
+                  "resourceName": "probe",
+                  "resourceAmount": 4,
+                  "gain": 3,
+                  "cap": 10
+                }
+              ]
+            ],
+            "current": "RefineGlyphModal",
+            "messagePriority": null,
+            "message": null,
+            "events": [
+              [
+                "GLYPHS_CHANGED",
+                "RefineGlyphModal"
+              ]
+            ]
+          },
+          "actions": [],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:refine forced",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [
+            [
+              "refine",
+              7
+            ]
+          ],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "G040:refine disallowed",
+        "observed": {
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": [],
+          "sac": {
+            "power": 2
+          },
+          "events": [],
+          "result": null
+        }
+      },
+      {
+        "name": "wrapper:accept/cancel/close",
+        "observed": {
+          "emits": [
+            "confirm",
+            "cancel"
+          ],
+          "events": [
+            "CLOSE_MODAL",
+            "CLOSE_MODAL",
+            "CLOSE_MODAL"
+          ]
+        }
+      },
+      {
+        "name": "wrapper:custom callbacks not automatic close",
+        "observed": {
+          "out": [
+            "yes",
+            "no"
+          ],
+          "events": []
+        }
+      },
+      {
+        "name": "G052/G062:confirm only disables requirement lock",
+        "observed": [
+          false
+        ]
+      },
+      {
+        "name": "G061:valid",
+        "observed": {
+          "snap": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          },
+          "actions": []
+        }
+      },
+      {
+        "name": "G061:refund",
+        "observed": {
+          "snap": {
+            "queue": [
+              [
+                "MessageModal",
+                2,
+                {}
+              ]
+            ],
+            "current": "MessageModal",
+            "messagePriority": 0,
+            "message": "Some of your Perks were invalid, so your Perks have been reset and your Perk Points refunded.",
+            "events": []
+          },
+          "actions": [
+            "respec"
+          ]
+        }
+      },
+      {
+        "name": "G061:rebuy",
+        "observed": {
+          "snap": {
+            "queue": [
+              [
+                "MessageModal",
+                2,
+                {}
+              ]
+            ],
+            "current": "MessageModal",
+            "messagePriority": 0,
+            "message": "Some of your Perks were invalid, but you auto-bought all valid perks.",
+            "events": []
+          },
+          "actions": [
+            "respec",
+            "buyAll"
+          ]
+        }
+      },
+      {
+        "name": "G002-A/G003:report suffix 1",
+        "observed": {
+          "formats": [
+            [
+              "formatX",
+              8
+            ]
+          ],
+          "result": "<br><br>Lai'tela's Reality will now completely disable production from all Dimensions.\n        The Reality can still be entered, but further destabilization is no longer possible.\n        For completely destabilizing the Reality, you also get an additional <X> to Dark Energy gain."
+        }
+      },
+      {
+        "name": "G002-A/G003:report suffix 2",
+        "observed": {
+          "formats": [
+            [
+              "formatInt",
+              100
+            ],
+            [
+              "formatX",
+              8
+            ]
+          ],
+          "result": "<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during\n      future runs, but the reward will be <I> times stronger than before. Completely destabilizing\n      the Reality for the final Dimension will give you an additional <X> to Dark Energy gain."
+        }
+      },
+      {
+        "name": "G002-A/G003:report suffix 3",
+        "observed": {
+          "formats": [
+            [
+              "formatInt",
+              100
+            ]
+          ],
+          "result": "<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during\n        future runs, but the reward will be <I> times stronger than before."
+        }
+      },
+      {
+        "name": "G002-A/G003:report suffix 4",
+        "observed": {
+          "formats": [
+            [
+              "formatInt",
+              100
+            ]
+          ],
+          "result": "<br><br>Lai'tela's Reality will now disable production from all\n        4th Dimensions during future runs, but the reward will be\n        <I> times stronger than before."
+        }
+      },
+      {
+        "name": "G002-A/G003:report suffix 8",
+        "observed": {
+          "formats": [
+            [
+              "formatInt",
+              100
+            ],
+            [
+              "formatInt",
+              30
+            ]
+          ],
+          "result": "<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during\n        future runs, but the reward will be <I> times stronger than before. This boost can be\n        repeated for each remaining Dimension by reaching destabilization within <I> seconds again."
+        }
+      },
+      {
+        "name": "G001:new",
+        "observed": {
+          "state": {
+            "isUnlocked": true
+          },
+          "modal": {
+            "queue": [
+              [
+                "MessageModal",
+                2,
+                {}
+              ]
+            ],
+            "current": "MessageModal",
+            "messagePriority": 3,
+            "message": "You have unlocked Speedrun Mode! This allows you to start a new save file with some slight\n      changes which can be helpful if you're trying to complete the game as quickly as possible. The option to\n      start a Speedrun Save is now available in the Options tab, under Saving. Choosing to start a Speedrun Save\n      will provide you with another modal with more in-depth information.",
+            "events": []
+          }
+        }
+      },
+      {
+        "name": "G001:already",
+        "observed": {
+          "state": {
+            "isUnlocked": true
+          },
+          "modal": {
+            "queue": [],
+            "current": null,
+            "messagePriority": null,
+            "message": null,
+            "events": []
+          }
+        }
+      }
+    ]
+  }
+}
