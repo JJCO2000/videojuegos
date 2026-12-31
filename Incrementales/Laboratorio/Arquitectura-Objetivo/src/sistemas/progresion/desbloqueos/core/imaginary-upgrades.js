@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
@@ -63,7 +63,7 @@ class ImaginaryUpgradeState extends BitPurchasableMechanicState {
   // Note we don't actually show the modal if we already failed or unlocked it
   tryShowWarningModal(specialLockText) {
     if (this.isPossible && !this.isAvailableForPurchase) {
-      Modal.upgradeLock.show({ upgrade: this, isImaginary: true, specialLockText });
+      ModalPresentation.show("upgradeLock", { upgrade: this, isImaginary: true, specialLockText });
     }
   }
 

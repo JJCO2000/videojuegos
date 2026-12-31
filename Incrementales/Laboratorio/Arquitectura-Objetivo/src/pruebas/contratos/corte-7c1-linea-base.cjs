@@ -1,13 +1,27 @@
 "use strict";
 const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm"), assert=require("node:assert/strict");
 const root=process.env.P11N_ROOT||path.resolve(__dirname,"../../..");
-const coverageMode=process.argv.includes("--coverage");
+const candidateMode=process.argv.includes("--candidate");
+const coverageMode=candidateMode||process.argv.includes("--coverage");
+const candidateMap=candidateMode?JSON.parse(fs.readFileSync(process.env.P11N_CANDIDATE_MAP||path.join(__dirname,"corte-7c2-mapa.json"),"utf8")):null;
 const baselineForCoverage=coverageMode?JSON.parse(fs.readFileSync(process.env.P11N_BASELINE||path.join(__dirname,"corte-7c1-linea-base.json"),"utf8")):null;
 const hitMap=new Map(),expectedSites=new Set();let currentScenario;
 const rawRead=p=>fs.readFileSync(path.join(root,p),"utf8");
 function instrument(p,source){
  if(!coverageMode)return source;
  const lines=source.split("\n");
+ if(candidateMode){
+  const targets=candidateMap.mapping.filter(r=>r.source===p);
+  for(const line of new Set(targets.map(r=>r.line))){
+   const original=lines[line-1],changes=[];
+   for(const r of targets.filter(r=>r.line===line)){
+    const matches=[...original.matchAll(new RegExp("\\b"+r.symbol.replace(".","\\.")+"\\b","g"))];assert.equal(matches.length,r.count,r.id);
+    matches.forEach((m,i)=>{const key=r.id+":"+r.oldLine+":"+(i+1);const owner=r.symbol.split(".")[0];expectedSites.add(key);changes.push({at:m.index,len:owner.length,replacement:"(globalThis.__hit("+JSON.stringify(key)+"),"+owner+")"});});
+   }
+   for(const c of changes.sort((a,b)=>b.at-a.at))lines[line-1]=lines[line-1].slice(0,c.at)+c.replacement+lines[line-1].slice(c.at+c.len);
+  }
+  return lines.join("\n");
+ }
  const targets=baselineForCoverage.rows.filter(r=>r.source===p);
  for(const line of new Set(targets.flatMap(r=>r.sites.map(s=>s.line)))){
   const original=lines[line-1],changes=[];
@@ -34,6 +48,18 @@ function fixture(initialized=true){
  for(const m of source.matchAll(/^import (\w+) from /gm))globals[m[1]]=m[1];
  const c=vm.createContext(globals);
  vm.runInContext(source.replace(/^import .*;$/gm,"").replace(/^export /gm,"")+"\nthis.M=Modal;",c);
+ if(candidateMode){
+  // Install only the two real boundary implementations under test; unrelated historical
+  // fixture doubles remain unchanged. Use the real module bodies, not recreated port stubs.
+  const ports=rawRead("src/motor/comandos/core/presentation-ports.js").replace(/^export /gm,"");
+  vm.runInContext("Object.assign(this,(()=>{"+ports+"\nreturn {TextPresentation,ModalPresentation};})())",c);
+  const adapters=rawRead(U+"presentation-adapters.js");
+  for(const name of ["TextPresentation","ModalPresentation"]){
+   const a=adapters.indexOf(name+".register({"),b=adapters.indexOf("\n});",a);
+   assert.ok(a>=0&&b>a,name);
+   vm.runInContext(adapters.slice(a,b+4),c);
+  }
+ }
  const M=c.M;
  const snap=()=>({queue:state.queue.map(m=>[m.component,m.priority,clean(m.props??{})]),current:state.current?.component??null,messagePriority:M.message.currPriority??null,message:M.message.message??null,events:listeners.map(x=>[x.e,x.owner])});
  const dispatch=e=>{for(const l of [...listeners])if(l.e===e)l.f();};
@@ -140,6 +166,11 @@ if(coverageMode){
  output.coverage=all.map(s=>({...s,scenarios:[...(hitMap.get(s.key)||[])]}));
  output.covered=output.coverage.filter(s=>s.scenarios.length).length;
  assert.equal(output.covered,75,JSON.stringify(output.coverage.filter(s=>!s.scenarios.length)));
+ if(candidateMode){
+  const expected=JSON.parse(fs.readFileSync(process.env.P11N_COVERAGE||path.join(__dirname,"corte-7c1-cobertura.json"),"utf8"));
+  assert.deepEqual(output.results.slice(65),expected.additionalResults);
+  assert.deepEqual(output.coverage,expected.coverage);
+ }
 }
 const flags=new Set(process.argv.slice(2));
 if(flags.has("--verify-base")||flags.has("--compare")){

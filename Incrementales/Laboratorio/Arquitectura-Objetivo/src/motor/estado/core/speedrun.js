@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameDatabase } from "../../../datos/generales/core/secret-formula/game-database.js";
 import { GameMechanicState } from "../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
 
@@ -6,7 +6,7 @@ export const Speedrun = {
   officialFixedSeed: 69420,
   unlock() {
     if (player.speedrun.isUnlocked) return;
-    Modal.message.show(`You have unlocked Speedrun Mode! This allows you to start a new save file with some slight
+    ModalPresentation.show("message", `You have unlocked Speedrun Mode! This allows you to start a new save file with some slight
       changes which can be helpful if you're trying to complete the game as quickly as possible. The option to
       start a Speedrun Save is now available in the Options tab, under Saving. Choosing to start a Speedrun Save
       will provide you with another modal with more in-depth information.`, {}, 3);

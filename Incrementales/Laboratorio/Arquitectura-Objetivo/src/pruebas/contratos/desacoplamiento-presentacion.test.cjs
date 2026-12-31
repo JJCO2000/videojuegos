@@ -71,7 +71,7 @@ test("LAYER-03 ports require exactly one adapter and preserve arguments and shar
   assert.equal(p.PrestigePresentation.isDisplaying,false);p.PrestigePresentation.play("bigCrunch");
   assert.equal(p.PrestigePresentation.isDisplaying,true);assert.deepEqual(calls,["bigCrunch"]);
   assert.throws(()=>p.PrestigePresentation.register({isDisplaying(){},play(){}}),/already registered/);
-  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args});
+  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,formatX:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args});
   assert.deepEqual(plain(p.TextPresentation.wordCycle(["a","b"],true)),[["a","b"],true]);
   assert.deepEqual(plain(p.TextPresentation.distort("test",7)),["test",7]);
 });

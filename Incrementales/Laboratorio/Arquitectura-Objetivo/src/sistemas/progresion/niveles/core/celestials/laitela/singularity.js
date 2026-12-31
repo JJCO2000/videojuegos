@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
@@ -285,6 +285,6 @@ EventHub.logic.on(GAME_EVENT.SINGULARITY_RESET_AFTER, () => {
   const newMilestones = SingularityMilestones.unnotifiedMilestones.length;
   if (newMilestones === 0) return;
   if (newMilestones === 1) VisualNotificationPresentation.blackHole(`You reached a Singularity milestone!`);
-  else VisualNotificationPresentation.blackHole(`You reached ${formatInt(newMilestones)} Singularity milestones!`);
+  else VisualNotificationPresentation.blackHole(`You reached ${TextPresentation.formatInt(newMilestones)} Singularity milestones!`);
   SingularityMilestones.lastNotified = Currency.singularities.value;
 });

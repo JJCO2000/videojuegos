@@ -1,6 +1,6 @@
 import { RebuyableMechanicState, SetPurchasableMechanicState } from "../../desbloqueos/core/game-mechanics/index.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
-import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { PrestigePresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { SpeedrunMilestones } from "../../../../motor/estado/core/speedrun.js";
 
 export function animateAndDilate() {
@@ -25,14 +25,14 @@ export function startDilatedEternityRequest() {
   const playAnimation = player.options.animations.dilation && !PrestigePresentation.isDisplaying;
   if (player.dilation.active) {
     if (player.options.confirmations.dilation) {
-      Modal.exitDilation.show();
+      ModalPresentation.show("exitDilation");
     } else if (playAnimation) {
       animateAndUndilate();
     } else {
       eternity(false, false, { switchingDilation: true });
     }
   } else if (player.options.confirmations.dilation) {
-    Modal.enterDilation.show();
+    ModalPresentation.show("enterDilation");
   } else if (playAnimation) {
     animateAndDilate();
   } else {

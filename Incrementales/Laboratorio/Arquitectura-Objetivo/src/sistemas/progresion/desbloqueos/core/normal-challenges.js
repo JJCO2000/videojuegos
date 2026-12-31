@@ -1,4 +1,4 @@
-import { TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -16,8 +16,8 @@ export function updateNormalAndInfinityChallenges(diff) {
     if (Currency.matter.gt(Currency.antimatter.value) && NormalChallenge(11).isRunning && !Player.canCrunch) {
       const values = [Currency.antimatter.value, Currency.matter.value];
       softReset(0, true, true);
-      Modal.message.show(`Your ${format(values[0], 2, 2)} antimatter was annihilated
-        by ${format(values[1], 2, 2)} matter.`, { closeEvent: GAME_EVENT.BIG_CRUNCH_AFTER }, 1);
+      ModalPresentation.show("message", `Your ${TextPresentation.format(values[0], 2, 2)} antimatter was annihilated
+        by ${TextPresentation.format(values[1], 2, 2)} matter.`, { closeEvent: GAME_EVENT.BIG_CRUNCH_AFTER }, 1);
     }
   }
 
@@ -78,7 +78,7 @@ class NormalChallengeState extends GameMechanicState {
       this.start();
       return;
     }
-    Modal.startNormalChallenge.show(this.id);
+    ModalPresentation.show("startNormalChallenge", this.id);
   }
 
   start() {

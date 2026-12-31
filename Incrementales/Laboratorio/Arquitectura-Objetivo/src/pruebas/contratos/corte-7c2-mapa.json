@@ -1,0 +1,1721 @@
+{
+  "base": "246b254b5c8726f18d989583206123f76b7c3e7c",
+  "refs": 75,
+  "mapping": [
+    {
+      "id": "G001",
+      "source": "src/motor/estado/core/speedrun.js",
+      "oldLine": 9,
+      "line": 9,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 761,
+      "line": 761,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 762,
+      "line": 762,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 767,
+      "line": 767,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 773,
+      "line": 773,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 774,
+      "line": 774,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 779,
+      "line": 779,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 797,
+      "line": 797,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 800,
+      "line": 800,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 802,
+      "line": 802,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 803,
+      "line": 803,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G002-A",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 806,
+      "line": 806,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G003",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 755,
+      "line": 755,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G003",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 756,
+      "line": 756,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G003",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 795,
+      "line": 795,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G003",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 798,
+      "line": 798,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G004",
+      "source": "src/motor/simulacion/game.js",
+      "oldLine": 787,
+      "line": 787,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G027",
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "oldLine": 220,
+      "line": 221,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G030",
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "oldLine": 145,
+      "line": 146,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G036",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 825,
+      "line": 825,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G037",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 280,
+      "line": 280,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G038",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 359,
+      "line": 359,
+      "symbol": "TextPresentation.quantifyInt",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 359,
+      "line": 359,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 304,
+      "line": 304,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 321,
+      "line": 321,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 329,
+      "line": 329,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 819,
+      "line": 819,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G039",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "oldLine": 887,
+      "line": 887,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G040",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "oldLine": 26,
+      "line": 27,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G040",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "oldLine": 43,
+      "line": 44,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G040",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "oldLine": 61,
+      "line": 62,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G040",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "oldLine": 125,
+      "line": 126,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G041",
+      "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+      "oldLine": 54,
+      "line": 54,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G047",
+      "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+      "oldLine": 65,
+      "line": 65,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G048",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 262,
+      "line": 263,
+      "symbol": "TextPresentation.quantify",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G048",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 270,
+      "line": 271,
+      "symbol": "TextPresentation.quantify",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G049",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 257,
+      "line": 258,
+      "symbol": "TextPresentation.quantifyInt",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G049",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 267,
+      "line": 268,
+      "symbol": "TextPresentation.quantifyInt",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G050",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 191,
+      "line": 192,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G050",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "oldLine": 272,
+      "line": 273,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G052",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "oldLine": 66,
+      "line": 66,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G054",
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "oldLine": 50,
+      "line": 50,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G057",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "oldLine": 19,
+      "line": 19,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G058",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "oldLine": 19,
+      "line": 19,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G057",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "oldLine": 20,
+      "line": 20,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G058",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "oldLine": 81,
+      "line": 81,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G061",
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "oldLine": 90,
+      "line": 91,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G061",
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "oldLine": 92,
+      "line": 93,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G062",
+      "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+      "oldLine": 74,
+      "line": 74,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G063",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "oldLine": 54,
+      "line": 54,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G064",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "oldLine": 54,
+      "line": 54,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G063",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "oldLine": 55,
+      "line": 55,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G063",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "oldLine": 57,
+      "line": 57,
+      "symbol": "TextPresentation.format",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G070",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "oldLine": 116,
+      "line": 117,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G071",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "oldLine": 116,
+      "line": 117,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G072",
+      "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "oldLine": 89,
+      "line": 89,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G081",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "oldLine": 210,
+      "line": 210,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G081",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "oldLine": 216,
+      "line": 216,
+      "symbol": "TextPresentation.formatX",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G082",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "oldLine": 209,
+      "line": 209,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G082",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "oldLine": 215,
+      "line": 215,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G085",
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "oldLine": 288,
+      "line": 288,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G088",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "oldLine": 80,
+      "line": 80,
+      "symbol": "TextPresentation.formatInt",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G091",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "oldLine": 71,
+      "line": 71,
+      "symbol": "ModalPresentation.hideAll",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G091",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "oldLine": 72,
+      "line": 72,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G091",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "oldLine": 78,
+      "line": 78,
+      "symbol": "ModalPresentation.hideAll",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G091",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "oldLine": 79,
+      "line": 79,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G097",
+      "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "oldLine": 120,
+      "line": 120,
+      "symbol": "TextPresentation.quantifyInt",
+      "count": 1,
+      "package": "Glifos"
+    },
+    {
+      "id": "G099",
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "oldLine": 35,
+      "line": 35,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G102",
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "oldLine": 28,
+      "line": 28,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G102",
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "oldLine": 35,
+      "line": 35,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G103",
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "oldLine": 229,
+      "line": 229,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G103",
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "oldLine": 231,
+      "line": 231,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    },
+    {
+      "id": "G113",
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "oldLine": 339,
+      "line": 340,
+      "symbol": "TextPresentation.format",
+      "count": 2,
+      "package": "Reportes y mensajes"
+    },
+    {
+      "id": "G123",
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "oldLine": 146,
+      "line": 147,
+      "symbol": "ModalPresentation.show",
+      "count": 1,
+      "package": "Retos, prestigio y producción"
+    }
+  ],
+  "files": {
+    "src/motor/estado/core/speedrun.js": {
+      "before": "c725fc7067691a8b6475f955f83907aade8f717a",
+      "after": "ac716d168260630eb3a16e847a1d9d09358bd1de",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 8,
+          "before": [
+            "    Modal.message.show(`You have unlocked Speedrun Mode! This allows you to start a new save file with some slight"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", `You have unlocked Speedrun Mode! This allows you to start a new save file with some slight"
+          ]
+        }
+      ]
+    },
+    "src/motor/simulacion/game.js": {
+      "before": "48b7a5c58bd176de79b59806d2c0f1adc7fec4ba",
+      "after": "9620bfaed7e3d9dcf5d4b7c062a355a6b8125d2e",
+      "newImport": false,
+      "sites": 16,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { EventPresentation, TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 754,
+          "before": [
+            "      completionText += `<br><br>Dark Matter Multiplier: ${formatX(oldInfo.realityReward, 2, 2)}",
+            "      ➜ ${formatX(Laitela.realityReward, 2, 2)}`;"
+          ],
+          "after": [
+            "      completionText += `<br><br>Dark Matter Multiplier: ${TextPresentation.formatX(oldInfo.realityReward, 2, 2)}",
+            "      ➜ ${TextPresentation.formatX(Laitela.realityReward, 2, 2)}`;"
+          ]
+        },
+        {
+          "at": 760,
+          "before": [
+            "          <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)} ➜",
+            "          ${formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ],
+          "after": [
+            "          <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)} ➜",
+            "          ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ]
+        },
+        {
+          "at": 766,
+          "before": [
+            "            <br>Highest Active Dimension: ${formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ],
+          "after": [
+            "            <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ]
+        },
+        {
+          "at": 772,
+          "before": [
+            "          <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)} ➜",
+            "          ${formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ],
+          "after": [
+            "          <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)} ➜",
+            "          ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;"
+          ]
+        },
+        {
+          "at": 778,
+          "before": [
+            "        <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)}`;"
+          ],
+          "after": [
+            "        <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)}`;"
+          ]
+        },
+        {
+          "at": 786,
+          "before": [
+            "    Modal.message.show(completionText, {}, 2);"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", completionText, {}, 2);"
+          ]
+        },
+        {
+          "at": 794,
+          "before": [
+            "        For completely destabilizing the Reality, you also get an additional ${formatX(8)} to Dark Energy gain.`;"
+          ],
+          "after": [
+            "        For completely destabilizing the Reality, you also get an additional ${TextPresentation.formatX(8)} to Dark Energy gain.`;"
+          ]
+        },
+        {
+          "at": 796,
+          "before": [
+            "      future runs, but the reward will be ${formatInt(100)} times stronger than before. Completely destabilizing",
+            "      the Reality for the final Dimension will give you an additional ${formatX(8)} to Dark Energy gain.`;"
+          ],
+          "after": [
+            "      future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before. Completely destabilizing",
+            "      the Reality for the final Dimension will give you an additional ${TextPresentation.formatX(8)} to Dark Energy gain.`;"
+          ]
+        },
+        {
+          "at": 799,
+          "before": [
+            "        future runs, but the reward will be ${formatInt(100)} times stronger than before.`;"
+          ],
+          "after": [
+            "        future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before.`;"
+          ]
+        },
+        {
+          "at": 801,
+          "before": [
+            "        future runs, but the reward will be ${formatInt(100)} times stronger than before. This boost can be",
+            "        repeated for each remaining Dimension by reaching destabilization within ${formatInt(30)} seconds again.`;"
+          ],
+          "after": [
+            "        future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before. This boost can be",
+            "        repeated for each remaining Dimension by reaching destabilization within ${TextPresentation.formatInt(30)} seconds again.`;"
+          ]
+        },
+        {
+          "at": 805,
+          "before": [
+            "        ${formatInt(100)} times stronger than before.`;"
+          ],
+          "after": [
+            "        ${TextPresentation.formatInt(100)} times stronger than before.`;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/dimboost.js": {
+      "before": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "after": "e5bef2f52330354725416fb7bfa5ffef070ca070",
+      "newImport": true,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 220,
+          "before": [
+            "    Modal.dimensionBoost.show({ bulk });"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"dimensionBoost\", { bulk });"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/galaxy.js": {
+      "before": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "after": "87a1dd79c1eba82ddb2465cdb7da14d8d1d76643",
+      "newImport": true,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 145,
+          "before": [
+            "    Modal.antimatterGalaxy.show({ bulk: bulk && EternityMilestone.autobuyMaxGalaxies.isReached });"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"antimatterGalaxy\", { bulk: bulk && EternityMilestone.autobuyMaxGalaxies.isReached });"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js": {
+      "before": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "after": "a2cd453be316c2434d69064f08a7b341e28541d2",
+      "newImport": false,
+      "sites": 9,
+      "patches": [
+        {
+          "at": 1,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 279,
+          "before": [
+            "          RealityUpgrade(9).tryShowWarningModal(`equip a Glyph whose level is less than ${formatInt(3)}`);"
+          ],
+          "after": [
+            "          RealityUpgrade(9).tryShowWarningModal(`equip a Glyph whose level is less than ${TextPresentation.formatInt(3)}`);"
+          ]
+        },
+        {
+          "at": 303,
+          "before": [
+            "        Modal.message.show(`You may only have one ${glyph.type.capitalize()} Glyph equipped!`,"
+          ],
+          "after": [
+            "        ModalPresentation.show(\"message\", `You may only have one ${glyph.type.capitalize()} Glyph equipped!`,"
+          ]
+        },
+        {
+          "at": 320,
+          "before": [
+            "        Modal.message.show(`You may only have one ${glyph.type.capitalize()} Glyph equipped!`,"
+          ],
+          "after": [
+            "        ModalPresentation.show(\"message\", `You may only have one ${glyph.type.capitalize()} Glyph equipped!`,"
+          ]
+        },
+        {
+          "at": 328,
+          "before": [
+            "      Modal.glyphReplace.show({ targetSlot, inventoryIndex: glyph.idx });"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"glyphReplace\", { targetSlot, inventoryIndex: glyph.idx });"
+          ]
+        },
+        {
+          "at": 358,
+          "before": [
+            "      setTimeout(() => Modal.message.show(`${quantifyInt(\"Glyph\", stillEquipped)} could not be unequipped due to lack"
+          ],
+          "after": [
+            "      setTimeout(() => ModalPresentation.show(\"message\", `${TextPresentation.quantifyInt(\"Glyph\", stillEquipped)} could not be unequipped due to lack"
+          ]
+        },
+        {
+          "at": 818,
+          "before": [
+            "      Modal.message.show(\"No available inventory space; Sacrifice some Glyphs to free up space.\","
+          ],
+          "after": [
+            "      ModalPresentation.show(\"message\", \"No available inventory space; Sacrifice some Glyphs to free up space.\","
+          ]
+        },
+        {
+          "at": 824,
+          "before": [
+            "      VisualNotificationPresentation.error(`You don't need more than ${format(5)} Cursed Glyphs!`);"
+          ],
+          "after": [
+            "      VisualNotificationPresentation.error(`You don't need more than ${TextPresentation.format(5)} Cursed Glyphs!`);"
+          ]
+        },
+        {
+          "at": 886,
+          "before": [
+            "    Modal.message.show(\"Some of your Glyphs could not be unequipped due to lack of inventory space.\","
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", \"Some of your Glyphs could not be unequipped due to lack of inventory space.\","
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js": {
+      "before": "64efdb234393a468d15c444641ded17cb2bc6e30",
+      "after": "19acdf7316317e2ecfdf108dfba17dde997eff74",
+      "newImport": true,
+      "sites": 4,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 26,
+          "before": [
+            "        Modal.deleteCompanion.show();"
+          ],
+          "after": [
+            "        ModalPresentation.show(\"deleteCompanion\");"
+          ]
+        },
+        {
+          "at": 43,
+          "before": [
+            "    else Modal.glyphDelete.show({ idx: glyph.idx });"
+          ],
+          "after": [
+            "    else ModalPresentation.show(\"glyphDelete\", { idx: glyph.idx });"
+          ]
+        },
+        {
+          "at": 61,
+          "before": [
+            "      Modal.glyphSacrifice.show({ idx: glyph.idx, gain: toGain });"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"glyphSacrifice\", { idx: glyph.idx, gain: toGain });"
+          ]
+        },
+        {
+          "at": 125,
+          "before": [
+            "    Modal.glyphRefine.show({"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"glyphRefine\", {"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/replicanti.js": {
+      "before": "8797b25469542c78484f1d462479d11dc2d06eb2",
+      "after": "dfd5c5fba0912eab9bc665dfd56f861a45736ee9",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { EventPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { EventPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 53,
+          "before": [
+            "  else if (player.options.confirmations.replicantiGalaxy) Modal.replicantiGalaxy.show();"
+          ],
+          "after": [
+            "  else if (player.options.confirmations.replicantiGalaxy) ModalPresentation.show(\"replicantiGalaxy\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js": {
+      "before": "fc0adac7b33cee53e5bc04eea2d196b3a75281db",
+      "after": "092bcdc9e4a58cf9060be78d7b034a77fffd5d9a",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 64,
+          "before": [
+            "      Modal.message.show(`Since you performed an Infinity in under a minute, the UI changed on the screen."
+          ],
+          "after": [
+            "      ModalPresentation.show(\"message\", `Since you performed an Infinity in under a minute, the UI changed on the screen."
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js": {
+      "before": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "after": "cee848cd1b2779a82b1ebfc6eff806baf5769e84",
+      "newImport": true,
+      "sites": 6,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 191,
+          "before": [
+            "    if (this.isUnlocked) Modal.startEternityChallenge.show(this.id);"
+          ],
+          "after": [
+            "    if (this.isUnlocked) ModalPresentation.show(\"startEternityChallenge\", this.id);"
+          ]
+        },
+        {
+          "at": 257,
+          "before": [
+            "        `require having less Infinities (${quantifyInt(\"Infinity\", restriction)} ` +"
+          ],
+          "after": [
+            "        `require having less Infinities (${TextPresentation.quantifyInt(\"Infinity\", restriction)} ` +"
+          ]
+        },
+        {
+          "at": 262,
+          "before": [
+            "        `require spending less time in it (${quantify(\"in-game second\", restriction, 0, 1)} ` +"
+          ],
+          "after": [
+            "        `require spending less time in it (${TextPresentation.quantify(\"in-game second\", restriction, 0, 1)} ` +"
+          ]
+        },
+        {
+          "at": 267,
+          "before": [
+            "      `having more than ${quantifyInt(\"Infinity\", restriction)}`;"
+          ],
+          "after": [
+            "      `having more than ${TextPresentation.quantifyInt(\"Infinity\", restriction)}`;"
+          ]
+        },
+        {
+          "at": 270,
+          "before": [
+            "      `spending more than ${quantify(\"in-game second\", restriction, 0, 1)} in it`;"
+          ],
+          "after": [
+            "      `spending more than ${TextPresentation.quantify(\"in-game second\", restriction, 0, 1)} in it`;"
+          ]
+        },
+        {
+          "at": 272,
+          "before": [
+            "    Modal.message.show(`${reason(this.config.restriction(this.completions))}, ` +"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", `${reason(this.config.restriction(this.completions))}, ` +"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js": {
+      "before": "057db093f708606ccb96975cc33de444d45fedd7",
+      "after": "68a2c1469e1fe141bea1f5aafa588f4a5b63d1b7",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 65,
+          "before": [
+            "      Modal.upgradeLock.show({ upgrade: this, isImaginary: true, specialLockText });"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"upgradeLock\", { upgrade: this, isImaginary: true, specialLockText });"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js": {
+      "before": "90d1778a7721f3ce8cc87a070652ceefc5f2597f",
+      "after": "97daf3cc5fd1dd5bfcbf1f8aeabf72b7acac53e9",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation, TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 49,
+          "before": [
+            "    Modal.startInfinityChallenge.show(this.id);"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"startInfinityChallenge\", this.id);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/normal-challenges.js": {
+      "before": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+      "after": "bd233c6506a35b95b330463682938f5191dfcaf4",
+      "newImport": false,
+      "sites": 4,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 18,
+          "before": [
+            "      Modal.message.show(`Your ${format(values[0], 2, 2)} antimatter was annihilated",
+            "        by ${format(values[1], 2, 2)} matter.`, { closeEvent: GAME_EVENT.BIG_CRUNCH_AFTER }, 1);"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"message\", `Your ${TextPresentation.format(values[0], 2, 2)} antimatter was annihilated",
+            "        by ${TextPresentation.format(values[1], 2, 2)} matter.`, { closeEvent: GAME_EVENT.BIG_CRUNCH_AFTER }, 1);"
+          ]
+        },
+        {
+          "at": 80,
+          "before": [
+            "    Modal.startNormalChallenge.show(this.id);"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"startNormalChallenge\", this.id);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/perks.js": {
+      "before": "70b01890749d40f488d3cb36da38d82cb8111aed",
+      "after": "21092e5bf09bb7274ed326b89b7d4d637406392e",
+      "newImport": true,
+      "sites": 2,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 90,
+          "before": [
+            "    Modal.message.show(\"Some of your Perks were invalid, but you auto-bought all valid perks.\");"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", \"Some of your Perks were invalid, but you auto-bought all valid perks.\");"
+          ]
+        },
+        {
+          "at": 92,
+          "before": [
+            "    Modal.message.show(\"Some of your Perks were invalid, so your Perks have been reset and your Perk Points refunded.\");"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", \"Some of your Perks were invalid, so your Perks have been reset and your Perk Points refunded.\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js": {
+      "before": "7cd91a01b2269ae9913292ab3f03a03d38616cef",
+      "after": "ca656877ae68e8717b7270fd3cb3cee653b36218",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 73,
+          "before": [
+            "      Modal.upgradeLock.show({ upgrade: this, isImaginary: false, specialLockText });"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"upgradeLock\", { upgrade: this, isImaginary: false, specialLockText });"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js": {
+      "before": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+      "after": "28488258b6d04e68702a3094bdc951d84ebc88db",
+      "newImport": false,
+      "sites": 4,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { TabNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 53,
+          "before": [
+            "        Modal.message.show(`Reality Machine gain for your first Reality is reduced above ${format(\"1e6000\")} Eternity",
+            "          Points and capped at ${format(\"1e8000\")} Eternity Points. This is due to balance changes made in the Reality"
+          ],
+          "after": [
+            "        ModalPresentation.show(\"message\", `Reality Machine gain for your first Reality is reduced above ${TextPresentation.format(\"1e6000\")} Eternity",
+            "          Points and capped at ${TextPresentation.format(\"1e8000\")} Eternity Points. This is due to balance changes made in the Reality"
+          ]
+        },
+        {
+          "at": 56,
+          "before": [
+            "          scaling above ${format(\"1e6000\")}.`, {}, 3);"
+          ],
+          "after": [
+            "          scaling above ${TextPresentation.format(\"1e6000\")}.`, {}, 3);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-theorems.js": {
+      "before": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "after": "0169c01b9593b77252cfdf9b319e479e08f11753",
+      "newImport": true,
+      "sites": 2,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 116,
+          "before": [
+            "    if (!auto) Modal.message.show(`You need to buy at least ${formatInt(1)} Time Dimension before you can purchase"
+          ],
+          "after": [
+            "    if (!auto) ModalPresentation.show(\"message\", `You need to buy at least ${TextPresentation.formatInt(1)} Time Dimension before you can purchase"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/V.js": {
+      "before": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+      "after": "7e19e9ade323ce5de5e81411099811aeb6e94ded",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 88,
+          "before": [
+            "        '${this.config.name}' tier ${formatInt(this.completions)}`);"
+          ],
+          "after": [
+            "        '${this.config.name}' tier ${TextPresentation.formatInt(this.completions)}`);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": {
+      "before": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "after": "e588074acdef9f7d48dc0f04ca322b6cf8c89fcd",
+      "newImport": false,
+      "sites": 4,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 208,
+          "before": [
+            "      Modal.message.show(`You have already exposed this crack in the Reality. Time in this Eternity is being multiplied",
+            "        by your Eternity count, up to a maximum of ${formatX(1e66)}.`,"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"message\", `You have already exposed this crack in the Reality. Time in this Eternity is being multiplied",
+            "        by your Eternity count, up to a maximum of ${TextPresentation.formatX(1e66)}.`,"
+          ]
+        },
+        {
+          "at": 214,
+          "before": [
+            "      Modal.message.show(`Time in this Eternity will be multiplied by your Eternity count,",
+            "        up to a maximum of ${formatX(1e66)}.`, { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"message\", `Time in this Eternity will be multiplied by your Eternity count,",
+            "        up to a maximum of ${TextPresentation.formatX(1e66)}.`, { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js": {
+      "before": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+      "after": "4fa3bda96f4e8df6ebf86ee8502fff3e7c79c54b",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 287,
+          "before": [
+            "  else VisualNotificationPresentation.blackHole(`You reached ${formatInt(newMilestones)} Singularity milestones!`);"
+          ],
+          "after": [
+            "  else VisualNotificationPresentation.blackHole(`You reached ${TextPresentation.formatInt(newMilestones)} Singularity milestones!`);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js": {
+      "before": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "after": "840c96257c51714d089f5a032a78c3cdb474ec1e",
+      "newImport": false,
+      "sites": 5,
+      "patches": [
+        {
+          "at": 9,
+          "before": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { TextPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 70,
+          "before": [
+            "      Modal.hideAll();",
+            "      Modal.message.show(`Dooming your Reality will unequip your Glyphs. Some of your"
+          ],
+          "after": [
+            "      ModalPresentation.hideAll();",
+            "      ModalPresentation.show(\"message\", `Dooming your Reality will unequip your Glyphs. Some of your"
+          ]
+        },
+        {
+          "at": 77,
+          "before": [
+            "      Modal.hideAll();",
+            "      Modal.message.show(`You must have enough empty unprotected Glyph slots for",
+            "        ${formatInt(5)} additional Glyphs in order to Doom your Reality.`, 1);"
+          ],
+          "after": [
+            "      ModalPresentation.hideAll();",
+            "      ModalPresentation.show(\"message\", `You must have enough empty unprotected Glyph slots for",
+            "        ${TextPresentation.formatInt(5)} additional Glyphs in order to Doom your Reality.`, 1);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/teresa.js": {
+      "before": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+      "after": "6b015f7228465019594fe8d161a978a18205267c",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { VisualNotificationPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 119,
+          "before": [
+            "      VisualNotificationPresentation.success(`Created ${quantifyInt(\"Music Glyph\", toCreate)}`);"
+          ],
+          "after": [
+            "      VisualNotificationPresentation.success(`Created ${TextPresentation.quantifyInt(\"Music Glyph\", toCreate)}`);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": {
+      "before": "c6d6f960b0358075d929036f93c2f55e25b6fa77",
+      "after": "18752ac8386cc95c011ab6bc5b88374e2beecbf1",
+      "newImport": false,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 3,
+          "before": [
+            "import { PrestigePresentation, TabNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { PrestigePresentation, TabNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 34,
+          "before": [
+            "    Modal.bigCrunch.show();"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"bigCrunch\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/dilation.js": {
+      "before": "83bd8276787cfa534a9f9975359992dc66d3c6e9",
+      "after": "bc62e0b5f3250e7ddd8623da8e2b8fc5ebc5a572",
+      "newImport": false,
+      "sites": 2,
+      "patches": [
+        {
+          "at": 2,
+          "before": [
+            "import { PrestigePresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { PrestigePresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 27,
+          "before": [
+            "      Modal.exitDilation.show();"
+          ],
+          "after": [
+            "      ModalPresentation.show(\"exitDilation\");"
+          ]
+        },
+        {
+          "at": 34,
+          "before": [
+            "    Modal.enterDilation.show();"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"enterDilation\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/eternity.js": {
+      "before": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+      "after": "e01ddec38d22d107d35dfe46a307ef4311c5a094",
+      "newImport": false,
+      "sites": 2,
+      "patches": [
+        {
+          "at": 4,
+          "before": [
+            "import { PrestigePresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { PrestigePresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 228,
+          "before": [
+            "    Modal.exitDilation.show();"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"exitDilation\");"
+          ]
+        },
+        {
+          "at": 230,
+          "before": [
+            "    Modal.eternity.show();"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"eternity\");"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "before": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "after": "4094cdc2098b783c1d7fd9d65a5e9390f1327cbb",
+      "newImport": true,
+      "sites": 2,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 339,
+          "before": [
+            "      Glyph Sacrifice multiplier from ${format(current, 2, 2)} to ${format(newMultiplier, 2, 2)}`"
+          ],
+          "after": [
+            "      Glyph Sacrifice multiplier from ${TextPresentation.format(current, 2, 2)} to ${TextPresentation.format(newMultiplier, 2, 2)}`"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/sacrifice.js": {
+      "before": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "after": "22aef17dcd8db817bee761946507801f486631cb",
+      "newImport": true,
+      "sites": 1,
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 146,
+          "before": [
+            "    Modal.sacrifice.show();"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"sacrifice\");"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/presentation-ports.js": {
+      "before": "f2e2c71d57b9c070b071ca070b3d2734f85289dd",
+      "after": "cf6f9aa2ab1a982f93a25bf6d31d9236799cb8a6",
+      "newImport": false,
+      "sites": 0,
+      "patches": [
+        {
+          "at": 20,
+          "before": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"quantify\", \"quantifyInt\"]);"
+          ],
+          "after": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"formatX\", \"quantify\", \"quantifyInt\"]);"
+          ]
+        },
+        {
+          "at": 31,
+          "before": [],
+          "after": [
+            "  formatX: (...args) => text.call(\"formatX\", ...args),"
+          ]
+        },
+        {
+          "at": 80,
+          "before": [],
+          "after": [
+            "// Modal display only: the existing UI owns queue, priority, lifecycle and player decisions.",
+            "const modal = createPort(\"ModalPresentation\", [\"show\", \"hideAll\"]);",
+            "export const ModalPresentation = Object.freeze({",
+            "  register: implementation => modal.register(implementation),",
+            "  show: (kind, ...args) => modal.call(\"show\", kind, ...args),",
+            "  hideAll: () => modal.call(\"hideAll\")",
+            "});",
+            ""
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/presentation-adapters.js": {
+      "before": "0234e4cf84f2751f3a9b0f9bae4b2c80193499b9",
+      "after": "0d33b9a0a4372f7a23fca15545a268247cb162d4",
+      "newImport": false,
+      "sites": 0,
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 11,
+          "before": [],
+          "after": [
+            "  formatX: (...args) => formatX(...args),"
+          ]
+        },
+        {
+          "at": 58,
+          "before": [],
+          "after": [
+            "// Resolve the live modal instance at call time and retain its receiver and arguments.",
+            "ModalPresentation.register({",
+            "  show: (kind, ...args) => Modal[kind].show(...args),",
+            "  hideAll: () => Modal.hideAll()",
+            "});",
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  "newImportCount": 8
+}

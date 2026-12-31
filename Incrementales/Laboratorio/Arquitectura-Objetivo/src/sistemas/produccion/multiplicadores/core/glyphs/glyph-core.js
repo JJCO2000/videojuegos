@@ -1,5 +1,5 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 import { GameMechanicState } from "../../../../progresion/desbloqueos/core/game-mechanics/index.js";
 
@@ -277,7 +277,7 @@ export const Glyphs = {
           return;
         }
         if (glyph.level < 3) {
-          RealityUpgrade(9).tryShowWarningModal(`equip a Glyph whose level is less than ${formatInt(3)}`);
+          RealityUpgrade(9).tryShowWarningModal(`equip a Glyph whose level is less than ${TextPresentation.formatInt(3)}`);
           return;
         }
       }
@@ -301,7 +301,7 @@ export const Glyphs = {
     }
     if (this.active[targetSlot] === null) {
       if (sameSpecialTypeIndex >= 0) {
-        Modal.message.show(`You may only have one ${glyph.type.capitalize()} Glyph equipped!`,
+        ModalPresentation.show("message", `You may only have one ${glyph.type.capitalize()} Glyph equipped!`,
           { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
         return;
       }
@@ -318,7 +318,7 @@ export const Glyphs = {
     } else {
       // We can only replace effarig/reality glyph
       if (sameSpecialTypeIndex >= 0 && sameSpecialTypeIndex !== targetSlot) {
-        Modal.message.show(`You may only have one ${glyph.type.capitalize()} Glyph equipped!`,
+        ModalPresentation.show("message", `You may only have one ${glyph.type.capitalize()} Glyph equipped!`,
           { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
         return;
       }
@@ -326,7 +326,7 @@ export const Glyphs = {
         this.swapIntoActive(glyph, targetSlot);
         return;
       }
-      Modal.glyphReplace.show({ targetSlot, inventoryIndex: glyph.idx });
+      ModalPresentation.show("glyphReplace", { targetSlot, inventoryIndex: glyph.idx });
     }
     // Loading glyph sets might directly choose glyphs, bypassing the hover-over flag-clearing code
     this.removeVisualFlag("unseen", glyph);
@@ -356,7 +356,7 @@ export const Glyphs = {
     if (stillEquipped && !fastReality) {
       const target = player.options.respecIntoProtected ? "Protected slots" : "Main Inventory";
       const hasOther = this.findFreeIndex(!player.options.respecIntoProtected) !== -1;
-      setTimeout(() => Modal.message.show(`${quantifyInt("Glyph", stillEquipped)} could not be unequipped due to lack
+      setTimeout(() => ModalPresentation.show("message", `${TextPresentation.quantifyInt("Glyph", stillEquipped)} could not be unequipped due to lack
         of space. Free up some space in your ${target}${hasOther ? " or switch where you are unequipping to" : ""}
         in order to unequip ${stillEquipped === 1 ? "it" : "them"}.`, { closeEvent: GAME_EVENT.GLYPHS_CHANGED }),
       50);
@@ -816,13 +816,13 @@ export const Glyphs = {
   },
   giveCursedGlyph() {
     if (GameCache.glyphInventorySpace.value === 0) {
-      Modal.message.show("No available inventory space; Sacrifice some Glyphs to free up space.",
+      ModalPresentation.show("message", "No available inventory space; Sacrifice some Glyphs to free up space.",
         { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
       return;
     }
     const cursedCount = this.allGlyphs.filter(g => g !== null && g.type === "cursed").length;
     if (cursedCount >= 5) {
-      VisualNotificationPresentation.error(`You don't need more than ${format(5)} Cursed Glyphs!`);
+      VisualNotificationPresentation.error(`You don't need more than ${TextPresentation.format(5)} Cursed Glyphs!`);
     } else {
       this.addToInventory(GlyphGenerator.cursedGlyph());
       VisualNotificationPresentation.error("Created a Cursed Glyph");
@@ -884,7 +884,7 @@ export function getAdjustedGlyphLevel(glyph, realityGlyphBoost = Glyphs.levelBoo
 
 export function respecGlyphs() {
   if (!Glyphs.unequipAll()) {
-    Modal.message.show("Some of your Glyphs could not be unequipped due to lack of inventory space.",
+    ModalPresentation.show("message", "Some of your Glyphs could not be unequipped due to lack of inventory space.",
       { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
   }
   player.reality.respec = false;

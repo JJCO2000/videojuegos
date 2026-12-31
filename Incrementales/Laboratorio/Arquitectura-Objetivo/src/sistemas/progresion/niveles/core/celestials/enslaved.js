@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -206,14 +206,14 @@ export const Enslaved = {
   },
   feelEternity() {
     if (this.feltEternity) {
-      Modal.message.show(`You have already exposed this crack in the Reality. Time in this Eternity is being multiplied
-        by your Eternity count, up to a maximum of ${formatX(1e66)}.`,
+      ModalPresentation.show("message", `You have already exposed this crack in the Reality. Time in this Eternity is being multiplied
+        by your Eternity count, up to a maximum of ${TextPresentation.formatX(1e66)}.`,
       { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);
     } else {
       EnslavedProgress.feelEternity.giveProgress();
       this.feltEternity = true;
-      Modal.message.show(`Time in this Eternity will be multiplied by your Eternity count,
-        up to a maximum of ${formatX(1e66)}.`, { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);
+      ModalPresentation.show("message", `Time in this Eternity will be multiplied by your Eternity count,
+        up to a maximum of ${TextPresentation.formatX(1e66)}.`, { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);
     }
   },
   get feltEternity() {

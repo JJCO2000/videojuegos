@@ -1,3 +1,4 @@
+import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -143,7 +144,7 @@ export function sacrificeReset() {
 export function sacrificeBtnClick() {
   if (!Sacrifice.isVisible || !Sacrifice.canSacrifice) return;
   if (player.options.confirmations.sacrifice) {
-    Modal.sacrifice.show();
+    ModalPresentation.show("sacrifice");
   } else {
     sacrificeReset();
   }

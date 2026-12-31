@@ -1,4 +1,4 @@
-import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TextPresentation, PrestigePresentation, EventPresentation, AutobuyerNotificationPresentation, VisualNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import wordShift from "./word-shift.js";
 import zalgo from "./celestials/pelle/zalgo.js";
 import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
@@ -9,6 +9,7 @@ TextPresentation.register({
   distort: (...args) => zalgo(...args),
   format: (...args) => format(...args),
   formatInt: (...args) => formatInt(...args),
+  formatX: (...args) => formatX(...args),
   quantify: (...args) => quantify(...args),
   quantifyInt: (...args) => quantifyInt(...args)
 });
@@ -53,4 +54,10 @@ VisualNotificationPresentation.register({
   blackHole: (...args) => GameUI.notify.blackHole(...args),
   strike: (...args) => GameUI.notify.strike(...args),
   automator: (...args) => GameUI.notify.automator(...args)
+});
+
+// Resolve the live modal instance at call time and retain its receiver and arguments.
+ModalPresentation.register({
+  show: (kind, ...args) => Modal[kind].show(...args),
+  hideAll: () => Modal.hideAll()
 });

@@ -1,3 +1,4 @@
+import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -113,7 +114,7 @@ TimeTheoremPurchaseType.ep = new class extends TimeTheoremPurchaseType {
 export const TimeTheorems = {
   checkForBuying(auto) {
     if (PlayerProgress.realityUnlocked() || TimeDimension(1).bought) return true;
-    if (!auto) Modal.message.show(`You need to buy at least ${formatInt(1)} Time Dimension before you can purchase
+    if (!auto) ModalPresentation.show("message", `You need to buy at least ${TextPresentation.formatInt(1)} Time Dimension before you can purchase
       Time Theorems.`, { closeEvent: GAME_EVENT.REALITY_RESET_AFTER });
     return false;
   },

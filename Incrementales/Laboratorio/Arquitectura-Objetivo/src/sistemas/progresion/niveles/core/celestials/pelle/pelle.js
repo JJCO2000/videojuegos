@@ -7,7 +7,7 @@ import { SetPurchasableMechanicState } from "../../../../../../datos/generales/c
 
 import { Quotes } from "@/sistemas/progresion/niveles/core/celestials/celestial-quotes.js";
 
-import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { TextPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 
 
@@ -68,16 +68,16 @@ export const Pelle = {
 
     Glyphs.harshAutoClean();
     if (!Glyphs.unequipAll()) {
-      Modal.hideAll();
-      Modal.message.show(`Dooming your Reality will unequip your Glyphs. Some of your
+      ModalPresentation.hideAll();
+      ModalPresentation.show("message", `Dooming your Reality will unequip your Glyphs. Some of your
         Glyphs could not be unequipped due to lack of inventory space.`, 1);
       return;
     }
     Glyphs.harshAutoClean();
     if (Glyphs.freeInventorySpace < 5) {
-      Modal.hideAll();
-      Modal.message.show(`You must have enough empty unprotected Glyph slots for
-        ${formatInt(5)} additional Glyphs in order to Doom your Reality.`, 1);
+      ModalPresentation.hideAll();
+      ModalPresentation.show("message", `You must have enough empty unprotected Glyph slots for
+        ${TextPresentation.formatInt(5)} additional Glyphs in order to Doom your Reality.`, 1);
       return;
     }
     for (const type of BASIC_GLYPH_TYPES) Glyphs.addToInventory(GlyphGenerator.doomedGlyph(type));

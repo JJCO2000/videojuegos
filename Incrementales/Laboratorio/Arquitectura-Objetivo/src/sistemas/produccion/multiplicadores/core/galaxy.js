@@ -1,3 +1,4 @@
+import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 export const GALAXY_TYPE = {
@@ -142,7 +143,7 @@ export function manualRequestGalaxyReset(bulk) {
     return;
   }
   if (player.options.confirmations.antimatterGalaxy) {
-    Modal.antimatterGalaxy.show({ bulk: bulk && EternityMilestone.autobuyMaxGalaxies.isReached });
+    ModalPresentation.show("antimatterGalaxy", { bulk: bulk && EternityMilestone.autobuyMaxGalaxies.isReached });
     return;
   }
   requestGalaxyReset(bulk);

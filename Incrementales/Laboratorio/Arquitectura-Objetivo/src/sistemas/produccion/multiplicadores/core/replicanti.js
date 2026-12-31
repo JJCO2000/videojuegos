@@ -1,4 +1,4 @@
-import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { EventPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { DC } from "../../../../datos/generales/core/constants.js";
 
 // Slowdown parameters for replicanti growth, interval will increase by scaleFactor for every scaleLog10
@@ -51,7 +51,7 @@ export function replicantiGalaxy(auto) {
 export function replicantiGalaxyRequest() {
   if (!Replicanti.galaxies.canBuyMore) return;
   if (RealityUpgrade(6).isLockingMechanics) RealityUpgrade(6).tryShowWarningModal();
-  else if (player.options.confirmations.replicantiGalaxy) Modal.replicantiGalaxy.show();
+  else if (player.options.confirmations.replicantiGalaxy) ModalPresentation.show("replicantiGalaxy");
   else replicantiGalaxy(false);
 }
 

@@ -1,7 +1,7 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
-import { PrestigePresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { PrestigePresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 export function bigCrunchAnimation() {
   PrestigePresentation.play("bigCrunch");
@@ -32,7 +32,7 @@ export function manualBigCrunchResetRequest() {
   // We show the modal under two conditions - on the first ever infinity (to explain the mechanic) and
   // post-break (to show total IP and infinities gained)
   if (player.options.confirmations.bigCrunch && (!PlayerProgress.infinityUnlocked() || player.break)) {
-    Modal.bigCrunch.show();
+    ModalPresentation.show("bigCrunch");
   } else {
     bigCrunchResetRequest();
   }

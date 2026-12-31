@@ -1,3 +1,4 @@
+import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 // This actually deals with both sacrifice and refining, but I wasn't 100% sure what to call it
@@ -23,7 +24,7 @@ export const GlyphSacrificeHandler = {
   handleSpecialGlyphTypes(glyph) {
     switch (glyph.type) {
       case "companion":
-        Modal.deleteCompanion.show();
+        ModalPresentation.show("deleteCompanion");
         return true;
       case "cursed":
         Glyphs.removeFromInventory(glyph);
@@ -40,7 +41,7 @@ export const GlyphSacrificeHandler = {
   },
   deleteGlyph(glyph, force) {
     if (force || !player.options.confirmations.glyphSacrifice) Glyphs.removeFromInventory(glyph);
-    else Modal.glyphDelete.show({ idx: glyph.idx });
+    else ModalPresentation.show("glyphDelete", { idx: glyph.idx });
   },
   glyphSacrificeGain(glyph) {
     if (!this.canSacrifice || Pelle.isDoomed) return 0;
@@ -58,7 +59,7 @@ export const GlyphSacrificeHandler = {
     const toGain = this.glyphSacrificeGain(glyph);
     const askConfirmation = !force && player.options.confirmations.glyphSacrifice;
     if (askConfirmation) {
-      Modal.glyphSacrifice.show({ idx: glyph.idx, gain: toGain });
+      ModalPresentation.show("glyphSacrifice", { idx: glyph.idx, gain: toGain });
       return;
     }
     player.reality.glyphs.sac[glyph.type] += toGain;
@@ -122,7 +123,7 @@ export const GlyphSacrificeHandler = {
       return;
     }
     const resource = this.glyphAlchemyResource(glyph);
-    Modal.glyphRefine.show({
+    ModalPresentation.show("glyphRefine", {
       idx: glyph.idx,
       resourceName: resource.name,
       resourceAmount: resource.amount,

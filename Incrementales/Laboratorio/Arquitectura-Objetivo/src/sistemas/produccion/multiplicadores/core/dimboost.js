@@ -1,3 +1,4 @@
+import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -217,7 +218,7 @@ export function manualRequestDimensionBoost(bulk) {
   if (!DimBoost.canBeBought) return;
   if (GameEnd.creditsEverClosed) return;
   if (player.options.confirmations.dimensionBoost) {
-    Modal.dimensionBoost.show({ bulk });
+    ModalPresentation.show("dimensionBoost", { bulk });
     return;
   }
   requestDimensionBoost(bulk);

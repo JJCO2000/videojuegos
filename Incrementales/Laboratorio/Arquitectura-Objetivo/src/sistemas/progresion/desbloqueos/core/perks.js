@@ -1,3 +1,4 @@
+import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { SetPurchasableMechanicState } from "./game-mechanics";
@@ -87,8 +88,8 @@ export function checkPerkValidity() {
   dev.respecPerks();
   if (Currency.perkPoints.gte(Perks.all.length)) {
     dev.buyAllPerks();
-    Modal.message.show("Some of your Perks were invalid, but you auto-bought all valid perks.");
+    ModalPresentation.show("message", "Some of your Perks were invalid, but you auto-bought all valid perks.");
   } else {
-    Modal.message.show("Some of your Perks were invalid, so your Perks have been reset and your Perk Points refunded.");
+    ModalPresentation.show("message", "Some of your Perks were invalid, so your Perks have been reset and your Perk Points refunded.");
   }
 }

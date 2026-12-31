@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, RebuyableMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -117,7 +117,7 @@ class PerkShopUpgradeState extends RebuyableMechanicState {
     if (this.id === 5 && !Pelle.isDoomed) {
       const toCreate = GameCache.glyphInventorySpace.value;
       for (let count = 0; count < toCreate; count++) Glyphs.addToInventory(GlyphGenerator.musicGlyph());
-      VisualNotificationPresentation.success(`Created ${quantifyInt("Music Glyph", toCreate)}`);
+      VisualNotificationPresentation.success(`Created ${TextPresentation.quantifyInt("Music Glyph", toCreate)}`);
     }
   }
 }

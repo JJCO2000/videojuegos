@@ -1,5 +1,6 @@
 // Exact 7B.2 inverse for historical proof chains. No modification to the execution sources.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+const {reverse7C2}=require("./revertir-7c2.cjs");
 const manifest={
   "src/motor/simulacion/game.js": {
     "sha": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
@@ -269,7 +270,7 @@ const manifest={
   }
 };
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");};
-function reverse7B2(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+function reverse7B2(root,p,s=reverse7C2(root,p)){
  const e=manifest[p];if(!e)return s;
  if(blob(s)===e.sha)return s;
  for(const {before,after} of [...e.patches].reverse()){

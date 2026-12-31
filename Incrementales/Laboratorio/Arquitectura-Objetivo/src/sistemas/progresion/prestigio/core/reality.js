@@ -1,3 +1,4 @@
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -336,7 +337,7 @@ function giveRealityRewards(realityProps) {
     const isHigher = newMultiplier > current;
     const modalText = `You have completed Teresa's Reality! ${isHigher
       ? `Since you gained more Antimatter, you increased your
-      Glyph Sacrifice multiplier from ${format(current, 2, 2)} to ${format(newMultiplier, 2, 2)}`
+      Glyph Sacrifice multiplier from ${TextPresentation.format(current, 2, 2)} to ${TextPresentation.format(newMultiplier, 2, 2)}`
       : `You did not gain more Antimatter during this run, so the Glyph Sacrifice multiplier
       from Teresa did not increase`}.`;
     Modal.message.show(modalText, {}, 2);

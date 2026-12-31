@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TabNotificationPresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState } from "./game-mechanics";
@@ -47,7 +47,7 @@ class InfinityChallengeState extends GameMechanicState {
       this.start();
       return;
     }
-    Modal.startInfinityChallenge.show(this.id);
+    ModalPresentation.show("startInfinityChallenge", this.id);
   }
 
   start() {

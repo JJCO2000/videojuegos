@@ -18,7 +18,7 @@ function createPort(name, methods) {
   };
 }
 
-const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "quantify", "quantifyInt"]);
+const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "formatX", "quantify", "quantifyInt"]);
 const quotes = createPort("QuotePresentation", ["createLine", "present"]);
 const transitions = createPort("PrestigePresentation", ["isDisplaying", "play"]);
 
@@ -29,6 +29,7 @@ export const TextPresentation = {
   distort: (...args) => text.call("distort", ...args),
   format: (...args) => text.call("format", ...args),
   formatInt: (...args) => text.call("formatInt", ...args),
+  formatX: (...args) => text.call("formatX", ...args),
   quantify: (...args) => text.call("quantify", ...args),
   quantifyInt: (...args) => text.call("quantifyInt", ...args)
 };
@@ -75,4 +76,12 @@ export const VisualNotificationPresentation = Object.freeze({
   blackHole: (...args) => visualNotification.call("blackHole", ...args),
   strike: (...args) => visualNotification.call("strike", ...args),
   automator: (...args) => visualNotification.call("automator", ...args)
+});
+
+// Modal display only: the existing UI owns queue, priority, lifecycle and player decisions.
+const modal = createPort("ModalPresentation", ["show", "hideAll"]);
+export const ModalPresentation = Object.freeze({
+  register: implementation => modal.register(implementation),
+  show: (kind, ...args) => modal.call("show", kind, ...args),
+  hideAll: () => modal.call("hideAll")
 });

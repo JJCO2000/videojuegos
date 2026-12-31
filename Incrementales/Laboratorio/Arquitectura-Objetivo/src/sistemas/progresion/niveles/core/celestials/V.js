@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, GameMechanicState } from "../../../desbloqueos/core/game-mechanics/index.js";
@@ -86,7 +86,7 @@ class VRunUnlockState extends GameMechanicState {
       if (!V.isFlipped && this.config.isHard) continue;
       this.completions++;
       VisualNotificationPresentation.success(`You have unlocked V-Achievement
-        '${this.config.name}' tier ${formatInt(this.completions)}`);
+        '${this.config.name}' tier ${TextPresentation.formatInt(this.completions)}`);
 
       V.updateTotalRunUnlocks();
 

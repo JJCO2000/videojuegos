@@ -1,3 +1,4 @@
+import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -188,7 +189,7 @@ export class EternityChallengeState extends GameMechanicState {
       this.start();
       return;
     }
-    if (this.isUnlocked) Modal.startEternityChallenge.show(this.id);
+    if (this.isUnlocked) ModalPresentation.show("startEternityChallenge", this.id);
   }
 
   start(auto) {
@@ -254,22 +255,22 @@ export class EternityChallengeState extends GameMechanicState {
       if (this.id === 4) {
         reason = restriction => `Auto Eternity Challenge completion completed ` +
         `Eternity Challenge ${this.id} and made the next tier ` +
-        `require having less Infinities (${quantifyInt("Infinity", restriction)} ` +
+        `require having less Infinities (${TextPresentation.quantifyInt("Infinity", restriction)} ` +
         `or less) than you had`;
       } else if (this.id === 12) {
         reason = restriction => `Auto Eternity Challenge completion completed ` +
         `Eternity Challenge ${this.id} and made the next tier ` +
-        `require spending less time in it (${quantify("in-game second", restriction, 0, 1)} ` +
+        `require spending less time in it (${TextPresentation.quantify("in-game second", restriction, 0, 1)} ` +
         `or less) than you had spent`;
       }
     } else if (this.id === 4) {
       reason = restriction => `You failed Eternity Challenge ${this.id} due to ` +
-      `having more than ${quantifyInt("Infinity", restriction)}`;
+      `having more than ${TextPresentation.quantifyInt("Infinity", restriction)}`;
     } else if (this.id === 12) {
       reason = restriction => `You failed Eternity Challenge ${this.id} due to ` +
-      `spending more than ${quantify("in-game second", restriction, 0, 1)} in it`;
+      `spending more than ${TextPresentation.quantify("in-game second", restriction, 0, 1)} in it`;
     }
-    Modal.message.show(`${reason(this.config.restriction(this.completions))}, ` +
+    ModalPresentation.show("message", `${reason(this.config.restriction(this.completions))}, ` +
     `which has caused you to exit it.`,
     { closeEvent: GAME_EVENT.REALITY_RESET_AFTER }, 1);
     EventHub.dispatch(GAME_EVENT.CHALLENGE_FAILED);

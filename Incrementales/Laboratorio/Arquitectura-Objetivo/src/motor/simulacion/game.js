@@ -1,4 +1,4 @@
-import { EventPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { EventPresentation, TabNotificationPresentation, ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import TWEEN from "tween.js";
 
 import { ElectronRuntime, SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
@@ -752,31 +752,31 @@ function laitelaRealityTick(realDiff) {
       }
     }
     if (Laitela.realityReward > oldInfo.realityReward) {
-      completionText += `<br><br>Dark Matter Multiplier: ${formatX(oldInfo.realityReward, 2, 2)}
-      ➜ ${formatX(Laitela.realityReward, 2, 2)}`;
+      completionText += `<br><br>Dark Matter Multiplier: ${TextPresentation.formatX(oldInfo.realityReward, 2, 2)}
+      ➜ ${TextPresentation.formatX(Laitela.realityReward, 2, 2)}`;
       if (oldInfo.fastestCompletion === 3600 || oldInfo.fastestCompletion === 300 && oldInfo.difficultyTier > 0) {
         if (Time.thisRealityRealTime.totalSeconds < 30) {
           // First attempt - destabilising
           completionText += `<br>Best Completion Time: None ➜ Destabilized
-          <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)} ➜
-          ${formatInt(8 - laitelaInfo.difficultyTier)}`;
+          <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)} ➜
+          ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;
         } else {
           // First attempt - not destabilising
           completionText += `<br>Best Completion Time: None ➜
             ${TimeSpan.fromSeconds(laitelaInfo.fastestCompletion).toStringShort()}
-            <br>Highest Active Dimension: ${formatInt(8 - laitelaInfo.difficultyTier)}`;
+            <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;
         }
       } else if (Time.thisRealityRealTime.totalSeconds < 30) {
         // Second+ attempt - destabilising
         completionText += `<br>Best Completion Time: ${TimeSpan.fromSeconds(oldInfo.fastestCompletion).toStringShort()}
           ➜ Destabilized
-          <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)} ➜
-          ${formatInt(8 - laitelaInfo.difficultyTier)}`;
+          <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)} ➜
+          ${TextPresentation.formatInt(8 - laitelaInfo.difficultyTier)}`;
       } else {
         // Second+ attempt - not destabilising
         completionText += `<br>Best Completion Time: ${TimeSpan.fromSeconds(oldInfo.fastestCompletion).toStringShort()}
         ➜ ${TimeSpan.fromSeconds(laitelaInfo.fastestCompletion).toStringShort()}
-        <br>Highest Active Dimension: ${formatInt(8 - oldInfo.difficultyTier)}`;
+        <br>Highest Active Dimension: ${TextPresentation.formatInt(8 - oldInfo.difficultyTier)}`;
       }
       player.records.bestReality.laitelaSet = Glyphs.copyForRecords(Glyphs.active.filter(g => g !== null));
     } else {
@@ -784,7 +784,7 @@ function laitelaRealityTick(realDiff) {
         ${TimeSpan.fromSeconds(laitelaInfo.fastestCompletion).toStringShort()} to improve your multiplier.`;
     }
     if (Laitela.isFullyDestabilized) SpeedrunMilestones(24).tryComplete();
-    Modal.message.show(completionText, {}, 2);
+    ModalPresentation.show("message", completionText, {}, 2);
   }
 }
 
@@ -792,18 +792,18 @@ function laitelaBeatText(disabledDim) {
   switch (disabledDim) {
     case 1: return `<br><br>Lai'tela's Reality will now completely disable production from all Dimensions.
         The Reality can still be entered, but further destabilization is no longer possible.
-        For completely destabilizing the Reality, you also get an additional ${formatX(8)} to Dark Energy gain.`;
+        For completely destabilizing the Reality, you also get an additional ${TextPresentation.formatX(8)} to Dark Energy gain.`;
     case 2: return `<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during
-      future runs, but the reward will be ${formatInt(100)} times stronger than before. Completely destabilizing
-      the Reality for the final Dimension will give you an additional ${formatX(8)} to Dark Energy gain.`;
+      future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before. Completely destabilizing
+      the Reality for the final Dimension will give you an additional ${TextPresentation.formatX(8)} to Dark Energy gain.`;
     case 3: return `<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during
-        future runs, but the reward will be ${formatInt(100)} times stronger than before.`;
+        future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before.`;
     case 8: return `<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during
-        future runs, but the reward will be ${formatInt(100)} times stronger than before. This boost can be
-        repeated for each remaining Dimension by reaching destabilization within ${formatInt(30)} seconds again.`;
+        future runs, but the reward will be ${TextPresentation.formatInt(100)} times stronger than before. This boost can be
+        repeated for each remaining Dimension by reaching destabilization within ${TextPresentation.formatInt(30)} seconds again.`;
     default: return `<br><br>Lai'tela's Reality will now disable production from all
         ${disabledDim}th Dimensions during future runs, but the reward will be
-        ${formatInt(100)} times stronger than before.`;
+        ${TextPresentation.formatInt(100)} times stronger than before.`;
   }
 }
 
