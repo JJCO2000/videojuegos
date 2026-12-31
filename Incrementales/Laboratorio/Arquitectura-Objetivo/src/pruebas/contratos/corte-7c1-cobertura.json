@@ -1,0 +1,2516 @@
+{
+  "status": "ISOLATED_FULL_SITE_COVERAGE_BROWSER_PENDING",
+  "baselineCommit": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "scenarios": 131,
+  "covered": 75,
+  "additionalResults": [
+    {
+      "name": "glyph:equip empty duplicate",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "You may only have one Effarig Glyph equipped!",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:equip occupied duplicate",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "You may only have one Effarig Glyph equipped!",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:equip replace confirm",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "ReplaceGlyphModal",
+              1,
+              {
+                "targetSlot": 0,
+                "inventoryIndex": 7
+              }
+            ]
+          ],
+          "current": "ReplaceGlyphModal",
+          "messagePriority": null,
+          "message": null,
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "ReplaceGlyphModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "flag",
+            "unseen",
+            7
+          ],
+          [
+            "flag",
+            "unequipped",
+            7
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:equip replace direct",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "swap",
+            7,
+            0
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:equip low level lock",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "formatInt",
+            3
+          ],
+          [
+            "warning",
+            "equip a Glyph whose level is less than [formatInt:3]"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:unequip 1/3000/true/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "[quantifyInt:Glyph,1] could not be unequipped due to lack\n        of space. Free up some space in your Protected slots or switch where you are unequipping to\n        in order to unequip it.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          "effects",
+          "count",
+          [
+            "quantifyInt",
+            "Glyph",
+            1
+          ]
+        ],
+        "events": [
+          "GLYPHS_EQUIPPED_CHANGED",
+          "GLYPHS_CHANGED"
+        ],
+        "returned": false,
+        "timers": [
+          50
+        ]
+      }
+    },
+    {
+      "name": "glyph:unequip 2/5000/false/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "[quantifyInt:Glyph,2] could not be unequipped due to lack\n        of space. Free up some space in your Main Inventory\n        in order to unequip them.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          "effects",
+          "count",
+          [
+            "quantifyInt",
+            "Glyph",
+            2
+          ]
+        ],
+        "events": [
+          "GLYPHS_EQUIPPED_CHANGED",
+          "GLYPHS_CHANGED"
+        ],
+        "returned": false,
+        "timers": [
+          50
+        ]
+      }
+    },
+    {
+      "name": "glyph:unequip 1/2999/false/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "effects",
+          "count"
+        ],
+        "events": [
+          "GLYPHS_EQUIPPED_CHANGED",
+          "GLYPHS_CHANGED"
+        ],
+        "returned": false,
+        "timers": []
+      }
+    },
+    {
+      "name": "glyph:unequip 0/5000/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "effects",
+          "count"
+        ],
+        "events": [
+          "GLYPHS_EQUIPPED_CHANGED",
+          "GLYPHS_CHANGED"
+        ],
+        "returned": true,
+        "timers": []
+      }
+    },
+    {
+      "name": "glyph:cursed 0/0",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "No available inventory space; Sacrifice some Glyphs to free up space.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:cursed 1/5",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "format",
+            5
+          ],
+          [
+            "toast",
+            "You don't need more than [format:5] Cursed Glyphs!"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:cursed 1/4",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "add",
+            {
+              "type": "cursed"
+            }
+          ],
+          [
+            "toast",
+            "Created a Cursed Glyph"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:respec false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "Some of your Glyphs could not be unequipped due to lack of inventory space.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:respec true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:pelle failure false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "Dooming your Reality will unequip your Glyphs. Some of your\n        Glyphs could not be unequipped due to lack of inventory space.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "DeleteGlyphModal"
+            ]
+          ]
+        },
+        "trace": [
+          "clean"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:pelle failure true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "You must have enough empty unprotected Glyph slots for\n        [formatInt:5] additional Glyphs in order to Doom your Reality.",
+          "events": [
+            [
+              "GLYPHS_CHANGED",
+              "DeleteGlyphModal"
+            ]
+          ]
+        },
+        "trace": [
+          "clean",
+          "clean",
+          [
+            "formatInt",
+            5
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:music 0",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "quantifyInt",
+            "Music Glyph",
+            0
+          ],
+          [
+            "toast",
+            "Created [quantifyInt:Music Glyph,0]"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:music 1",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "add",
+          [
+            "quantifyInt",
+            "Music Glyph",
+            1
+          ],
+          [
+            "toast",
+            "Created [quantifyInt:Music Glyph,1]"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "glyph:music 3",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "add",
+          "add",
+          "add",
+          [
+            "quantifyInt",
+            "Music Glyph",
+            3
+          ],
+          [
+            "toast",
+            "Created [quantifyInt:Music Glyph,3]"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:normal/true/true/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "NormalChallengeStartModal",
+              0,
+              {
+                "id": 4
+              }
+            ]
+          ],
+          "current": "NormalChallengeStartModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:normal/false/true/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "start"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:normal/true/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:normal/true/true/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:infinity/true/true/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "InfinityChallengeStartModal",
+              0,
+              {
+                "id": 4
+              }
+            ]
+          ],
+          "current": "InfinityChallengeStartModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:infinity/false/true/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "start"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:infinity/true/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:infinity/true/true/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:eternity/true/true/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "EternityChallengeStartModal",
+              0,
+              {
+                "id": 4
+              }
+            ]
+          ],
+          "current": "EternityChallengeStartModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:eternity/false/true/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "start"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:eternity/true/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:eternity/true/true/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:failure 4/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "You failed Eternity Challenge 4 due to having more than [quantifyInt:Infinity,10], which has caused you to exit it.",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "exit",
+            false
+          ],
+          [
+            "quantifyInt",
+            "Infinity",
+            10
+          ]
+        ],
+        "events": [
+          "CHALLENGE_FAILED"
+        ]
+      }
+    },
+    {
+      "name": "challenge:failure 4/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "Auto Eternity Challenge completion completed Eternity Challenge 4 and made the next tier require having less Infinities ([quantifyInt:Infinity,10] or less) than you had, which has caused you to exit it.",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "exit",
+            false
+          ],
+          [
+            "quantifyInt",
+            "Infinity",
+            10
+          ]
+        ],
+        "events": [
+          "CHALLENGE_FAILED"
+        ]
+      }
+    },
+    {
+      "name": "challenge:failure 12/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "You failed Eternity Challenge 12 due to spending more than [quantify:in-game second,10,0,1] in it, which has caused you to exit it.",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "exit",
+            false
+          ],
+          [
+            "quantify",
+            "in-game second",
+            10,
+            0,
+            1
+          ]
+        ],
+        "events": [
+          "CHALLENGE_FAILED"
+        ]
+      }
+    },
+    {
+      "name": "challenge:failure 12/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "Auto Eternity Challenge completion completed Eternity Challenge 12 and made the next tier require spending less time in it ([quantify:in-game second,10,0,1] or less) than you had spent, which has caused you to exit it.",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "exit",
+            false
+          ],
+          [
+            "quantify",
+            "in-game second",
+            10,
+            0,
+            1
+          ]
+        ],
+        "events": [
+          "CHALLENGE_FAILED"
+        ]
+      }
+    },
+    {
+      "name": "lock:true/true/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "UpgradeMechanicLockModal",
+              1,
+              {
+                "upgrade": {
+                  "isPossible": true,
+                  "isAvailableForPurchase": false
+                },
+                "isImaginary": true,
+                "specialLockText": "probe"
+              }
+            ]
+          ],
+          "current": "UpgradeMechanicLockModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "lock:true/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "lock:true/true/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "lock:false/true/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "UpgradeMechanicLockModal",
+              1,
+              {
+                "upgrade": {
+                  "isPossible": true,
+                  "isAvailableForPurchase": false
+                },
+                "isImaginary": false,
+                "specialLockText": "probe"
+              }
+            ]
+          ],
+          "current": "UpgradeMechanicLockModal",
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "lock:false/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "lock:false/true/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:NC11 9/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "Your [format:5,2,2] antimatter was annihilated\n        by [format:9,2,2] matter.",
+          "events": [
+            [
+              "BIG_CRUNCH_AFTER",
+              "MessageModal"
+            ],
+            [
+              "ETERNITY_RESET_AFTER",
+              "MessageModal"
+            ],
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "reset",
+            0,
+            true,
+            true
+          ],
+          [
+            "format",
+            5,
+            2,
+            2
+          ],
+          [
+            "format",
+            9,
+            2,
+            2
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:NC11 9/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "challenge:NC11 2/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "study:first reality false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 3,
+          "message": "Reality Machine gain for your first Reality is reduced above [format:1e6000] Eternity\n          Points and capped at [format:1e8000] Eternity Points. This is due to balance changes made in the Reality\n          update which affect the difficulty of reaching those amounts, such as the increased Time Dimension cost\n          scaling above [format:1e6000].",
+          "events": []
+        },
+        "trace": [
+          [
+            "format",
+            "1e6000"
+          ],
+          [
+            "format",
+            "1e8000"
+          ],
+          [
+            "format",
+            "1e6000"
+          ],
+          [
+            "subtract",
+            10
+          ]
+        ],
+        "events": [
+          "REALITY_FIRST_UNLOCKED"
+        ],
+        "studies": [
+          6
+        ]
+      }
+    },
+    {
+      "name": "study:first reality true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "subtract",
+            10
+          ]
+        ],
+        "events": [],
+        "studies": [
+          6
+        ]
+      }
+    },
+    {
+      "name": "study:TT false/false/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 0,
+          "message": "You need to buy at least [formatInt:1] Time Dimension before you can purchase\n      Time Theorems.",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "formatInt",
+            1
+          ]
+        ],
+        "events": [],
+        "returned": false
+      }
+    },
+    {
+      "name": "study:TT false/false/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": [],
+        "returned": false
+      }
+    },
+    {
+      "name": "study:TT false/true/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": [],
+        "returned": true
+      }
+    },
+    {
+      "name": "study:TT true/false/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": [],
+        "returned": true
+      }
+    },
+    {
+      "name": "report:laitela 3600/20/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "Lai'tela's Reality has been destabilized after 20.<br><br>Lai'tela's Reality will now disable production from all\n        6th Dimensions during future runs, but the reward will be\n        [formatInt:100] times stronger than before.<br><br>Dark Matter Multiplier: [formatX:1,2,2]\n      ➜ [formatX:2,2,2]<br>Best Completion Time: None ➜ Destabilized\n          <br>Highest Active Dimension: [formatInt:7] ➜\n          [formatInt:6]",
+          "events": []
+        },
+        "trace": [
+          "clear",
+          [
+            "formatInt",
+            100
+          ],
+          [
+            "formatX",
+            1,
+            2,
+            2
+          ],
+          [
+            "formatX",
+            2,
+            2,
+            2
+          ],
+          [
+            "formatInt",
+            7
+          ],
+          [
+            "formatInt",
+            6
+          ]
+        ],
+        "events": [],
+        "info": {
+          "entropy": -1,
+          "fastestCompletion": 300,
+          "difficultyTier": 2,
+          "thisCompletion": 20
+        }
+      }
+    },
+    {
+      "name": "report:laitela 3600/40/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "Lai'tela's Reality has been destabilized after 40.<br><br>Dark Matter Multiplier: [formatX:1,2,2]\n      ➜ [formatX:2,2,2]<br>Best Completion Time: None ➜\n            40\n            <br>Highest Active Dimension: [formatInt:7]",
+          "events": []
+        },
+        "trace": [
+          "clear",
+          [
+            "formatX",
+            1,
+            2,
+            2
+          ],
+          [
+            "formatX",
+            2,
+            2,
+            2
+          ],
+          [
+            "formatInt",
+            7
+          ]
+        ],
+        "events": [],
+        "info": {
+          "entropy": -1,
+          "fastestCompletion": 40,
+          "difficultyTier": 1,
+          "thisCompletion": 40
+        }
+      }
+    },
+    {
+      "name": "report:laitela 100/20/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "Lai'tela's Reality has been destabilized after 20.<br><br>Lai'tela's Reality will now disable production from all\n        6th Dimensions during future runs, but the reward will be\n        [formatInt:100] times stronger than before.<br><br>Dark Matter Multiplier: [formatX:1,2,2]\n      ➜ [formatX:2,2,2]<br>Best Completion Time: 100\n          ➜ Destabilized\n          <br>Highest Active Dimension: [formatInt:7] ➜\n          [formatInt:6]",
+          "events": []
+        },
+        "trace": [
+          "clear",
+          [
+            "formatInt",
+            100
+          ],
+          [
+            "formatX",
+            1,
+            2,
+            2
+          ],
+          [
+            "formatX",
+            2,
+            2,
+            2
+          ],
+          [
+            "formatInt",
+            7
+          ],
+          [
+            "formatInt",
+            6
+          ]
+        ],
+        "events": [],
+        "info": {
+          "entropy": -1,
+          "fastestCompletion": 300,
+          "difficultyTier": 2,
+          "thisCompletion": 20
+        }
+      }
+    },
+    {
+      "name": "report:laitela 100/40/true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "Lai'tela's Reality has been destabilized after 40.<br><br>Dark Matter Multiplier: [formatX:1,2,2]\n      ➜ [formatX:2,2,2]<br>Best Completion Time: 100\n        ➜ 40\n        <br>Highest Active Dimension: [formatInt:7]",
+          "events": []
+        },
+        "trace": [
+          "clear",
+          [
+            "formatX",
+            1,
+            2,
+            2
+          ],
+          [
+            "formatX",
+            2,
+            2,
+            2
+          ],
+          [
+            "formatInt",
+            7
+          ]
+        ],
+        "events": [],
+        "info": {
+          "entropy": -1,
+          "fastestCompletion": 40,
+          "difficultyTier": 1,
+          "thisCompletion": 40
+        }
+      }
+    },
+    {
+      "name": "report:laitela 100/200/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "Lai'tela's Reality has been destabilized after 200. You need to destabilize in faster than\n        100 to improve your multiplier.",
+          "events": []
+        },
+        "trace": [
+          "clear"
+        ],
+        "events": [],
+        "info": {
+          "entropy": -1,
+          "fastestCompletion": 100,
+          "difficultyTier": 1,
+          "thisCompletion": 200
+        }
+      }
+    },
+    {
+      "name": "report:achievement 55/false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 3,
+          "message": "Since you performed an Infinity in under a minute, the UI changed on the screen.\n        Instead of the Dimensions disappearing, they stay and the Big Crunch button appears on top of them.\n        This is purely visual, and is there to prevent flickering.",
+          "events": []
+        },
+        "trace": [
+          "Achievement: probe",
+          55
+        ],
+        "events": [
+          "ACHIEVEMENT_UNLOCKED"
+        ]
+      }
+    },
+    {
+      "name": "report:achievement 55/true",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "Achievement: probe",
+          55
+        ],
+        "events": [
+          "ACHIEVEMENT_UNLOCKED"
+        ]
+      }
+    },
+    {
+      "name": "report:achievement 56/false",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "Achievement: probe",
+          56
+        ],
+        "events": [
+          "ACHIEVEMENT_UNLOCKED"
+        ]
+      }
+    },
+    {
+      "name": "report:singularity 0",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [],
+        "events": []
+      }
+    },
+    {
+      "name": "report:singularity 1",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          "You reached a Singularity milestone!"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:singularity 3",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "formatInt",
+            3
+          ],
+          "You reached [formatInt:3] Singularity milestones!"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:enslaved false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "Time in this Eternity will be multiplied by your Eternity count,\n        up to a maximum of [formatX:1e+66].",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          "progress",
+          [
+            "formatX",
+            1e+66
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:enslaved true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 1,
+          "message": "You have already exposed this crack in the Reality. Time in this Eternity is being multiplied\n        by your Eternity count, up to a maximum of [formatX:1e+66].",
+          "events": [
+            [
+              "REALITY_RESET_AFTER",
+              "MessageModal"
+            ]
+          ]
+        },
+        "trace": [
+          [
+            "formatX",
+            1e+66
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:V tiers",
+      "observed": {
+        "modal": {
+          "queue": [],
+          "current": null,
+          "messagePriority": null,
+          "message": null,
+          "events": []
+        },
+        "trace": [
+          [
+            "formatInt",
+            1
+          ],
+          "You have unlocked V-Achievement\n        'probe' tier [formatInt:1]",
+          "update",
+          [
+            "formatInt",
+            2
+          ],
+          "You have unlocked V-Achievement\n        'probe' tier [formatInt:2]",
+          "update"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:Teresa multiplier false",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "You have completed Teresa's Reality! You did not gain more Antimatter during this run, so the Glyph Sacrifice multiplier\n      from Teresa did not increase.",
+          "events": []
+        },
+        "trace": [
+          "quote"
+        ],
+        "events": []
+      }
+    },
+    {
+      "name": "report:Teresa multiplier true",
+      "observed": {
+        "modal": {
+          "queue": [
+            [
+              "MessageModal",
+              2,
+              {}
+            ]
+          ],
+          "current": "MessageModal",
+          "messagePriority": 2,
+          "message": "You have completed Teresa's Reality! Since you gained more Antimatter, you increased your\n      Glyph Sacrifice multiplier from [format:1,2,2] to [format:2,2,2].",
+          "events": []
+        },
+        "trace": [
+          [
+            "format",
+            1,
+            2,
+            2
+          ],
+          [
+            "format",
+            2,
+            2,
+            2
+          ],
+          "quote"
+        ],
+        "events": []
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "id": "G001",
+      "key": "G001:9:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/estado/core/speedrun.js",
+      "line": 9,
+      "occurrence": 1,
+      "scenarios": [
+        "G001:new"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:761:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 761,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/20/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:762:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 762,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/20/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:767:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 767,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/40/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:773:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 773,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 100/20/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:774:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 774,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 100/20/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:779:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 779,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 100/40/true"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:797:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 797,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 2"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:800:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 800,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 3"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:802:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 802,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 8"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:803:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 803,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 8"
+      ]
+    },
+    {
+      "id": "G002-A",
+      "key": "G002-A:806:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 806,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 4",
+        "report:laitela 3600/20/true",
+        "report:laitela 100/20/true"
+      ]
+    },
+    {
+      "id": "G003",
+      "key": "G003:755:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 755,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/20/true",
+        "report:laitela 3600/40/true",
+        "report:laitela 100/20/true",
+        "report:laitela 100/40/true"
+      ]
+    },
+    {
+      "id": "G003",
+      "key": "G003:756:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 756,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/20/true",
+        "report:laitela 3600/40/true",
+        "report:laitela 100/20/true",
+        "report:laitela 100/40/true"
+      ]
+    },
+    {
+      "id": "G003",
+      "key": "G003:795:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 795,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 1"
+      ]
+    },
+    {
+      "id": "G003",
+      "key": "G003:798:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 798,
+      "occurrence": 1,
+      "scenarios": [
+        "G002-A/G003:report suffix 2"
+      ]
+    },
+    {
+      "id": "G004",
+      "key": "G004:787:1",
+      "package": "Reportes y mensajes",
+      "source": "src/motor/simulacion/game.js",
+      "line": 787,
+      "occurrence": 1,
+      "scenarios": [
+        "report:laitela 3600/20/true",
+        "report:laitela 3600/40/true",
+        "report:laitela 100/20/true",
+        "report:laitela 100/40/true",
+        "report:laitela 100/200/false"
+      ]
+    },
+    {
+      "id": "G027",
+      "key": "G027:220:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "line": 220,
+      "occurrence": 1,
+      "scenarios": [
+        "G027:confirm"
+      ]
+    },
+    {
+      "id": "G030",
+      "key": "G030:145:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "line": 145,
+      "occurrence": 1,
+      "scenarios": [
+        "G030:confirm",
+        "G030:no bulk milestone"
+      ]
+    },
+    {
+      "id": "G036",
+      "key": "G036:825:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 825,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:cursed 1/5"
+      ]
+    },
+    {
+      "id": "G037",
+      "key": "G037:280:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 280,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:equip low level lock"
+      ]
+    },
+    {
+      "id": "G038",
+      "key": "G038:359:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 359,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:unequip 1/3000/true/true",
+        "glyph:unequip 2/5000/false/false"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:304:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 304,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:equip empty duplicate"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:321:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 321,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:equip occupied duplicate"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:329:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 329,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:equip replace confirm"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:359:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 359,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:unequip 1/3000/true/true",
+        "glyph:unequip 2/5000/false/false"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:819:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 819,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:cursed 0/0"
+      ]
+    },
+    {
+      "id": "G039",
+      "key": "G039:887:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "line": 887,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:respec false"
+      ]
+    },
+    {
+      "id": "G040",
+      "key": "G040:26:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "line": 26,
+      "occurrence": 1,
+      "scenarios": [
+        "G040:companion"
+      ]
+    },
+    {
+      "id": "G040",
+      "key": "G040:43:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "line": 43,
+      "occurrence": 1,
+      "scenarios": [
+        "G040:delete confirm"
+      ]
+    },
+    {
+      "id": "G040",
+      "key": "G040:61:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "line": 61,
+      "occurrence": 1,
+      "scenarios": [
+        "G040:sacrifice confirm"
+      ]
+    },
+    {
+      "id": "G040",
+      "key": "G040:125:1",
+      "package": "Glifos",
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "line": 125,
+      "occurrence": 1,
+      "scenarios": [
+        "G040:refine confirm"
+      ]
+    },
+    {
+      "id": "G041",
+      "key": "G041:54:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+      "line": 54,
+      "occurrence": 1,
+      "scenarios": [
+        "G041:confirm"
+      ]
+    },
+    {
+      "id": "G047",
+      "key": "G047:65:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+      "line": 65,
+      "occurrence": 1,
+      "scenarios": [
+        "report:achievement 55/false"
+      ]
+    },
+    {
+      "id": "G048",
+      "key": "G048:262:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 262,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:failure 12/true"
+      ]
+    },
+    {
+      "id": "G048",
+      "key": "G048:270:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 270,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:failure 12/false"
+      ]
+    },
+    {
+      "id": "G049",
+      "key": "G049:257:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 257,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:failure 4/true"
+      ]
+    },
+    {
+      "id": "G049",
+      "key": "G049:267:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 267,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:failure 4/false"
+      ]
+    },
+    {
+      "id": "G050",
+      "key": "G050:191:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 191,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:eternity/true/true/false"
+      ]
+    },
+    {
+      "id": "G050",
+      "key": "G050:272:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "line": 272,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:failure 4/false",
+        "challenge:failure 4/true",
+        "challenge:failure 12/false",
+        "challenge:failure 12/true"
+      ]
+    },
+    {
+      "id": "G052",
+      "key": "G052:66:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "line": 66,
+      "occurrence": 1,
+      "scenarios": [
+        "lock:true/true/false"
+      ]
+    },
+    {
+      "id": "G054",
+      "key": "G054:50:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "line": 50,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:infinity/true/true/false"
+      ]
+    },
+    {
+      "id": "G057",
+      "key": "G057:19:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "line": 19,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:NC11 9/false"
+      ]
+    },
+    {
+      "id": "G057",
+      "key": "G057:20:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "line": 20,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:NC11 9/false"
+      ]
+    },
+    {
+      "id": "G058",
+      "key": "G058:19:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "line": 19,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:NC11 9/false"
+      ]
+    },
+    {
+      "id": "G058",
+      "key": "G058:81:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "line": 81,
+      "occurrence": 1,
+      "scenarios": [
+        "challenge:normal/true/true/false"
+      ]
+    },
+    {
+      "id": "G061",
+      "key": "G061:90:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "line": 90,
+      "occurrence": 1,
+      "scenarios": [
+        "G061:rebuy"
+      ]
+    },
+    {
+      "id": "G061",
+      "key": "G061:92:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "line": 92,
+      "occurrence": 1,
+      "scenarios": [
+        "G061:refund"
+      ]
+    },
+    {
+      "id": "G062",
+      "key": "G062:74:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+      "line": 74,
+      "occurrence": 1,
+      "scenarios": [
+        "lock:false/true/false"
+      ]
+    },
+    {
+      "id": "G063",
+      "key": "G063:54:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "line": 54,
+      "occurrence": 1,
+      "scenarios": [
+        "study:first reality false"
+      ]
+    },
+    {
+      "id": "G063",
+      "key": "G063:55:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "line": 55,
+      "occurrence": 1,
+      "scenarios": [
+        "study:first reality false"
+      ]
+    },
+    {
+      "id": "G063",
+      "key": "G063:57:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "line": 57,
+      "occurrence": 1,
+      "scenarios": [
+        "study:first reality false"
+      ]
+    },
+    {
+      "id": "G064",
+      "key": "G064:54:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "line": 54,
+      "occurrence": 1,
+      "scenarios": [
+        "study:first reality false"
+      ]
+    },
+    {
+      "id": "G070",
+      "key": "G070:116:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "line": 116,
+      "occurrence": 1,
+      "scenarios": [
+        "study:TT false/false/false"
+      ]
+    },
+    {
+      "id": "G071",
+      "key": "G071:116:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "line": 116,
+      "occurrence": 1,
+      "scenarios": [
+        "study:TT false/false/false"
+      ]
+    },
+    {
+      "id": "G072",
+      "key": "G072:89:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "line": 89,
+      "occurrence": 1,
+      "scenarios": [
+        "report:V tiers"
+      ]
+    },
+    {
+      "id": "G081",
+      "key": "G081:210:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "line": 210,
+      "occurrence": 1,
+      "scenarios": [
+        "report:enslaved true"
+      ]
+    },
+    {
+      "id": "G081",
+      "key": "G081:216:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "line": 216,
+      "occurrence": 1,
+      "scenarios": [
+        "report:enslaved false"
+      ]
+    },
+    {
+      "id": "G082",
+      "key": "G082:209:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "line": 209,
+      "occurrence": 1,
+      "scenarios": [
+        "report:enslaved true"
+      ]
+    },
+    {
+      "id": "G082",
+      "key": "G082:215:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "line": 215,
+      "occurrence": 1,
+      "scenarios": [
+        "report:enslaved false"
+      ]
+    },
+    {
+      "id": "G085",
+      "key": "G085:288:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "line": 288,
+      "occurrence": 1,
+      "scenarios": [
+        "report:singularity 3"
+      ]
+    },
+    {
+      "id": "G088",
+      "key": "G088:80:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "line": 80,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:pelle failure true"
+      ]
+    },
+    {
+      "id": "G091",
+      "key": "G091:71:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "line": 71,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:pelle failure false"
+      ]
+    },
+    {
+      "id": "G091",
+      "key": "G091:72:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "line": 72,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:pelle failure false"
+      ]
+    },
+    {
+      "id": "G091",
+      "key": "G091:78:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "line": 78,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:pelle failure true"
+      ]
+    },
+    {
+      "id": "G091",
+      "key": "G091:79:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "line": 79,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:pelle failure true"
+      ]
+    },
+    {
+      "id": "G097",
+      "key": "G097:120:1",
+      "package": "Glifos",
+      "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "line": 120,
+      "occurrence": 1,
+      "scenarios": [
+        "glyph:music 0",
+        "glyph:music 1",
+        "glyph:music 3"
+      ]
+    },
+    {
+      "id": "G099",
+      "key": "G099:35:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "line": 35,
+      "occurrence": 1,
+      "scenarios": [
+        "G099:first",
+        "G099:broken"
+      ]
+    },
+    {
+      "id": "G102",
+      "key": "G102:28:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "line": 28,
+      "occurrence": 1,
+      "scenarios": [
+        "G102:confirm exit"
+      ]
+    },
+    {
+      "id": "G102",
+      "key": "G102:35:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "line": 35,
+      "occurrence": 1,
+      "scenarios": [
+        "G102:confirm enter"
+      ]
+    },
+    {
+      "id": "G103",
+      "key": "G103:229:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "line": 229,
+      "occurrence": 1,
+      "scenarios": [
+        "G103:exit wins"
+      ]
+    },
+    {
+      "id": "G103",
+      "key": "G103:231:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "line": 231,
+      "occurrence": 1,
+      "scenarios": [
+        "G103:eternity"
+      ]
+    },
+    {
+      "id": "G113",
+      "key": "G113:339:1",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "line": 339,
+      "occurrence": 1,
+      "scenarios": [
+        "report:Teresa multiplier true"
+      ]
+    },
+    {
+      "id": "G113",
+      "key": "G113:339:2",
+      "package": "Reportes y mensajes",
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "line": 339,
+      "occurrence": 2,
+      "scenarios": [
+        "report:Teresa multiplier true"
+      ]
+    },
+    {
+      "id": "G123",
+      "key": "G123:146:1",
+      "package": "Retos, prestigio y producción",
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "line": 146,
+      "occurrence": 1,
+      "scenarios": [
+        "G123:confirm"
+      ]
+    }
+  ]
+}
