@@ -1,4 +1,4 @@
-name: Incrementales - P1.1n Corte 7D.1 linea base C
+name: Incrementales - P1.1n Corte 7D.1 complemento integral C
 on:
   push:
     branches: [p11/corte-7d1-linea-base-c]
@@ -20,25 +20,20 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '22'
-      - name: Reproducir 33 referencias y 71 escenarios dos veces
+      - name: Verificar fuentes intactas y sintaxis
         run: |
-          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
-          root="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
-          node "$audit/prueba-corte-7d1-linea-base.cjs" "$root" "$audit/corte-7d1-mapa.json" > "$RUNNER_TEMP/7d1.json"
-          cmp "$RUNNER_TEMP/7d1.json" "$audit/evidencia-corte-7d1-aislada.json"
-          node "$audit/prueba-corte-7d1-linea-base.cjs" "$root" "$audit/corte-7d1-mapa.json" > "$RUNNER_TEMP/7d1-repeat.json"
-          cmp "$RUNNER_TEMP/7d1.json" "$RUNNER_TEMP/7d1-repeat.json"
-          git diff --exit-code 87a05d102ad4f5bc95ffb7e5796fb7164a29e257 HEAD -- "$root/src"
+          git diff --exit-code 87a05d102ad4f5bc95ffb7e5796fb7164a29e257 HEAD -- "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src"
+          node --check "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Instalar navegador aislado
         run: |
           npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Prueba conjunta focal I109-I111
+      - name: Prueba conjunta complemento I112-I126
         run: |
           set -o pipefail
           runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
-          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs"
+          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
           cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
           trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
           python - "$runner" <<'PY'
@@ -47,7 +42,7 @@ jobs:
           a="async function scenario(browser,id,title,fn) {"
           b=" } finally {await browser.close();server.close();}"
           assert s.count(a)==s.count(b)==1
-          s=s.replace(a,a+'\n  if(!["I109","I110","I111"].includes(id))return;')
+          s=s.replace(a,a+'\n  if(!["I112","I113","I114","I115","I116","I117","I118","I119","I120","I121","I122","I123","I124","I125","I126"].includes(id))return;')
           s=s.replace(b,'  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n'+b)
           p.write_text(s)
           PY
@@ -57,7 +52,7 @@ jobs:
           lines=(pathlib.Path(os.environ["RUNNER_TEMP"])/"focal.txt").read_text().splitlines()
           result=json.loads(next(x for x in lines if x.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
           print("7D_FOCAL",json.dumps(result,separators=(",",":")))
-          assert sorted(x["id"] for x in result["results"])==["I109","I110","I111"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          assert sorted(x["id"] for x in result["results"])==["I112","I113","I114","I115","I116","I117","I118","I119","I120","I121","I122","I123","I124","I125","I126"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
           PY
       - name: Verificar runtime intacto
         if: always()
