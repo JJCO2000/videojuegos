@@ -6,14 +6,14 @@ module.exports=async function i1(browser,scenario){
   const undo=[];function overlay(o,k,v){const d=Object.getOwnPropertyDescriptor(o,k);Object.defineProperty(o,k,{configurable:true,value:v,writable:true});undo.push(()=>d?Object.defineProperty(o,k,d):delete o[k]);}
   let trace=[],fault=false;const originalUI=GameUI.update,originalDispatch=EventHub.dispatch,sentinel=Error("I1 UI sentinel");
   const cases=[],b=Autobuyer.bigCrunch;let maxed=true,challenge=false;
-  const bdesc=Object.getOwnPropertyDescriptor(b,"hasMaxedInterval"),cdesc=Object.getOwnPropertyDescriptor(InfinityChallenge,"isRunning");
+  const bdesc=Object.getOwnPropertyDescriptor(b,"hasMaxedInterval"),originalChallenge=player.challenge.infinity.current;
   Object.defineProperty(b,"hasMaxedInterval",{configurable:true,get:()=>maxed});undo.push(()=>bdesc?Object.defineProperty(b,"hasMaxedInterval",bdesc):delete b.hasMaxedInterval);
-  Object.defineProperty(InfinityChallenge,"isRunning",{configurable:true,get:()=>challenge});undo.push(()=>cdesc?Object.defineProperty(InfinityChallenge,"isRunning",cdesc):delete InfinityChallenge.isRunning);
+  undo.push(()=>{player.challenge.infinity.current=originalChallenge;});
   overlay(GameUI,"update",function(...a){trace.push(["ui",player.break]);if(fault)throw sentinel;return originalUI.apply(this,a)});
   overlay(EventHub,"dispatch",function(e,...a){if(e===GAME_EVENT.BREAK_INFINITY||e===GAME_EVENT.FIX_INFINITY)trace.push(["transition",player.break]);return originalDispatch.call(this,e,...a)});
   try{
    for(const [start,m,c,fail] of [[false,false,false,false],[true,true,true,false],[false,true,false,false],[true,true,false,false],[false,true,false,true]]){
-    await GameUI.flushPromise;player.break=start;maxed=m;challenge=c;trace=[];fault=fail;let error=null;const before={break:player.break,am:Currency.antimatter.value.toString(),ip:Currency.infinityPoints.value.toString()};
+    await GameUI.flushPromise;player.break=start;maxed=m;challenge=c;player.challenge.infinity.current=c?1:0;eq(InfinityChallenge.isRunning,c,"real challenge guard");trace=[];fault=fail;let error=null;const before={break:player.break,am:Currency.antimatter.value.toString(),ip:Currency.infinityPoints.value.toString()};
     try{breakInfinity()}catch(e){if(e!==sentinel)throw e;error=e.message}
     const after={break:player.break,am:Currency.antimatter.value.toString(),ip:Currency.infinityPoints.value.toString()};
     eq(after.break,m&&!c?!start:start,"break state");eq(after.am,before.am,"AM unchanged");eq(after.ip,before.ip,"IP unchanged");
@@ -31,17 +31,17 @@ module.exports=async function i1(browser,scenario){
   function getter(o,k,fn){const d=Object.getOwnPropertyDescriptor(o,k);Object.defineProperty(o,k,{configurable:true,get:fn});restore.push(()=>d?Object.defineProperty(o,k,d):delete o[k]);}
   getter(GameEnd,"creditsEverClosed",()=>credits);getter(Enslaved,"isStoringRealTime",()=>storing);
   overlay(Speedrun,"isPausedAtStart",()=>paused);
-  const snap=()=>({am:Currency.antimatter.value.toString(),ip:Currency.infinityPoints.value.toString(),real:player.records.realTimePlayed,total:player.records.totalTimePlayed,inf:player.records.thisInfinity.realTime,et:player.records.thisEternity.realTime,re:player.records.thisReality.realTime,last:player.lastUpdate,backup:player.backupTimer});
+  const snap=()=>({am:Currency.antimatter.value.toString(),ip:Currency.infinityPoints.value.toString(),real:player.records.realTimePlayed,total:player.records.totalTimePlayed,inf:player.records.thisInfinity.realTime,et:player.records.thisEternity.realTime,re:player.records.thisReality.realTime,last:player.lastUpdate,backup:player.backupTimer,stored:player.celestials.enslaved.storedReal});
   overlay(GameUI,"update",function(...a){trace.push({stage:"ui",state:snap()});if(fault)throw sentinel;return original.ui.apply(this,a)});
   overlay(EventHub,"dispatch",function(e,...a){if(e===GAME_EVENT.GAME_TICK_BEFORE||e===GAME_EVENT.GAME_TICK_AFTER)trace.push({stage:e===GAME_EVENT.GAME_TICK_BEFORE?"before":"after",state:snap()});return original.dispatch.call(this,e,...a)});
   const cases=[];try{
    for(const [p,c,s,fail] of [[true,false,false,false],[false,true,false,false],[true,true,true,false],[false,false,true,false],[false,false,true,true],[true,false,false,true]]){
-    await GameUI.flushPromise;paused=p;credits=c;storing=s;fault=fail;player.lastUpdate=1000;player.backupTimer=0;Date.now=()=>2000;trace=[];
+    await GameUI.flushPromise;paused=p;credits=c;storing=s;fault=fail;player.lastUpdate=1000;player.backupTimer=0;player.celestials.enslaved.storedReal=0;Date.now=()=>2000;trace=[];
     const before=snap();let error=null;try{gameLoop(50)}catch(e){if(e!==sentinel)throw e;error=e.message}finally{fault=false;Date.now=original.now;}
     const after=snap();eq(trace[0].stage,"before","before event");
-    eq(trace.at(-1).stage,"ui","early UI");eq(trace.some(t=>t.stage==="after"),false,"no after event on early return");eq(after.last,before.last,"lastUpdate unchanged");
+    eq(trace.at(-1).stage,"ui","early UI");eq(trace.some(t=>t.stage==="after"),false,"no after event on early return");eq(after.last,!p&&!c&&s?2000:before.last,"lastUpdate: storeRealTime owns its timestamp "+[p,c,s,fail]);eq(after.stored,!p&&!c&&s?700:before.stored,"storedReal gain at 70% of 1000ms");
     eq(after.am,before.am,"no AM production");eq(after.ip,before.ip,"no IP production");eq(after.total,before.total,"no game time");eq(after.real-before.real,p||c?0:50,"real elapsed");eq(after.inf-before.inf,p||c?0:50,"infinity elapsed");eq(error,fail?sentinel.message:null,"exception");
-    cases.push({paused:p,credits:c,storing:s,fail,before:{...before,real:0,inf:0,et:0,re:0,total:0},delta:{real:after.real-before.real,inf:after.inf-before.inf,et:after.et-before.et,re:after.re-before.re,total:after.total-before.total,backup:after.backup-before.backup},stages:trace.map(t=>t.stage),uiLast:trace.at(-1).state.last,error});
+    cases.push({paused:p,credits:c,storing:s,fail,before:{...before,real:0,inf:0,et:0,re:0,total:0},delta:{real:after.real-before.real,inf:after.inf-before.inf,et:after.et-before.et,re:after.re-before.re,total:after.total-before.total,backup:after.backup-before.backup,stored:after.stored-before.stored},last:after.last,stages:trace.map(t=>t.stage),uiLast:trace.at(-1).state.last,error});
    }return {cases};
   }finally{fault=false;Date.now=original.now;restore.reverse().forEach(f=>f());GameIntervals.stop();await GameUI.flushPromise;}
  }));
