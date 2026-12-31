@@ -1,0 +1,221 @@
+{
+  "cut": "P1.1n 7D.1",
+  "verdict": "baseline certified for specified scenarios; inherited defect recorded, not corrected",
+  "baseline": "87a05d102ad4f5bc95ffb7e5796fb7164a29e257",
+  "priorEvidenceCommit": "e87c466a6e75d2a19146235b5d3651e9dacc1e0f",
+  "testedCommit": "133966c56075ef7e4b5dc377cfd14dd66e195aee",
+  "workflow": {
+    "run": 53018098442,
+    "job": 164164193604,
+    "conclusion": "success"
+  },
+  "scope": {
+    "only": "G101:116",
+    "inventory": 33,
+    "isolated": {
+      "passed": 71,
+      "total": 71,
+      "individuallyCovered": 33
+    },
+    "browser": {
+      "previousPassed": 18,
+      "newPassed": 4,
+      "totalDiagnosticPassed": 22,
+      "uncaughtPageErrors": 0,
+      "expectedCaughtEngineExceptions": 1
+    },
+    "reusedPriorCertification": {
+      "browser": 108,
+      "contracts": 145,
+      "rerun": false
+    },
+    "runtimeFilesChanged": 0
+  },
+  "sourceEvidence": {
+    "src/sistemas/progresion/prestigio/core/big-crunch.js": "18752ac8386cc95c011ab6bc5b88374e2beecbf1",
+    "src/sistemas/progresion/prestigio/core/eternity.js": "e01ddec38d22d107d35dfe46a307ef4311c5a094",
+    "src/motor/estado/core/player-progress.js": "d198d56fe9bab00abd834c23a7da6c40188aa48a",
+    "src/motor/simulacion/game.js": "9620bfaed7e3d9dcf5d4b7c062a355a6b8125d2e",
+    "src/interfaz/proyecciones/core/secret-formula/tabs.js": "376688d56c2e7da7e2693b4d5ebca190af5ec224",
+    "src/interfaz/proyecciones/core/tabs.js": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+    "src/adaptadores/persistencia/core/storage/storage.js": "791ce1099b630ac315eab5c19626ccabb6525b42",
+    "src/adaptadores/persistencia/core/storage/migrations.js": "54123f1350dba9f53dfe1d8b9d8f7ed87be8caf1",
+    "src/sistemas/economia/recursos/core/currency.js": "a1cff9790fd6679d62b4c6a6200790f8e095fcc0"
+  },
+  "causalChain": [
+    {
+      "path": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "lines": "67-75,110-119",
+      "claim": "award precedes firstInfinity predicate; reward then navigation before resetValues at 63"
+    },
+    {
+      "path": "src/sistemas/economia/recursos/core/currency.js",
+      "lines": "90-92,124-126,255-258",
+      "claim": "add updates player.infinities synchronously"
+    },
+    {
+      "path": "src/motor/estado/core/player-progress.js",
+      "lines": "6-19,35-37",
+      "claim": "truthy legacy infinitied overrides modern infinities; string zero is truthy, numeric zero is falsy"
+    },
+    {
+      "path": "src/adaptadores/persistencia/core/storage/migrations.js",
+      "lines": "113-114,1135-1140,1221-1241",
+      "claim": "legacy conversion deletes old fields, versioned migration skips patches already applied in v25; deepmerge keeps observed residual"
+    },
+    {
+      "path": "src/adaptadores/persistencia/core/storage/storage.js",
+      "lines": "423-464",
+      "claim": "actual loading and migrations"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/secret-formula/tabs.js",
+      "lines": "243-286",
+      "claim": "Infinity subtabs require progression unlocked"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/tabs.js",
+      "lines": "142-154,184-186",
+      "claim": "no unlocked subtab yields undefined after resetToUnlocked, dereferenced at 154"
+    }
+  ],
+  "browser": {
+    "results": [
+      {
+        "id": "I127",
+        "title": "G101 canonical first Crunch 30000",
+        "status": "PASS",
+        "detail": {
+          "ms": 30000,
+          "gain": "1",
+          "trace": [
+            {
+              "event": "unlocked",
+              "value": false,
+              "infinities": "0"
+            },
+            {
+              "event": "add",
+              "before": "0",
+              "gain": "1",
+              "after": "1"
+            },
+            {
+              "event": "unlocked",
+              "value": true,
+              "infinities": "1"
+            }
+          ],
+          "tab": "options",
+          "subtab": "saving"
+        }
+      },
+      {
+        "id": "I128",
+        "title": "G101 canonical first Crunch 120000",
+        "status": "PASS",
+        "detail": {
+          "ms": 120000,
+          "gain": "1",
+          "trace": [
+            {
+              "event": "unlocked",
+              "value": false,
+              "infinities": "0"
+            },
+            {
+              "event": "add",
+              "before": "0",
+              "gain": "1",
+              "after": "1"
+            },
+            {
+              "event": "unlocked",
+              "value": true,
+              "infinities": "1"
+            },
+            {
+              "event": "am"
+            }
+          ],
+          "tab": "dimensions",
+          "subtab": "antimatter"
+        }
+      },
+      {
+        "id": "I129",
+        "title": "G101 persisted current-format save with legacy field string",
+        "status": "PASS",
+        "detail": {
+          "loaded": {
+            "version": 25,
+            "legacyOwn": true,
+            "legacyType": "string",
+            "legacyValue": "0",
+            "infinities": "0",
+            "unlocked": false
+          },
+          "calls": [
+            {
+              "infinities": "1",
+              "unlocked": false,
+              "legacy": "0"
+            }
+          ],
+          "after": {
+            "infinities": "1",
+            "unlocked": false,
+            "tab": "options",
+            "subtab": "saving"
+          },
+          "exception": "TypeError: Cannot read properties of undefined (reading 'isAvailable')",
+          "classification": "reachable via loaded noncanonical save"
+        }
+      },
+      {
+        "id": "I130",
+        "title": "G101 persisted current-format save with legacy field number",
+        "status": "PASS",
+        "detail": {
+          "loaded": {
+            "version": 25,
+            "legacyOwn": true,
+            "legacyType": "number",
+            "legacyValue": "0",
+            "infinities": "0",
+            "unlocked": false
+          },
+          "calls": [],
+          "after": {
+            "infinities": "1",
+            "unlocked": true,
+            "tab": "options",
+            "subtab": "saving"
+          },
+          "exception": null,
+          "classification": "not reached after loading this fixture"
+        }
+      }
+    ],
+    "errors": [],
+    "blockedExternal": 12,
+    "blockedMedia": 6
+  },
+  "classification": {
+    "reference": "G101:116:1",
+    "normalProgression": "not reached on tested canonical first Crunch; causal ordering and positive gain explain it",
+    "globalReachability": "reachable with accepted synthetic v25 save retaining truthy string-zero legacy field (I129)",
+    "defect": "reward committed, legacy predicate false, attempted upgrades navigation throws TypeError before normal reset continuation; not a successful tab transition",
+    "severity": "potentially high for affected accepted noncanonical save; prevalence and genuine historical-save incidence unmeasured",
+    "decision": "retain and channel as separate compatibility/functional defect; do not remove or repair in baseline or silently change behavior during decoupling",
+    "positiveSiteExecution": "observed via delegated real provider invocation I129",
+    "pendingBaselineReferences": 0
+  },
+  "limitations": [
+    "Synthetic save fixture and threshold/time setup, not naturally obtained historical save or full playthrough.",
+    "No claim of universal path/branch coverage or production defect prevalence.",
+    "I129 PASS means diagnostic successfully reproduced and caught the real error; not error-free runtime. No uncaught page errors.",
+    "Certification of baseline observations only; before/after equivalence not yet tested, because no consumer changes.",
+    "7D.2 not started; defect repair separate and requires explicit decision."
+  ]
+}
