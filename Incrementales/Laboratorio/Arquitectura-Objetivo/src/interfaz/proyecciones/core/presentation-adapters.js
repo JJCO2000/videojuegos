@@ -45,5 +45,6 @@ VisualNotificationPresentation.register({
   reality: (...args) => GameUI.notify.reality(...args),
   infinity: (...args) => GameUI.notify.infinity(...args),
   blackHole: (...args) => GameUI.notify.blackHole(...args),
-  strike: (...args) => GameUI.notify.strike(...args)
+  strike: (...args) => GameUI.notify.strike(...args),
+  automator: (...args) => GameUI.notify.automator(...args)
 });
