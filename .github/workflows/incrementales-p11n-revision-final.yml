@@ -1,0 +1,61 @@
+name: Incrementales - P1.1n revisión final de alcance
+on:
+  push:
+    branches: [p11/revision-final-p11n-conciliacion]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Identidad de fuentes respecto a I2 y original preservado
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          test -z "$(git diff --name-only 35e4f1a621cd98232664d98f72dca36744652839 HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking)"
+          test -z "$(git diff --name-only 0feb923a80e0928df1eb9ae8a28ce5ef682c52d4 HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking)"
+          test -z "$(git diff --name-only 1796ee218d198314791deb8a96eaedaca2d8969c HEAD -- Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions)"
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/dictamen-frontera.tsv')" = '37bfcc304a416a16bf344fc95304dd9e3489cba2'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-paquete-I2-simulacion-certificacion.json')" = '947c4ae24b0261bee1cf9ec8c8e6bd226b2602a2'
+          python - <<'PY'
+          import pathlib,re,subprocess
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
+          expected={"src/motor/simulacion/game.js":["GameUI.notify.showBlackHoles = true;","GameUI.notify.showBlackHoles = false;","GameUI.initialized = supportedBrowser;"],"src/motor/tiempo/core/black-hole.js":["if (GameUI.notify.showBlackHoles) {","GameUI.notify.blackHole", "if (GameUI.notify.showBlackHoles) {","GameUI.notify.blackHole","GameUI.notify.blackHole"]}
+          raw=subprocess.check_output(["git","grep","-n","-w","GameUI","HEAD","--",lab+"src/sistemas",lab+"src/motor"],text=True).splitlines()
+          assert len(raw)==8,raw
+          for p,tokens in expected.items():
+              actual=[x.split(":",3)[-1].strip() for x in raw if lab+p+":" in x]
+              assert len(actual)==len(tokens) and all(a.startswith(b) for a,b in zip(actual,tokens)),actual
+          print("FN_RAW_GAMEUI",len(raw))
+          for line in raw:print("FN_RAW "+line)
+          PY
+          echo FN_SCOPE_UNCHANGED
+      - name: Grafo de fuentes previo a instalar dependencias
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
+          audit="Incrementales/Investigacion/Auditorias"
+          test ! -d "${lab}src/adaptadores/plataforma/configuracion/node_modules"
+          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/final-graph"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Conciliar inventario histórico con escaneo actual
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo/"
+          audit="Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Globales/auditar-globales.cjs" "$lab" "$RUNNER_TEMP/final-graph" "$RUNNER_TEMP/final-graph/grafo.json"
+          python "$audit/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/final-graph" > "$RUNNER_TEMP/final-front.txt"
+          python "$audit/P1.1-Interfaz-Motor/conciliar-cierre-p11n.py" "$audit/P1.1-Interfaz-Motor" "$RUNNER_TEMP/final-front.txt"
+      - name: Restauración exacta del árbol
+        if: always()
+        run: git -C "$GITHUB_WORKSPACE" diff --exit-code
