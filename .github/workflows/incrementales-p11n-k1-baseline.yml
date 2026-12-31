@@ -1,0 +1,65 @@
+name: Incrementales - P1.1n K1 línea base Automator
+on:
+  push:
+    branches: [p11/paquete-k1-linea-base-automator]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Alcance y caracterización aislada
+        run: |
+          set -o pipefail
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code "170b29a18f2b89a39dd66ea7fe092ca3600fd3ef" HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo/" Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions
+          git grep -n -w GameUI HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas" "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor"
+          node --check "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs"
+          node "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/caracterizar-automator-notificaciones.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo/" | tee "$RUNNER_TEMP/k1-isolated.txt"
+          grep -x 'K1_ISOLATED_PASS 154' "$RUNNER_TEMP/k1-isolated.txt"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: git diff --exit-code -- package.json package-lock.json
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Caracterización focal I95–I98
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export K1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          func="async function scenario(browser,id,title,fn) {"
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(func)==1 and s.count(anchor)==1
+          s=s.replace(func,func+'\n  if (!["I95","I96","I97","I98"].includes(id)) return;')
+          p.write_text(s.replace(anchor,'  await require(process.env.K1_BROWSER_PROBE)(browser,scenario,ready);\n'+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/k1-runtime.txt"
+          python - <<'PY'
+          import os,json,pathlib
+          log=(pathlib.Path(os.environ["RUNNER_TEMP"])/"k1-runtime.txt").read_text().splitlines()
+          result=json.loads(next(l.removeprefix("P03_RUNTIME_RESULT ") for l in log if l.startswith("P03_RUNTIME_RESULT ")))
+          assert [x["id"] for x in result["results"]]==["I95","I96","I97","I98"],result
+          assert all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          for x in result["results"]:print("K1_BROWSER "+json.dumps(x,separators=(",",":")))
+          print("K1_BROWSER_PASS",len(result["results"]),sum(len(x["detail"]["cases"]) for x in result["results"]))
+          PY
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git -C "$GITHUB_WORKSPACE" diff --exit-code
