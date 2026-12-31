@@ -1,0 +1,394 @@
+{
+  "schema": "P1.1n-7F.2-certification",
+  "date": "2026-12-31",
+  "status": "CERTIFIED_SCOPED",
+  "scope": "Desacoplamiento D/I, sin correcciones funcionales",
+  "baseline": "0b877ccb04282087329b3a53837591a4e949faa0",
+  "runtimeCandidate": "d73d636c640811b10cadbdabf59237ff528e21af",
+  "branch": "p11/corte-7f2-desacoplamiento-di",
+  "inventory": {
+    "references": 26,
+    "families": {
+      "D": 17,
+      "I": 9
+    },
+    "packages": [
+      {
+        "label": "Tutorial",
+        "references": 17
+      },
+      {
+        "label": "Doble clic EC",
+        "references": 4
+      },
+      {
+        "label": "Selección y confirmación de Reality",
+        "references": 4
+      },
+      {
+        "label": "Mensaje Teresa",
+        "references": 1
+      }
+    ],
+    "runtimeFilesChanged": 9,
+    "exactReverseExistingFiles": 8,
+    "newOwner": 1,
+    "newIndependentPorts": 0
+  },
+  "isolated": {
+    "cases": 37,
+    "coverage": {
+      "G008:476": 6,
+      "G015:1041": 5,
+      "G016:1041": 5,
+      "G028:229": 1,
+      "G029:229": 1,
+      "G033:157": 1,
+      "G033:178": 1,
+      "G034:157": 1,
+      "G034:178": 1,
+      "G042:55": 2,
+      "G042:69": 2,
+      "G043:55": 2,
+      "G043:69": 2,
+      "G044:170": 1,
+      "G044:171": 2,
+      "G045:170": 1,
+      "G045:171": 2,
+      "G068:21": 2,
+      "G068:23": 1,
+      "G068:27": 1,
+      "G068:32": 2,
+      "G115:17": 7,
+      "G115:149": 2,
+      "G115:153": 1,
+      "G115:342": 2,
+      "G119-I:148": 3
+    },
+    "individualHits": 57,
+    "focalExact": true,
+    "viewContractTests": 4
+  },
+  "ci": {
+    "run": 53050994886,
+    "job": 164273098875,
+    "conclusion": "success",
+    "contracts": {
+      "total": 146,
+      "pass": 146,
+      "fail": 0
+    },
+    "browser": {
+      "total": 146,
+      "pass": 146,
+      "errors": [],
+      "exactComparisons": {
+        "historic": 75,
+        "familyC": 22,
+        "familiesGK": 8,
+        "familiesDI": 8,
+        "diffs": 0
+      },
+      "focal": [
+        {
+          "id": "F701",
+          "title": "Tutorial: real game tick, two dimension purchases and single tickspeed same tick",
+          "status": "PASS",
+          "detail": {
+            "dimension1": [
+              0,
+              false
+            ],
+            "dimension2": [
+              2,
+              true
+            ],
+            "sameTick": [
+              2,
+              false
+            ],
+            "single": 1,
+            "bulk": 2,
+            "rejected": true,
+            "completionGuard": true
+          }
+        },
+        {
+          "id": "F702",
+          "title": "Tutorial: real dimension boost and single/bulk galaxy reset order",
+          "status": "PASS",
+          "detail": {
+            "boost": 1,
+            "boostRejected": true,
+            "cases": [
+              {
+                "bulk": false,
+                "old": 0,
+                "after": 1,
+                "trace": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "bulk": true,
+                "old": 1,
+                "after": 4,
+                "trace": [
+                  4,
+                  4
+                ]
+              }
+            ],
+            "limitRejected": true
+          }
+        },
+        {
+          "id": "F703",
+          "title": "Automator mode change with actual backend and preserved text",
+          "status": "PASS",
+          "detail": {
+            "states": [
+              {
+                "state": 4,
+                "after": 4,
+                "type": 0,
+                "preserved": true
+              },
+              {
+                "state": 5,
+                "after": 6,
+                "type": 0,
+                "preserved": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "F704",
+          "title": "EC purchase and double-click at 749/750ms, auto guard and confirmation",
+          "status": "PASS",
+          "detail": {
+            "cost": "30",
+            "cases": [
+              {
+                "boundary750": "recorded",
+                "boundary749": "confirmation",
+                "auto": "ignored",
+                "cancelled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "F705",
+          "title": "Manual Reality selection: availability, shift, confirmation, cancellation, inventory guard",
+          "status": "PASS",
+          "detail": {
+            "cases": [
+              {
+                "confirm": true,
+                "shift": false,
+                "active": true,
+                "cancelled": true
+              },
+              {
+                "confirm": false,
+                "shift": true,
+                "active": true,
+                "cancelled": true
+              }
+            ],
+            "fullInventory": true,
+            "realities": 0
+          }
+        },
+        {
+          "id": "F706",
+          "title": "Teresa actual completion report and record update",
+          "status": "PASS",
+          "detail": {
+            "realities": 1,
+            "seen": [
+              {
+                "priority": 2,
+                "text": true,
+                "record": "1"
+              }
+            ],
+            "record": "1e+200000000"
+          }
+        },
+        {
+          "id": "F707",
+          "title": "Manual EC unlock and manual double click without confirmation",
+          "status": "PASS",
+          "detail": {
+            "purchased": true,
+            "manualNav": true,
+            "started": 1,
+            "confirmation": false
+          }
+        },
+        {
+          "id": "F708",
+          "title": "Direct manual Reality with no confirmation; Teresa unchanged reward report",
+          "status": "PASS",
+          "detail": {
+            "realities": 1,
+            "selection": false,
+            "seen": [
+              {
+                "priority": 2,
+                "unchanged": true,
+                "record": "1e+200000000"
+              }
+            ],
+            "record": "1e+200000000"
+          }
+        }
+      ]
+    },
+    "graph": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 744,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1638,
+        "uniqueModuleEdges": 1638,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          20
+        ],
+        "coreToUIReferences": 33,
+        "uiFiles": 522,
+        "uiWriteSites": 163,
+        "uiWriteFiles": 64,
+        "uiDirect": 152,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 18,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2157,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 49,
+          "motor -> datos": 16,
+          "motor -> motor": 21,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 20,
+          "sistemas -> sistemas": 133,
+          "sistemas -> motor": 53,
+          "sistemas -> datos": 78,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15023,
+        "implicitPairs": 3668,
+        "additionalPairs": 3641,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 14969,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 5832,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1809
+    },
+    "restoration": "exact"
+  },
+  "kpis": {
+    "crossImplicit": {
+      "before": 5854,
+      "after": 5832,
+      "delta": -22
+    },
+    "crossStatic": {
+      "before": 226,
+      "after": 226,
+      "delta": 0
+    },
+    "uiWriteSites": {
+      "before": 166,
+      "after": 163,
+      "delta": -3
+    }
+  },
+  "cut7": {
+    "confirmedIntervention": 182,
+    "certifiedInterventions": 182,
+    "remainingEvaluationOrException": 99,
+    "historicalRefs": 281
+  },
+  "independent": {
+    "G101_116": "unchanged; reachable via loaded noncanonical save",
+    "emojiBulkExtra": "unchanged"
+  },
+  "mainMerged": false,
+  "limitations": [
+    "Scoped equivalence, not all possible game states.",
+    "Automator text-to-block and normal block-to-text remain controlled isolated scenarios; preserveText verified in real browser.",
+    "Historical combined subsystem SCC remains; zero static module cycles does not certify absence of implicit cycles.",
+    "99 refs still require semantic decision, justification or protection confirmation."
+  ]
+}
