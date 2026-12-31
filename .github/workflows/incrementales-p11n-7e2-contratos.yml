@@ -1,0 +1,30 @@
+name: Incrementales - 7E.2 contratos de puerto
+on:
+  push:
+    branches: [p11/corte-7e2-desacoplamiento-gk]
+    paths:
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/**'
+      - '.github/workflows/incrementales-p11n-7e2-contratos.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Runtime idéntico a candidato de navegador
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          git diff --exit-code ac31e0f34820da17fef9f7af1bec02ac2513a3c8 HEAD -- "$lab/src/motor" "$lab/src/sistemas" "$lab/src/interfaz"
+      - name: Contratos históricos y nuevo contrato de extensiones
+        run: node --test ../../../pruebas/contratos/*.test.cjs

@@ -67,11 +67,12 @@ test("LAYER-03 ports require exactly one adapter and preserve arguments and shar
   assert.throws(()=>p.TextPresentation.wordCycle(["a"]),/not registered/);
   assert.throws(()=>p.PrestigePresentation.register({play(){}}),/Invalid/);
   let busy=false;
-  p.PrestigePresentation.register({isDisplaying:()=>busy,play:kind=>{calls.push(kind);busy=true;}});
+  const unexpected=()=>{throw Error('Unexpected 7E.2 operation in historical fixture');};
+  p.PrestigePresentation.register({isDisplaying:()=>busy,play:kind=>{calls.push(kind);busy=true;},unlockCompletionCosmetic:unexpected,restoreViewOptions:unexpected,restoreTheme:unexpected,refreshPerkColors:unexpected,applyRealityTheme:unexpected});
   assert.equal(p.PrestigePresentation.isDisplaying,false);p.PrestigePresentation.play("bigCrunch");
   assert.equal(p.PrestigePresentation.isDisplaying,true);assert.deepEqual(calls,["bigCrunch"]);
   assert.throws(()=>p.PrestigePresentation.register({isDisplaying(){},play(){}}),/already registered/);
-  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,formatX:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args});
+  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,formatX:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args,isEmojiNotation:unexpected,restoreNotation:unexpected});
   assert.deepEqual(plain(p.TextPresentation.wordCycle(["a","b"],true)),[["a","b"],true]);
   assert.deepEqual(plain(p.TextPresentation.distort("test",7)),["test",7]);
 });
@@ -85,7 +86,7 @@ test("LAYER-04 quote bit authority, deduplicated unlock and cached lazy line pre
   }
   const c=vm.createContext({player,BitUpgradeState});
   const ports=loadPorts(c);c.QuotePresentation=ports.QuotePresentation;
-  ports.QuotePresentation.register({createLine:(line,parent)=>({line,parent}),present:q=>calls.push(q)});
+  ports.QuotePresentation.register({createLine:(line,parent)=>({line,parent}),present:q=>calls.push(q),clearAll:()=>{throw Error('Unexpected 7E.2 clear in historical fixture');}});
   const cls=find(f.ast,n=>n.type==="ClassDeclaration"&&n.id.name==="CelQuotes");
   const Q=vm.runInContext("("+source(f,cls)+")",c);
   const q=new Q({id:2,lines:["test"],requirement:()=>true},"teresa");
@@ -118,4 +119,32 @@ test("LAYER-06 prestige delay and business statements preserved except presentat
     .replace('FullScreenAnimationHandler.display("a-eternify", 3)','PrestigePresentation.play("eternity")');
   assert.equal(clean(current),clean(prior));
  }
+});
+
+test("7E2 synchronous new operations use live authorities, preserve receiver, order and errors",()=>{
+ const c=vm.createContext({}),p=loadPorts(c),calls=[],err=Error("sentinel");
+ assert.throws(()=>p.TextPresentation.isEmojiNotation(),/not registered/);
+ assert.throws(()=>p.PrestigePresentation.register({isDisplaying(){},play(){}}),/Invalid/);
+ assert.throws(()=>p.QuotePresentation.register({createLine(){},present(){}}),/Invalid/);
+ vm.runInContext(load(adapterFile).s.replace(/^import .*;\n/gm,""),c);
+ const emoji={name:"Emoji",setAsCurrent(){assert.equal(this,emoji);calls.push("notation");return 19}},other={name:"Other"};
+ c.Notation={emoji};c.Notations={current:other,all:[emoji,other]};
+ const opts={get newUI(){calls.push("readNewUI");return true},news:{get enabled(){calls.push("readNews");return false}},notation:"Emoji"};
+ c.player={options:opts};c.ui={view:{set newUI(v){assert.equal(v,true);calls.push("writeNewUI")},set news(v){assert.equal(v,false);calls.push("writeNews")}}};
+ c.Theme={currentName(){calls.push("currentName");return "fixture"},current(){return {isDark:()=>true}}};
+ const selected={set(){assert.equal(this,selected);calls.push("theme");return 21}};
+ c.Themes={find(n){assert.equal(n,"fixture");calls.push("find");return selected}};
+ const cosmetics={unlockSet(){assert.equal(this,cosmetics);calls.push("cosmetic");return 7}};c.GlyphAppearanceHandler=cosmetics;
+ const network={updatePerkColor(){assert.equal(this,network);calls.push("perk");return 8}};c.PerkNetwork=network;
+ const style={};c.document={getElementById(id){assert.equal(id,"realityanimbg");return {style}}};
+ assert.equal(p.TextPresentation.isEmojiNotation(),false);c.Notations.current=emoji;assert.equal(p.TextPresentation.isEmojiNotation(),true);
+ assert.equal(p.PrestigePresentation.unlockCompletionCosmetic(),7);p.PrestigePresentation.restoreViewOptions();assert.equal(p.PrestigePresentation.restoreTheme(),21);
+ assert.equal(p.TextPresentation.restoreNotation(),19);assert.equal(p.PrestigePresentation.refreshPerkColors(),8);p.PrestigePresentation.applyRealityTheme();assert.equal(style.filter,"invert(1)");
+ c.Theme={current:()=>({isDark:()=>false})};p.PrestigePresentation.applyRealityTheme();assert.equal(style.filter,"");
+ assert.deepEqual(calls,["cosmetic","readNewUI","writeNewUI","readNews","writeNews","currentName","find","theme","notation","perk"]);
+ c.GlyphAppearanceHandler={unlockSet(){throw err}};assert.throws(()=>p.PrestigePresentation.unlockCompletionCosmetic(),e=>e===err);
+ c.player.options.notation="missing";assert.throws(()=>p.TextPresentation.restoreNotation(),/setAsCurrent/);
+ vm.runInContext(load("src/interfaz/proyecciones/core/celestials/quotes.js").s.replace(/^import .*;\n/gm,"").replaceAll("export const ","const ")+"\nthis.Quote=Quote;",c);
+ c.ui.view.quotes={queue:[{}],current:{},history:[1]};p.QuotePresentation.clearAll();assert.equal(c.ui.view.quotes.queue.length,0);assert.equal(c.ui.view.quotes.current,undefined);assert.equal(c.ui.view.quotes.history,undefined);
+ assert.throws(()=>p.TextPresentation.register({}),/already registered/);
 });
