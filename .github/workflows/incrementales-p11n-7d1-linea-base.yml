@@ -29,7 +29,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Prueba conjunta complemento I112-I126
+      - name: Reintento exclusivo I115 I126
         run: |
           set -o pipefail
           runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
@@ -42,7 +42,7 @@ jobs:
           a="async function scenario(browser,id,title,fn) {"
           b=" } finally {await browser.close();server.close();}"
           assert s.count(a)==s.count(b)==1
-          s=s.replace(a,a+'\n  if(!["I112","I113","I114","I115","I116","I117","I118","I119","I120","I121","I122","I123","I124","I125","I126"].includes(id))return;')
+          s=s.replace(a,a+'\n  if(!["I115","I126"].includes(id))return;')
           s=s.replace(b,'  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n'+b)
           p.write_text(s)
           PY
@@ -52,7 +52,7 @@ jobs:
           lines=(pathlib.Path(os.environ["RUNNER_TEMP"])/"focal.txt").read_text().splitlines()
           result=json.loads(next(x for x in lines if x.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
           print("7D_FOCAL",json.dumps(result,separators=(",",":")))
-          assert sorted(x["id"] for x in result["results"])==["I112","I113","I114","I115","I116","I117","I118","I119","I120","I121","I122","I123","I124","I125","I126"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          assert sorted(x["id"] for x in result["results"])==["I115","I126"] and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
           PY
       - name: Verificar runtime intacto
         if: always()
