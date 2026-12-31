@@ -1,0 +1,159 @@
+{
+  "scope": "P1.1n G2 N20 Pelle Strikes",
+  "base": "c292486178ad58809b0f1a4a78b8924308d2e267",
+  "candidate": "891a546045361c78f9600a5a45df12dff35782c0",
+  "baseline": {
+    "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-paquete-G1-N20-linea-base.json",
+    "sha": "40d70feb3a75dbdb4ff1d3f93ba6015bad988eb9"
+  },
+  "run": 52874648998,
+  "job": 163688337791,
+  "conclusion": "success",
+  "counts": {
+    "isolated": 100,
+    "browser": 4,
+    "browserActions": 25,
+    "contracts": 133,
+    "integralScenarios": 90,
+    "exactHistoricalSnapshotsIncludingG1": 57,
+    "errors": 0,
+    "runtimeFilesChanged": 3,
+    "groupedClosed": 20,
+    "groupedTotal": 20,
+    "progressionGameUIBefore": 1,
+    "progressionGameUIAfter": 0,
+    "systemsAndMotorGameUIBefore": 19,
+    "systemsAndMotorGameUIAfter": 18
+  },
+  "checks": {
+    "isolatedExact": true,
+    "browserExact": true,
+    "sourceScopeExact": true,
+    "runnerRestored": true,
+    "packageManifestUnchanged": true,
+    "newIntermediaries": 0,
+    "baselineUnchanged": true
+  },
+  "sourceBlobs": [
+    {
+      "path": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "before": "3720c1087d6844edda6fc7a82e3040481d13258b",
+      "after": "d18e0a15d79a47113fbe323c972cae769d472707"
+    },
+    {
+      "path": "src/motor/comandos/core/presentation-ports.js",
+      "before": "4ca17ada33db3fdede1205309cbe18fbe1843d0f",
+      "after": "7bdc6e933383f57a86d1ea804dc1dd474c22f342"
+    },
+    {
+      "path": "src/interfaz/proyecciones/core/presentation-adapters.js",
+      "before": "f00606c7d8657977e1235eb9cb861babd4a865e4",
+      "after": "5a7267be7c688c30f996a9be1bb444b9b2a804b3"
+    }
+  ],
+  "markers": [
+    "2026-12-31T00:57:28.5651851Z G2_SCOPE_EXACT 19 18 1 0",
+    "2026-12-31T00:57:28.6820241Z STUDIES_ISOLATED_EXACT 41",
+    "2026-12-31T00:57:29.6665688Z B3_ISOLATED_EXACT 38",
+    "2026-12-31T00:57:29.7436923Z C2_ISOLATED_EXACT 54",
+    "2026-12-31T00:57:29.8434911Z D3_ISOLATED_EXACT 52",
+    "2026-12-31T00:57:30.0169732Z E2_ISOLATED_EXACT 115",
+    "2026-12-31T00:57:30.0416681Z F2_ISOLATED_EXACT 24",
+    "2026-12-31T00:57:30.1420111Z G2_ISOLATED_EXACT 100",
+    "2026-12-31T00:57:33.0884393Z # tests 133",
+    "2026-12-31T00:57:33.0884655Z # pass 133",
+    "2026-12-31T00:57:33.0884785Z # fail 0",
+    "2026-12-31T00:59:33.2540738Z PRODUCTION_SNAPSHOTS_EXACT 6",
+    "2026-12-31T00:59:33.2540983Z U01_SNAPSHOTS_EXACT 6",
+    "2026-12-31T00:59:33.2541227Z VISUAL_NOTIFY_SNAPSHOTS_EXACT 5",
+    "2026-12-31T00:59:33.2541448Z N19_SNAPSHOTS_EXACT 4",
+    "2026-12-31T00:59:33.2541645Z GLYPH_SNAPSHOTS_EXACT 4",
+    "2026-12-31T00:59:33.2541858Z STUDIES_SNAPSHOTS_EXACT 5",
+    "2026-12-31T00:59:33.2542096Z B3_BROWSER_EXACT 5 25",
+    "2026-12-31T00:59:33.2610629Z C2_BROWSER_EXACT 4 18",
+    "2026-12-31T00:59:33.2776317Z D3_BROWSER_EXACT 5 25",
+    "2026-12-31T00:59:33.2914459Z E2_BROWSER_EXACT 4 25",
+    "2026-12-31T00:59:33.3307649Z F2_BROWSER_EXACT 5 27",
+    "2026-12-31T00:59:33.3492493Z G2_BROWSER_EXACT 4 25"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Alcance y caracterizaciones acumuladas",
+      "conclusion": "success"
+    },
+    {
+      "name": "Contratos históricos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Instalar navegador aislado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Regresión 90 y contraste exacto G2 I87–I90",
+      "conclusion": "success"
+    },
+    {
+      "name": "Confirmar restauración exacta",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "remainingRaw": [
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/estado/core/speedrun.js:151:    GameUI.notify.success(`Speedrun Milestone Reached: ${this.name}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:86:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:412:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:432:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:643:  GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:892:  GameUI.notify.showBlackHoles = true;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:904:  GameUI.notify.showBlackHoles = false;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:1052:  GameUI.initialized = supportedBrowser;",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:260:        if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:261:          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:268:      if (GameUI.notify.showBlackHoles) {",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:269:        GameUI.notify.blackHole(`${this.description(true)} has activated!`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:376:    GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js:133:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/autobuyers/autobuyer.js:150:    GameUI.update();",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:220:    GameUI.notify.automator(`Imported Script \"${name}\"`);",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js:826:      GameUI.notify.error(\"Automator halted - too many consecutive no-ops detected\");",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js:351:        GameUI.notify.automator(`Automator: ${notifyText[0].image}`);"
+  ],
+  "preexistingRisk": "Bit is committed before notification; a synchronous failure can leave subsequent effects unperformed and repeated trigger suppressed. Preserved exactly, no fix bundled.",
+  "limitations": [
+    "Finite tested cases; no universal equivalence claim.",
+    "Direct N20 triggers, real save/reload, and general offline regression pass; not all upstream prestige/purchase routes exercised end to end; no dedicated elapsed-time offline N20 test.",
+    "No final P1.1n certification implied by 20/20 grouped references. Remaining raw 18 GameUI occurrences outside progression require disposition against existing protected/legitimate/indebted inventory, not automatic migration."
+  ]
+}
