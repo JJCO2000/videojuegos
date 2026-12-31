@@ -1,0 +1,320 @@
+{
+  "baseline": "0b877ccb04282087329b3a53837591a4e949faa0",
+  "files": {
+    "src/motor/simulacion/core/globals.js": {
+      "before": "bfb10f483a117e6bd69a936987600b2470ac6cba",
+      "after": "7f064a0c4d1cc2fac866b46a681f325cdb7fc1c7",
+      "patches": [
+        {
+          "at": 17,
+          "before": [
+            "export * from \"../../../interfaz/proyecciones/core/tutorial.js\";"
+          ],
+          "after": [
+            "export * from \"../../estado/core/tutorial.js\";"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/presentation-ports.js": {
+      "before": "e2b33110fd6a0a861f1848662732ac676a6d53c6",
+      "after": "f9f94bdbc00c018136892eb149595909d5d6de2e",
+      "patches": [
+        {
+          "at": 89,
+          "before": [
+            "const modal = createPort(\"ModalPresentation\", [\"show\", \"hideAll\"]);"
+          ],
+          "after": [
+            "const modal = createPort(\"ModalPresentation\", [\"show\", \"hideAll\", \"isOpen\"]);"
+          ]
+        },
+        {
+          "at": 93,
+          "before": [
+            "  hideAll: () => modal.call(\"hideAll\")"
+          ],
+          "after": [
+            "  hideAll: () => modal.call(\"hideAll\"),",
+            "  isOpen: kind => modal.call(\"isOpen\", kind)"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/functional-presentation.js": {
+      "before": "e625b8eaf14280b5dc57d48194aec74fdc819025",
+      "after": "0235431e482454f0ab48df5fd1e0c234b59a3f8a",
+      "patches": [
+        {
+          "at": 2,
+          "before": [
+            "const operations = [\"effectiveNotationIsPainful\", \"statisticsAreOpen\", \"requestGlyphWeightsPanel\", \"requestGlyphSidebarPanel\"];"
+          ],
+          "after": [
+            "const operations = [\"effectiveNotationIsPainful\", \"statisticsAreOpen\", \"requestGlyphWeightsPanel\", \"requestGlyphSidebarPanel\", \"tutorialEffectIsActive\", \"setTutorialActive\", \"advanceTutorialState\", \"getLastClickTime\", \"setLastClickTime\", \"isShiftDown\"];"
+          ]
+        },
+        {
+          "at": 18,
+          "before": [
+            "  requestGlyphSidebarPanel(mode) { adapter().requestGlyphSidebarPanel(mode); }"
+          ],
+          "after": [
+            "  requestGlyphSidebarPanel(mode) { adapter().requestGlyphSidebarPanel(mode); },",
+            "  tutorialEffectIsActive(atState) { return adapter().tutorialEffectIsActive(atState); },",
+            "  setTutorialActive(active) { adapter().setTutorialActive(active); },",
+            "  advanceTutorialState() { adapter().advanceTutorialState(); },",
+            "  getLastClickTime() { return adapter().getLastClickTime(); },",
+            "  setLastClickTime(time) { adapter().setLastClickTime(time); },",
+            "  isShiftDown() { return adapter().isShiftDown(); }"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js": {
+      "before": "04e1ad4f967ca96ed7654141a7f74f53bf2e6b52",
+      "after": "713165d952a7f844401a45f34c72261388e5a062",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";"
+          ]
+        },
+        {
+          "at": 22,
+          "before": [
+            "      if (clickTime - ui.lastClickTime < 750) {"
+          ],
+          "after": [
+            "      if (clickTime - FunctionalPresentation.getLastClickTime() < 750) {"
+          ]
+        },
+        {
+          "at": 24,
+          "before": [
+            "        ui.lastClickTime = 0;"
+          ],
+          "after": [
+            "        FunctionalPresentation.setLastClickTime(0);"
+          ]
+        },
+        {
+          "at": 28,
+          "before": [
+            "        ui.lastClickTime = clickTime;"
+          ],
+          "after": [
+            "        FunctionalPresentation.setLastClickTime(clickTime);"
+          ]
+        },
+        {
+          "at": 33,
+          "before": [
+            "      ui.lastClickTime = 0;"
+          ],
+          "after": [
+            "      FunctionalPresentation.setLastClickTime(0);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "before": "a2b53ae3e28e7cdd4bfeb828c980c8f0b7d9d950",
+      "after": "d78c0e4b21ebdb095c0f13e24715d5223bf414f0",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { NavigationPresentation, TextPresentation, PrestigePresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { FunctionalPresentation } from \"@/motor/comandos/core/functional-presentation.js\";",
+            "import { NavigationPresentation, TextPresentation, PrestigePresentation, ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 18,
+          "before": [
+            "    return Modal.reality.isOpen;"
+          ],
+          "after": [
+            "    return ModalPresentation.isOpen(\"reality\");"
+          ]
+        },
+        {
+          "at": 149,
+          "before": [
+            "  if (player.options.confirmations.glyphSelection || ui.view.shiftDown) {",
+            "    Modal.reality.show();"
+          ],
+          "after": [
+            "  if (player.options.confirmations.glyphSelection || FunctionalPresentation.isShiftDown()) {",
+            "    ModalPresentation.show(\"reality\");"
+          ]
+        },
+        {
+          "at": 154,
+          "before": [
+            "    Modal.message.show(\"No available inventory space; free up space by shift-clicking Glyphs to get rid of them.\","
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", \"No available inventory space; free up space by shift-clicking Glyphs to get rid of them.\","
+          ]
+        },
+        {
+          "at": 342,
+          "before": [
+            "    Modal.message.show(modalText, {}, 2);"
+          ],
+          "after": [
+            "    ModalPresentation.show(\"message\", modalText, {}, 2);"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/tutorial.js": {
+      "before": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "after": "7cf14171a2ac863a4306f64eea46678c77a06d33",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "export const TUTORIAL_STATE = {",
+            "  DIM1: 0,",
+            "  DIM2: 1,",
+            "  TICKSPEED: 2,",
+            "  DIMBOOST: 3,",
+            "  GALAXY: 4,",
+            "  AUTOMATOR: 5",
+            "};"
+          ],
+          "after": [
+            "// Compatibility export for the historical UI module; the motor owns tutorial progression and state.",
+            "export { Tutorial, TUTORIAL_STATE } from \"../../../motor/estado/core/tutorial.js\";"
+          ]
+        },
+        {
+          "at": 3,
+          "before": [
+            "// Tutorial has two ways of moving on, either by Tutorial.moveOn() or by having it's condition be true. This",
+            "// is checked by moving on when the NEXT state's condition evaluates to true",
+            "const tutorialStates = [",
+            "  {",
+            "    // Highlight the 1st dim button",
+            "    id: TUTORIAL_STATE.DIM1,",
+            "    condition: () => true",
+            "  },",
+            "  {",
+            "    // Highlight the 2nd dim button",
+            "    id: TUTORIAL_STATE.DIM2,",
+            "    condition: () => Currency.antimatter.gte(100)",
+            "  },",
+            "  {",
+            "    id: TUTORIAL_STATE.TICKSPEED,",
+            "    condition: () => AntimatterDimension(2).bought > 0",
+            "  },",
+            "  {",
+            "    id: TUTORIAL_STATE.DIMBOOST,",
+            "    condition: () => AntimatterDimension(4).amount.gte(20)",
+            "  },",
+            "  {",
+            "    id: TUTORIAL_STATE.GALAXY,",
+            "    condition: () => AntimatterDimension(8).amount.gte(80)",
+            "  },",
+            "  {",
+            "    id: TUTORIAL_STATE.AUTOMATOR,",
+            "    condition: () => Player.automatorUnlocked",
+            "  }",
+            "];",
+            "",
+            "export const Tutorial = {",
+            "",
+            "  isActive(atState) {",
+            "    return player.records.fullGameCompletions === 0 && ui.view.tutorialState === atState && ui.view.tutorialActive;",
+            "  },",
+            "",
+            "  // This will remain visible until the first dimboost is purchased. However, since the tutorial state generally",
+            "  // only visually updates whenever the UI elements need changing, we need to explicitly check boost count or else",
+            "  // this will remain visible until a galaxy can be purchased",
+            "  emphasizeH2P() {",
+            "    const hasFirstBoost = player.tutorialState > TUTORIAL_STATE.DIMBOOST || player.dimensionBoosts > 0;",
+            "    return player.records.fullGameCompletions === 0 && !hasFirstBoost;",
+            "  },",
+            "",
+            "  // Turns off the visual effect",
+            "  turnOffEffect(fromState) {",
+            "    if (fromState !== player.tutorialState) return;",
+            "    player.tutorialActive = false;",
+            "    ui.view.tutorialActive = false;",
+            "    // Check if we can immediately enter next tutorial state. This is needed",
+            "    // to correctly handle buying dimension 2 + tickspeed in the same tick,",
+            "    // for example.",
+            "    this.tutorialLoop();",
+            "  },",
+            "",
+            "  // Moves on to the next tutorialState, but only if parameter is current state.",
+            "  moveOn(fromState) {",
+            "    if (fromState !== player.tutorialState) return;",
+            "    player.tutorialState++;",
+            "    ui.view.tutorialState++;",
+            "    player.tutorialActive = true;",
+            "    ui.view.tutorialActive = true;",
+            "  },",
+            "",
+            "  tutorialLoop() {",
+            "    const nextState = tutorialStates.find(o => o.id === player.tutorialState + 1);",
+            "    if (nextState && nextState.condition()) this.moveOn(player.tutorialState);",
+            "  }",
+            "};",
+            ""
+          ],
+          "after": []
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/presentation-adapters.js": {
+      "before": "9adf7b1f09c555ec562f4ebc938861dc53521f37",
+      "after": "7a2e32b660ce7789658f8e06d26056bb9e482806",
+      "patches": [
+        {
+          "at": 76,
+          "before": [
+            "  hideAll: () => Modal.hideAll()"
+          ],
+          "after": [
+            "  hideAll: () => Modal.hideAll(),",
+            "  isOpen: kind => Modal[kind].isOpen"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/functional-presentation-adapter.js": {
+      "before": "b9c9f7d71f69054fe39c51df2966095bc427e021",
+      "after": "2d20144e59bb7983ab5cd84206a46fb22c216a0f",
+      "patches": [
+        {
+          "at": 11,
+          "before": [
+            "  requestGlyphSidebarPanel(mode) { GlyphSidebarSelection.select(mode); }"
+          ],
+          "after": [
+            "  requestGlyphSidebarPanel(mode) { GlyphSidebarSelection.select(mode); },",
+            "  // View projection only: persistent state, guards and tutorial transitions stay in the motor.",
+            "  tutorialEffectIsActive: atState => ui.view.tutorialState === atState && ui.view.tutorialActive,",
+            "  setTutorialActive(active) { ui.view.tutorialActive = active; },",
+            "  advanceTutorialState() { ui.view.tutorialState++; },",
+            "  // Use the existing live UI input state; never keep another timestamp or modifier state.",
+            "  getLastClickTime: () => ui.lastClickTime,",
+            "  setLastClickTime(time) { ui.lastClickTime = time; },",
+            "  isShiftDown: () => ui.view.shiftDown"
+          ]
+        }
+      ]
+    }
+  },
+  "newFiles": {
+    "src/motor/estado/core/tutorial.js": "7f1c27746ea6f7aded299cdbb40fbdd587ce0b2c"
+  }
+}

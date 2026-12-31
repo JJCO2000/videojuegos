@@ -74,7 +74,8 @@ VisualNotificationPresentation.register({
 // Resolve the live modal instance at call time and retain its receiver and arguments.
 ModalPresentation.register({
   show: (kind, ...args) => Modal[kind].show(...args),
-  hideAll: () => Modal.hideAll()
+  hideAll: () => Modal.hideAll(),
+  isOpen: kind => Modal[kind].isOpen
 });
 
 // Resolve the live receiver on every call. Keep legacy strictness, including error propagation.

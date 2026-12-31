@@ -15,7 +15,7 @@ export * from "../../../sistemas/automatizacion/ejecucion/core/autobuyers/autobu
 export * from "../../../adaptadores/persistencia/core/storage/index.js";
 
 export * from "../../../interfaz/proyecciones/core/notations.js";
-export * from "../../../interfaz/proyecciones/core/tutorial.js";
+export * from "../../estado/core/tutorial.js";
 
 export * from "../../../sistemas/progresion/prestigio/core/new-game.js";
 

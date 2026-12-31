@@ -87,11 +87,12 @@ export const VisualNotificationPresentation = Object.freeze({
 });
 
 // Modal display only: the existing UI owns queue, priority, lifecycle and player decisions.
-const modal = createPort("ModalPresentation", ["show", "hideAll"]);
+const modal = createPort("ModalPresentation", ["show", "hideAll", "isOpen"]);
 export const ModalPresentation = Object.freeze({
   register: implementation => modal.register(implementation),
   show: (kind, ...args) => modal.call("show", kind, ...args),
-  hideAll: () => modal.call("hideAll")
+  hideAll: () => modal.call("hideAll"),
+  isOpen: kind => modal.call("isOpen", kind)
 });
 
 // Synchronous navigation only; the UI retains its live tab objects and ordering.

@@ -1,0 +1,256 @@
+{
+  "baseline": "7a48b9d490fc20adf51ab5568a7168274f901782",
+  "blobs": {
+    "src/motor/simulacion/game.js": "3824c97560fb3e46489f858d7b9e12174aa63511",
+    "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+    "src/sistemas/produccion/multiplicadores/core/dimboost.js": "e5bef2f52330354725416fb7bfa5ffef070ca070",
+    "src/sistemas/produccion/multiplicadores/core/galaxy.js": "d0f00f4023b26dbf41858a11cf0fe41509b23bce",
+    "src/sistemas/produccion/multiplicadores/core/tickspeed.js": "a67c8c7c7a817f3cb5b3d1d0f0446134dadaddf0",
+    "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed",
+    "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js": "713165d952a7f844401a45f34c72261388e5a062",
+    "src/interfaz/proyecciones/core/ui.js": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+    "src/sistemas/progresion/prestigio/core/reality.js": "d78c0e4b21ebdb095c0f13e24715d5223bf414f0",
+    "src/interfaz/proyecciones/core/modal.js": "6d6a9244920830362599027789e1a703d8e626bd",
+    "src/motor/comandos/core/functional-presentation.js": "0235431e482454f0ab48df5fd1e0c234b59a3f8a",
+    "src/interfaz/proyecciones/core/functional-presentation-adapter.js": "2d20144e59bb7983ab5cd84206a46fb22c216a0f",
+    "src/motor/comandos/core/presentation-ports.js": "f9f94bdbc00c018136892eb149595909d5d6de2e",
+    "src/interfaz/proyecciones/core/presentation-adapters.js": "7a2e32b660ce7789658f8e06d26056bb9e482806",
+    "src/motor/estado/core/tutorial.js": "7f1c27746ea6f7aded299cdbb40fbdd587ce0b2c"
+  },
+  "refs": [
+    {
+      "id": "G008:476",
+      "family": "D",
+      "file": "src/motor/simulacion/game.js",
+      "symbol": "Tutorial",
+      "historicalLine": 476,
+      "currentLine": 476,
+      "statement": "  Tutorial.tutorialLoop();"
+    },
+    {
+      "id": "G015:1041",
+      "family": "D",
+      "file": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 1041,
+      "currentLine": 1041,
+      "statement": "    Tutorial.moveOn(TUTORIAL_STATE.AUTOMATOR);"
+    },
+    {
+      "id": "G016:1041",
+      "family": "D",
+      "file": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "symbol": "Tutorial",
+      "historicalLine": 1041,
+      "currentLine": 1041,
+      "statement": "    Tutorial.moveOn(TUTORIAL_STATE.AUTOMATOR);"
+    },
+    {
+      "id": "G028:229",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 229,
+      "currentLine": 230,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.DIMBOOST);"
+    },
+    {
+      "id": "G029:229",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "symbol": "Tutorial",
+      "historicalLine": 229,
+      "currentLine": 230,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.DIMBOOST);"
+    },
+    {
+      "id": "G033:157",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 157,
+      "currentLine": 158,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.GALAXY);"
+    },
+    {
+      "id": "G033:178",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 178,
+      "currentLine": 179,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.GALAXY);"
+    },
+    {
+      "id": "G034:157",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "symbol": "Tutorial",
+      "historicalLine": 157,
+      "currentLine": 158,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.GALAXY);"
+    },
+    {
+      "id": "G034:178",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "symbol": "Tutorial",
+      "historicalLine": 178,
+      "currentLine": 179,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.GALAXY);"
+    },
+    {
+      "id": "G042:55",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 55,
+      "currentLine": 55,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.TICKSPEED);"
+    },
+    {
+      "id": "G042:69",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 69,
+      "currentLine": 69,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.TICKSPEED);"
+    },
+    {
+      "id": "G043:55",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "symbol": "Tutorial",
+      "historicalLine": 55,
+      "currentLine": 55,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.TICKSPEED);"
+    },
+    {
+      "id": "G043:69",
+      "family": "D",
+      "file": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "symbol": "Tutorial",
+      "historicalLine": 69,
+      "currentLine": 69,
+      "statement": "  Tutorial.turnOffEffect(TUTORIAL_STATE.TICKSPEED);"
+    },
+    {
+      "id": "G044:170",
+      "family": "D",
+      "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 170,
+      "currentLine": 170,
+      "statement": "  if (tier === 1) Tutorial.turnOffEffect(TUTORIAL_STATE.DIM1);"
+    },
+    {
+      "id": "G044:171",
+      "family": "D",
+      "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "symbol": "TUTORIAL_STATE",
+      "historicalLine": 171,
+      "currentLine": 171,
+      "statement": "  if (tier === 2) Tutorial.turnOffEffect(TUTORIAL_STATE.DIM2);"
+    },
+    {
+      "id": "G045:170",
+      "family": "D",
+      "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "symbol": "Tutorial",
+      "historicalLine": 170,
+      "currentLine": 170,
+      "statement": "  if (tier === 1) Tutorial.turnOffEffect(TUTORIAL_STATE.DIM1);"
+    },
+    {
+      "id": "G045:171",
+      "family": "D",
+      "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "symbol": "Tutorial",
+      "historicalLine": 171,
+      "currentLine": 171,
+      "statement": "  if (tier === 2) Tutorial.turnOffEffect(TUTORIAL_STATE.DIM2);"
+    },
+    {
+      "id": "G068:21",
+      "family": "I",
+      "file": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "symbol": "FunctionalPresentation",
+      "historicalLine": 21,
+      "currentLine": 23,
+      "statement": "      if (clickTime - FunctionalPresentation.getLastClickTime() < 750) {"
+    },
+    {
+      "id": "G068:23",
+      "family": "I",
+      "file": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "symbol": "FunctionalPresentation",
+      "historicalLine": 23,
+      "currentLine": 25,
+      "statement": "        FunctionalPresentation.setLastClickTime(0);"
+    },
+    {
+      "id": "G068:27",
+      "family": "I",
+      "file": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "symbol": "FunctionalPresentation",
+      "historicalLine": 27,
+      "currentLine": 29,
+      "statement": "        FunctionalPresentation.setLastClickTime(clickTime);"
+    },
+    {
+      "id": "G068:32",
+      "family": "I",
+      "file": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "symbol": "FunctionalPresentation",
+      "historicalLine": 32,
+      "currentLine": 34,
+      "statement": "      FunctionalPresentation.setLastClickTime(0);"
+    },
+    {
+      "id": "G115:17",
+      "family": "I",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "ModalPresentation",
+      "historicalLine": 17,
+      "currentLine": 19,
+      "statement": "    return ModalPresentation.isOpen(\"reality\");"
+    },
+    {
+      "id": "G115:149",
+      "family": "I",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "ModalPresentation",
+      "historicalLine": 149,
+      "currentLine": 151,
+      "statement": "    ModalPresentation.show(\"reality\");"
+    },
+    {
+      "id": "G115:153",
+      "family": "I",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "ModalPresentation",
+      "historicalLine": 153,
+      "currentLine": 155,
+      "statement": "    ModalPresentation.show(\"message\", \"No available inventory space; free up space by shift-clicking Glyphs to get rid of them.\","
+    },
+    {
+      "id": "G115:342",
+      "family": "I",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "ModalPresentation",
+      "historicalLine": 342,
+      "currentLine": 343,
+      "statement": "    ModalPresentation.show(\"message\", modalText, {}, 2);"
+    },
+    {
+      "id": "G119-I:148",
+      "family": "I",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "symbol": "FunctionalPresentation",
+      "historicalLine": 148,
+      "currentLine": 150,
+      "statement": "  if (player.options.confirmations.glyphSelection || FunctionalPresentation.isShiftDown()) {"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-import { NavigationPresentation, TextPresentation, PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { FunctionalPresentation } from "@/motor/comandos/core/functional-presentation.js";
+import { NavigationPresentation, TextPresentation, PrestigePresentation, ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -15,7 +16,7 @@ export const GlyphSelection = {
   },
 
   get active() {
-    return Modal.reality.isOpen;
+    return ModalPresentation.isOpen("reality");
   },
 
   get choiceCount() {
@@ -146,12 +147,12 @@ export function simulatedRealityCount(advancePartSimCounters) {
 export function requestManualReality() {
   if (GlyphSelection.active || !isRealityAvailable()) return;
   if (GameEnd.creditsEverClosed) return;
-  if (player.options.confirmations.glyphSelection || ui.view.shiftDown) {
-    Modal.reality.show();
+  if (player.options.confirmations.glyphSelection || FunctionalPresentation.isShiftDown()) {
+    ModalPresentation.show("reality");
     return;
   }
   if (GameCache.glyphInventorySpace.value === 0) {
-    Modal.message.show("No available inventory space; free up space by shift-clicking Glyphs to get rid of them.",
+    ModalPresentation.show("message", "No available inventory space; free up space by shift-clicking Glyphs to get rid of them.",
       { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
     return;
   }
@@ -339,7 +340,7 @@ function giveRealityRewards(realityProps) {
       Glyph Sacrifice multiplier from ${TextPresentation.format(current, 2, 2)} to ${TextPresentation.format(newMultiplier, 2, 2)}`
       : `You did not gain more Antimatter during this run, so the Glyph Sacrifice multiplier
       from Teresa did not increase`}.`;
-    Modal.message.show(modalText, {}, 2);
+    ModalPresentation.show("message", modalText, {}, 2);
     if (Currency.antimatter.gt(player.celestials.teresa.bestRunAM)) {
       player.celestials.teresa.bestRunAM = Currency.antimatter.value;
       player.celestials.teresa.bestAMSet = Glyphs.copyForRecords(Glyphs.active.filter(g => g !== null));

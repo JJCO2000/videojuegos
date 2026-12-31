@@ -51,7 +51,10 @@ eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/
 eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/ra/ra.js");
 // 7E.2: one exact new import in the existing prestige consumer.
 eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/new-game.js");
-const targets=new Set([sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
+const tutorialOwner="src/motor/estado/core/tutorial.js",tutorialFacade="src/interfaz/proyecciones/core/tutorial.js";
+functionalConsumers.add("src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js");
+functionalConsumers.add("src/sistemas/progresion/prestigio/core/reality.js");
+const targets=new Set([tutorialOwner,sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
  const b=s.startsWith('@/')?'src/'+s.slice(2):path.posix.normalize(path.posix.join(path.posix.dirname(f),s));
@@ -91,7 +94,8 @@ test('P0.1: all original internal references preserve their exact destination; S
   assert.equal(now.filter(a=>a===sidebarSelection).length,d===sidebarComponent?1:0,d+" sidebar owner");
   assert.equal(now.filter(a=>a===newsTextOwner).length,d===newsCatalog?1:0,d+" news text owner");
   if(eventPresentationConsumers.has(d))assert.equal(now.filter(a=>a===eventPresentationPort).length,1,d+' presentation port');
-  const priorNow=now.filter(a=>!(eventPresentationConsumers.has(d)&&a===eventPresentationPort)).filter(a=>a!==sidebarSelection&&a!==newsTextOwner&&a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
+  assert.equal(now.filter(a=>a===tutorialOwner).length,(d===tutorialFacade||d===globals)?1:0,d+" tutorial owner");
+  const priorNow=now.filter(a=>!(d===tutorialFacade&&a===tutorialOwner)).map(a=>d===globals&&a===tutorialOwner?tutorialFacade:a).filter(a=>!(eventPresentationConsumers.has(d)&&a===eventPresentationPort)).filter(a=>a!==sidebarSelection&&a!==newsTextOwner&&a!==functionalPort&&a!==functionalAdapter&&a!==presetOwner&&a!==themeOwner&&!((d===newsFacade||d===newsConsumer)&&a===newsOwner)).map(a=>d===globals&&a===newsOwner?newsFacade:a).filter(a=>a!==catalog.port&&a!==catalog.entry&&a!==eventOwner&&a!==projection.factor&&!(projectionExtra&&a===projection.projectionEntry));
   const actual=priorNow.filter(a=>!owners.has(a));
   const exception=allowed.get(d);
   const expected=old.map(a=>{if(exception&&a===exception[0]){rerouted++;return exception[1];}return a;});
