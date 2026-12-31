@@ -1,0 +1,190 @@
+{
+  "schema": "P1.1n-7D.2-certification",
+  "date": "2026-12-31",
+  "scope": "Familia C; desacoplamiento sin corrección funcional",
+  "baseline": "66be9dbfb09072c75cf3531c22405e51dbc506e3",
+  "runtimeCandidate": "35e160eae3f3c91a76c00eb697fc0650851cfc9d",
+  "reconciled": "d026c624985fead2e28c970e284983c9e7674adf",
+  "branch": "p11/corte-7d2-desacoplamiento-c",
+  "inventory": {
+    "references": 33,
+    "consumerFiles": 18,
+    "runtimeFilesChanged": 22,
+    "presentationPortReferences": 30,
+    "progressPredicatesReferences": 3,
+    "isolatedExact": 71,
+    "gateTruthTable": 16,
+    "exactReverseFiles": 22,
+    "portContract": "PASS"
+  },
+  "browser": {
+    "run": 53019582078,
+    "job": 164169172108,
+    "total": 130,
+    "pass": 130,
+    "uncaughtErrors": [],
+    "exactHistorical": 75,
+    "exactFocal": 22,
+    "knownIssue": {
+      "id": "I129",
+      "title": "G101 persisted current-format save with legacy field string",
+      "status": "PASS",
+      "detail": {
+        "loaded": {
+          "version": 25,
+          "legacyOwn": true,
+          "legacyType": "string",
+          "legacyValue": "0",
+          "infinities": "0",
+          "unlocked": false
+        },
+        "calls": [
+          {
+            "infinities": "1",
+            "unlocked": false,
+            "legacy": "0"
+          }
+        ],
+        "after": {
+          "infinities": "1",
+          "unlocked": false,
+          "tab": "options",
+          "subtab": "saving"
+        },
+        "exception": "TypeError: Cannot read properties of undefined (reading 'isAvailable')",
+        "classification": "reachable via loaded noncanonical save"
+      }
+    },
+    "historicalDiffs": 0,
+    "focalDiffs": 0
+  },
+  "reconciliation": {
+    "run": 53020756603,
+    "job": 164173130189,
+    "conclusion": "success",
+    "contracts": {
+      "total": 145,
+      "pass": 145,
+      "fail": 0
+    },
+    "runtimeIdentityVerified": true,
+    "changedFiles": "four contract files and two workflows only",
+    "initialRunFailure": "22 prior-cut hash/import expectations required exact 7D.2 inverse; graph scanning invoked after npm install. Browser and isolated checks passed; corrected proof wiring and graph order only. Reconciliation reuses identical runtime evidence."
+  },
+  "metrics": {
+    "previous": {
+      "crossStatic": 226,
+      "crossImplicit": 5902
+    },
+    "current": {
+      "crossStatic": 226,
+      "crossImplicit": 5865,
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1633,
+        "uniqueModuleEdges": 1633,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          20
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2159,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 19,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> motor": 50,
+          "sistemas -> datos": 78,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15033,
+        "implicitPairs": 3675,
+        "additionalPairs": 3648,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 14979,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      }
+    }
+  },
+  "verdict": {
+    "status": "CERTIFICADO_EN_ALCANCE_PROBADO",
+    "G101_116": "DEFECTO_PREEXISTENTE_PRESERVADO; intervención funcional independiente",
+    "noMerge": true,
+    "limitations": "Equivalence within enumerated scenarios and verified source scope, not exhaustive game-state proof. Existing global candidates unchanged; module-level static cycles 0, historical subsystem SCC remains. No browser rerun after evidence-only reconciliation because runtime identity verified."
+  }
+}
