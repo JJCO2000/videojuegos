@@ -1,0 +1,206 @@
+{
+  "scope": "P1.1n — 7F.1; baseline D/I",
+  "status": "CERTIFIED_SCOPED",
+  "base": "7a48b9d490fc20adf51ab5568a7168274f901782",
+  "candidate": "e3f829bc102b931d3cad6ee5a847ae14ee22e8e0",
+  "refCount": 26,
+  "families": {
+    "D": 17,
+    "I": 9
+  },
+  "isolated": {
+    "cases": 37,
+    "individualHits": 57,
+    "coverage": 26
+  },
+  "browser": {
+    "results": [
+      {
+        "id": "F701",
+        "title": "Tutorial: real game tick, two dimension purchases and single tickspeed same tick",
+        "status": "PASS",
+        "detail": {
+          "dimension1": [
+            0,
+            false
+          ],
+          "dimension2": [
+            2,
+            true
+          ],
+          "sameTick": [
+            2,
+            false
+          ],
+          "single": 1,
+          "bulk": 2,
+          "rejected": true,
+          "completionGuard": true
+        }
+      },
+      {
+        "id": "F702",
+        "title": "Tutorial: real dimension boost and single/bulk galaxy reset order",
+        "status": "PASS",
+        "detail": {
+          "boost": 1,
+          "boostRejected": true,
+          "cases": [
+            {
+              "bulk": false,
+              "old": 0,
+              "after": 1,
+              "trace": [
+                4,
+                0
+              ]
+            },
+            {
+              "bulk": true,
+              "old": 1,
+              "after": 4,
+              "trace": [
+                4,
+                4
+              ]
+            }
+          ],
+          "limitRejected": true
+        }
+      },
+      {
+        "id": "F703",
+        "title": "Automator mode change with actual backend and preserved text",
+        "status": "PASS",
+        "detail": {
+          "states": [
+            {
+              "state": 4,
+              "after": 4,
+              "type": 0,
+              "preserved": true
+            },
+            {
+              "state": 5,
+              "after": 6,
+              "type": 0,
+              "preserved": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "F704",
+        "title": "EC purchase and double-click at 749/750ms, auto guard and confirmation",
+        "status": "PASS",
+        "detail": {
+          "cost": "30",
+          "cases": [
+            {
+              "boundary750": "recorded",
+              "boundary749": "confirmation",
+              "auto": "ignored",
+              "cancelled": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "F705",
+        "title": "Manual Reality selection: availability, shift, confirmation, cancellation, inventory guard",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "confirm": true,
+              "shift": false,
+              "active": true,
+              "cancelled": true
+            },
+            {
+              "confirm": false,
+              "shift": true,
+              "active": true,
+              "cancelled": true
+            }
+          ],
+          "fullInventory": true,
+          "realities": 0
+        }
+      },
+      {
+        "id": "F706",
+        "title": "Teresa actual completion report and record update",
+        "status": "PASS",
+        "detail": {
+          "realities": 1,
+          "seen": [
+            {
+              "priority": 2,
+              "text": true,
+              "record": "1"
+            }
+          ],
+          "record": "1e+200000000"
+        }
+      },
+      {
+        "id": "F707",
+        "title": "Manual EC unlock and manual double click without confirmation",
+        "status": "PASS",
+        "detail": {
+          "purchased": true,
+          "manualNav": true,
+          "started": 1,
+          "confirmation": false
+        }
+      },
+      {
+        "id": "F708",
+        "title": "Direct manual Reality with no confirmation; Teresa unchanged reward report",
+        "status": "PASS",
+        "detail": {
+          "realities": 1,
+          "selection": false,
+          "seen": [
+            {
+              "priority": 2,
+              "unchanged": true,
+              "record": "1e+200000000"
+            }
+          ],
+          "record": "1e+200000000"
+        }
+      }
+    ],
+    "errors": [],
+    "runs": [
+      {
+        "run": 53048956733,
+        "job": 164266355916,
+        "pass": 6
+      },
+      {
+        "run": 53049267096,
+        "job": 164267356269,
+        "pass": 2
+      }
+    ]
+  },
+  "runtimeIdentity": true,
+  "previousEvidence": {
+    "browser": 138,
+    "contracts": 146,
+    "source": "7E.2"
+  },
+  "limitations": [
+    "Synthetic fixtures, real disposable browser; not exhaustive across all save states.",
+    "Automator text-to-block and normal block-to-text are controlled isolated tests; preserveText branch tested in browser.",
+    "No functional correction, no protected references changed."
+  ],
+  "independent": [
+    "G101:116",
+    "emoji bulk additional counter"
+  ],
+  "mainMerged": false
+}
