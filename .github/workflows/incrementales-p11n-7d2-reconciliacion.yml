@@ -1,0 +1,54 @@
+name: Incrementales - P1.1n Corte 7D.2 - reconciliación
+on:
+  push:
+    branches: [p11/corte-7d2-desacoplamiento-c]
+    paths:
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/**'
+      - '.github/workflows/incrementales-p11n-7d2-reconciliacion.yml'
+permissions:
+  contents: read
+jobs:
+  certification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Confirmar identidad del runtime ya probado en navegador
+        run: |
+          git diff --exit-code 35e160eae3f3c91a76c00eb697fc0650851cfc9d HEAD -- "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas" "$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz"
+      - name: Contratos históricos exactos
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático antes de instalar dependencias
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/7d2-graph"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Frontera y globales
+        id: graph
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Globales/auditar-globales.cjs" "$lab" "$RUNNER_TEMP/7d2-graph" "$RUNNER_TEMP/7d2-graph/grafo.json"
+          python "$audit/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/7d2-graph" > "$RUNNER_TEMP/7d2-front.txt"
+          head -n 1 "$RUNNER_TEMP/7d2-front.txt"
+          python - <<'PY'
+          import json,pathlib,os
+          f=pathlib.Path(os.environ["RUNNER_TEMP"])/"7d2-front.txt"
+          m=json.loads(f.read_text().splitlines()[0].removeprefix("C3_METRICS "))
+          for k in ("moduleCycles","unresolved","parseErrors","nonliteralDynamic"):
+              assert not m["static"][k],(k,m["static"][k])
+          assert m["static"]["files"]==743,m
+          assert not m["lex"]["errors"] and m["lex"]["dynamicGlobalSites"]==2,m
+          assert all(m["lex"]["status"][k]==v for k,v in {"UNRESOLVED_CANDIDATE":52,"EXPORT_NOT_REGISTERED_CANDIDATE":1,"MULTIPLE_PUBLICATION_SITES":1}.items()),m
+          print("7D2_STATIC_ACCEPTANCE_OK",m["crossStatic"],m["crossImplicit"])
+          PY

@@ -1,5 +1,6 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const {manifest,blob,reverse7C2}=require("./revertir-7c2.cjs");
+const {reverse7D2}=require("./revertir-7d2.cjs");
 const root=process.env.P11N_ROOT||path.resolve(__dirname,"../../.."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 test("7C2 exact predecessor for all 26 consumers and two boundary files",()=>{
  assert.equal(Object.keys(manifest.files).length,28);
@@ -7,7 +8,7 @@ test("7C2 exact predecessor for all 26 consumers and two boundary files",()=>{
  assert.equal(manifest.mapping.filter(r=>r.symbol.startsWith("ModalPresentation")).reduce((a,r)=>a+r.count,0),39);
  assert.equal(manifest.mapping.filter(r=>r.symbol.startsWith("TextPresentation")).reduce((a,r)=>a+r.count,0),36);
  assert.equal(Object.values(manifest.files).filter(r=>r.newImport).length,8);
- for(const [p,e] of Object.entries(manifest.files)){assert.equal(blob(read(p)),e.after,p);assert.equal(blob(reverse7C2(root,p)),e.before,p);}
+ for(const [p,e] of Object.entries(manifest.files)){assert.equal(blob(reverse7D2(root,p)),e.after,p);assert.equal(blob(reverse7C2(root,p)),e.before,p);}
 });
 function fixture(){
  const c=vm.createContext({});

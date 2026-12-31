@@ -43,6 +43,12 @@ eventPresentationConsumers.add("src/sistemas/progresion/desbloqueos/core/perks.j
 eventPresentationConsumers.add("src/sistemas/progresion/desbloqueos/core/time-theorems.js");
 eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/reality.js");
 eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/sacrifice.js");
+// 7D.2: five exact new port imports; existing imports are unchanged in identity.
+eventPresentationConsumers.add("src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js");
+eventPresentationConsumers.add("src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js");
+eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/effarig.js");
+eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js");
+eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/ra/ra.js");
 const targets=new Set([sidebarSelection,newsTextOwner,functionalPort,functionalAdapter,presetOwner,themeOwner,newsOwner,...map.values(),...owners,previewOwner,...phase.newModules,eventOwner,projection.factor,catalog.port,catalog.entry,...catalog.files.map(e=>e.side),require('./presentacion-manual.json').common]);
 function resolve(f,s,set){
  if(!s.startsWith('.')&&!s.startsWith('@/'))return null;
