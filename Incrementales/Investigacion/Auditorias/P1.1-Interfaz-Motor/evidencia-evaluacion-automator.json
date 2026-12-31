@@ -1,0 +1,681 @@
+{
+  "schema": "P1.1n-7G.1-evaluation",
+  "date": "2026-12-31",
+  "base": "cf8029de26a609f08d7eaee95ddd1111a3dd6f4b",
+  "candidate": "1cf3a6c11ee9cdd2e897ac107413bafab1dc7080",
+  "status": "EVALUATED_SCOPED_NOT_DESACOPLED",
+  "inventory": {
+    "total": 51,
+    "groups": {
+      "borrador": 3,
+      "undo-redo": 6,
+      "scroll": 3,
+      "linea-log": 1,
+      "conversion": 3,
+      "limpieza": 2,
+      "resaltado": 9,
+      "catalogo": 23,
+      "identidad": 1
+    },
+    "sourceProviderFiles": 8,
+    "historicalGroups": 5
+  },
+  "semanticDecision": {
+    "functionalDirect": 13,
+    "presentationDirect": 12,
+    "lifecycleDirect": 2,
+    "legitimateConversionDependenciesMixedLocation": 24,
+    "recommendedInterventionCandidates": 27,
+    "locationDecisionPending": 24
+  },
+  "runs": [
+    {
+      "run": 53052567457,
+      "job": 164278221833,
+      "conclusion": "failure",
+      "passed": 3,
+      "failed": 1,
+      "reason": "G702 incorrect tab fixture; no runtime changes"
+    },
+    {
+      "run": 53052849484,
+      "job": 164279116344,
+      "conclusion": "success",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "browser": {
+    "results": [
+      {
+        "id": "G701",
+        "title": "Block catalogue: actual parser, distinct blockify routes and shared UI identity",
+        "status": "PASS",
+        "detail": {
+          "results": [
+            {
+              "line": 215,
+              "key": "AUTO",
+              "input": "auto infinity off",
+              "observed": true,
+              "keys": [
+                "AUTO"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "AUTO"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "AUTO INFINITY OFF",
+              "error": null
+            },
+            {
+              "line": 250,
+              "key": "BLACK HOLE",
+              "input": "black hole off",
+              "observed": true,
+              "keys": [
+                "BLACK HOLE"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "BLACK HOLE"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "BLACK HOLE OFF",
+              "error": null
+            },
+            {
+              "line": 265,
+              "key": "BLOB",
+              "input": "blob",
+              "observed": false,
+              "keys": [],
+              "counts": [
+                1,
+                0
+              ],
+              "cmds": [],
+              "allocated": 0,
+              "uniqueIds": true,
+              "roundtrip": "",
+              "error": null
+            },
+            {
+              "line": 280,
+              "key": "COMMENT",
+              "input": "// fixture",
+              "observed": true,
+              "keys": [
+                "COMMENT"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "COMMENT"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "// fixture",
+              "error": null
+            },
+            {
+              "line": 329,
+              "key": "IF",
+              "input": "if AM > 1 {\n stop\n}",
+              "observed": true,
+              "keys": [
+                "STOP",
+                "IF"
+              ],
+              "counts": [
+                2,
+                2
+              ],
+              "cmds": [
+                "IF",
+                "STOP"
+              ],
+              "allocated": 2,
+              "uniqueIds": true,
+              "roundtrip": "IF AM > 1 {\n\tSTOP \n}",
+              "error": null
+            },
+            {
+              "line": 358,
+              "key": "NOTIFY",
+              "input": "notify \"fixture\"",
+              "observed": true,
+              "keys": [
+                "NOTIFY"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "NOTIFY"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "NOTIFY \"fixture\"",
+              "error": null
+            },
+            {
+              "line": 424,
+              "key": "PAUSE",
+              "input": "pause 1 s",
+              "observed": true,
+              "keys": [
+                "PAUSE"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "PAUSE"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "PAUSE 1 s",
+              "error": null
+            },
+            {
+              "line": 485,
+              "key": "INFINITY",
+              "input": "infinity",
+              "observed": true,
+              "keys": [
+                "INFINITY"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "INFINITY"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "INFINITY ",
+              "error": null
+            },
+            {
+              "line": 514,
+              "key": "START",
+              "input": "start dilation",
+              "observed": true,
+              "keys": [
+                "START"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "START"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "START DILATION",
+              "error": null
+            },
+            {
+              "line": 550,
+              "key": "START",
+              "input": "start EC 1",
+              "observed": true,
+              "keys": [
+                "START"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "START"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "START EC 1",
+              "error": null
+            },
+            {
+              "line": 593,
+              "key": "STORE GAME TIME",
+              "input": "store game time off",
+              "observed": true,
+              "keys": [
+                "STORE GAME TIME"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "STORE GAME TIME"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "STORE GAME TIME OFF",
+              "error": null
+            },
+            {
+              "line": 680,
+              "key": "STUDIES PURCHASE",
+              "input": "studies purchase 11",
+              "observed": true,
+              "keys": [
+                "STUDIES PURCHASE"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "STUDIES PURCHASE"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "STUDIES PURCHASE 11",
+              "error": null
+            },
+            {
+              "line": 766,
+              "key": "STUDIES LOAD",
+              "input": "studies load id 1",
+              "observed": true,
+              "keys": [
+                "STUDIES LOAD"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "STUDIES LOAD"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "STUDIES LOAD ID 1",
+              "error": null
+            },
+            {
+              "line": 784,
+              "key": "STUDIES RESPEC",
+              "input": "studies respec",
+              "observed": true,
+              "keys": [
+                "STUDIES RESPEC"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "STUDIES RESPEC"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "STUDIES RESPEC ",
+              "error": null
+            },
+            {
+              "line": 820,
+              "key": "UNLOCK",
+              "input": "unlock dilation",
+              "observed": true,
+              "keys": [
+                "UNLOCK"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "UNLOCK"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "UNLOCK DILATION",
+              "error": null
+            },
+            {
+              "line": 858,
+              "key": "UNLOCK",
+              "input": "unlock EC 1",
+              "observed": true,
+              "keys": [
+                "UNLOCK"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "UNLOCK"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "UNLOCK EC 1",
+              "error": null
+            },
+            {
+              "line": 925,
+              "key": "UNTIL",
+              "input": "until AM > 1 {\n stop\n}",
+              "observed": true,
+              "keys": [
+                "STOP",
+                "UNTIL"
+              ],
+              "counts": [
+                2,
+                2
+              ],
+              "cmds": [
+                "UNTIL",
+                "STOP"
+              ],
+              "allocated": 2,
+              "uniqueIds": true,
+              "roundtrip": "UNTIL AM > 1 {\n\tSTOP \n}",
+              "error": null
+            },
+            {
+              "line": 934,
+              "key": "UNTIL",
+              "input": "until infinity {\n stop\n}",
+              "observed": true,
+              "keys": [
+                "STOP",
+                "UNTIL"
+              ],
+              "counts": [
+                2,
+                2
+              ],
+              "cmds": [
+                "UNTIL",
+                "STOP"
+              ],
+              "allocated": 2,
+              "uniqueIds": true,
+              "roundtrip": "UNTIL INFINITY {\n\tSTOP \n}",
+              "error": null
+            },
+            {
+              "line": 976,
+              "key": "WAIT",
+              "input": "wait AM > 1",
+              "observed": true,
+              "keys": [
+                "WAIT"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "WAIT"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "WAIT AM > 1",
+              "error": null
+            },
+            {
+              "line": 1018,
+              "key": "WAIT",
+              "input": "wait infinity",
+              "observed": true,
+              "keys": [
+                "WAIT"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "WAIT"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "WAIT INFINITY",
+              "error": null
+            },
+            {
+              "line": 1060,
+              "key": "WAIT",
+              "input": "wait black hole off",
+              "observed": true,
+              "keys": [
+                "WAIT"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "WAIT"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "WAIT BLACK HOLE OFF",
+              "error": null
+            },
+            {
+              "line": 1084,
+              "key": "WHILE",
+              "input": "while AM < 1 {\n stop\n}",
+              "observed": true,
+              "keys": [
+                "STOP",
+                "WHILE"
+              ],
+              "counts": [
+                2,
+                2
+              ],
+              "cmds": [
+                "WHILE",
+                "STOP"
+              ],
+              "allocated": 2,
+              "uniqueIds": true,
+              "roundtrip": "WHILE AM < 1 {\n\tSTOP \n}",
+              "error": null
+            },
+            {
+              "line": 1105,
+              "key": "STOP",
+              "input": "stop",
+              "observed": true,
+              "keys": [
+                "STOP"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "STOP"
+              ],
+              "allocated": 1,
+              "uniqueIds": true,
+              "roundtrip": "STOP ",
+              "error": null
+            }
+          ],
+          "observed": 22,
+          "sharedSequence": true
+        }
+      },
+      {
+        "id": "G702",
+        "title": "Draft over limit, real CodeMirror, undo/redo and tab guard",
+        "status": "PASS",
+        "detail": {
+          "draft": 10002,
+          "within": false,
+          "savedUnchanged": true,
+          "tabGuard": true,
+          "cases": [
+            {
+              "mode": "text",
+              "undo": true,
+              "redo": true,
+              "undoBuffer": [
+                "// previous"
+              ]
+            },
+            {
+              "mode": "block",
+              "undo": true,
+              "redo": true,
+              "undoBuffer": [
+                "stop"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "G703",
+        "title": "Conversion and presentation lifecycle, live mapping and line highlight",
+        "status": "PASS",
+        "detail": {
+          "mapping": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "ids": [
+            "id",
+            0,
+            null,
+            "id"
+          ],
+          "original": "if AM > 1 {\n stop\n}\nstop",
+          "reconstructed": "IF AM > 1 {\n\tSTOP \n}\nSTOP ",
+          "clearText": true,
+          "clearBlock": {
+            "immediate": 1,
+            "delayed": 0,
+            "timer": 0
+          },
+          "highlight": true
+        }
+      },
+      {
+        "id": "G704",
+        "title": "Scroller lifecycle: live text height, block gutter and initialization guards",
+        "status": "PASS",
+        "detail": {
+          "earlyText": "TypeError",
+          "textHeightPositive": true,
+          "textScrolled": true,
+          "earlyBlockNoThrow": true,
+          "blockScrolled": true,
+          "gutterOffsetMatches": true,
+          "blockScrollBack": true
+        }
+      },
+      {
+        "id": "G705",
+        "title": "BLOB syntax exact lexer and catalogue path",
+        "status": "PASS",
+        "detail": {
+          "result": [
+            {
+              "input": "blob",
+              "keys": [],
+              "counts": [
+                1,
+                0
+              ],
+              "cmds": [],
+              "error": null
+            },
+            {
+              "input": "blob  ",
+              "keys": [
+                "BLOB"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "BLOB"
+              ],
+              "error": null
+            },
+            {
+              "input": "blob  \n",
+              "keys": [
+                "BLOB"
+              ],
+              "counts": [
+                1,
+                1
+              ],
+              "cmds": [
+                "BLOB"
+              ],
+              "error": null
+            }
+          ],
+          "observed": true
+        }
+      }
+    ],
+    "uncaughtErrors": [],
+    "observedCatalogueSites": 23,
+    "uiidShared": true,
+    "backendIndividualDynamicCoverageNotCertified": true
+  },
+  "findings": [
+    {
+      "id": "7G-F01",
+      "ref": "G012:474 and BlockAutomator.lineNumber",
+      "status": "behavior reproduced in actual browser with synthetic script",
+      "description": "Falsy zero block ID counted as absent; mapping [1,1,1,2] for IDs [nonzero,0,undefined,nonzero] instead of [1,2,2,3] when counting only brace placeholder. Independent functional/projection issue; preserve, do not silently fix."
+    },
+    {
+      "id": "7G-F02",
+      "ref": "G013:393",
+      "status": "controlled null editor fixture reproduces TypeError; natural reachability not established",
+      "description": "Text height accessed before editor existence guard, unlike block path. Independent investigation; preserve."
+    }
+  ],
+  "reused": {
+    "baseline": "7F.2",
+    "browser": 146,
+    "contracts": 146,
+    "runtimeIdentity": true
+  },
+  "limitations": [
+    "51 static references exactly verified; 23 catalog routes and shared UIID observed in browser; 27 direct references not each dynamically instrumented.",
+    "Synthetic editor/tab fixtures; no exhaustive save/load, editor mounting, undo buffer limits or runtime paths.",
+    "No implementation chosen for 24 mixed-location dependencies, no new ports. No regression of a modified candidate."
+  ],
+  "mainMerged": false,
+  "codeChanged": false,
+  "priorIndependentFindingsUnchanged": [
+    "G101:116",
+    "emoji bulk extra"
+  ]
+}
