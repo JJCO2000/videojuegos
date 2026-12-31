@@ -1,0 +1,55 @@
+name: Incrementales - P1.1n 7E.1 linea base focal
+on:
+  push:
+    branches: [p11/corte-7e1-linea-base-gk]
+    paths:
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/*7e*'
+      - '.github/workflows/incrementales-p11n-7e1.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Verify unchanged runtime and reproducible targeted isolated baseline
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          git diff --exit-code c77dabdac56fb06f25e5c11f3475971a2eabf279 HEAD -- "$lab"
+          node "$audit/prueba-corte-7e-linea-base.cjs" "$lab" > "$RUNNER_TEMP/7e.json"
+          cmp "$RUNNER_TEMP/7e.json" "$audit/corte-7e-linea-base-aislada.json"
+          node -e 'const x=require(process.argv[1]);console.log("7E_ISOLATED",x.results.length,Object.keys(x.coverage).length,JSON.stringify(x.coverage))' "$RUNNER_TEMP/7e.json"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser focal baseline only, preserving cumulative evidence
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export E7_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"; cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          a=s.index('  await scenario(browser,"I01"')
+          b=s.index(' } finally {await browser.close();server.close();}',a)
+          p.write_text(s[:a]+'  await require(process.env.E7_PROBE)(browser,scenario,ready);\n'+s[b:])
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/7e-browser.txt"
+      - name: Verify exact restoration
+        if: always()
+        run: git diff --exit-code

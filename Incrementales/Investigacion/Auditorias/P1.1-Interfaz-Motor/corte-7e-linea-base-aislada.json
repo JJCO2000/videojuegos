@@ -1,0 +1,423 @@
+{
+  "baseline": "c77dabdac56fb06f25e5c11f3475971a2eabf279",
+  "coverage": {
+    "G031:131": 7,
+    "G031:171": 3,
+    "G032:131": 7,
+    "G032:171": 3,
+    "G105:69": 6,
+    "G106:37": 5,
+    "G107:68": 6,
+    "G108:92": 6,
+    "G109:91": 6,
+    "G110:91": 6,
+    "G111:82": 6,
+    "G111:83": 6,
+    "G112:222": 3,
+    "G118:230": 2
+  },
+  "results": [
+    {
+      "name": "galaxy {\"emoji\":true}",
+      "detail": {
+        "res": true,
+        "galaxies": 3,
+        "emoji": 11,
+        "trace": [
+          "tutorial",
+          "before",
+          "soft",
+          "after"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":false}",
+      "detail": {
+        "res": true,
+        "galaxies": 3,
+        "emoji": 10,
+        "trace": [
+          "tutorial",
+          "before",
+          "soft",
+          "after"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"initialized\":false}",
+      "detail": {
+        "res": true,
+        "galaxies": 3,
+        "emoji": 10,
+        "trace": [
+          "tutorial",
+          "before",
+          "soft",
+          "after"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"bulk\":true}",
+      "detail": {
+        "res": true,
+        "galaxies": 5,
+        "emoji": 14,
+        "trace": [
+          "before",
+          "soft",
+          "after",
+          "tutorial"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":false,\"bulk\":true}",
+      "detail": {
+        "res": true,
+        "galaxies": 5,
+        "emoji": 10,
+        "trace": [
+          "before",
+          "soft",
+          "after",
+          "tutorial"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"bulk\":true,\"limit\":4}",
+      "detail": {
+        "res": true,
+        "galaxies": 4,
+        "emoji": 13,
+        "trace": [
+          "before",
+          "soft",
+          "after",
+          "tutorial"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"manual\":true}",
+      "detail": {
+        "res": null,
+        "galaxies": 3,
+        "emoji": 11,
+        "trace": [
+          "tutorial",
+          "before",
+          "soft",
+          "after"
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"manual\":true,\"confirm\":true}",
+      "detail": {
+        "res": null,
+        "galaxies": 2,
+        "emoji": 10,
+        "trace": [
+          [
+            "antimatterGalaxy",
+            {
+              "bulk": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"allowed\":false}",
+      "detail": {
+        "res": false,
+        "galaxies": 2,
+        "emoji": 10,
+        "trace": []
+      }
+    },
+    {
+      "name": "galaxy {\"emoji\":true,\"lock\":true}",
+      "detail": {
+        "res": false,
+        "galaxies": 2,
+        "emoji": 10,
+        "trace": []
+      }
+    },
+    {
+      "name": "new game {}",
+      "detail": {
+        "sets": [
+          "a"
+        ],
+        "theme": "Dark",
+        "notation": "Emoji",
+        "completed": 5,
+        "speedrun": [
+          "5"
+        ],
+        "error": null,
+        "trace": [
+          [
+            "info",
+            "You have unlocked the \"A\" Set for Glyph cosmetics!",
+            10000
+          ],
+          "clear",
+          "trigger",
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake",
+          [
+            "success",
+            "😂😂😂"
+          ],
+          "save"
+        ],
+        "timers": [
+          10000
+        ]
+      }
+    },
+    {
+      "name": "new game {\"emoji\":false,\"newUI\":false,\"selected\":null,\"active\":false}",
+      "detail": {
+        "sets": [
+          "b"
+        ],
+        "theme": "Bright",
+        "notation": "Scientific",
+        "completed": 5,
+        "speedrun": [],
+        "error": null,
+        "trace": [
+          [
+            "info",
+            "You have unlocked the \"B\" Set for Glyph cosmetics!",
+            10000
+          ],
+          "clear",
+          "trigger",
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake",
+          "save"
+        ],
+        "timers": [
+          10000
+        ]
+      }
+    },
+    {
+      "name": "new game {\"selected\":\"missing\"}",
+      "detail": {
+        "sets": [],
+        "theme": "Dark",
+        "notation": "Emoji",
+        "completed": 5,
+        "speedrun": [
+          "5"
+        ],
+        "error": null,
+        "trace": [
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake",
+          [
+            "success",
+            "😂😂😂"
+          ],
+          "save"
+        ],
+        "timers": [
+          10000
+        ]
+      }
+    },
+    {
+      "name": "new game {\"selected\":null,\"lockedAll\":true}",
+      "detail": {
+        "sets": [
+          "a",
+          "b"
+        ],
+        "theme": "Dark",
+        "notation": "Emoji",
+        "completed": 5,
+        "speedrun": [
+          "5"
+        ],
+        "error": null,
+        "trace": [
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake",
+          [
+            "success",
+            "😂😂😂"
+          ],
+          "save"
+        ],
+        "timers": [
+          10000
+        ]
+      }
+    },
+    {
+      "name": "new game {\"invalidNotation\":true}",
+      "detail": {
+        "sets": [
+          "a"
+        ],
+        "theme": "Dark",
+        "notation": "Scientific",
+        "completed": 5,
+        "speedrun": [
+          "5"
+        ],
+        "error": "TypeError: Cannot read properties of undefined (reading 'setAsCurrent')",
+        "trace": [
+          [
+            "info",
+            "You have unlocked the \"A\" Set for Glyph cosmetics!",
+            10000
+          ],
+          "clear",
+          "trigger",
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake"
+        ],
+        "timers": []
+      }
+    },
+    {
+      "name": "carryover without completion",
+      "detail": {
+        "sets": [],
+        "theme": "Dark",
+        "notation": "Emoji",
+        "completed": 4,
+        "speedrun": [],
+        "error": null,
+        "trace": [
+          "hardReset",
+          [
+            "glyph",
+            5
+          ],
+          "selection",
+          "perkRemake",
+          [
+            "success",
+            "😂😂😂"
+          ]
+        ],
+        "timers": []
+      }
+    },
+    {
+      "name": "reality {\"available\":true,\"dark\":true,\"animated\":true}",
+      "detail": {
+        "initial": "invert(1)",
+        "trace": [
+          "play",
+          "play",
+          [
+            "glyph",
+            1
+          ],
+          [
+            "glyph",
+            2
+          ],
+          "reset",
+          "perkColor"
+        ],
+        "timers": [
+          2000,
+          10000,
+          3000
+        ]
+      }
+    },
+    {
+      "name": "reality {\"available\":true,\"dark\":false,\"animated\":true}",
+      "detail": {
+        "initial": "",
+        "trace": [
+          "play",
+          "play",
+          [
+            "glyph",
+            1
+          ],
+          [
+            "glyph",
+            2
+          ],
+          "reset",
+          "perkColor"
+        ],
+        "timers": [
+          2000,
+          10000,
+          3000
+        ]
+      }
+    },
+    {
+      "name": "reality {\"available\":true,\"dark\":false,\"animated\":false}",
+      "detail": {
+        "initial": null,
+        "trace": [
+          [
+            "glyph",
+            1
+          ],
+          [
+            "glyph",
+            2
+          ],
+          "reset",
+          "perkColor"
+        ],
+        "timers": []
+      }
+    },
+    {
+      "name": "reality {\"available\":false,\"dark\":true,\"animated\":false}",
+      "detail": {
+        "initial": null,
+        "trace": [],
+        "timers": []
+      }
+    }
+  ],
+  "limitations": "Actual sources and selected providers in controlled VM. External notation constructors, storage, DOM, time and economy fixture dependencies controlled. Not full game."
+}
