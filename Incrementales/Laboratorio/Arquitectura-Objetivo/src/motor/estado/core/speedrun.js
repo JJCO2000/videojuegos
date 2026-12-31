@@ -1,3 +1,4 @@
+import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GameDatabase } from "../../../datos/generales/core/secret-formula/game-database.js";
 import { GameMechanicState } from "../../../sistemas/progresion/desbloqueos/core/game-mechanics/index.js";
 
@@ -148,7 +149,7 @@ class SpeedrunMilestone extends GameMechanicState {
     if (this.isReached || !player.speedrun.isActive) return;
     // Rounding slightly reduces filesize by removing weird float rounding
     player.speedrun.records[this.config.id] = Math.round(player.records.realTimePlayed);
-    GameUI.notify.success(`Speedrun Milestone Reached: ${this.name}`);
+    VisualNotificationPresentation.success(`Speedrun Milestone Reached: ${this.name}`);
   }
 }
 
