@@ -1,0 +1,775 @@
+{
+  "scope": "P1.1n Corte 7B.1, baseline sin modificar runtime",
+  "base": "a4f09428f4df321db016a2555453e04b33e83f8c",
+  "ciCandidate": "125dcdf47aa007c4d56720c13197849fce77c092",
+  "run": 52922114061,
+  "job": 163844460762,
+  "conclusion": "success",
+  "counts": {
+    "references": 34,
+    "historicalGroups": 16,
+    "lineSymbolKeys": 32,
+    "actualCallSites": 34,
+    "isolated": 183,
+    "tabCases": 58,
+    "automatorCases": 125,
+    "expectedInjectedExceptions": 16,
+    "unexpectedExceptions": 0,
+    "directInvocations": 170,
+    "tabInvocations": 51,
+    "formatInvocations": 119,
+    "reusedContracts": 5,
+    "browser": 2,
+    "browserErrors": 0,
+    "runtimeFilesChanged": 0
+  },
+  "isolated": {
+    "sha256": "92e463f7a1396007591f801d10495f22269ec1c7014686b9371c7c9c48999cc8",
+    "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7b-linea-base.json",
+    "node24Local": true,
+    "node22CI": true,
+    "sourceBlobs": {
+      "src/motor/simulacion/game.js": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "src/interfaz/proyecciones/core/tab-notifications.js": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js": "aa1a26f30e00be220a9f1d73830a1ba69328140c",
+      "src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js": "cbb5f0b65365b01d6ec95ae4dbd41fff7b7ad85f",
+      "src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js": "438b3b948c1823b77812218667616c86fca560fa",
+      "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "src/interfaz/proyecciones/core/format.js": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js": "542de914ceb0a65455c83deffbe390c685afefb9",
+      "src/sistemas/automatizacion/politicas/core/automator/script-templates.js": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "src/sistemas/progresion/desbloqueos/core/normal-challenges.js": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "src/sistemas/progresion/prestigio/core/big-crunch.js": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "src/interfaz/proyecciones/core/secret-formula/tab-notifications.js": "69c65f7d3305eda08cf9e0f12da1a0c7b1b3397d",
+      "src/interfaz/proyecciones/core/secret-formula/tabs.js": "376688d56c2e7da7e2693b4d5ebca190af5ec224",
+      "src/interfaz/proyecciones/core/tabs.js": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "src/datos/generales/core/game-events.js": "787e43afab91b5f42cae1f55f150779abc8113b7",
+      "src/motor/comandos/core/presentation-ports.js": "e49b58d0a4ee1a7b7673c90625b87589a2284ec9",
+      "src/interfaz/proyecciones/core/presentation-adapters.js": "f6e934c94450e09d52bf9c7fc7d106beccdc1548"
+    }
+  },
+  "coverage": [
+    {
+      "id": "G005",
+      "family": "B",
+      "source": "src/motor/simulacion/game.js",
+      "symbol": "TabNotification",
+      "line": 85,
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 28,
+          "executions": 7
+        }
+      ]
+    },
+    {
+      "id": "G009",
+      "family": "B",
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js",
+      "symbol": "TabNotification",
+      "line": 152,
+      "sourceBlob": "aa1a26f30e00be220a9f1d73830a1ba69328140c",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 34,
+          "executions": 2
+        }
+      ]
+    },
+    {
+      "id": "G010",
+      "family": "B",
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js",
+      "symbol": "TabNotification",
+      "line": 85,
+      "sourceBlob": "cbb5f0b65365b01d6ec95ae4dbd41fff7b7ad85f",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 35,
+          "executions": 4
+        }
+      ]
+    },
+    {
+      "id": "G011",
+      "family": "B",
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js",
+      "symbol": "TabNotification",
+      "line": 98,
+      "sourceBlob": "438b3b948c1823b77812218667616c86fca560fa",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 34,
+          "executions": 2
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 54,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 18,
+          "executions": 12
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 65,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 17,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 68,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 21,
+          "executions": 6
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 73,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 17,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 176,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 28,
+          "executions": 5
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 181,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 30,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "format",
+      "line": 379,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 15,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G019",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "formatInt",
+      "line": 172,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 52,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G020",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantify",
+      "line": 172,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 80,
+          "executions": 9
+        }
+      ]
+    },
+    {
+      "id": "G021",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantifyInt",
+      "line": 120,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 22,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G021",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantifyInt",
+      "line": 128,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 22,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G021",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantifyInt",
+      "line": 442,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 20,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G021",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantifyInt",
+      "line": 639,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 56,
+          "executions": 6
+        }
+      ]
+    },
+    {
+      "id": "G021",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "symbol": "quantifyInt",
+      "line": 755,
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 24,
+          "executions": 9
+        }
+      ]
+    },
+    {
+      "id": "G022",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+      "symbol": "format",
+      "line": 336,
+      "sourceBlob": "542de914ceb0a65455c83deffbe390c685afefb9",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 84,
+          "executions": 9
+        },
+        {
+          "column": 101,
+          "executions": 9
+        }
+      ]
+    },
+    {
+      "id": "G022",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+      "symbol": "format",
+      "line": 395,
+      "sourceBlob": "542de914ceb0a65455c83deffbe390c685afefb9",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 82,
+          "executions": 9
+        },
+        {
+          "column": 99,
+          "executions": 9
+        }
+      ]
+    },
+    {
+      "id": "G024",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "symbol": "format",
+      "line": 113,
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 62,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G024",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "symbol": "format",
+      "line": 134,
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 70,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G024",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "symbol": "format",
+      "line": 161,
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 70,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G025",
+      "family": "F",
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "symbol": "formatInt",
+      "line": 215,
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "sites": [
+        {
+          "column": 89,
+          "executions": 3
+        }
+      ]
+    },
+    {
+      "id": "G053",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "symbol": "TabNotification",
+      "line": 101,
+      "sourceBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 37,
+          "executions": 6
+        }
+      ]
+    },
+    {
+      "id": "G053",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "symbol": "TabNotification",
+      "line": 102,
+      "sourceBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 37,
+          "executions": 5
+        }
+      ]
+    },
+    {
+      "id": "G053",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "symbol": "TabNotification",
+      "line": 113,
+      "sourceBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 35,
+          "executions": 1
+        }
+      ]
+    },
+    {
+      "id": "G055",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "symbol": "TabNotification",
+      "line": 157,
+      "sourceBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 32,
+          "executions": 8
+        }
+      ]
+    },
+    {
+      "id": "G055",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "symbol": "TabNotification",
+      "line": 159,
+      "sourceBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 32,
+          "executions": 6
+        }
+      ]
+    },
+    {
+      "id": "G059",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "symbol": "TabNotification",
+      "line": 112,
+      "sourceBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 34,
+          "executions": 2
+        }
+      ]
+    },
+    {
+      "id": "G065",
+      "family": "B",
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "symbol": "TabNotification",
+      "line": 48,
+      "sourceBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 43,
+          "executions": 5
+        }
+      ]
+    },
+    {
+      "id": "G100",
+      "family": "B",
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "symbol": "TabNotification",
+      "line": 19,
+      "sourceBlob": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "sites": [
+        {
+          "column": 80,
+          "executions": 3
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Directed isolated baseline and existing contracts",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run git diff --exit-code -- package.json package-lock.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install isolated browser",
+      "conclusion": "success"
+    },
+    {
+      "name": "Two targeted real browser scenarios",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "browser": {
+    "results": [
+      {
+        "id": "I104",
+        "title": "7B tab notification persisted state and unhide",
+        "status": "PASS",
+        "detail": {
+          "before": {
+            "bits": 65536,
+            "notices": [
+              "realityglyphs"
+            ],
+            "tabHidden": true,
+            "subHidden": true
+          },
+          "triggered": {
+            "bits": 65544,
+            "notices": [
+              "challengesinfinity",
+              "realityglyphs"
+            ],
+            "tabHidden": false,
+            "subHidden": false
+          },
+          "repeated": {
+            "bits": 65544,
+            "notices": [
+              "realityglyphs"
+            ],
+            "tabHidden": false,
+            "subHidden": false
+          },
+          "cleared": {
+            "bits": 65536,
+            "notices": [
+              "realityglyphs"
+            ],
+            "tabHidden": false,
+            "subHidden": false
+          },
+          "retrigger": {
+            "bits": 65544,
+            "notices": [
+              "challengesinfinity",
+              "realityglyphs"
+            ],
+            "tabHidden": false,
+            "subHidden": false
+          },
+          "saved": {
+            "bits": 65544,
+            "notices": [
+              "challengesinfinity",
+              "realityglyphs"
+            ]
+          }
+        }
+      },
+      {
+        "id": "I105",
+        "title": "7B Automator real compiler diagnostics and generated scripts",
+        "status": "PASS",
+        "detail": {
+          "cases": [
+            {
+              "notation": "Scientific",
+              "diagnostics": [
+                {
+                  "input": "start ec 13",
+                  "errors": [
+                    {
+                      "info": "Invalid Eternity Challenge ID 13",
+                      "tip": "Eternity Challenge 13 does not exist, use an integer between 1 and 12",
+                      "line": 1
+                    }
+                  ]
+                },
+                {
+                  "input": "studies purchase 11|13",
+                  "errors": [
+                    {
+                      "info": "Invalid Eternity Challenge ID 13",
+                      "tip": "Eternity Challenge 13 does not exist, use an integer between 1 and 12",
+                      "line": 1
+                    }
+                  ]
+                }
+              ],
+              "templates": [
+                {
+                  "name": "Climb EP",
+                  "script": "// Template: Climb EP\nnotify \"Running Template Climb EP (to 1e6)\"\nauto infinity 5 seconds\nauto eternity 2 x highest\nwhile ep < 1.00e6 {\n studies purchase 11\n studies respec\n wait eternity\n}",
+                  "warnings": []
+                },
+                {
+                  "name": "Grind Eternities",
+                  "script": "// Template: Grind Eternities\nnotify \"Running Template Grind Eternities (to 1e6)\"\nstudies purchase 11\nauto eternity 0 ep\nauto infinity 1.00e1800000000000000 x highest\nwait eternities > 1.00e6\nauto eternity off",
+                  "warnings": []
+                },
+                {
+                  "name": "Grind Infinities",
+                  "script": "// Template: Grind Infinities\nnotify \"Running Template Grind Infinities (to 1e6)\"\nstudies purchase 11\nauto eternity off\nauto infinity 5s\nwait infinities > 1.00e6",
+                  "warnings": []
+                },
+                {
+                  "name": "Complete Eternity Challenge",
+                  "script": "// Template: Complete Eternity Challenge\nnotify \"Running Template Complete Eternity Challenge (EC2)\"\neternity respec\nstudies purchase 11\nunlock ec 2\nauto infinity 5 seconds\nauto eternity off\nstart ec 2\nwait pending completions >= 6\neternity",
+                  "warnings": [
+                    "Specified Study Tree cannot reach specified EC",
+                    "ECs cannot be completed more than 5 times"
+                  ]
+                }
+              ]
+            },
+            {
+              "notation": "Standard",
+              "diagnostics": [
+                {
+                  "input": "start ec 13",
+                  "errors": [
+                    {
+                      "info": "Invalid Eternity Challenge ID 13",
+                      "tip": "Eternity Challenge 13 does not exist, use an integer between 1 and 12",
+                      "line": 1
+                    }
+                  ]
+                },
+                {
+                  "input": "studies purchase 11|13",
+                  "errors": [
+                    {
+                      "info": "Invalid Eternity Challenge ID 13",
+                      "tip": "Eternity Challenge 13 does not exist, use an integer between 1 and 12",
+                      "line": 1
+                    }
+                  ]
+                }
+              ],
+              "templates": [
+                {
+                  "name": "Climb EP",
+                  "script": "// Template: Climb EP\nnotify \"Running Template Climb EP (to 1 M)\"\nauto infinity 5 seconds\nauto eternity 2 x highest\nwhile ep < 1.00e6 {\n studies purchase 11\n studies respec\n wait eternity\n}",
+                  "warnings": []
+                },
+                {
+                  "name": "Grind Eternities",
+                  "script": "// Template: Grind Eternities\nnotify \"Running Template Grind Eternities (to 1 M)\"\nstudies purchase 11\nauto eternity 0 ep\nauto infinity 1.00e1800000000000000 x highest\nwait eternities > 1.00e6\nauto eternity off",
+                  "warnings": []
+                },
+                {
+                  "name": "Grind Infinities",
+                  "script": "// Template: Grind Infinities\nnotify \"Running Template Grind Infinities (to 1 M)\"\nstudies purchase 11\nauto eternity off\nauto infinity 5s\nwait infinities > 1.00e6",
+                  "warnings": []
+                },
+                {
+                  "name": "Complete Eternity Challenge",
+                  "script": "// Template: Complete Eternity Challenge\nnotify \"Running Template Complete Eternity Challenge (EC2)\"\neternity respec\nstudies purchase 11\nunlock ec 2\nauto infinity 5 seconds\nauto eternity off\nstart ec 2\nwait pending completions >= 6\neternity",
+                  "warnings": [
+                    "Specified Study Tree cannot reach specified EC",
+                    "ECs cannot be completed more than 5 times"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "errors": [],
+    "blockedExternal": 4,
+    "blockedMedia": 2
+  },
+  "historical": {
+    "run": 52887835926,
+    "contracts": 139,
+    "integrations": 103,
+    "snapshots": 70,
+    "fullRerun": false
+  },
+  "limits": [
+    "34 callsites exercised by source fragment/module VM with explicit fixtures. Browser scenarios focus on provider state and real parser/templates, not all 34 sites in browser.",
+    "Synthetic notation and Decimal in VM; actual Scientific/Standard and Decimal in I105. No universal equivalence or global SSOT certification.",
+    "I104 confirms serialized state, not a full reload for these new cases. Existing historical reload/offline evidence remains unchanged.",
+    "16 sentinel injections are expected observations, not failures. Branch CI diagnostic blocks external/media; no real user saves."
+  ]
+}
