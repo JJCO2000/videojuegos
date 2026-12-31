@@ -1,3 +1,4 @@
+import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 
@@ -130,7 +131,7 @@ export class AntimatterDimensionAutobuyerState extends UpgradeableAutobuyerState
     this.data.bulk = Math.clampMax(this.bulk * 2, this.bulkCap);
     this.data.cost = Math.ceil(2.4 * this.cost);
     Achievement(61).tryUnlock();
-    GameUI.update();
+    EventPresentation.requestUpdate();
   }
 
   purchase() {
