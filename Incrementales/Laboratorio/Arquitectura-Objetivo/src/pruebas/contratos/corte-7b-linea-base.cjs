@@ -1,6 +1,8 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const root=process.env.P11N_ROOT||path.resolve(__dirname,"../../..");
+const behaviorOnly=process.argv.includes("--compare-behavior");
+const install=c=>{if(behaviorOnly){run(c,"src/motor/comandos/core/presentation-ports.js");run(c,"src/interfaz/proyecciones/core/presentation-adapters.js");}};
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const strip=s=>s.replace(/^import .*;$/gm,m=>" ".repeat(m.length)).replace(/^export /gm,"       ");
 const run=(c,p,s=read(p))=>vm.runInContext(strip(s),c,{filename:p});
@@ -14,7 +16,7 @@ const clean=v=>JSON.parse(JSON.stringify(v,(k,x)=>x===undefined?{undefined:true}
 const records=[],hits={},sites={};
 function hit(symbol,trace,extra){
  const stack=new Error().stack.split("\n").slice(2);
- const caller=stack.find(l=>/src\/(interfaz|motor|sistemas)\//.test(l));
+ const caller=stack.find(l=>/src\/(interfaz|motor|sistemas)\//.test(l)&&(!behaviorOnly||!l.includes("presentation-ports.js")&&!l.includes("presentation-adapters.js")));
  if(caller&&/src\/(motor|sistemas)\//.test(caller)){const m=caller.match(/(src\/[^(): ]+\.js):(\d+):(\d+)/);if(m){const key=m[1]+":"+m[2]+":"+symbol;hits[key]=(hits[key]||0)+1; const site=key+":"+m[3];sites[site]=(sites[site]||0)+1;}}
  trace.push([symbol,...extra]);
 }
@@ -62,6 +64,8 @@ function tabFixture(opts={}){
  run(c,U+"tab-notifications.js",read(U+"tab-notifications.js")+"\nthis.notifs=TabNotification;");
  // Expose global property for call sites and track exact source line + state transition.
  c.TabNotification=c.notifs;
+ c.GameUI={update:c.EventPresentation.requestUpdate,notify:{infinity:c.VisualNotificationPresentation.infinity}};
+ install(c);
  const snap=()=>({bits:c.player.triggeredTabNotificationBits,notices:[...c.player.tabNotifications],hidden:c.player.options.hiddenTabBits,subHidden:c.player.options.hiddenSubtabBits,broken:c.player.break,challenge:c.player.challenge,dilation:c.player.dilation,ui:c.ui.view,data:c.data});
  for(const [key,n] of Object.entries(c.notifs))for(const op of ["tryTrigger","clearTrigger"]){
   const original=n[op];n[op]=function(...args){
@@ -150,6 +154,7 @@ function autoFixture(opts={}){
   const original=c[key];c[key]=function(...args){hit(key,trace,args.map(x=>x instanceof D?x.n:x));if(opts.fault==="format"&&key==="format")throw Error("sentinel:format");return original.apply(this,args);};
  }
  run(c,"src/datos/generales/core/game-events.js");
+ install(c);
  run(c,C,read(C)+"\nthis.commands=Object.fromEntries(AutomatorCommands.map(x=>[x.id,x]));this.conditional=parseConditionalIntoText;");
  run(c,AU+"compiler.js",read(AU+"compiler.js")+"\nthis.Validator=Validator;");
  run(c,T,read(T)+"\nthis.ScriptTemplate=ScriptTemplate;");
@@ -222,10 +227,9 @@ for(const name of ["Climb EP-1234","Grind Eternities-25","Grind Infinities-3000"
 }
 const expectedBlobs={"src/motor/simulacion/game.js":"3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b","src/interfaz/proyecciones/core/tab-notifications.js":"f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e","src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js":"aa1a26f30e00be220a9f1d73830a1ba69328140c","src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js":"cbb5f0b65365b01d6ec95ae4dbd41fff7b7ad85f","src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js":"438b3b948c1823b77812218667616c86fca560fa","src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js":"974fdc9d2c5be81151d60848e32113434d0d1432","src/interfaz/proyecciones/core/format.js":"98f723ea5c2691dc4206a356ee61e8a6df35000f","src/sistemas/automatizacion/ejecucion/core/automator/compiler.js":"542de914ceb0a65455c83deffbe390c685afefb9","src/sistemas/automatizacion/politicas/core/automator/script-templates.js":"99bb1d933830ab76b750a3da5b2d1624b8a20310","src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js":"0111b4c91706fa25e05db909be3982bf52b6e03a","src/sistemas/progresion/desbloqueos/core/infinity-challenges.js":"4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484","src/sistemas/progresion/desbloqueos/core/normal-challenges.js":"458f1ae4f28953a367a134d4bbe481181afe0c31","src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js":"2a1406f871abf8f836facb238f2b4d82d11f1356","src/sistemas/progresion/prestigio/core/big-crunch.js":"b55c8b0e447e689a401d9f11dff552dd921704e9","src/interfaz/proyecciones/core/secret-formula/tab-notifications.js":"69c65f7d3305eda08cf9e0f12da1a0c7b1b3397d","src/interfaz/proyecciones/core/secret-formula/tabs.js":"376688d56c2e7da7e2693b4d5ebca190af5ec224","src/interfaz/proyecciones/core/tabs.js":"29a6b0e19e3537ecaab19f50e812fcf148d4f5cc","src/datos/generales/core/game-events.js":"787e43afab91b5f42cae1f55f150779abc8113b7","src/motor/comandos/core/presentation-ports.js":"e49b58d0a4ee1a7b7673c90625b87589a2284ec9","src/interfaz/proyecciones/core/presentation-adapters.js":"f6e934c94450e09d52bf9c7fc7d106beccdc1548"};
 const currentBlobs=Object.fromEntries(Object.keys(expectedBlobs).map(p=>{const b=fs.readFileSync(path.join(root,p));return [p,crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')];}));
-const behaviorOnly=process.argv.includes('--compare-behavior');
 if(!behaviorOnly){assert.deepEqual(currentBlobs,expectedBlobs);assert.equal(Object.keys(sites).length,34);assert.equal(Object.keys(hits).length,32);}
 const report={scope:"P1.1n 7B.1 isolated baseline — actual source with explicit fixture doubles",records,hits,sites,sourceBlobs:currentBlobs};
 const evidence=process.env.P11N_BASELINE||path.join(__dirname,"corte-7b-linea-base.json");
 if(process.argv.includes("--capture")){assert(!behaviorOnly);fs.writeFileSync(evidence,JSON.stringify(report)+"\n");}
-else {const original=JSON.parse(fs.readFileSync(evidence,"utf8"));if(behaviorOnly)assert.deepEqual(report.records,original.records);else assert.deepEqual(report,original);}
+else {const original=JSON.parse(fs.readFileSync(evidence,"utf8"));if(behaviorOnly){assert.equal(Object.keys(sites).length,34);assert.equal(Object.keys(hits).length,32);for(const [family,a,b] of [["B",0,58],["F",58,183]]){const slice=report.records.slice(a,b);assert.deepEqual(slice,original.records.slice(a,b));console.log("7B2_TRACE_EXACT",family,slice.length,crypto.createHash("sha256").update(JSON.stringify(slice)).digest("hex"));}assert.deepEqual(report.records,original.records);}else assert.deepEqual(report,original);}
 console.log("7B_BASELINE_OK",records.length,Object.keys(sites).length,crypto.createHash("sha256").update(JSON.stringify(report)).digest("hex"));

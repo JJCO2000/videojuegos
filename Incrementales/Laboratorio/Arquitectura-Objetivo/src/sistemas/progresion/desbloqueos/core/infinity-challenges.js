@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { GameMechanicState } from "./game-mechanics";
@@ -154,9 +154,9 @@ export const InfinityChallenges = {
       if (value.lt(ic.unlockAM)) break;
       // This has a reasonably high likelihood of happening when the player isn't looking at the game, so
       // we also give it a tab notification
-      TabNotification.ICUnlock.clearTrigger();
+      TabNotificationPresentation.clear("ICUnlock");
       VisualNotificationPresentation.infinity(`You have unlocked Infinity Challenge ${ic.id}`, 7000);
-      TabNotification.ICUnlock.tryTrigger();
+      TabNotificationPresentation.trigger("ICUnlock");
     }
   },
   /**

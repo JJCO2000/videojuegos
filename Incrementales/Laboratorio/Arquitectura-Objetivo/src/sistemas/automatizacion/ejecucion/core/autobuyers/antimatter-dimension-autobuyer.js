@@ -1,4 +1,4 @@
-import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { EventPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { STANDARD_DIMENSION_COUNT } from "@/datos/dominios/produccion/cardinalidad-dimensiones.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 
@@ -149,7 +149,7 @@ export class AntimatterDimensionAutobuyerState extends UpgradeableAutobuyerState
     this.data.isUnlocked = false;
     this.data.isBought = false;
     this.data.bulk = 1;
-    TabNotification.newAutobuyer.clearTrigger();
+    TabNotificationPresentation.clear("newAutobuyer");
   }
 
   static get entryCount() { return STANDARD_DIMENSION_COUNT; }

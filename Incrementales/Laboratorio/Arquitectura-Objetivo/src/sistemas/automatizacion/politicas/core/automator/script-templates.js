@@ -1,3 +1,4 @@
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 /**
  * Class which handles the creation of all automator script templates, with the final script and potential
  * warnings for inputs being the only parts which are meant to be externally exposed. All the messy parsing
@@ -110,7 +111,7 @@ export class ScriptTemplate {
    */
   templateClimbEP(params) {
     this.lines.push("// Template: Climb EP");
-    this.lines.push(`notify "Running Template Climb EP (to ${format(params.finalEP)})"`);
+    this.lines.push(`notify "Running Template Climb EP (to ${TextPresentation.format(params.finalEP)})"`);
     this.storeTreeData(params);
     this.lines.push(`auto infinity ${this.parseAutobuyerProp(params.autoInfMode, params.autoInfValue)}`);
     this.lines.push(`auto eternity ${this.parseAutobuyerProp(params.autoEterMode, params.autoEterValue)}`);
@@ -131,7 +132,7 @@ export class ScriptTemplate {
    */
   templateGrindEternities(params) {
     this.lines.push("// Template: Grind Eternities");
-    this.lines.push(`notify "Running Template Grind Eternities (to ${format(params.eternities)})"`);
+    this.lines.push(`notify "Running Template Grind Eternities (to ${TextPresentation.format(params.eternities)})"`);
     this.storeTreeData(params);
     this.lines.push(this.storedTreeStr);
     this.lines.push("auto eternity 0 ep");
@@ -158,7 +159,7 @@ export class ScriptTemplate {
    */
   templateGrindInfinities(params) {
     this.lines.push("// Template: Grind Infinities");
-    this.lines.push(`notify "Running Template Grind Infinities (to ${format(params.infinities)})"`);
+    this.lines.push(`notify "Running Template Grind Infinities (to ${TextPresentation.format(params.infinities)})"`);
     this.storeTreeData(params);
     this.lines.push(this.storedTreeStr);
     this.lines.push("auto eternity off");
@@ -212,7 +213,7 @@ export class ScriptTemplate {
     if (!TimeStudy.eternityChallenge(params.ec)) this.warnings.push(`Specified template EC does not exist`);
     this.lines.push(`start ec ${params.ec}`);
 
-    if (params.completions > 5) this.warnings.push(`ECs cannot be completed more than ${formatInt(5)} times`);
+    if (params.completions > 5) this.warnings.push(`ECs cannot be completed more than ${TextPresentation.formatInt(5)} times`);
     this.lines.push(`wait pending completions >= ${params.completions}`);
     this.lines.push("eternity");
   }

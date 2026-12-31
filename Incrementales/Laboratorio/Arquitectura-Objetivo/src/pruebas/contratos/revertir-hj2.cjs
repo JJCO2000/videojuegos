@@ -1,3 +1,4 @@
+const {reverse7B2}=require("./revertir-7b2.cjs");
 // Exact H/J2 inverse; leaves earlier predecessor chain and runtime ports unchanged.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto");
 const targets=Object.freeze({
@@ -22,7 +23,7 @@ const targets=Object.freeze({
 });
 const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");};
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
-function reverseHJ2(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+function reverseHJ2(root,p,s=reverse7B2(root,p)){
  const t=targets[p];if(!t)return s;
  assert(!/\bGameUI\b/.test(s),p);
  s=once(s,'import { '+t.method+' } from "@/motor/comandos/core/presentation-ports.js";\n',"");

@@ -1,3 +1,4 @@
+import { TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { UpgradeableAutobuyerState } from "./autobuyer";
 
 export class BigCrunchAutobuyerState extends UpgradeableAutobuyerState {
@@ -82,7 +83,7 @@ export class BigCrunchAutobuyerState extends UpgradeableAutobuyerState {
 
   upgradeInterval(free) {
     super.upgradeInterval(free);
-    TabNotification.breakInfinity.tryTrigger();
+    TabNotificationPresentation.trigger("breakInfinity");
   }
 
   bumpAmount(mult) {

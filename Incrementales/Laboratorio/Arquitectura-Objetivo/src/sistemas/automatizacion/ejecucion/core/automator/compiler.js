@@ -1,3 +1,4 @@
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { lexer, tokenMap as T } from "./lexer";
 import { AutomatorCommands } from "./automator-commands";
 import { parser } from "./parser";
@@ -333,7 +334,7 @@ class Validator extends BaseVisitor {
       const ecNumber = parseFloat(ctx.ECNumber[0].image);
       if (!Number.isInteger(ecNumber) || ecNumber < 0 || ecNumber > 12) {
         this.addError(ctx.ECNumber, `Invalid Eternity Challenge ID ${ecNumber}`,
-          `Eternity Challenge ${ecNumber} does not exist, use an integer between ${format(1)} and ${format(12)}`);
+          `Eternity Challenge ${ecNumber} does not exist, use an integer between ${TextPresentation.format(1)} and ${TextPresentation.format(12)}`);
       }
       ctx.$cached.ec = ecNumber;
     }
@@ -392,7 +393,7 @@ class Validator extends BaseVisitor {
     }
     if (!Number.isInteger(ecNumber) || ecNumber < 1 || ecNumber > 12) {
       this.addError(errToken, `Invalid Eternity Challenge ID ${ecNumber}`,
-        `Eternity Challenge ${ecNumber} does not exist, use an integer between ${format(1)} and ${format(12)}`);
+        `Eternity Challenge ${ecNumber} does not exist, use an integer between ${TextPresentation.format(1)} and ${TextPresentation.format(12)}`);
     }
     ctx.$ecNumber = ecNumber;
   }

@@ -18,7 +18,7 @@ function createPort(name, methods) {
   };
 }
 
-const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort"]);
+const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "quantify", "quantifyInt"]);
 const quotes = createPort("QuotePresentation", ["createLine", "present"]);
 const transitions = createPort("PrestigePresentation", ["isDisplaying", "play"]);
 
@@ -26,7 +26,11 @@ export const TextPresentation = {
   register: implementation => text.register(implementation),
   wordCycle: (...args) => text.call("wordCycle", ...args),
   randomCrossWords: (...args) => text.call("randomCrossWords", ...args),
-  distort: (...args) => text.call("distort", ...args)
+  distort: (...args) => text.call("distort", ...args),
+  format: (...args) => text.call("format", ...args),
+  formatInt: (...args) => text.call("formatInt", ...args),
+  quantify: (...args) => text.call("quantify", ...args),
+  quantifyInt: (...args) => text.call("quantifyInt", ...args)
 };
 
 export const QuotePresentation = {
@@ -50,11 +54,15 @@ export const EventPresentation = Object.freeze({
 });
 
 // Synchronous notification boundary: it owns neither the trigger nor the economic state.
-const autobuyerNotification = createPort("AutobuyerNotificationPresentation", ["refresh"]);
+const autobuyerNotification = createPort("AutobuyerNotificationPresentation", ["refresh", "trigger", "clear"]);
 export const AutobuyerNotificationPresentation = Object.freeze({
   register: implementation => autobuyerNotification.register(implementation),
-  refresh: () => autobuyerNotification.call("refresh")
+  refresh: () => autobuyerNotification.call("refresh"),
+  trigger: key => autobuyerNotification.call("trigger", key),
+  clear: key => autobuyerNotification.call("clear", key)
 });
+// General name for the same registered boundary; preserve the historical currency consumer.
+export const TabNotificationPresentation = AutobuyerNotificationPresentation;
 
 // Synchronous DOM notification boundary; delivery, duration and state stay with the existing provider.
 const visualNotification = createPort("VisualNotificationPresentation", ["error", "success", "reality", "infinity", "blackHole", "strike", "automator"]);

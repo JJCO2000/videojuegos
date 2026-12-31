@@ -13,7 +13,7 @@ test("C5B-01: three exact predecessor blobs, single sync boundary and no direct 
 test("C5B-02: missing, invalid and duplicate providers rejected; delegate immediate call",()=>{
  const c=fixture(),p=c.notificationPort;let called=0;const sentinel={};
  assert.throws(()=>p.refresh(),/not registered/);assert.throws(()=>p.register({}),/Invalid/);
- p.register({refresh(){called++;return sentinel;}});assert.equal(p.refresh(),sentinel);assert.equal(called,1);
+ p.register({refresh(){called++;return sentinel;},trigger(){},clear(){}});assert.equal(p.refresh(),sentinel);assert.equal(called,1);
  assert.throws(()=>p.register({refresh(){}}),/already registered/);
 });
 test("C5B-03: adapter resolves both live authorities at call time, receivers, order and repeated invocation",()=>{

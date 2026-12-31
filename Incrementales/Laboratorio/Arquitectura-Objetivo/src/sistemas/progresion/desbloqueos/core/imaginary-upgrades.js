@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitPurchasableMechanicState, RebuyableMechanicState } from "./game-mechanics";
@@ -98,8 +98,8 @@ class ImaginaryUpgradeState extends BitPurchasableMechanicState {
     }
     if (this.id >= 15 && this.id <= 19) {
       // Need to clear before retriggering, or else it won't actually show up on subsequent upgrades
-      TabNotification.laitelaUnlock.clearTrigger();
-      TabNotification.laitelaUnlock.tryTrigger();
+      TabNotificationPresentation.clear("laitelaUnlock");
+      TabNotificationPresentation.trigger("laitelaUnlock");
     }
     if (this.id === 21) {
       Laitela.quotes.finalRowIM.show();
@@ -110,7 +110,7 @@ class ImaginaryUpgradeState extends BitPurchasableMechanicState {
       }
     }
     if (this.id === 25) {
-      TabNotification.pelleUnlock.tryTrigger();
+      TabNotificationPresentation.trigger("pelleUnlock");
     }
   }
 }

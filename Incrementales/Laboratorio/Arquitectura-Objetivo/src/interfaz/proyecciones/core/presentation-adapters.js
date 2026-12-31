@@ -6,7 +6,11 @@ import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
 TextPresentation.register({
   wordCycle: (...args) => wordShift.wordCycle(...args),
   randomCrossWords: (...args) => wordShift.randomCrossWords(...args),
-  distort: (...args) => zalgo(...args)
+  distort: (...args) => zalgo(...args),
+  format: (...args) => format(...args),
+  formatInt: (...args) => formatInt(...args),
+  quantify: (...args) => quantify(...args),
+  quantifyInt: (...args) => quantifyInt(...args)
 });
 
 const animations = {
@@ -33,9 +37,11 @@ EventPresentation.register({
 // Keep the two live authority lookups and their ordering; never defer presentation effects here.
 AutobuyerNotificationPresentation.register({
   refresh() {
-    TabNotification.newAutobuyer.clearTrigger();
-    TabNotification.newAutobuyer.tryTrigger();
-  }
+    this.clear("newAutobuyer");
+    this.trigger("newAutobuyer");
+  },
+  trigger: key => TabNotification[key].tryTrigger(),
+  clear: key => TabNotification[key].clearTrigger()
 });
 
 // Resolve the live notification receiver at invocation; forward exactly the supplied arguments.

@@ -1,3 +1,4 @@
+import { TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { DC } from "../../../../../datos/generales/core/constants.js";
 
 import { UpgradeableAutobuyerState } from "./autobuyer";
@@ -95,6 +96,6 @@ export class TickspeedAutobuyerState extends UpgradeableAutobuyerState {
     this.data.mode = AUTOBUYER_MODE.BUY_SINGLE;
     this.data.isUnlocked = false;
     this.data.isBought = false;
-    TabNotification.newAutobuyer.clearTrigger();
+    TabNotificationPresentation.clear("newAutobuyer");
   }
 }

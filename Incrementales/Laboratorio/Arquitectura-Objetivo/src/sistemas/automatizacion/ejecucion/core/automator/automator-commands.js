@@ -1,4 +1,4 @@
-import { VisualNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { VisualNotificationPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { standardizeAutomatorValues, tokenMap as T } from "./lexer";
@@ -51,7 +51,7 @@ function parseConditionalIntoText(ctx) {
     if (cv.children.AutomatorCurrency) return () => cv.children.AutomatorCurrency[0].image;
     const val = cv.children.$value;
     if (typeof val === "string") return () => val;
-    return () => format(val, 2, 2);
+    return () => TextPresentation.format(val, 2, 2);
   });
   const compareFn = comp.ComparisonOperator[0].image;
   return `${getters[0]()} ${compareFn} ${getters[1]()}`;
@@ -62,15 +62,15 @@ function findLastPrestigeRecord(layer) {
   let addedECs, gainedEP;
   switch (layer) {
     case "INFINITY":
-      return `${format(player.records.recentInfinities[0][1], 2)} IP`;
+      return `${TextPresentation.format(player.records.recentInfinities[0][1], 2)} IP`;
     case "ETERNITY":
       addedECs = AutomatorData.lastECCompletionCount;
-      gainedEP = `${format(player.records.recentEternities[0][1], 2)} EP`;
+      gainedEP = `${TextPresentation.format(player.records.recentEternities[0][1], 2)} EP`;
       return addedECs === 0
         ? `${gainedEP}`
         : `${gainedEP}, ${addedECs} completions`;
     case "REALITY":
-      return `${format(player.records.recentRealities[0][1], 2)} RM`;
+      return `${TextPresentation.format(player.records.recentRealities[0][1], 2)} RM`;
     default:
       throw Error(`Unrecognized prestige ${layer} in Automator event log`);
   }
@@ -117,7 +117,7 @@ export const AutomatorCommands = [
         if (advSetting && !EternityMilestone.bigCrunchModes.isReached) {
           V.addError((ctx.duration || ctx.xHighest)[0],
             "Advanced Infinity autobuyer settings are not unlocked",
-            `Reach ${quantifyInt("Eternity", EternityMilestone.bigCrunchModes.config.eternities)}
+            `Reach ${TextPresentation.quantifyInt("Eternity", EternityMilestone.bigCrunchModes.config.eternities)}
             to use this command`);
           return false;
         }
@@ -125,7 +125,7 @@ export const AutomatorCommands = [
       if (ctx.PrestigeEvent[0].tokenType === T.Eternity) {
         if (!EternityMilestone.autobuyerEternity.isReached) {
           V.addError(ctx.PrestigeEvent, "Eternity autobuyer is not unlocked",
-            `Reach ${quantifyInt("Eternity", EternityMilestone.autobuyerEternity.config.eternities)}
+            `Reach ${TextPresentation.quantifyInt("Eternity", EternityMilestone.autobuyerEternity.config.eternities)}
             to use this command`);
           return false;
         }
@@ -169,16 +169,16 @@ export const AutomatorCommands = [
           autobuyer.mode = durationMode;
           autobuyer.time = duration / 1000;
           // Can't do the units provided in the script because it's been parsed away like 4 layers up the call stack
-          currSetting = `${autobuyer.time > 1000 ? formatInt(autobuyer.time) : quantify("second", autobuyer.time)}`;
+          currSetting = `${autobuyer.time > 1000 ? TextPresentation.formatInt(autobuyer.time) : TextPresentation.quantify("second", autobuyer.time)}`;
         } else if (xHighest !== undefined) {
           autobuyer.mode = xHighestMode;
           autobuyer.xHighest = new Decimal(xHighest);
-          currSetting = `${format(xHighest, 2, 2)} times highest`;
+          currSetting = `${TextPresentation.format(xHighest, 2, 2)} times highest`;
         } else if (fixedAmount !== undefined) {
           autobuyer.mode = fixedMode;
           if (isReality) {
             autobuyer.rm = new Decimal(fixedAmount);
-            currSetting = `${format(autobuyer.rm, 2)} RM`;
+            currSetting = `${TextPresentation.format(autobuyer.rm, 2)} RM`;
           } else {
             autobuyer.amount = new Decimal(fixedAmount);
             currSetting = `${fixedAmount} ${ctx.PrestigeEvent[0].image === "infinity" ? "IP" : "EP"}`;
@@ -376,7 +376,7 @@ export const AutomatorCommands = [
         if (!V.isValidVarFormat(ctx.Identifier[0], AUTOMATOR_VAR_TYPES.DURATION)) {
           V.addError(ctx, `Constant ${ctx.Identifier[0].image} is not a valid time duration constant`,
             `Ensure that ${ctx.Identifier[0].image} is a number of seconds less than
-            ${format(Number.MAX_VALUE / 1000)}`);
+            ${TextPresentation.format(Number.MAX_VALUE / 1000)}`);
           return false;
         }
         const lookup = V.lookupVar(ctx.Identifier[0], AUTOMATOR_VAR_TYPES.DURATION);
@@ -439,7 +439,7 @@ export const AutomatorCommands = [
       if (ctx.PrestigeEvent && ctx.PrestigeEvent[0].tokenType === T.Eternity &&
         !EternityMilestone.autobuyerEternity.isReached) {
         V.addError(ctx.PrestigeEvent, "Eternity autobuyer is not unlocked",
-          `Reach ${quantifyInt("Eternity", EternityMilestone.autobuyerEternity.config.eternities)}
+          `Reach ${TextPresentation.quantifyInt("Eternity", EternityMilestone.autobuyerEternity.config.eternities)}
           to use this command`);
         return false;
       }
@@ -636,7 +636,7 @@ export const AutomatorCommands = [
             AutomatorData.logCommandEvent(`Could not purchase any of the specified Time Studies`, ctx.startLine);
           }
           if (purchasedStudies > 0 && finalPurchasedTS) {
-            AutomatorData.logCommandEvent(`Purchased ${quantifyInt("Time Study", purchasedStudies)} and stopped at
+            AutomatorData.logCommandEvent(`Purchased ${TextPresentation.quantifyInt("Time Study", purchasedStudies)} and stopped at
             Time Study ${finalPurchasedTS}, waiting to attempt to purchase more Time Studies`, ctx.startLine);
           }
           return AUTOMATOR_COMMAND_STATUS.NEXT_TICK_SAME_INSTRUCTION;
@@ -752,7 +752,7 @@ export const AutomatorCommands = [
           AutomatorData.logCommandEvent(`Fully loaded study preset ${presetRepresentation}`, ctx.startLine);
         } else if (afterCount > beforeCount) {
           AutomatorData.logCommandEvent(`Partially loaded study preset ${presetRepresentation}
-            (missing ${quantifyInt("study", missingStudyCount)})`, ctx.startLine);
+            (missing ${TextPresentation.quantifyInt("study", missingStudyCount)})`, ctx.startLine);
         }
         return ctx.Nowait !== undefined || missingStudyCount === 0
           ? AUTOMATOR_COMMAND_STATUS.NEXT_INSTRUCTION

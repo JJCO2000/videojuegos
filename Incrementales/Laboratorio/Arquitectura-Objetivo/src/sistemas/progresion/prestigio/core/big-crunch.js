@@ -1,7 +1,7 @@
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
-import { PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { PrestigePresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 
 export function bigCrunchAnimation() {
   PrestigePresentation.play("bigCrunch");
@@ -16,7 +16,7 @@ function handleChallengeCompletion() {
 
   // Clear the IC notification after the first completion (only) so that it can show it again for the next one
   const inIC = InfinityChallenge.isRunning;
-  if (inIC && !InfinityChallenge.current.isCompleted) TabNotification.ICUnlock.clearTrigger();
+  if (inIC && !InfinityChallenge.current.isCompleted) TabNotificationPresentation.clear("ICUnlock");
 
   challenge.complete();
   challenge.updateChallengeTime();

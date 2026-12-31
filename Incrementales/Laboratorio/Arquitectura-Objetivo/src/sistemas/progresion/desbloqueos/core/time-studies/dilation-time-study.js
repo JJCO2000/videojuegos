@@ -1,3 +1,4 @@
+import { TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { TimeStudy } from "./normal-time-study";
@@ -45,7 +46,7 @@ export class DilationTimeStudyState extends TimeStudyState {
       if (Ra.unlocks.unlockDilationStartingTP.canBeApplied && !isInCelestialReality() && !Pelle.isDoomed) {
         Currency.tachyonParticles.bumpTo(getTP(Ra.unlocks.unlockDilationStartingTP.effectOrDefault(0), false));
       }
-      TabNotification.dilationAfterUnlock.tryTrigger();
+      TabNotificationPresentation.trigger("dilationAfterUnlock");
     }
     if (this.id === 6) {
       // ID 6 is the reality unlock study

@@ -1,3 +1,4 @@
+const {reverse7B2}=require("./revertir-7b2.cjs");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const baseline=[
   {
@@ -12,7 +13,7 @@ const baseline=[
 const importLine="import { EventPresentation } from \"@/motor/comandos/core/presentation-ports.js\";\n";
 function blob(s){const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");}
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
-function reverseProduction(root,p,s=fs.readFileSync(path.join(root,p),"utf8")){
+function reverseProduction(root,p,s=reverse7B2(root,p)){
  const e=baseline.find(x=>x.path===p);if(!e)return s;
  s=once(s,importLine,"");
  s=once(s,"EventPresentation.requestUpdate();","GameUI.update();");

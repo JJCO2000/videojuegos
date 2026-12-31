@@ -1,3 +1,4 @@
+const {reverse7B2}=require("./revertir-7b2.cjs");
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {reverseEC03}=require('./revertir-ec03.cjs');
 const baseline=[
@@ -27,7 +28,7 @@ const portTail="\n// Forward presentation effects to the existing UI queue; no q
 const adapterTail="\n// Resolve the live UI authority only when called, after global composition.\nEventPresentation.register({\n  dispatch: (event, args) => GameUI.dispatch(event, args),\n  requestUpdate: () => GameUI.update()\n});\n";
 function blob(s){const b=Buffer.from(s);return crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");}
 function once(s,a,b){assert.equal(s.split(a).length-1,1,a);return s.replace(a,()=>b);}
-function reverseEventPresentation(root,p,source=fs.readFileSync(path.join(root,p),"utf8")){
+function reverseEventPresentation(root,p,source=reverse7B2(root,p)){
  const e=baseline.find(x=>x.path===p);assert(e,p);let s=source;
  if(p.endsWith('/presentation-ports.js')||p.endsWith('/presentation-adapters.js'))s=reverseEC03(root,p,s);
  if(p.endsWith("/event-hub.js")){s=once(s,importLine+"\n","");s=once(s,"EventPresentation.dispatch(event, args);","GameUI.dispatch(event, args);");}

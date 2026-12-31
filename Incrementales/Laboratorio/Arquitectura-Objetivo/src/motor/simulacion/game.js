@@ -1,4 +1,4 @@
-import { EventPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { EventPresentation, TabNotificationPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import TWEEN from "tween.js";
 
 import { ElectronRuntime, SteamRuntime } from "@/adaptadores/plataforma/src/steam/index.js";
@@ -82,7 +82,7 @@ export function breakInfinity() {
   // There's a potential migration edge case involving already-maxed autobuyers; this should give the achievement
   Achievement(61).tryUnlock();
   player.break = !player.break;
-  TabNotification.ICUnlock.tryTrigger();
+  TabNotificationPresentation.trigger("ICUnlock");
   EventHub.dispatch(player.break ? GAME_EVENT.BREAK_INFINITY : GAME_EVENT.FIX_INFINITY);
   EventPresentation.requestUpdate();
 }
