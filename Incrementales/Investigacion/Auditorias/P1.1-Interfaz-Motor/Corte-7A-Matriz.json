@@ -1,0 +1,4838 @@
+{
+  "scope": "P1.1n Corte 7A; clasificación estática y agrupación de referencias pendientes; sin runtime",
+  "sourceCommit": "c03b6f550aaa817d8764aaa928d9ca1f77c166a8",
+  "previousEvidenceBlob": "0f7c8eece692de061500e7db1dbd66603696d807",
+  "historicalReconciliation": {
+    "PROTEGIDA": 584,
+    "LEGITIMA": 5372,
+    "INDEBIDA": 281
+  },
+  "sourceAndProviderFiles": 61,
+  "verification": {
+    "historicalGroups": 123,
+    "classificationRows": 125,
+    "references": 281,
+    "allGroupCountsMatch": true,
+    "method": "Conteo lexical de símbolo exacto en líneas de inventario, revisado contra contenido en commit fijado; se excluyen los sitios ya protegidos/legítimos de grupos mixtos. No es nuevo escaneo AST ni prueba conductual.",
+    "mixedGroups": [
+      "G002: 1002/1003 protegidas, 219 persistida; 11 informe",
+      "G004: 890 protegida",
+      "G007: 1097 legítima",
+      "G119: 148 selector, 486/512/527/530 simulación"
+    ]
+  },
+  "decisions": {
+    "INTERVENIR": 182,
+    "EVIDENCIA_ADICIONAL": 64,
+    "PROYECCION_ACOTADA": 28,
+    "PROTECCION_PROPUESTA": 7
+  },
+  "families": [
+    {
+      "id": "A",
+      "name": "Modal y mensajes inmediatos",
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones.",
+      "references": 75,
+      "groups": [
+        "G001",
+        "G002-A",
+        "G003",
+        "G004",
+        "G027",
+        "G030",
+        "G036",
+        "G037",
+        "G038",
+        "G039",
+        "G040",
+        "G041",
+        "G047",
+        "G048",
+        "G049",
+        "G050",
+        "G052",
+        "G054",
+        "G057",
+        "G058",
+        "G061",
+        "G062",
+        "G063",
+        "G064",
+        "G070",
+        "G071",
+        "G072",
+        "G081",
+        "G082",
+        "G085",
+        "G088",
+        "G091",
+        "G097",
+        "G099",
+        "G102",
+        "G103",
+        "G113",
+        "G123"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Avisos de pestañas",
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast.",
+      "references": 12,
+      "groups": [
+        "G005",
+        "G009",
+        "G010",
+        "G011",
+        "G053",
+        "G055",
+        "G059",
+        "G065",
+        "G100"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Navegación y citas",
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones.",
+      "references": 33,
+      "groups": [
+        "G006",
+        "G007",
+        "G046",
+        "G051",
+        "G056",
+        "G060",
+        "G066",
+        "G067",
+        "G069",
+        "G073",
+        "G078",
+        "G083",
+        "G084",
+        "G092",
+        "G095",
+        "G098",
+        "G101",
+        "G104",
+        "G116",
+        "G117"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Tutorial",
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado.",
+      "references": 17,
+      "groups": [
+        "G008",
+        "G015",
+        "G016",
+        "G028",
+        "G029",
+        "G033",
+        "G034",
+        "G042",
+        "G043",
+        "G044",
+        "G045"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Automator: edición, compilación de bloques y selección",
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser.",
+      "references": 51,
+      "groups": [
+        "G012",
+        "G013",
+        "G014",
+        "G017",
+        "G023"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Automator: diagnóstico y plantillas",
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser.",
+      "references": 22,
+      "groups": [
+        "G018",
+        "G019",
+        "G020",
+        "G021",
+        "G022",
+        "G024",
+        "G025"
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Notación que interviene en la lógica",
+      "authority": "Notations.current y Notation.emoji; la opción persistida y la vista no son necesariamente equivalentes al inicializar.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar manual/auto/bulk, contador emojiGalaxies, UI no inicializada, cambio de notación; no usar opción persistida como sustituto sin demostrar equivalencia.",
+      "references": 4,
+      "groups": [
+        "G031",
+        "G032"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Proyecciones exclusivamente visuales",
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural.",
+      "references": 28,
+      "groups": [
+        "G026",
+        "G035",
+        "G074",
+        "G075",
+        "G076",
+        "G077",
+        "G079",
+        "G080",
+        "G086",
+        "G093",
+        "G094",
+        "G096"
+      ]
+    },
+    {
+      "id": "I",
+      "name": "Gestos y selección manual",
+      "authority": "Estado UI de doble clic y selección de glifos; afecta entrada y confirmación.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar doble clic 750ms, auto/manual, coste/ruta no modificados; selección activa, shift y cancelación.",
+      "references": 9,
+      "groups": [
+        "G068",
+        "G115",
+        "G119-I"
+      ]
+    },
+    {
+      "id": "J",
+      "name": "Simulación amplificada y final del juego",
+      "authority": "Modal progressBar, botones Quick/Skip, Async e intervalos.",
+      "decision": "PROTECCION_PROPUESTA",
+      "risk": "alto",
+      "validation": "Conservar provisionalmente sin mover; estudiar acoplamiento funcional y certificar generación, skip/quick/normal, max/current, stop/start y final del juego antes de decidir. No reclasificar histórico.",
+      "references": 7,
+      "groups": [
+        "G087",
+        "G114",
+        "G119-J"
+      ]
+    },
+    {
+      "id": "K",
+      "name": "Ciclo de vida y apariencia",
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras.",
+      "references": 10,
+      "groups": [
+        "G105",
+        "G106",
+        "G107",
+        "G108",
+        "G109",
+        "G110",
+        "G111",
+        "G112",
+        "G118"
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Descripciones matemáticas y SSOT",
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva.",
+      "references": 11,
+      "groups": [
+        "G089",
+        "G090",
+        "G120",
+        "G121",
+        "G122"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Historial de Eternity persistido",
+      "authority": "Texto de reto en player.records.recentEternities",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "validation": "Validar formato y consumidores de historial, compatibilidad de saves y exportación sin cambiar estructura; no sustituir por IDs sin migración aprobada.",
+      "references": 2,
+      "groups": [
+        "G002-R"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "G001",
+      "historical": {
+        "source": "src/motor/estado/core/speedrun.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          9
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 9,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "c725fc7067691a8b6475f955f83907aade8f717a",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G002-A",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 13,
+        "currentLines": [
+          219,
+          761,
+          762,
+          767,
+          773,
+          774,
+          779,
+          797,
+          800,
+          802,
+          803,
+          806,
+          1002,
+          1003
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 761,
+          "count": 1
+        },
+        {
+          "line": 762,
+          "count": 1
+        },
+        {
+          "line": 767,
+          "count": 1
+        },
+        {
+          "line": 773,
+          "count": 1
+        },
+        {
+          "line": 774,
+          "count": 1
+        },
+        {
+          "line": 779,
+          "count": 1
+        },
+        {
+          "line": 797,
+          "count": 1
+        },
+        {
+          "line": 800,
+          "count": 1
+        },
+        {
+          "line": 802,
+          "count": 1
+        },
+        {
+          "line": 803,
+          "count": 1
+        },
+        {
+          "line": 806,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [
+        1002,
+        1003
+      ],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 11,
+      "rationale": "Texto de informe de Laitela; las dos referencias de la barra offline en este mismo grupo no pertenecen al inventario pendiente.",
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G002-R",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 13,
+        "currentLines": [
+          219,
+          761,
+          762,
+          767,
+          773,
+          774,
+          779,
+          797,
+          800,
+          802,
+          803,
+          806,
+          1002,
+          1003
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "M",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 219,
+          "count": 2
+        }
+      ],
+      "excludedHistoricalLines": [
+        1002,
+        1003
+      ],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "rationale": "Texto formateado almacenado en player.records.recentEternities; no es un mensaje transitorio. Conservar formato, persistencia y compatibilidad de partidas.",
+      "authority": "Texto de reto en player.records.recentEternities",
+      "validation": "Validar formato y consumidores de historial, compatibilidad de saves y exportación sin cambiar estructura; no sustituir por IDs sin migración aprobada."
+    },
+    {
+      "id": "G003",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 4,
+        "currentLines": [
+          755,
+          756,
+          795,
+          798
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 755,
+          "count": 1
+        },
+        {
+          "line": 756,
+          "count": 1
+        },
+        {
+          "line": 795,
+          "count": 1
+        },
+        {
+          "line": 798,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 4,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G004",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          787,
+          890
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 787,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [
+        890
+      ],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G005",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          85
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 85,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G006",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          635,
+          639
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 635,
+          "count": 1
+        },
+        {
+          "line": 639,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G007",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tabs",
+        "count": 3,
+        "currentLines": [
+          632,
+          633,
+          638,
+          1097
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 632,
+          "count": 1
+        },
+        {
+          "line": 633,
+          "count": 1
+        },
+        {
+          "line": 638,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [
+        1097
+      ],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 3,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G008",
+      "historical": {
+        "source": "src/motor/simulacion/game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 1,
+        "currentLines": [
+          476
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 476,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3fd0dba94ef710a6f8f2157490c4e3e8baf39a2b",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 1,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G009",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          152
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 152,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "aa1a26f30e00be220a9f1d73830a1ba69328140c",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G010",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          85
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 85,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "cbb5f0b65365b01d6ec95ae4dbd41fff7b7ad85f",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G011",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          98
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 98,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "438b3b948c1823b77812218667616c86fca560fa",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G012",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue",
+        "symbol": "BlockAutomator",
+        "count": 10,
+        "currentLines": [
+          262,
+          312,
+          324,
+          396,
+          410,
+          474,
+          1045,
+          1054,
+          1064
+        ],
+        "historicalReason": "D09",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "E",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 262,
+          "count": 2
+        },
+        {
+          "line": 312,
+          "count": 1
+        },
+        {
+          "line": 324,
+          "count": 1
+        },
+        {
+          "line": 396,
+          "count": 1
+        },
+        {
+          "line": 410,
+          "count": 1
+        },
+        {
+          "line": 474,
+          "count": 1
+        },
+        {
+          "line": 1045,
+          "count": 1
+        },
+        {
+          "line": 1054,
+          "count": 1
+        },
+        {
+          "line": 1064,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "providerBlob": "3f670b574c7f88d6d29377fe6f56548e5df0dc06",
+      "references": 10,
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser."
+    },
+    {
+      "id": "G013",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+        "symbol": "AutomatorTextUI",
+        "count": 15,
+        "currentLines": [
+          261,
+          311,
+          323,
+          343,
+          354,
+          355,
+          359,
+          360,
+          366,
+          367,
+          368,
+          369,
+          393,
+          1052,
+          1066
+        ],
+        "historicalReason": "D09",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "E",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 261,
+          "count": 1
+        },
+        {
+          "line": 311,
+          "count": 1
+        },
+        {
+          "line": 323,
+          "count": 1
+        },
+        {
+          "line": 343,
+          "count": 1
+        },
+        {
+          "line": 354,
+          "count": 1
+        },
+        {
+          "line": 355,
+          "count": 1
+        },
+        {
+          "line": 359,
+          "count": 1
+        },
+        {
+          "line": 360,
+          "count": 1
+        },
+        {
+          "line": 366,
+          "count": 1
+        },
+        {
+          "line": 367,
+          "count": 1
+        },
+        {
+          "line": 368,
+          "count": 1
+        },
+        {
+          "line": 369,
+          "count": 1
+        },
+        {
+          "line": 393,
+          "count": 1
+        },
+        {
+          "line": 1052,
+          "count": 1
+        },
+        {
+          "line": 1066,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "providerBlob": "88bb361532be6679be2d5806750367d8acaeb254",
+      "references": 15,
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser."
+    },
+    {
+      "id": "G014",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tabs",
+        "count": 2,
+        "currentLines": [
+          304,
+          315
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "E",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 304,
+          "count": 1
+        },
+        {
+          "line": 315,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser."
+    },
+    {
+      "id": "G015",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "TUTORIAL_STATE",
+        "count": 1,
+        "currentLines": [
+          1041
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 1041,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 1,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G016",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 1,
+        "currentLines": [
+          1041
+        ],
+        "historicalReason": "D05",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 1041,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "205f6d24faf6fdca40fa9f126e792792db8b16f9",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 1,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G017",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+        "symbol": "automatorBlocksMap",
+        "count": 23,
+        "currentLines": [
+          215,
+          250,
+          265,
+          280,
+          329,
+          358,
+          424,
+          485,
+          514,
+          550,
+          593,
+          680,
+          766,
+          784,
+          820,
+          858,
+          925,
+          934,
+          976,
+          1018,
+          1060,
+          1084,
+          1105
+        ],
+        "historicalReason": "D09",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "E",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 215,
+          "count": 1
+        },
+        {
+          "line": 250,
+          "count": 1
+        },
+        {
+          "line": 265,
+          "count": 1
+        },
+        {
+          "line": 280,
+          "count": 1
+        },
+        {
+          "line": 329,
+          "count": 1
+        },
+        {
+          "line": 358,
+          "count": 1
+        },
+        {
+          "line": 424,
+          "count": 1
+        },
+        {
+          "line": 485,
+          "count": 1
+        },
+        {
+          "line": 514,
+          "count": 1
+        },
+        {
+          "line": 550,
+          "count": 1
+        },
+        {
+          "line": 593,
+          "count": 1
+        },
+        {
+          "line": 680,
+          "count": 1
+        },
+        {
+          "line": 766,
+          "count": 1
+        },
+        {
+          "line": 784,
+          "count": 1
+        },
+        {
+          "line": 820,
+          "count": 1
+        },
+        {
+          "line": 858,
+          "count": 1
+        },
+        {
+          "line": 925,
+          "count": 1
+        },
+        {
+          "line": 934,
+          "count": 1
+        },
+        {
+          "line": 976,
+          "count": 1
+        },
+        {
+          "line": 1018,
+          "count": 1
+        },
+        {
+          "line": 1060,
+          "count": 1
+        },
+        {
+          "line": 1084,
+          "count": 1
+        },
+        {
+          "line": 1105,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "1aa7ea713031daebd488e77b253d366332280091",
+      "references": 23,
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser."
+    },
+    {
+      "id": "G018",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 7,
+        "currentLines": [
+          54,
+          65,
+          68,
+          73,
+          176,
+          181,
+          379
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 54,
+          "count": 1
+        },
+        {
+          "line": 65,
+          "count": 1
+        },
+        {
+          "line": 68,
+          "count": 1
+        },
+        {
+          "line": 73,
+          "count": 1
+        },
+        {
+          "line": 176,
+          "count": 1
+        },
+        {
+          "line": 181,
+          "count": 1
+        },
+        {
+          "line": 379,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 7,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G019",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          172
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 172,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G020",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantify",
+        "count": 1,
+        "currentLines": [
+          172
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 172,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G021",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantifyInt",
+        "count": 5,
+        "currentLines": [
+          120,
+          128,
+          442,
+          639,
+          755
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 120,
+          "count": 1
+        },
+        {
+          "line": 128,
+          "count": 1
+        },
+        {
+          "line": 442,
+          "count": 1
+        },
+        {
+          "line": 639,
+          "count": 1
+        },
+        {
+          "line": 755,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "974fdc9d2c5be81151d60848e32113434d0d1432",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 5,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G022",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 4,
+        "currentLines": [
+          336,
+          395
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 336,
+          "count": 2
+        },
+        {
+          "line": 395,
+          "count": 2
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "542de914ceb0a65455c83deffbe390c685afefb9",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 4,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G023",
+      "historical": {
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "UIID",
+        "count": 1,
+        "currentLines": [
+          491
+        ],
+        "historicalReason": "D09",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "E",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 491,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "542de914ceb0a65455c83deffbe390c685afefb9",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 1,
+      "authority": "Editor de texto/bloques, catálogo de bloques, UIID y pestaña activa.",
+      "validation": "Auditar flujos diferenciados de edición y ejecución, borrador sin guardar, límites, undo/redo, fallback preserveText, round-trip, identidad de bloques; decidir contrato o reubicación sin duplicar el parser."
+    },
+    {
+      "id": "G024",
+      "historical": {
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 3,
+        "currentLines": [
+          113,
+          134,
+          161
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 113,
+          "count": 1
+        },
+        {
+          "line": 134,
+          "count": 1
+        },
+        {
+          "line": 161,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 3,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G025",
+      "historical": {
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          215
+        ],
+        "historicalReason": "D08",
+        "family6A": null,
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "F",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 215,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "99bb1d933830ab76b750a3da5b2d1624b8a20310",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Formateo de mensajes/log y scripts generados.",
+      "validation": "Pruebas exactas de texto, errores, línea, formato dependiente de notación y scripts generados; no cambiar sintaxis, ejecución ni parser."
+    },
+    {
+      "id": "G026",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 1,
+        "currentLines": [
+          140
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 140,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "rationale": "Getter unlockedByBoost devuelve descripción visual derivada de DimBoost.power; no efectúa la compra.",
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G027",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          220
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 220,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G028",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "TUTORIAL_STATE",
+        "count": 1,
+        "currentLines": [
+          229
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 229,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 1,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G029",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 1,
+        "currentLines": [
+          229
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 229,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6b90990f1f2550a2f2443825eb250e0169e5f2b1",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 1,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G030",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          145
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 145,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G031",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+        "symbol": "Notation",
+        "count": 2,
+        "currentLines": [
+          131,
+          171
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "G",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 131,
+          "count": 1
+        },
+        {
+          "line": 171,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "providerBlob": "3e3424a3a39a9334785e2442b3bff2b2d475a454",
+      "references": 2,
+      "authority": "Notations.current y Notation.emoji; la opción persistida y la vista no son necesariamente equivalentes al inicializar.",
+      "validation": "Probar manual/auto/bulk, contador emojiGalaxies, UI no inicializada, cambio de notación; no usar opción persistida como sustituto sin demostrar equivalencia."
+    },
+    {
+      "id": "G032",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+        "symbol": "Notations",
+        "count": 2,
+        "currentLines": [
+          131,
+          171
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "G",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 131,
+          "count": 1
+        },
+        {
+          "line": 171,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "providerBlob": "3e3424a3a39a9334785e2442b3bff2b2d475a454",
+      "references": 2,
+      "authority": "Notations.current y Notation.emoji; la opción persistida y la vista no son necesariamente equivalentes al inicializar.",
+      "validation": "Probar manual/auto/bulk, contador emojiGalaxies, UI no inicializada, cambio de notación; no usar opción persistida como sustituto sin demostrar equivalencia."
+    },
+    {
+      "id": "G033",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "TUTORIAL_STATE",
+        "count": 2,
+        "currentLines": [
+          157,
+          178
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 157,
+          "count": 1
+        },
+        {
+          "line": 178,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G034",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 2,
+        "currentLines": [
+          157,
+          178
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 157,
+          "count": 1
+        },
+        {
+          "line": 178,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "3f543fa035b00bd95daa1f4fd39fd58d1dbc59db",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G035",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 2,
+        "currentLines": [
+          62,
+          76
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "occurrences": [
+        {
+          "line": 62,
+          "count": 1
+        },
+        {
+          "line": 76,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6449d38699e6115801b82e65a51e2e62bbadc99d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G036",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 1,
+        "currentLines": [
+          825
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 825,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G037",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          280
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 280,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G038",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantifyInt",
+        "count": 1,
+        "currentLines": [
+          359
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 359,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G039",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 6,
+        "currentLines": [
+          304,
+          321,
+          329,
+          359,
+          819,
+          887
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 304,
+          "count": 1
+        },
+        {
+          "line": 321,
+          "count": 1
+        },
+        {
+          "line": 329,
+          "count": 1
+        },
+        {
+          "line": 359,
+          "count": 1
+        },
+        {
+          "line": 819,
+          "count": 1
+        },
+        {
+          "line": 887,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "7c45ad857c40fdb509a33675e5cd61ea32155f2a",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 6,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G040",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 4,
+        "currentLines": [
+          26,
+          43,
+          61,
+          125
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 26,
+          "count": 1
+        },
+        {
+          "line": 43,
+          "count": 1
+        },
+        {
+          "line": 61,
+          "count": 1
+        },
+        {
+          "line": 125,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "64efdb234393a468d15c444641ded17cb2bc6e30",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 4,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G041",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          54
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 54,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "8797b25469542c78484f1d462479d11dc2d06eb2",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G042",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "TUTORIAL_STATE",
+        "count": 2,
+        "currentLines": [
+          55,
+          69
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 55,
+          "count": 1
+        },
+        {
+          "line": 69,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a67c8c7c7a817f3cb5b3d1d0f0446134dadaddf0",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G043",
+      "historical": {
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 2,
+        "currentLines": [
+          55,
+          69
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 55,
+          "count": 1
+        },
+        {
+          "line": 69,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a67c8c7c7a817f3cb5b3d1d0f0446134dadaddf0",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G044",
+      "historical": {
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "TUTORIAL_STATE",
+        "count": 2,
+        "currentLines": [
+          170,
+          171
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 170,
+          "count": 1
+        },
+        {
+          "line": 171,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G045",
+      "historical": {
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+        "symbol": "Tutorial",
+        "count": 2,
+        "currentLines": [
+          170,
+          171
+        ],
+        "historicalReason": "D05",
+        "family6A": "T-tutorial",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "D",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 170,
+          "count": 1
+        },
+        {
+          "line": 171,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed",
+      "providerBlob": "a26315ceee0763c630a59f041d1147feff1cec3a",
+      "references": 2,
+      "authority": "Tutorial y TUTORIAL_STATE; estado persistente y reflejo UI.",
+      "validation": "Probar progresión, compras en mismo tick, guardas, tutorialActive y sincronización; conservar la autoridad de player y no crear segundo estado."
+    },
+    {
+      "id": "G046",
+      "historical": {
+        "source": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          250
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 250,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "0695bdaac03c6c42192a0c2d3b66bc67dd399327",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G047",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          65
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 65,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "fc0adac7b33cee53e5bc04eea2d196b3a75281db",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G048",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantify",
+        "count": 2,
+        "currentLines": [
+          262,
+          270
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 262,
+          "count": 1
+        },
+        {
+          "line": 270,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G049",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantifyInt",
+        "count": 2,
+        "currentLines": [
+          257,
+          267
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 257,
+          "count": 1
+        },
+        {
+          "line": 267,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G050",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          191,
+          272
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 191,
+          "count": 1
+        },
+        {
+          "line": 272,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G051",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          185,
+          219
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 185,
+          "count": 1
+        },
+        {
+          "line": 219,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "f3bc8f97884aa9482dd1d0362f64728726c3bb52",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G052",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          66
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 66,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G053",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 3,
+        "currentLines": [
+          101,
+          102,
+          113
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-notificacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 101,
+          "count": 1
+        },
+        {
+          "line": 102,
+          "count": 1
+        },
+        {
+          "line": 113,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "0111b4c91706fa25e05db909be3982bf52b6e03a",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 3,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G054",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          50
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 50,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G055",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 2,
+        "currentLines": [
+          157,
+          159
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-notificacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 157,
+          "count": 1
+        },
+        {
+          "line": 159,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 2,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G056",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          59,
+          104
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 59,
+          "count": 1
+        },
+        {
+          "line": 104,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4f4a6287a5cdb5ec3441bb3cf10dfd55125e2484",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G057",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 2,
+        "currentLines": [
+          18,
+          19
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 18,
+          "count": 1
+        },
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G058",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          18,
+          80
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 18,
+          "count": 1
+        },
+        {
+          "line": 80,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G059",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          112
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-notificacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 112,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G060",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 4,
+        "currentLines": [
+          74,
+          85,
+          94,
+          136
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 74,
+          "count": 1
+        },
+        {
+          "line": 85,
+          "count": 1
+        },
+        {
+          "line": 94,
+          "count": 1
+        },
+        {
+          "line": 136,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 4,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G061",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          90,
+          92
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 90,
+          "count": 1
+        },
+        {
+          "line": 92,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "70b01890749d40f488d3cb36da38d82cb8111aed",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G062",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          74
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 74,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "7cd91a01b2269ae9913292ab3f03a03d38616cef",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G063",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 3,
+        "currentLines": [
+          53,
+          54,
+          56
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 53,
+          "count": 1
+        },
+        {
+          "line": 54,
+          "count": 1
+        },
+        {
+          "line": 56,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 3,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G064",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          53
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 53,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G065",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          48
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-notificacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 48,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G066",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          36,
+          59
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 36,
+          "count": 1
+        },
+        {
+          "line": 59,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G067",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          36
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 36,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "1ab118e4a40c01e3c1d90a3398ecaf1d3c11a610",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G068",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "ui",
+        "count": 4,
+        "currentLines": [
+          21,
+          23,
+          27,
+          32
+        ],
+        "historicalReason": "D05",
+        "family6A": "U-estado-ui",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "I",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 21,
+          "count": 1
+        },
+        {
+          "line": 23,
+          "count": 1
+        },
+        {
+          "line": 27,
+          "count": 1
+        },
+        {
+          "line": 32,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "1ab118e4a40c01e3c1d90a3398ecaf1d3c11a610",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 4,
+      "authority": "Estado UI de doble clic y selección de glifos; afecta entrada y confirmación.",
+      "validation": "Probar doble clic 750ms, auto/manual, coste/ruta no modificados; selección activa, shift y cancelación."
+    },
+    {
+      "id": "G069",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          153
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 153,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "47cbfdabbf5ccc86b782303844ced9eb364b481b",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G070",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          116
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 116,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G071",
+      "historical": {
+        "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          116
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 116,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2d6a2559aa016cd31dffe595b386ccfb8b76c62d",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G072",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          89
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 89,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G073",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          248
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 248,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a8b3e9a26da701edf8ddb9bfd5fc42ea9deb238",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G074",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 2,
+        "currentLines": [
+          24,
+          49
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 24,
+          "count": 1
+        },
+        {
+          "line": 49,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4378b994f2c0fab3a2f77ed09462c2f41ac0617e",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G075",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 8,
+        "currentLines": [
+          32,
+          41,
+          42,
+          69,
+          100,
+          108,
+          110
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 32,
+          "count": 1
+        },
+        {
+          "line": 41,
+          "count": 1
+        },
+        {
+          "line": 42,
+          "count": 1
+        },
+        {
+          "line": 69,
+          "count": 1
+        },
+        {
+          "line": 100,
+          "count": 2
+        },
+        {
+          "line": 108,
+          "count": 1
+        },
+        {
+          "line": 110,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4378b994f2c0fab3a2f77ed09462c2f41ac0617e",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 8,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G076",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatPercents",
+        "count": 2,
+        "currentLines": [
+          106,
+          107
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 106,
+          "count": 1
+        },
+        {
+          "line": 107,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4378b994f2c0fab3a2f77ed09462c2f41ac0617e",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G077",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 2,
+        "currentLines": [
+          70,
+          110
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 70,
+          "count": 1
+        },
+        {
+          "line": 110,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4378b994f2c0fab3a2f77ed09462c2f41ac0617e",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G078",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          24,
+          146
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 24,
+          "count": 1
+        },
+        {
+          "line": 146,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "6ee97cbf3fa6c51e67372291cdfab46495140c6f",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G079",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 2,
+        "currentLines": [
+          23,
+          35
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 23,
+          "count": 1
+        },
+        {
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G080",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatRarity",
+        "count": 1,
+        "currentLines": [
+          35
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G081",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 2,
+        "currentLines": [
+          210,
+          216
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 210,
+          "count": 1
+        },
+        {
+          "line": 216,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G082",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          209,
+          215
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 209,
+          "count": 1
+        },
+        {
+          "line": 215,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G083",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          354
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 354,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "4a108116b162bd4a72b01ad9b28b33ed55375916",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G084",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          130
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 130,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "d6c076b2b2458000d0a9b18a7bcd051e3fdc869b",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G085",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          288
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 288,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G086",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatPercents",
+        "count": 1,
+        "currentLines": [
+          80
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "occurrences": [
+        {
+          "line": 80,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "376d8e91ca2059e5aeb914eb75593f7019ca2c2d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G087",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "ui",
+        "count": 1,
+        "currentLines": [
+          46
+        ],
+        "historicalReason": "D05",
+        "family6A": "U-estado-ui",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "J",
+      "decision": "PROTECCION_PROPUESTA",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 46,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "67fbd8731d6f649c14d0e53da79f4e7bc10a83e8",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 1,
+      "authority": "Modal progressBar, botones Quick/Skip, Async e intervalos.",
+      "validation": "Conservar provisionalmente sin mover; estudiar acoplamiento funcional y certificar generación, skip/quick/normal, max/current, stop/start y final del juego antes de decidir. No reclasificar histórico."
+    },
+    {
+      "id": "G088",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          80
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 80,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G089",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatPercents",
+        "count": 2,
+        "currentLines": [
+          251,
+          253
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "L",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 251,
+          "count": 1
+        },
+        {
+          "line": 253,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva."
+    },
+    {
+      "id": "G090",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 5,
+        "currentLines": [
+          239,
+          240,
+          242,
+          245,
+          248
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "L",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 239,
+          "count": 1
+        },
+        {
+          "line": 240,
+          "count": 1
+        },
+        {
+          "line": 242,
+          "count": 1
+        },
+        {
+          "line": 245,
+          "count": 1
+        },
+        {
+          "line": 248,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 5,
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva."
+    },
+    {
+      "id": "G091",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 4,
+        "currentLines": [
+          71,
+          72,
+          78,
+          79
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 71,
+          "count": 1
+        },
+        {
+          "line": 72,
+          "count": 1
+        },
+        {
+          "line": 78,
+          "count": 1
+        },
+        {
+          "line": 79,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "9c932905ce677ff6070818d665ed3472cd5ae87d",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 4,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G092",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          46
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 46,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "d18e0a15d79a47113fbe323c972cae769d472707",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G093",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 1,
+        "currentLines": [
+          70
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "occurrences": [
+        {
+          "line": 70,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "b38380f6e514d2e08db803dc09ccaf604d63eae8",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G094",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+        "symbol": "CosmeticGlyphTypes",
+        "count": 3,
+        "currentLines": [
+          436,
+          440,
+          444
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "occurrences": [
+        {
+          "line": 436,
+          "count": 1
+        },
+        {
+          "line": 440,
+          "count": 1
+        },
+        {
+          "line": 444,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8",
+      "providerBlob": "1b6501d2c819601f22e510a7c51718f7e3f19c19",
+      "references": 3,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G095",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          450
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 450,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G096",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+        "symbol": "Theme",
+        "count": 3,
+        "currentLines": [
+          426,
+          429,
+          432
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "H",
+      "decision": "PROYECCION_ACOTADA",
+      "risk": "bajo",
+      "occurrences": [
+        {
+          "line": 426,
+          "count": 1
+        },
+        {
+          "line": 429,
+          "count": 1
+        },
+        {
+          "line": 432,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2bff33ea6534e9be53faf91dc14e0b8af1ffabb8",
+      "providerBlob": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+      "references": 3,
+      "authority": "Descripciones, callbacks de formato, porcentajes, colores Ra y nivel de desbloqueo.",
+      "validation": "No cambiar reglas ni fórmulas en este corte; conservar formato existente y comprobar consumidores si se decide extraer proyecciones. No se declara resuelta la inversión estructural."
+    },
+    {
+      "id": "G097",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "quantifyInt",
+        "count": 1,
+        "currentLines": [
+          120
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 120,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G098",
+      "historical": {
+        "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          165
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 165,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "fab84f3259258580b0bfbd8698e39b1864ec34ba",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G099",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          35
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G100",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+        "symbol": "TabNotification",
+        "count": 1,
+        "currentLines": [
+          19
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-notificacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "B",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "providerBlob": "f5948cf1cecce8a735e7e4ba5ee5c4f2ab62053e",
+      "references": 1,
+      "authority": "TabNotification: bits y conjunto persistente, condiciones y pestaña actual.",
+      "validation": "Probar trigger/clear, bit y conjunto, repetición, pestaña abierta, eventos y persistencia; no confundir con toast."
+    },
+    {
+      "id": "G101",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          116,
+          118
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 116,
+          "count": 1
+        },
+        {
+          "line": 118,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "b55c8b0e447e689a401d9f11dff552dd921704e9",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G102",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          28,
+          35
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 28,
+          "count": 1
+        },
+        {
+          "line": 35,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "83bd8276787cfa534a9f9975359992dc66d3c6e9",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G103",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 2,
+        "currentLines": [
+          229,
+          231
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 229,
+          "count": 1
+        },
+        {
+          "line": 231,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G104",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 1,
+        "currentLines": [
+          14
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 14,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "c4aca682cd3a1aaeb6687d758f03ad42e8fa9126",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 1,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G105",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/celestials/quotes.js",
+        "symbol": "Quote",
+        "count": 1,
+        "currentLines": [
+          69
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-cita",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 69,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "642f6a75abb37cb3e30125345897ff2a390aa958",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G106",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+        "symbol": "GlyphAppearanceHandler",
+        "count": 1,
+        "currentLines": [
+          37
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 37,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "1b6501d2c819601f22e510a7c51718f7e3f19c19",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G107",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          68
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 68,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G108",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+        "symbol": "Notations",
+        "count": 1,
+        "currentLines": [
+          92
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 92,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "3e3424a3a39a9334785e2442b3bff2b2d475a454",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G109",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+        "symbol": "Theme",
+        "count": 1,
+        "currentLines": [
+          91
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 91,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G110",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+        "symbol": "Themes",
+        "count": 1,
+        "currentLines": [
+          91
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 91,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G111",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "ui",
+        "count": 2,
+        "currentLines": [
+          82,
+          83
+        ],
+        "historicalReason": "D05",
+        "family6A": "U-estado-ui",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 82,
+          "count": 1
+        },
+        {
+          "line": 83,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "5e861f91a50384665e1053128dd89fa551a54bfd",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 2,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G112",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+        "symbol": "PerkNetwork",
+        "count": 1,
+        "currentLines": [
+          222
+        ],
+        "historicalReason": "D09",
+        "family6A": "R-editor",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 222,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "a6687e6659c1a548da744275e2cb7bb2be76dbb9",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G113",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "format",
+        "count": 2,
+        "currentLines": [
+          339
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "medio",
+      "occurrences": [
+        {
+          "line": 339,
+          "count": 2
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    },
+    {
+      "id": "G114",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 2,
+        "currentLines": [
+          489,
+          490
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "J",
+      "decision": "PROTECCION_PROPUESTA",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 489,
+          "count": 1
+        },
+        {
+          "line": 490,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Modal progressBar, botones Quick/Skip, Async e intervalos.",
+      "validation": "Conservar provisionalmente sin mover; estudiar acoplamiento funcional y certificar generación, skip/quick/normal, max/current, stop/start y final del juego antes de decidir. No reclasificar histórico."
+    },
+    {
+      "id": "G115",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 4,
+        "currentLines": [
+          17,
+          149,
+          153,
+          342
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "I",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 17,
+          "count": 1
+        },
+        {
+          "line": 149,
+          "count": 1
+        },
+        {
+          "line": 153,
+          "count": 1
+        },
+        {
+          "line": 342,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 4,
+      "authority": "Estado UI de doble clic y selección de glifos; afecta entrada y confirmación.",
+      "validation": "Probar doble clic 750ms, auto/manual, coste/ruta no modificados; selección activa, shift y cancelación."
+    },
+    {
+      "id": "G116",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tab",
+        "count": 2,
+        "currentLines": [
+          735,
+          829
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 735,
+          "count": 1
+        },
+        {
+          "line": 829,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G117",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+        "symbol": "Tabs",
+        "count": 2,
+        "currentLines": [
+          829
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-navegacion",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "C",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 829,
+          "count": 2
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "29a6b0e19e3537ecaab19f50e812fcf148d4f5cc",
+      "references": 2,
+      "authority": "Tab/Tabs, visibilidad, apertura y citas; reglas de disponibilidad existentes.",
+      "validation": "Probar navegación automática/manual, pestaña oculta, desbloqueada, cita y orden; separar efectos de consultas funcionales, sin duplicar condiciones."
+    },
+    {
+      "id": "G118",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+        "symbol": "Theme",
+        "count": 1,
+        "currentLines": [
+          230
+        ],
+        "historicalReason": "D10",
+        "family6A": "M-modelo-config",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "K",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 230,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "fbee4c0f6058cd80cb5e30429045a1740d46c5b2",
+      "references": 1,
+      "authority": "Reset New Game, opciones, tema, notación, cosméticos y animación; actualización de red Perk.",
+      "validation": "Probar carryover, opciones, sets elegidos/aleatorios, notación y aviso emoji, orden/reset, red Perk y animación. Separar autoridad persistida de proyección; no alterar compras."
+    },
+    {
+      "id": "G119-I",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "ui",
+        "count": 5,
+        "currentLines": [
+          148,
+          486,
+          512,
+          527,
+          530
+        ],
+        "historicalReason": "D05",
+        "family6A": "U-estado-ui",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "I",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 148,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 1,
+      "authority": "Estado UI de doble clic y selección de glifos; afecta entrada y confirmación.",
+      "validation": "Probar doble clic 750ms, auto/manual, coste/ruta no modificados; selección activa, shift y cancelación."
+    },
+    {
+      "id": "G119-J",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+        "symbol": "ui",
+        "count": 5,
+        "currentLines": [
+          148,
+          486,
+          512,
+          527,
+          530
+        ],
+        "historicalReason": "D05",
+        "family6A": "U-estado-ui",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "J",
+      "decision": "PROTECCION_PROPUESTA",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 486,
+          "count": 1
+        },
+        {
+          "line": 512,
+          "count": 1
+        },
+        {
+          "line": 527,
+          "count": 1
+        },
+        {
+          "line": 530,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "2a87ad488b0de05bfc1a8d51ab8d6d6162974dcf",
+      "providerBlob": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+      "references": 4,
+      "authority": "Modal progressBar, botones Quick/Skip, Async e intervalos.",
+      "validation": "Conservar provisionalmente sin mover; estudiar acoplamiento funcional y certificar generación, skip/quick/normal, max/current, stop/start y final del juego antes de decidir. No reclasificar histórico."
+    },
+    {
+      "id": "G120",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatInt",
+        "count": 2,
+        "currentLines": [
+          21,
+          32
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "L",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 21,
+          "count": 1
+        },
+        {
+          "line": 32,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 2,
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva."
+    },
+    {
+      "id": "G121",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatPow",
+        "count": 1,
+        "currentLines": [
+          49
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "L",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 49,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva."
+    },
+    {
+      "id": "G122",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+        "symbol": "formatX",
+        "count": 1,
+        "currentLines": [
+          23
+        ],
+        "historicalReason": "D08",
+        "family6A": "F-formato",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "L",
+      "decision": "EVIDENCIA_ADICIONAL",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 23,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "providerBlob": "98f723ea5c2691dc4206a356ee61e8a6df35000f",
+      "references": 1,
+      "authority": "Pelle y sacrificio: fórmula descriptiva posiblemente duplicada frente a autoridad efectiva.",
+      "validation": "Contrastar expresión descriptiva con cálculo efectivo y variantes hipotéticas; no eliminar ni modificar texto hasta probar equivalencia, ni confundir explicación con fórmula efectiva."
+    },
+    {
+      "id": "G123",
+      "historical": {
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+        "symbol": "Modal",
+        "count": 1,
+        "currentLines": [
+          146
+        ],
+        "historicalReason": "D05",
+        "family6A": "N-modal",
+        "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+      },
+      "family": "A",
+      "decision": "INTERVENIR",
+      "risk": "alto",
+      "occurrences": [
+        {
+          "line": 146,
+          "count": 1
+        }
+      ],
+      "excludedHistoricalLines": [],
+      "sourceBlob": "a98614bacbfaaf7a06926b9a5f84b30d83de0082",
+      "providerBlob": "6d6a9244920830362599027789e1a703d8e626bd",
+      "references": 1,
+      "authority": "Modal y textos compuestos; decisiones de confirmación y sus argumentos permanecen en la autoridad actual.",
+      "validation": "Línea base por éxito/rechazo, confirmación, payload, prioridad, cierre y orden; adaptar presentación sin mover condiciones."
+    }
+  ],
+  "limitations": [
+    "Las 281 siguen en el inventario histórico INDEBIDA hasta cierre por evidencia; clasificación 7A no equivale a eliminación ni certificación SSOT.",
+    "Proyección acotada: texto/callback visual por rol observado; verificar consumidores antes de declarar independencia. Protección propuesta no aumenta el conteo histórico de 584 sin autorización/evidencia.",
+    "64 referencias requieren línea base específica o prueba de autoridad antes de elegir intervención. No se ejecutó código ni suite de regresión."
+  ]
+}
