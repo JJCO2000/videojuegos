@@ -1,0 +1,56 @@
+name: Incrementales - P1.1n revisión final de frontera
+on:
+  push:
+    branches: [p11/revision-final-frontera]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: node "Incrementales/Investigacion/Auditorias/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11n"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+      - run: node "Incrementales/Investigacion/Auditorias/P1.1-Globales/auditar-globales.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo" "$RUNNER_TEMP/p11n" "$RUNNER_TEMP/p11n/grafo.json"
+      - name: Conciliar frontera con inventario histórico
+        run: |
+          python "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/p11n" > "$RUNNER_TEMP/front.txt"
+          head -n 1 "$RUNNER_TEMP/front.txt"
+          python - <<'PY'
+          import csv,json,pathlib,os,collections
+          a=pathlib.Path("Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor")
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          rows=list(csv.DictReader((a/"inventario-corte-6A.tsv").open(),delimiter="\t"))
+          cur={}
+          for l in (root/"front.txt").read_text().splitlines():
+              if l.startswith("C3_IMPLICIT "):
+                  src,dst,sym,n,lines=json.loads(l.split(" ",1)[1])
+                  cur[src,dst,sym]=(n,lines)
+          total=collections.Counter(); missing=[]; changed=[]
+          for r in rows:
+              k=tuple(r[x] for x in ("origen","destino_candidato","simbolo_o_tipo"))
+              n=int(r["referencias"]); now=cur.get(k,(0,[]))[0]
+              total[r["familia_c6"]]+=now
+              if n!=now: changed.append([*k,n,now])
+          print("FINAL_6A_FAMILIES",json.dumps(total,ensure_ascii=False))
+          print("FINAL_6A_CHANGED",json.dumps(changed,ensure_ascii=False))
+          games=[(k,v) for k,v in sorted(cur.items()) if k[2]=="GameUI" and k[0].startswith(("src/motor/","src/sistemas/"))]
+          print("FINAL_GAMEUI",json.dumps(games,ensure_ascii=False))
+          print("FINAL_GAMEUI_TOTAL",sum(v[0] for k,v in games))
+          m=json.loads((root/"front.txt").read_text().splitlines()[0].removeprefix("C3_METRICS "))
+          for k in ("moduleCycles","unresolved","parseErrors","nonliteralDynamic"):
+              assert not m["static"][k],(k,m["static"][k])
+          assert sum(v[0] for k,v in games)==18
+          assert not any(k[0].startswith("src/sistemas/progresion/") for k,v in games)
+          print("FINAL_STATIC_ACCEPTANCE_OK")
+          PY
+      - run: git diff --exit-code "35c3ef131cecebc7c2f80dbf1d815c6c2788fa1b" HEAD -- "Incrementales/Laboratorio/Arquitectura-Objetivo" Incrementales/Benchmarking Incrementales/Laboratorio/Antimatter-Dimensions
+      - run: git diff --exit-code
