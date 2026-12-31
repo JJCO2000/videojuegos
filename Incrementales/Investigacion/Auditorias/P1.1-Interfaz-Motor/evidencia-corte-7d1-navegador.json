@@ -1,0 +1,83 @@
+{
+  "cut": "P1.1n 7D.1",
+  "status": "baseline-reproducible; broader natural progression integration not certified",
+  "parent": "87a05d102ad4f5bc95ffb7e5796fb7164a29e257",
+  "testedCommit": "55bb64cfc89be55e9e9488cfd724a3acab45fd6a",
+  "workflowRun": 53007821468,
+  "workflowJob": 164129840131,
+  "isolated": {
+    "scenarios": 71,
+    "passed": 71,
+    "sitesCovered": 33,
+    "sitesTotal": 33,
+    "repetitionsInCI": 2,
+    "identical": true
+  },
+  "browser": {
+    "results": [
+      {
+        "id": "I109",
+        "title": "7D challenge authority and automatic navigation",
+        "status": "PASS",
+        "detail": {
+          "lockedRejected": true,
+          "started": 2,
+          "exit": 0,
+          "tab": "challenges",
+          "subtab": "normal"
+        }
+      },
+      {
+        "id": "I110",
+        "title": "7D real provider manual, automatic and notifications",
+        "status": "PASS",
+        "detail": {
+          "before": [
+            "dimensions",
+            "antimatter"
+          ],
+          "after": [
+            "dimensions",
+            "antimatter"
+          ],
+          "notificationCleared": true,
+          "lastTab": 0
+        }
+      },
+      {
+        "id": "I111",
+        "title": "7D actual TAB_CHANGED quote callback routing",
+        "status": "PASS",
+        "detail": {
+          "calls": [
+            "teresa",
+            "effarig",
+            "enslaved",
+            "v",
+            "ra",
+            "laitela"
+          ],
+          "syntheticViewCoordinates": true,
+          "realQuoteMethods": true
+        }
+      }
+    ],
+    "errors": [],
+    "blockedExternal": 6,
+    "blockedMedia": 3
+  },
+  "priorEvidence": {
+    "from": "7C.2",
+    "browser": 108,
+    "contracts": 145,
+    "rerun": false,
+    "reason": "identical runtime tree"
+  },
+  "runtimeChangedFiles": 0,
+  "limits": [
+    "Isolated tests exercise source methods or explicitly delimited segments with controlled dependencies; no proof of all branches.",
+    "Browser probes I109-I111 are targeted; not all 33 sites execute integrally.",
+    "I111 uses synthetic view coordinates, delegates to real quote methods; natural unlock chains are not verified.",
+    "No consumer modifications, no 7D.2."
+  ]
+}
