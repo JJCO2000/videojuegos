@@ -1,0 +1,1994 @@
+{
+  "scope": "P1.1n revisión final post-I2, conciliación integral de inventario histórico, sin modificación runtime",
+  "base": "35e4f1a621cd98232664d98f72dca36744652839",
+  "candidate": "6f3b6e3db6a15e362acf631e4e725500c464499d",
+  "run": 52889105104,
+  "job": 163736481727,
+  "reviewConclusion": "success",
+  "globalConclusion": "CIERRE_PARCIAL_CERTIFICADO_P1_1N_ABIERTA",
+  "initialInventory": {
+    "commit": "a0db5790bc52f50ebfcd74523985854c439242ff",
+    "blob": "37bfcc304a416a16bf344fc95304dd9e3489cba2",
+    "referenceBase": "1796ee218d198314791deb8a96eaedaca2d8969c"
+  },
+  "historicalI2": {
+    "candidate": "0feb923a80e0928df1eb9ae8a28ce5ef682c52d4",
+    "run": 52887835926,
+    "job": 163732293062,
+    "contracts": 139,
+    "integrations": 103,
+    "exactSnapshots": 70,
+    "unexpectedErrors": 0,
+    "rerun": false,
+    "identityVerified": true,
+    "reportBlob": "1d3594360b5e6fd5f2f7dee375463a12e048a488",
+    "evidenceBlob": "947c4ae24b0261bee1cf9ec8c8e6bd226b2602a2"
+  },
+  "earlierAuthority": {
+    "AF": {
+      "ids": [
+        "AF-03",
+        "AF-04",
+        "AF-05",
+        "AF-06"
+      ],
+      "commit": "470654e13b80a876ba88248f5c21bff715b5223d",
+      "run": 52642808970
+    },
+    "PW": {
+      "ids": [
+        "PW-002",
+        "PW-003",
+        "PW-147",
+        "PW-150"
+      ],
+      "commit": "1796ee218d198314791deb8a96eaedaca2d8969c",
+      "run": 52644347607
+    }
+  },
+  "scopeCounts": {
+    "eventsEconomy": 5,
+    "productionProgressionGameUI": 26,
+    "remainingGameUIHJKI": 10,
+    "removedTotal": 41,
+    "gameUIImproperRemaining": 0,
+    "rawGameUIInMotorAndSystems": 8,
+    "protectedRaw": 7,
+    "legitimateRaw": 1,
+    "runtimeChangesInReview": 0
+  },
+  "reconciliation": {
+    "historicalRows": 856,
+    "historicalObservations": 6278,
+    "historicalUniqueGroups": 850,
+    "currentUniqueGroups": 825,
+    "currentObservations": 6237,
+    "keyDifferences": 0,
+    "removed": {
+      "GameUI": 39,
+      "TabNotification": 2
+    },
+    "classification": {
+      "PROTEGIDA": 584,
+      "LEGITIMA": 5372,
+      "INDEBIDA": 281
+    },
+    "pendingRows": 123,
+    "pendingByReason": {
+      "D05": 121,
+      "D08": 100,
+      "D09": 50,
+      "D10": 10
+    },
+    "pendingByZone": {
+      "motor/estado": 1,
+      "motor/simulacion": 25,
+      "sistemas/automatizacion": 78,
+      "sistemas/produccion": 38,
+      "sistemas/progresion": 139
+    },
+    "pendingBySymbol": {
+      "Modal": 44,
+      "formatInt": 35,
+      "formatX": 15,
+      "TabNotification": 12,
+      "Tab": 28,
+      "Tabs": 7,
+      "Tutorial": 9,
+      "BlockAutomator": 10,
+      "AutomatorTextUI": 15,
+      "TUTORIAL_STATE": 8,
+      "automatorBlocksMap": 23,
+      "format": 26,
+      "quantify": 3,
+      "quantifyInt": 9,
+      "UIID": 1,
+      "Notation": 2,
+      "Notations": 3,
+      "ui": 12,
+      "formatPercents": 5,
+      "formatRarity": 1,
+      "CosmeticGlyphTypes": 3,
+      "Theme": 5,
+      "Quote": 1,
+      "GlyphAppearanceHandler": 1,
+      "Themes": 1,
+      "PerkNetwork": 1,
+      "formatPow": 1
+    },
+    "family6A": {
+      "F-formato": 61,
+      "N-modal": 42,
+      "T-tutorial": 14,
+      "N-navegacion": 28,
+      "N-notificacion": 8,
+      "U-estado-ui": 12,
+      "M-modelo-config": 10,
+      "N-cita": 1,
+      "R-editor": 1
+    },
+    "outside6AByReason": {
+      "D05": 16,
+      "D08": 39,
+      "D09": 49
+    },
+    "outside6AByZone": {
+      "motor/estado": 1,
+      "motor/simulacion": 25,
+      "sistemas/automatizacion": 78
+    },
+    "uncertainBoundary": [
+      [
+        "src/interfaz/componentes/modals/options/HotkeysModal.vue",
+        "64",
+        "ElectronRuntime",
+        "EXPORT_NOT_REGISTERED_CANDIDATE",
+        "src/adaptadores/plataforma/src/steam/electron-runtime.js;src/adaptadores/plataforma/src/steam/index.js"
+      ],
+      [
+        "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "75",
+        "NormalTimeStudy",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ],
+      [
+        "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "76",
+        "ECTimeStudy",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ],
+      [
+        "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "77",
+        "DilationTimeStudy",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ],
+      [
+        "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "78",
+        "TriadTimeStudy",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ],
+      [
+        "src/interfaz/proyecciones/core/ui.js",
+        "119",
+        "DocumentTouch",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ],
+      [
+        "src/interfaz/proyecciones/core/ui.js",
+        "119",
+        "DocumentTouch",
+        "UNRESOLVED_CANDIDATE",
+        ""
+      ]
+    ],
+    "metrics": {
+      "static": {
+        "acorn": "8.16.0",
+        "files": 743,
+        "vueWithoutScript": 0,
+        "moduleReferences": 1614,
+        "uniqueModuleEdges": 1614,
+        "externalReferences": 99,
+        "unresolved": 0,
+        "nonliteralDynamic": 0,
+        "parseErrors": 0,
+        "moduleCycles": [],
+        "subCycles": [
+          19
+        ],
+        "coreToUIReferences": 34,
+        "uiFiles": 522,
+        "uiWriteSites": 166,
+        "uiWriteFiles": 65,
+        "uiDirect": 155,
+        "uiAliasCandidates": 11,
+        "uiCategories": {
+          "preferencia": 90,
+          "otro-state-revisar": 21,
+          "progreso/configuracion-de-dominio": 55
+        },
+        "facadeCandidates": 127,
+        "templateCandidates": 0,
+        "globalFacadeReferenceSites": 2153,
+        "layerEdges": {
+          "adaptadores -> adaptadores": 34,
+          "adaptadores -> datos": 4,
+          "adaptadores -> sistemas": 2,
+          "adaptadores -> interfaz": 2,
+          "datos -> motor": 39,
+          "datos -> datos": 76,
+          "datos -> formulas": 2,
+          "datos -> adaptadores": 5,
+          "datos -> interfaz": 13,
+          "datos -> sistemas": 1,
+          "formulas -> datos": 1,
+          "interfaz -> datos": 105,
+          "interfaz -> adaptadores": 19,
+          "interfaz -> interfaz": 878,
+          "interfaz -> sistemas": 16,
+          "interfaz -> formulas": 2,
+          "interfaz -> motor": 48,
+          "motor -> datos": 16,
+          "motor -> motor": 19,
+          "motor -> sistemas": 56,
+          "motor -> adaptadores": 11,
+          "motor -> interfaz": 21,
+          "sistemas -> sistemas": 133,
+          "sistemas -> motor": 31,
+          "sistemas -> datos": 78,
+          "sistemas -> formulas": 1,
+          "sistemas -> adaptadores": 1
+        }
+      },
+      "lex": {
+        "implicitReferences": 15158,
+        "implicitPairs": 3729,
+        "additionalPairs": 3702,
+        "combinedModuleSccSizes": [
+          604
+        ],
+        "combinedSubsystemScc": [
+          [
+            "adaptadores/persistencia",
+            "adaptadores/plataforma",
+            "adaptadores/servicios",
+            "datos/dominios",
+            "datos/generales",
+            "formulas/generales",
+            "interfaz/acciones",
+            "interfaz/componentes",
+            "interfaz/proyecciones",
+            "motor/comandos",
+            "motor/estado",
+            "motor/simulacion",
+            "motor/tiempo",
+            "sistemas/automatizacion/ejecucion",
+            "sistemas/automatizacion/politicas",
+            "sistemas/economia/compras",
+            "sistemas/economia/recursos",
+            "sistemas/produccion/multiplicadores",
+            "sistemas/produccion/unidades",
+            "sistemas/progresion/desbloqueos",
+            "sistemas/progresion/niveles",
+            "sistemas/progresion/prestigio"
+          ]
+        ],
+        "status": {
+          "OWNER_CANDIDATE": 15104,
+          "UNRESOLVED_CANDIDATE": 52,
+          "EXPORT_NOT_REGISTERED_CANDIDATE": 1,
+          "MULTIPLE_PUBLICATION_SITES": 1
+        },
+        "dynamicGlobalSites": 2,
+        "errors": []
+      },
+      "crossStatic": 226,
+      "crossImplicit": 6011,
+      "crossStaticUnique": 226,
+      "crossImplicitPairs": 1877
+    },
+    "verdict": "CIERRE_PARCIAL_CERTIFICADO_P1_1N_ABIERTA"
+  },
+  "pending": [
+    {
+      "source": "src/motor/estado/core/speedrun.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        9
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 13,
+      "currentLines": [
+        219,
+        761,
+        762,
+        767,
+        773,
+        774,
+        779,
+        797,
+        800,
+        802,
+        803,
+        806,
+        1002,
+        1003
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 4,
+      "currentLines": [
+        755,
+        756,
+        795,
+        798
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        787,
+        890
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        85
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        635,
+        639
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tabs",
+      "count": 3,
+      "currentLines": [
+        632,
+        633,
+        638,
+        1097
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/motor/simulacion/game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 1,
+      "currentLines": [
+        476
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        152
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        85
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        98
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue",
+      "symbol": "BlockAutomator",
+      "count": 10,
+      "currentLines": [
+        262,
+        312,
+        324,
+        396,
+        410,
+        474,
+        1045,
+        1054,
+        1064
+      ],
+      "historicalReason": "D09",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+      "symbol": "AutomatorTextUI",
+      "count": 15,
+      "currentLines": [
+        261,
+        311,
+        323,
+        343,
+        354,
+        355,
+        359,
+        360,
+        366,
+        367,
+        368,
+        369,
+        393,
+        1052,
+        1066
+      ],
+      "historicalReason": "D09",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tabs",
+      "count": 2,
+      "currentLines": [
+        304,
+        315
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "TUTORIAL_STATE",
+      "count": 1,
+      "currentLines": [
+        1041
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 1,
+      "currentLines": [
+        1041
+      ],
+      "historicalReason": "D05",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "ownerCandidate": "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+      "symbol": "automatorBlocksMap",
+      "count": 23,
+      "currentLines": [
+        215,
+        250,
+        265,
+        280,
+        329,
+        358,
+        424,
+        485,
+        514,
+        550,
+        593,
+        680,
+        766,
+        784,
+        820,
+        858,
+        925,
+        934,
+        976,
+        1018,
+        1060,
+        1084,
+        1105
+      ],
+      "historicalReason": "D09",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 7,
+      "currentLines": [
+        54,
+        65,
+        68,
+        73,
+        176,
+        181,
+        379
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        172
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantify",
+      "count": 1,
+      "currentLines": [
+        172
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantifyInt",
+      "count": 5,
+      "currentLines": [
+        120,
+        128,
+        442,
+        639,
+        755
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 4,
+      "currentLines": [
+        336,
+        395
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+      "symbol": "UIID",
+      "count": 1,
+      "currentLines": [
+        491
+      ],
+      "historicalReason": "D09",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 3,
+      "currentLines": [
+        113,
+        134,
+        161
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        215
+      ],
+      "historicalReason": "D08",
+      "family6A": null,
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 1,
+      "currentLines": [
+        140
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        220
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "TUTORIAL_STATE",
+      "count": 1,
+      "currentLines": [
+        229
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 1,
+      "currentLines": [
+        229
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        145
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+      "symbol": "Notation",
+      "count": 2,
+      "currentLines": [
+        131,
+        171
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+      "symbol": "Notations",
+      "count": 2,
+      "currentLines": [
+        131,
+        171
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "TUTORIAL_STATE",
+      "count": 2,
+      "currentLines": [
+        157,
+        178
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 2,
+      "currentLines": [
+        157,
+        178
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 2,
+      "currentLines": [
+        62,
+        76
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 1,
+      "currentLines": [
+        825
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        280
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantifyInt",
+      "count": 1,
+      "currentLines": [
+        359
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 6,
+      "currentLines": [
+        304,
+        321,
+        329,
+        359,
+        819,
+        887
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 4,
+      "currentLines": [
+        26,
+        43,
+        61,
+        125
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        54
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "TUTORIAL_STATE",
+      "count": 2,
+      "currentLines": [
+        55,
+        69
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 2,
+      "currentLines": [
+        55,
+        69
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "TUTORIAL_STATE",
+      "count": 2,
+      "currentLines": [
+        170,
+        171
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tutorial.js",
+      "symbol": "Tutorial",
+      "count": 2,
+      "currentLines": [
+        170,
+        171
+      ],
+      "historicalReason": "D05",
+      "family6A": "T-tutorial",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        250
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        65
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantify",
+      "count": 2,
+      "currentLines": [
+        262,
+        270
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantifyInt",
+      "count": 2,
+      "currentLines": [
+        257,
+        267
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        191,
+        272
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        185,
+        219
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        66
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 3,
+      "currentLines": [
+        101,
+        102,
+        113
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-notificacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        50
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 2,
+      "currentLines": [
+        157,
+        159
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-notificacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        59,
+        104
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 2,
+      "currentLines": [
+        18,
+        19
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        18,
+        80
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        112
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-notificacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 4,
+      "currentLines": [
+        74,
+        85,
+        94,
+        136
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        90,
+        92
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        74
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 3,
+      "currentLines": [
+        53,
+        54,
+        56
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        53
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        48
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-notificacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        36,
+        59
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        36
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+      "symbol": "ui",
+      "count": 4,
+      "currentLines": [
+        21,
+        23,
+        27,
+        32
+      ],
+      "historicalReason": "D05",
+      "family6A": "U-estado-ui",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        153
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        116
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        116
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        89
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        248
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 2,
+      "currentLines": [
+        24,
+        49
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 8,
+      "currentLines": [
+        32,
+        41,
+        42,
+        69,
+        100,
+        108,
+        110
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatPercents",
+      "count": 2,
+      "currentLines": [
+        106,
+        107
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 2,
+      "currentLines": [
+        70,
+        110
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        24,
+        146
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 2,
+      "currentLines": [
+        23,
+        35
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatRarity",
+      "count": 1,
+      "currentLines": [
+        35
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 2,
+      "currentLines": [
+        210,
+        216
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        209,
+        215
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        354
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        130
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        288
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatPercents",
+      "count": 1,
+      "currentLines": [
+        80
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+      "symbol": "ui",
+      "count": 1,
+      "currentLines": [
+        46
+      ],
+      "historicalReason": "D05",
+      "family6A": "U-estado-ui",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        80
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatPercents",
+      "count": 2,
+      "currentLines": [
+        251,
+        253
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 5,
+      "currentLines": [
+        239,
+        240,
+        242,
+        245,
+        248
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 4,
+      "currentLines": [
+        71,
+        72,
+        78,
+        79
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        46
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 1,
+      "currentLines": [
+        70
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+      "symbol": "CosmeticGlyphTypes",
+      "count": 3,
+      "currentLines": [
+        436,
+        440,
+        444
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        450
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+      "symbol": "Theme",
+      "count": 3,
+      "currentLines": [
+        426,
+        429,
+        432
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "quantifyInt",
+      "count": 1,
+      "currentLines": [
+        120
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        165
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        35
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tab-notifications.js",
+      "symbol": "TabNotification",
+      "count": 1,
+      "currentLines": [
+        19
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-notificacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        116,
+        118
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        28,
+        35
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 2,
+      "currentLines": [
+        229,
+        231
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 1,
+      "currentLines": [
+        14
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/celestials/quotes.js",
+      "symbol": "Quote",
+      "count": 1,
+      "currentLines": [
+        69
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-cita",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+      "symbol": "GlyphAppearanceHandler",
+      "count": 1,
+      "currentLines": [
+        37
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        68
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/notations.js",
+      "symbol": "Notations",
+      "count": 1,
+      "currentLines": [
+        92
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+      "symbol": "Theme",
+      "count": 1,
+      "currentLines": [
+        91
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+      "symbol": "Themes",
+      "count": 1,
+      "currentLines": [
+        91
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+      "symbol": "ui",
+      "count": 2,
+      "currentLines": [
+        82,
+        83
+      ],
+      "historicalReason": "D05",
+      "family6A": "U-estado-ui",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+      "symbol": "PerkNetwork",
+      "count": 1,
+      "currentLines": [
+        222
+      ],
+      "historicalReason": "D09",
+      "family6A": "R-editor",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "format",
+      "count": 2,
+      "currentLines": [
+        339
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 2,
+      "currentLines": [
+        489,
+        490
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 4,
+      "currentLines": [
+        17,
+        149,
+        153,
+        342
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tab",
+      "count": 2,
+      "currentLines": [
+        735,
+        829
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/tabs.js",
+      "symbol": "Tabs",
+      "count": 2,
+      "currentLines": [
+        829
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-navegacion",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/themes.js",
+      "symbol": "Theme",
+      "count": 1,
+      "currentLines": [
+        230
+      ],
+      "historicalReason": "D10",
+      "family6A": "M-modelo-config",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/reality.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/ui.js",
+      "symbol": "ui",
+      "count": 5,
+      "currentLines": [
+        148,
+        486,
+        512,
+        527,
+        530
+      ],
+      "historicalReason": "D05",
+      "family6A": "U-estado-ui",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatInt",
+      "count": 2,
+      "currentLines": [
+        21,
+        32
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatPow",
+      "count": 1,
+      "currentLines": [
+        49
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/format.js",
+      "symbol": "formatX",
+      "count": 1,
+      "currentLines": [
+        23
+      ],
+      "historicalReason": "D08",
+      "family6A": "F-formato",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    },
+    {
+      "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+      "ownerCandidate": "src/interfaz/proyecciones/core/modal.js",
+      "symbol": "Modal",
+      "count": 1,
+      "currentLines": [
+        146
+      ],
+      "historicalReason": "D05",
+      "family6A": "N-modal",
+      "status": "PENDIENTE_DICTAMEN_SEMANTICO"
+    }
+  ],
+  "raw": [
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:893:  GameUI.notify.showBlackHoles = true;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:905:  GameUI.notify.showBlackHoles = false;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/simulacion/game.js:1053:  GameUI.initialized = supportedBrowser;",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:260:        if (GameUI.notify.showBlackHoles) {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:261:          GameUI.notify.blackHole(`${this.description(true)} duration ended.`);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:268:      if (GameUI.notify.showBlackHoles) {",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:269:        GameUI.notify.blackHole(`${this.description(true)} has activated!`);",
+    "HEAD:Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/tiempo/core/black-hole.js:376:    GameUI.notify.blackHole(`${blackHoleString} ${automaticString}${pauseType}`);"
+  ],
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Identidad de fuentes respecto a I2 y original preservado",
+      "conclusion": "success"
+    },
+    {
+      "name": "Grafo de fuentes previo a instalar dependencias",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "conclusion": "success"
+    },
+    {
+      "name": "Conciliar inventario histórico con escaneo actual",
+      "conclusion": "success"
+    },
+    {
+      "name": "Restauración exacta del árbol",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "Key/count reconciliation to unchanged historic labels, not semantic audit of each pending site or proof of absence of dynamic alias/write problems.",
+    "584 protected observations reconciled by key and count; original preserved and runtime tree identical to I2, not universal semantic proof of protected dependencies.",
+    "No general SSOT certificate; 281 candidate inversions in 123 groups remain to be dispositioned, 177 are subset 6A, 104 outside. None called bugs solely from scanner.",
+    "I2 full regression inherited by exact source/tree identity, no expensive browser rerun; diagnostic build and synthetic fixtures limited; same unresolved global candidates and seven boundary exceptions."
+  ]
+}
