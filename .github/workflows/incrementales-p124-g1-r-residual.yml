@@ -1,0 +1,33 @@
+name: Incrementales - P1.2.4 G1-R residual de proveedores
+on:
+  push:
+    branches: [p12/linea-base-g1-r-residual]
+    paths:
+      - 'Incrementales/Investigacion/Auditorias/P1.2.4-Probe-G1-R-Residual.cjs'
+      - '.github/workflows/incrementales-p124-g1-r-residual.yml'
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Verificar fuentes y evidencias heredadas
+        run: |
+          git diff --exit-code e385b7f0796b8daa280c6cc3dbf6c4aeebafee46 HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
+          git diff --exit-code e385b7f0796b8daa280c6cc3dbf6c4aeebafee46 HEAD -- Incrementales/Investigacion/Auditorias ':!Incrementales/Investigacion/Auditorias/P1.2.4-Probe-G1-R-Residual.cjs' ':!Incrementales/Investigacion/Auditorias/P1.2.4-Prerregistro-G1-R-Residual.md'
+      - name: Instalar dependencias fijadas
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Ejecutar módulo real sin navegador ni simulación masiva
+        run: node --experimental-vm-modules 'Incrementales/Investigacion/Auditorias/P1.2.4-Probe-G1-R-Residual.cjs' Incrementales/Laboratorio/Arquitectura-Objetivo "$RUNNER_TEMP/g1r.json"
+      - name: Confirmar árbol de trabajo intacto
+        if: always()
+        run: git diff --exit-code
