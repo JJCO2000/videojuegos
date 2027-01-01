@@ -12,7 +12,9 @@
         "after": "  get purchaseExponent() {\n    return Math.floor(this.baseAmount / 10);\n  }\n\n  get purchaseMultiplier() {\n    return Decimal.pow(this.powerMultiplier, this.purchaseExponent);\n  }\n\n  get purchases() {",
         "count": 1
       }
-    ]
+    ],
+    "beforeBlob": "892dc693656a87d73ce4668e203d5e64acc41f3f",
+    "afterBlob": "396abddf3c0852947045a1339692d4d1d793238f"
   },
   {
     "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
@@ -27,7 +29,9 @@
         "after": "  get purchaseExponent() {\n    return this.tier === 8 ? Math.clampMax(this.bought, 1e8) : this.bought;\n  }\n\n  get purchaseMultiplier() {\n    const bought = this.purchaseExponent;\n    return Decimal.pow(this.powerMultiplier, bought);\n  }\n\n  get e6000ScalingAmount() {",
         "count": 1
       }
-    ]
+    ],
+    "beforeBlob": "6b509ad36d61e6fdec4a2f82491c970cd3a7ae18",
+    "afterBlob": "dcf03f88e6d979496256dbc2ef1fc1bae4590a15"
   },
   {
     "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js",
@@ -47,7 +51,9 @@
         "after": "InfinityDimension(8).purchaseExponent",
         "count": 1
       }
-    ]
+    ],
+    "beforeBlob": "c4c1f884a49799c463553aaf2f1c72aebf97f9a2",
+    "afterBlob": "bc367cd25f50d54b718f110f600ba2571041fecd"
   },
   {
     "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js",
@@ -67,6 +73,8 @@
         "after": "TimeDimension(8).purchaseExponent",
         "count": 1
       }
-    ]
+    ],
+    "beforeBlob": "17a406bf6099032779164d91d9b65520c23912c1",
+    "afterBlob": "ba07cb7af9b4c0ea793b265d5606d34c68b84f39"
   }
 ]
