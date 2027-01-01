@@ -18,9 +18,9 @@ function createPort(name, methods) {
   };
 }
 
-const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "formatX", "quantify", "quantifyInt", "isEmojiNotation", "restoreNotation"]);
+const text = createPort("TextPresentation", ["wordCycle", "randomCrossWords", "distort", "format", "formatInt", "formatX", "formatPercents", "formatRarity", "formatPow", "quantify", "quantifyInt", "isEmojiNotation", "restoreNotation"]);
 const quotes = createPort("QuotePresentation", ["createLine", "present", "clearAll"]);
-const transitions = createPort("PrestigePresentation", ["isDisplaying", "play", "unlockCompletionCosmetic", "restoreViewOptions", "restoreTheme", "refreshPerkColors", "applyRealityTheme"]);
+const transitions = createPort("PrestigePresentation", ["isDisplaying", "play", "unlockCompletionCosmetic", "restoreViewOptions", "restoreTheme", "refreshPerkColors", "applyRealityTheme", "glyphAlterationBaseColor", "isDarkGlyphBackground"]);
 
 export const TextPresentation = {
   register: implementation => text.register(implementation),
@@ -30,6 +30,9 @@ export const TextPresentation = {
   format: (...args) => text.call("format", ...args),
   formatInt: (...args) => text.call("formatInt", ...args),
   formatX: (...args) => text.call("formatX", ...args),
+  formatPercents: (...args) => text.call("formatPercents", ...args),
+  formatRarity: (...args) => text.call("formatRarity", ...args),
+  formatPow: (...args) => text.call("formatPow", ...args),
   quantify: (...args) => text.call("quantify", ...args),
   quantifyInt: (...args) => text.call("quantifyInt", ...args),
   isEmojiNotation: () => text.call("isEmojiNotation"),
@@ -51,7 +54,9 @@ export const PrestigePresentation = {
   restoreViewOptions: () => transitions.call("restoreViewOptions"),
   restoreTheme: () => transitions.call("restoreTheme"),
   refreshPerkColors: () => transitions.call("refreshPerkColors"),
-  applyRealityTheme: () => transitions.call("applyRealityTheme")
+  applyRealityTheme: () => transitions.call("applyRealityTheme"),
+  glyphAlterationBaseColor: (kind, isDark) => transitions.call("glyphAlterationBaseColor", kind, isDark),
+  isDarkGlyphBackground: type => transitions.call("isDarkGlyphBackground", type)
 };
 
 // Forward presentation effects to the existing UI queue; no queue or player state is owned here.

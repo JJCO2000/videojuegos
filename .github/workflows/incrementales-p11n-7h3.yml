@@ -1,0 +1,171 @@
+name: Incrementales - P1.1n Corte 7H.3 desacoplamiento
+on:
+  push:
+    branches: [p11/corte-7h3-desacoplamiento-restantes]
+    paths:
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/motor/**'
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/**'
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/**'
+      - '.github/workflows/incrementales-p11n-7h3.yml'
+permissions:
+  contents: read
+jobs:
+  certification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Identidades exactas y protecciones 7H.3
+        run: |
+          set -euo pipefail
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          node "$audit/verificar-corte-7h3.cjs" "$lab"
+      - name: Contratos históricos en candidato
+        id: contracts
+        continue-on-error: true
+        run: node --test ../../../pruebas/contratos/*.test.cjs
+      - name: Grafo estático antes de instalar dependencias
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Economia-Ciclos/verificar-arquitectura.cjs" "$lab" "$RUNNER_TEMP/7e2-graph"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Frontera y globales
+        id: graph
+        continue-on-error: true
+        run: |
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias"
+          node "$audit/P1.1-Globales/auditar-globales.cjs" "$lab" "$RUNNER_TEMP/7e2-graph" "$RUNNER_TEMP/7e2-graph/grafo.json"
+          python "$audit/P1.1-Interfaz-Motor/extraer-frontera.py" "$RUNNER_TEMP/7e2-graph" > "$RUNNER_TEMP/7e2-front.txt"
+          head -n 1 "$RUNNER_TEMP/7e2-front.txt"
+          python - <<'PY'
+          import json,pathlib,os
+          f=pathlib.Path(os.environ["RUNNER_TEMP"])/"7e2-front.txt"
+          m=json.loads(f.read_text().splitlines()[0].removeprefix("C3_METRICS "))
+          for k in ("moduleCycles","unresolved","parseErrors","nonliteralDynamic"):
+              assert not m["static"][k],(k,m["static"][k])
+          assert m["static"]["files"]==747,m
+          assert not m["lex"]["errors"] and m["lex"]["dynamicGlobalSites"]==2,m
+          assert all(m["lex"]["status"][k]==v for k,v in {"UNRESOLVED_CANDIDATE":52,"EXPORT_NOT_REGISTERED_CANDIDATE":1,"MULTIPLE_PUBLICATION_SITES":1}.items()),m
+          assert m["crossImplicit"]<=5832,m
+          print("7G2_STATIC_ACCEPTANCE_OK",m["crossStatic"],m["crossImplicit"])
+
+          PY
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Regresión acumulada 159 escenarios y contraste 7H.3
+        run: |
+          set -o pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs"
+          export B7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          export PROD_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs"
+          export IPMULT_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs"
+          export VISUAL_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs"
+          export N19_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs"
+          export GLYPH_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs"
+          export STUDIES_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs"
+          export B_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs"
+          export C_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs"
+          export D_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs"
+          export E_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs"
+          export F_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs"
+          export G_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs"
+          export HJ_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs"
+          export K1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs"
+          export I1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs"
+          export D7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs"
+          export D7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
+          export D7_G101="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs"
+          export E7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs"
+          export E7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-complemento.cjs"
+          export E7_LAST="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-ultimo.cjs"
+          export F7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs"
+          export F7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs"
+          export G7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2.cjs"
+          export G7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2-complemento.cjs"
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          export H7_PROBE="$audit/probe-navegador-corte-7h3.cjs"
+          trap 'git restore --worktree -- "$lab"' EXIT
+          node "$audit/instrumentar-corte-7h3.cjs" "$lab"
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,"  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.PROD_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.IPMULT_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.VISUAL_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.N19_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.GLYPH_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.STUDIES_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.E_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.F_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.G_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.HJ_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.K1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.I1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D7_INITIAL)(browser,scenario,ready);\n  await require(process.env.D7_EXTRA)(browser,scenario,ready);\n  await require(process.env.D7_G101)(browser,scenario,ready);\n  await require(process.env.E7_INITIAL)(browser,scenario,ready);\n  await require(process.env.E7_EXTRA)(browser,(b,id,t,fn)=>id===\"E708\"?Promise.resolve():scenario(b,id,t,fn),ready);\n  await require(process.env.E7_LAST)(browser,scenario,ready);\n  await require(process.env.F7_INITIAL)(browser,scenario,ready);\n  await require(process.env.F7_EXTRA)(browser,scenario,ready);\n  await require(process.env.G7_INITIAL)(browser,scenario,ready);\n  await require(process.env.G7_EXTRA)(browser,scenario,ready);\n  await require(process.env.H7_PROBE)(browser,scenario,ready);\n"+anchor))
+          PY
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/prod-runtime.txt"
+          python - <<'PY'
+          import os,json,pathlib
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          expected=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7d2-browser-expected.json").read_text())
+          result=json.loads(next(l for l in (pathlib.Path(os.environ["RUNNER_TEMP"])/"prod-runtime.txt").read_text().splitlines() if l.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
+          actual={x["id"]:x for x in result["results"]}
+          assert len(result["results"])==len(actual)==159 and all(x["status"]=="PASS" for x in actual.values()) and not result["errors"],result
+          for group in ["historic","focal"]:
+            diffs=[{"expected":x,"actual":actual.get(x["id"])} for x in expected[group] if x!=actual.get(x["id"])]
+            print("7D2_COMPARE",group,len(expected[group]),"diffs",json.dumps(diffs,separators=(",",":")))
+            assert not diffs,diffs
+          e7=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7e1-certificacion.json").read_text())["browser"]["finalResults"]
+          diffs=[{"expected":x,"actual":actual.get(x["id"])} for x in e7 if x!=actual.get(x["id"])]
+          print("7E2_COMPARE",len(e7),"diffs",json.dumps(diffs,separators=(",",":")))
+          assert len(e7)==8 and not diffs,diffs
+          f7=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-D-I-certificacion.json").read_text())["browser"]["results"]
+          diffs=[{"expected":x,"actual":actual.get(x["id"])} for x in f7 if x!=actual.get(x["id"])]
+          print("7F2_COMPARE",len(f7),"diffs",json.dumps(diffs,separators=(",",":")))
+          assert len(f7)==8 and not diffs,diffs
+          g7=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7g2-browser-expected.json").read_text())
+          diffs=[{"expected":x,"actual":actual.get(x["id"])} for x in g7 if x!=actual.get(x["id"])]
+          print("7G2_COMPARE",len(g7),"diffs",json.dumps(diffs,separators=(",",":")))
+          assert len(g7)==5 and not diffs,diffs
+
+          h7=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Certificacion-7H.2.json").read_text())
+          m=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7h3-mapa.json").read_text())
+          import copy
+          def normalized(x):
+              y=copy.deepcopy(x["detail"]["detail"])
+              if x["id"]=="H203":
+                  # WordCycle is randomized by clock; preserve exact numeric prefix, not random characters.
+                  for r in y["results"]:
+                      if r["type"]=="replication": r["description"]=r["description"].split("(based on ")[0]+"(based on DYNAMIC)"
+              if x["id"] in ("H206","H207","H208"):
+                  # Progress count is a scheduling measurement; invariants asserted by the real probe.
+                  assert y["progress"]>0
+                  y.pop("progress")
+              return y
+          diffs=[{"expected":normalized(x),"actual":normalized(actual[x["id"]]),"id":x["id"]} for x in h7["results"] if normalized(x)!=normalized(actual[x["id"]])]
+          print("7H3_COMPARE",len(h7["results"]),"diffs",json.dumps(diffs,separators=(",",":")))
+          assert len(h7["results"])==8 and not diffs,diffs
+          coverage={}
+          for x in h7["results"]:
+              for id,n in actual[x["id"]]["detail"]["coverage"].items(): coverage[id]=coverage.get(id,0)+n
+          ids={r["id"] for r in m["refs"]}
+          print("7H3_COVERAGE",json.dumps({"covered":len(ids&coverage.keys()),"missing":sorted(ids-coverage.keys()),"counts":coverage}))
+          assert set(coverage)==ids and all(n>0 for n in coverage.values())
+
+
+          PY
+      - name: Confirmar restauración exacta
+        if: always()
+        run: git diff --exit-code
+      - name: Exigir contratos y grafo
+        if: always()
+        run: |
+          test "${{ steps.contracts.outcome }}" = success
+          test "${{ steps.graph.outcome }}" = success

@@ -10,6 +10,9 @@ TextPresentation.register({
   format: (...args) => format(...args),
   formatInt: (...args) => formatInt(...args),
   formatX: (...args) => formatX(...args),
+  formatPercents: (...args) => formatPercents(...args),
+  formatRarity: (...args) => formatRarity(...args),
+  formatPow: (...args) => formatPow(...args),
   quantify: (...args) => quantify(...args),
   quantifyInt: (...args) => quantifyInt(...args),
   // Live UI initialization matters: do not substitute the persisted notation option.
@@ -38,6 +41,16 @@ PrestigePresentation.register({
   },
   restoreTheme: () => Themes.find(Theme.currentName()).set(),
   refreshPerkColors: () => PerkNetwork.updatePerkColor(),
+  // The palette and live theme/background lookups belong to presentation. Unlock guards remain in GlyphAlteration.
+  glyphAlterationBaseColor(kind, isDark = Theme.current().isDark()) {
+    switch (kind) {
+      case "addition": return isDark ? "#CCCCCC" : "black";
+      case "empowerment": return isDark ? "#EEEE30" : "#C6C610";
+      case "boost": return isDark ? "#60DDDD" : "#28BDBD";
+      default: throw new Error("Unknown glyph alteration color");
+    }
+  },
+  isDarkGlyphBackground: type => CosmeticGlyphTypes[type].currentColor.bg === "black",
   applyRealityTheme() {
     if (Theme.current().isDark()) document.getElementById("realityanimbg").style.filter = "invert(1)";
     else document.getElementById("realityanimbg").style.filter = "";

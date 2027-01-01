@@ -236,21 +236,21 @@ export const Pelle = {
     switch (type) {
       case "infinity":
         return `Infinity Point gain ${player.challenge.eternity.current <= 8
-          ? formatX(Currency.infinityPoints.value.plus(1).pow(0.2), 2)
-          : formatX(DC.D1, 2)} (based on current IP)`;
+          ? TextPresentation.formatX(Currency.infinityPoints.value.plus(1).pow(0.2), 2)
+          : TextPresentation.formatX(DC.D1, 2)} (based on current IP)`;
       case "time":
-        return `Eternity Point gain ${formatX(Currency.eternityPoints.value.plus(1).pow(0.3), 2)}
+        return `Eternity Point gain ${TextPresentation.formatX(Currency.eternityPoints.value.plus(1).pow(0.3), 2)}
           (based on current EP)`;
       case "replication":
-        return `Replication speed ${formatX(10 ** 53 ** (PelleRifts.vacuum.percentage), 2)} \
+        return `Replication speed ${TextPresentation.formatX(10 ** 53 ** (PelleRifts.vacuum.percentage), 2)} \
         (based on ${TextPresentation.wordCycle(PelleRifts.vacuum.name)})`;
       case "dilation":
-        return `Dilated Time gain ${formatX(Decimal.pow(player.dilation.totalTachyonGalaxies, 1.5).max(1), 2)}
+        return `Dilated Time gain ${TextPresentation.formatX(Decimal.pow(player.dilation.totalTachyonGalaxies, 1.5).max(1), 2)}
           (based on Tachyon Galaxies)`;
       case "power":
-        return `Galaxies are ${formatPercents(0.02)} stronger`;
+        return `Galaxies are ${TextPresentation.formatPercents(0.02)} stronger`;
       case "companion":
-        return `You feel ${formatPercents(0.34)} better`;
+        return `You feel ${TextPresentation.formatPercents(0.34)} better`;
       // Undefined means that there is no glyph equipped, needs to be here since this function is used in
       // both Current Glyph Effects and Glyph Tooltip
       case undefined:

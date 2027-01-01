@@ -77,7 +77,7 @@ class SingularityMilestoneState extends GameMechanicState {
 
   get progressToNext() {
     const prog = (Currency.singularities.value - this.previousGoal) / this.nextGoal;
-    return formatPercents(Math.clampMax(prog, 1));
+    return TextPresentation.formatPercents(Math.clampMax(prog, 1));
   }
 
   get isMaxed() {

@@ -1,4 +1,4 @@
-import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -138,7 +138,7 @@ export class DimBoost {
       newUnlock = "unlock Sacrifice";
     }
 
-    const formattedMultText = `give a ${formatX(DimBoost.power, 2, 1)} multiplier `;
+    const formattedMultText = `give a ${TextPresentation.formatX(DimBoost.power, 2, 1)} multiplier `;
     let dimensionRange = `to the 1st Dimension`;
     if (boosts > 0) dimensionRange = `to Dimensions 1-${Math.min(boosts + 1, 8)}`;
     if (boosts >= DimBoost.maxDimensionsUnlockable - 1) dimensionRange = `to all Dimensions`;

@@ -1,3 +1,5 @@
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+
 import { GameDatabase } from "../../../../datos/generales/core/secret-formula/game-database.js";
 
 /**
@@ -59,7 +61,7 @@ class GlyphEffectConfig {
     * @type {function(number | Decimal): string} formatting function for the effect
     * (just the number conversion). Combined with the description strings to make descriptions
     */
-    this.formatEffect = setup.formatEffect ?? (x => format(x, 3, 3));
+    this.formatEffect = setup.formatEffect ?? (x => TextPresentation.format(x, 3, 3));
     /** @type {function(number | Decimal): string} See info about setup, above */
     this.formatSingleEffect = setup.formatSingleEffect || this.formatEffect;
     /**
@@ -73,7 +75,7 @@ class GlyphEffectConfig {
     * @type {function(number | Decimal): string} formatSecondaryEffect formatting function for
     * the secondary effect (if there is one)
     */
-    this.formatSecondaryEffect = setup.formatSecondaryEffect || (x => format(x, 3, 3));
+    this.formatSecondaryEffect = setup.formatSecondaryEffect || (x => TextPresentation.format(x, 3, 3));
     /** @type {function(number | Decimal): string} See info about setup, above */
     this.formatSingleSecondaryEffect = setup.formatSingleSecondaryEffect || this.formatSecondaryEffect;
     /** @type {string} color to show numbers in glyph tooltips if boosted */

@@ -1,4 +1,4 @@
-import { NavigationPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { NavigationPresentation, PrestigePresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { BitUpgradeState, GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
@@ -424,25 +424,25 @@ export const GlyphAlteration = {
     const capped = Math.clampMax(this.getSacrificePower(type), GlyphSacrificeHandler.maxSacrificeForEffects);
     return Math.log10(Math.clampMin(capped / this.boostingThreshold, 1)) / 2;
   },
-  baseAdditionColor(isDark = Theme.current().isDark()) {
-    return isDark ? "#CCCCCC" : "black";
+  baseAdditionColor(isDark = undefined) {
+    return PrestigePresentation.glyphAlterationBaseColor("addition", isDark);
   },
-  baseEmpowermentColor(isDark = Theme.current().isDark()) {
-    return isDark ? "#EEEE30" : "#C6C610";
+  baseEmpowermentColor(isDark = undefined) {
+    return PrestigePresentation.glyphAlterationBaseColor("empowerment", isDark);
   },
-  baseBoostColor(isDark = Theme.current().isDark()) {
-    return isDark ? "#60DDDD" : "#28BDBD";
+  baseBoostColor(isDark = undefined) {
+    return PrestigePresentation.glyphAlterationBaseColor("boost", isDark);
   },
   getAdditionColor(type) {
-    const isDark = CosmeticGlyphTypes[type].currentColor.bg === "black";
+    const isDark = PrestigePresentation.isDarkGlyphBackground(type);
     return this.isAdded(type) ? this.baseAdditionColor(isDark) : undefined;
   },
   getEmpowermentColor(type) {
-    const isDark = CosmeticGlyphTypes[type].currentColor.bg === "black";
+    const isDark = PrestigePresentation.isDarkGlyphBackground(type);
     return this.isEmpowered(type) ? this.baseEmpowermentColor(isDark) : undefined;
   },
   getBoostColor(type) {
-    const isDark = CosmeticGlyphTypes[type].currentColor.bg === "black";
+    const isDark = PrestigePresentation.isDarkGlyphBackground(type);
     return this.isBoosted(type) ? this.baseBoostColor(isDark) : undefined;
   }
 };

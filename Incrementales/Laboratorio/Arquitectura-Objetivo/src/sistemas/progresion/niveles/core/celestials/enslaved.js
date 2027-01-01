@@ -20,7 +20,7 @@ export const ENSLAVED_UNLOCKS = {
     id: 0,
     price: TimeSpan.fromYears(1e35).totalMilliseconds,
     secondaryRequirement: () => true,
-    description: () => `Increase the softcap to Tickspeed upgrades from Time Dimensions by ${formatInt(1e5)}`,
+    description: () => `Increase the softcap to Tickspeed upgrades from Time Dimensions by ${TextPresentation.formatInt(1e5)}`,
   },
   RUN: {
     id: 1,
@@ -32,7 +32,7 @@ export const ENSLAVED_UNLOCKS = {
     description() {
       const { hasLevelRequirement, hasRarityRequirement } = getRunRequirements();
       return `Unlock The Nameless Ones' Reality (requires ${hasLevelRequirement ? "[✓]" : "[✗]"} a level
-      ${formatInt(RUN_REQUIREMENTS.glyphLevel)} Glyph and ${hasRarityRequirement ? "[✓]" : "[✗]"} a ${formatRarity(RUN_REQUIREMENTS.glyphRarity)} rarity Glyph)`;
+      ${TextPresentation.formatInt(RUN_REQUIREMENTS.glyphLevel)} Glyph and ${hasRarityRequirement ? "[✓]" : "[✗]"} a ${TextPresentation.formatRarity(RUN_REQUIREMENTS.glyphRarity)} rarity Glyph)`;
     }
   }
 };

@@ -1,3 +1,5 @@
+import { TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
+
 import { GameMechanicState } from "../../../../desbloqueos/core/game-mechanics/index.js";
 
 /**
@@ -67,7 +69,7 @@ class AlchemyResourceState extends GameMechanicState {
   }
 
   get lockText() {
-    return `${this.unlockedWith.name} Level ${formatInt(this.unlockedAt)}`;
+    return `${this.unlockedWith.name} Level ${TextPresentation.formatInt(this.unlockedAt)}`;
   }
 
   get isCustomEffect() {

@@ -1,4 +1,4 @@
-import { ModalPresentation } from "@/motor/comandos/core/presentation-ports.js";
+import { ModalPresentation, TextPresentation } from "@/motor/comandos/core/presentation-ports.js";
 import { GAME_EVENT } from "@/datos/generales/core/game-events.js";
 
 import { DC } from "../../../../datos/generales/core/constants.js";
@@ -19,9 +19,9 @@ export class Sacrifice {
   static get disabledCondition() {
     if (NormalChallenge(10).isRunning) return "8th Dimensions are disabled";
     if (EternityChallenge(3).isRunning) return "Eternity Challenge 3";
-    if (DimBoost.purchasedBoosts < 5) return `Requires ${formatInt(5)} Dimension Boosts`;
+    if (DimBoost.purchasedBoosts < 5) return `Requires ${TextPresentation.formatInt(5)} Dimension Boosts`;
     if (AntimatterDimension(8).totalAmount.eq(0)) return "No 8th Antimatter Dimensions";
-    if (this.nextBoost.lte(1)) return `${formatX(1)} multiplier`;
+    if (this.nextBoost.lte(1)) return `${TextPresentation.formatX(1)} multiplier`;
     if (Player.isInAntimatterChallenge) return "Challenge goal reached";
     return "Need to Crunch";
   }
@@ -30,7 +30,7 @@ export class Sacrifice {
     const f = (name, condition) => (name in changes ? changes[name] : condition);
     let factor = 2;
     let places = 1;
-    let base = `(log₁₀(AD1)/${formatInt(10)})`;
+    let base = `(log₁₀(AD1)/${TextPresentation.formatInt(10)})`;
     if (f("Challenge8isRunning", NormalChallenge(8).isRunning)) {
       factor = 1;
       base = "x";
@@ -47,7 +47,7 @@ export class Sacrifice {
       (f("Achievement88", Achievement(88).isEffectActive) ? Achievement(88).config.effect : 0) +
       (f("TimeStudy228", TimeStudy(228).isEffectActive) ? TimeStudy(228).config.effect : 0)
     ) * factor;
-    return base + (exponent === 1 ? "" : formatPow(exponent, places, places));
+    return base + (exponent === 1 ? "" : TextPresentation.formatPow(exponent, places, places));
   }
 
   // The code path for calculating the sacrifice exponent is pretty convoluted, but needs to be structured this way
