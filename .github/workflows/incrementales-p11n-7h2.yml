@@ -28,7 +28,7 @@ jobs:
           lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
           audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
           git diff --exit-code e5733a3d1dfd63bb6b5b180ee0d217cc3dc0e089 HEAD -- "$lab"
-          node "$audit/verificar-7h1.cjs" "$lab"
+          (cd "$GITHUB_WORKSPACE"; node "$audit/verificar-7h1.cjs" "Incrementales/Laboratorio/Arquitectura-Objetivo")
           node "$audit/probe-evaluacion-7h1.cjs" "$lab" > "$RUNNER_TEMP/7h-result.json"
           cmp "$RUNNER_TEMP/7h-result.json" "$audit/resultados-7h1.json"
       - run: npm ci --ignore-scripts --no-audit --no-fund
