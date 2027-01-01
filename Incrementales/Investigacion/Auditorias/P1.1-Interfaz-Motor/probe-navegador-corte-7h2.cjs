@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const map=require("./corte-7h1-mapa.json");
 module.exports=async(browser,scenario,ready)=>{
- const run=async(id,title,pkg,fn)=>{if(["H204","H205"].includes(id))return;return scenario(browser,id,title,async page=>{
+ const run=async(id,title,pkg,fn)=>{if(id!=="H208")return;return scenario(browser,id,title,async page=>{
   await page.evaluate(()=>{GameIntervals.stop();player.options.offlineProgress=false;player.auto.autobuyersOn=false;
     window.__h2counts={};window.__p11H2Hit=id=>{window.__h2counts[id]=(window.__h2counts[id]||0)+1;};});
   const detail=await fn(page);
@@ -130,7 +130,7 @@ module.exports=async(browser,scenario,ready)=>{
    const count=mode==="normal"?150:12000;
    const props=getRealityProps(false);props.simulatedRealities=count;props.alreadyGotGlyph=true;
    beginProcessReality(props);
-   check(pending&&bar&&bar.max===count&&bar.current===100&&!GameIntervals.gameLoop.isStarted,"entry");
+   check(pending&&bar&&bar.max===count&&(mode==="normal"?bar.current>0&&bar.current<count:bar.current===100)&&!GameIntervals.gameLoop.isStarted,"entry");
    const info=bar.info();check(info.includes(formatInt(count))&&info.includes(formatInt(Math.min(count,10000))),"info");
    // Use end-state fixture only during this synchronous assertion, then restore immediately.
    player.isGameEnd=true;GameEnd.additionalEnd=3;check(GameEnd.endState>=1,"end threshold");

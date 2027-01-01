@@ -57,7 +57,7 @@ jobs:
           m=json.load(open(sys.argv[1]))
           result=json.loads(next(l for l in open(sys.argv[2]) if l.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
           prior=json.load(open(sys.argv[1].replace("corte-7h1-mapa.json","evidencia-parcial-7h2.json")))
-          assert len(prior["results"])==2 and not prior["pageErrors"]
+          assert len(prior["results"])==7 and not prior["pageErrors"]
           combined=prior["results"]+result["results"]
           counts={}
           for x in combined:

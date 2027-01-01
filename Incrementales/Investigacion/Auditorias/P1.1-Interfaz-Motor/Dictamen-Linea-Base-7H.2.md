@@ -19,3 +19,5 @@ Los escenarios de color, Pelle y Sacrifice incluyen estados controlados declarad
 Primer intento integral: run 53075679381, dos escenarios superados (H204 y H205, seis referencias), cuatro fallidos por defectos del arnés. Se archiva evidencia-parcial-7h2.json y se omite su reejecución: no se altera el runtime, la instrumentación ni los dos escenarios anteriores. Los resultados observados se conservarán íntegros, incluida cualquier falla.
 
 No resolver G101:116, contador emoji, G7-F01/G7-F02 ni G7H-F01 (divergencia descripción/autoridad Sacrifice con estudio 304). No fusionar principal, modificar consumidores ni iniciar intervención.
+
+Segundo intento: run 53075960890, añade H201, H202, H203, H206 y H207 aprobados (48/48 identidades en total, siete escenarios aprobados, cero errores de página). H208 detecta una hipótesis incorrecta del arnés: en la ruta normal de 150 iteraciones el primer lote no tiene por qué tener 100 iteraciones. Tercer intento: ejecutar exclusivamente H208 con el intervalo correcto; combinar con las siete evidencias anteriores.
