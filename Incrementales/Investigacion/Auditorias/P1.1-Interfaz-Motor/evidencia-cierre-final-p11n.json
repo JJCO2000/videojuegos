@@ -1,0 +1,2963 @@
+{
+  "schema": "P1.1n-cierre-conciliacion-v1",
+  "status": "CERTIFICADO_Y_CERRADO_EN_ALCANCE_INVENTARIADO_Y_PROBADO",
+  "scope": "Conciliar y certificar sin modificar runtime ni repetir auditorías o navegador",
+  "base": "6375e428e6c3746aad8f7c01101cf0d8cbeb62de",
+  "certifiedRuntime": "307376f1b6eee9bcb9602c1cd48ecac934fa58d6",
+  "initialReferenceBase": "1796ee218d198314791deb8a96eaedaca2d8969c",
+  "initialInventoryBlob": "37bfcc304a416a16bf344fc95304dd9e3489cba2",
+  "priorRecordedEvidenceBlob": "0f7c8eece692de061500e7db1dbd66603696d807",
+  "historical": {
+    "observations": 6278,
+    "rows": 856,
+    "initialImproper": 322,
+    "previousRemoved": 41,
+    "cut7": 281,
+    "removedCut7": 252,
+    "totalDirectRemoved": 293,
+    "previousLegitimate": 5372,
+    "previousProtected": 584,
+    "legitimateRelocated": 24,
+    "newProvisionalProtected": 5,
+    "withoutDisposition": 0
+  },
+  "cut7": {
+    "total": 281,
+    "unique": 281,
+    "rows": 125,
+    "historicalGroups": 123,
+    "groupLineKeys": 274,
+    "counts": {
+      "7B.2": {
+        "DESACOPLADA": 34
+      },
+      "7C.2": {
+        "DESACOPLADA": 75
+      },
+      "7D.2": {
+        "DESACOPLADA": 33
+      },
+      "7E.2": {
+        "DESACOPLADA": 14
+      },
+      "7F.2": {
+        "DESACOPLADA": 26
+      },
+      "7G.2": {
+        "DESACOPLADA": 27,
+        "LEGITIMA_REUBICADA": 24
+      },
+      "7H.3": {
+        "DESACOPLADA": 43,
+        "PROTECCION_PROVISIONAL": 5
+      }
+    },
+    "diffs": [],
+    "ledger": [
+      {
+        "cut": "7C.2",
+        "group": "G001",
+        "line": 9,
+        "source": "src/motor/estado/core/speedrun.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 761,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 762,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 767,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 773,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 774,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 779,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 797,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 800,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 802,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 803,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G002-A",
+        "line": 806,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G002-R",
+        "line": 219,
+        "source": "src/motor/simulacion/game.js",
+        "family": "M",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G002-R",
+        "line": 219,
+        "source": "src/motor/simulacion/game.js",
+        "family": "M",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7C.2",
+        "group": "G003",
+        "line": 755,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G003",
+        "line": 756,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G003",
+        "line": 795,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G003",
+        "line": 798,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G004",
+        "line": 787,
+        "source": "src/motor/simulacion/game.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G005",
+        "line": 85,
+        "source": "src/motor/simulacion/game.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G006",
+        "line": 635,
+        "source": "src/motor/simulacion/game.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G006",
+        "line": 639,
+        "source": "src/motor/simulacion/game.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G007",
+        "line": 632,
+        "source": "src/motor/simulacion/game.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G007",
+        "line": 633,
+        "source": "src/motor/simulacion/game.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G007",
+        "line": 638,
+        "source": "src/motor/simulacion/game.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G008",
+        "line": 476,
+        "source": "src/motor/simulacion/game.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G009",
+        "line": 152,
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/antimatter-dimension-autobuyer.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G010",
+        "line": 85,
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/big-crunch-autobuyer.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G011",
+        "line": 98,
+        "source": "src/sistemas/automatizacion/ejecucion/core/autobuyers/tickspeed-autobuyer.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 262,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 262,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 312,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 324,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 396,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 410,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 474,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 1045,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 1054,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G012",
+        "line": 1064,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 261,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 311,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 323,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 343,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 354,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 355,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 359,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 360,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 366,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 367,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 368,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 369,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 393,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 1052,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G013",
+        "line": 1066,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G014",
+        "line": 304,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G014",
+        "line": 315,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "E",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G015",
+        "line": 1041,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G016",
+        "line": 1041,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-backend.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 215,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 250,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 265,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 280,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 329,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 358,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 424,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 485,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 514,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 550,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 593,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 680,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 766,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 784,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 820,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 858,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 925,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 934,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 976,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 1018,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 1060,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 1084,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7G.2",
+        "group": "G017",
+        "line": 1105,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 54,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 65,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 68,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 73,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 176,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 181,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G018",
+        "line": 379,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G019",
+        "line": 172,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G020",
+        "line": 172,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G021",
+        "line": 120,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G021",
+        "line": 128,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G021",
+        "line": 442,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G021",
+        "line": 639,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G021",
+        "line": 755,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/automator-commands.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G022",
+        "line": 336,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G022",
+        "line": 336,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7B.2",
+        "group": "G022",
+        "line": 395,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G022",
+        "line": 395,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7G.2",
+        "group": "G023",
+        "line": 491,
+        "source": "src/sistemas/automatizacion/ejecucion/core/automator/compiler.js",
+        "family": "E",
+        "status": "LEGITIMA_REUBICADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G024",
+        "line": 113,
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G024",
+        "line": 134,
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G024",
+        "line": 161,
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G025",
+        "line": 215,
+        "source": "src/sistemas/automatizacion/politicas/core/automator/script-templates.js",
+        "family": "F",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G026",
+        "line": 140,
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G027",
+        "line": 220,
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G028",
+        "line": 229,
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G029",
+        "line": 229,
+        "source": "src/sistemas/produccion/multiplicadores/core/dimboost.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G030",
+        "line": 145,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G031",
+        "line": 131,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "G",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G031",
+        "line": 171,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "G",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G032",
+        "line": 131,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "G",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G032",
+        "line": 171,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "G",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G033",
+        "line": 157,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G033",
+        "line": 178,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G034",
+        "line": 157,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G034",
+        "line": 178,
+        "source": "src/sistemas/produccion/multiplicadores/core/galaxy.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G035",
+        "line": 62,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G035",
+        "line": 76,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyph-effects.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G036",
+        "line": 825,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G037",
+        "line": 280,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G038",
+        "line": 359,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 304,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 321,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 329,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 359,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 819,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G039",
+        "line": 887,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G040",
+        "line": 26,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G040",
+        "line": 43,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G040",
+        "line": 61,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G040",
+        "line": 125,
+        "source": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-purge-handler.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G041",
+        "line": 54,
+        "source": "src/sistemas/produccion/multiplicadores/core/replicanti.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G042",
+        "line": 55,
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G042",
+        "line": 69,
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G043",
+        "line": 55,
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G043",
+        "line": 69,
+        "source": "src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G044",
+        "line": 170,
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G044",
+        "line": 171,
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G045",
+        "line": 170,
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G045",
+        "line": 171,
+        "source": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "family": "D",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G046",
+        "line": 250,
+        "source": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G047",
+        "line": 65,
+        "source": "src/sistemas/progresion/desbloqueos/core/achievements/normal-achievement.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G048",
+        "line": 262,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G048",
+        "line": 270,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G049",
+        "line": 257,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G049",
+        "line": 267,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G050",
+        "line": 191,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G050",
+        "line": 272,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G051",
+        "line": 185,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G051",
+        "line": 219,
+        "source": "src/sistemas/progresion/desbloqueos/core/eternity-challenge.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G052",
+        "line": 66,
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G053",
+        "line": 101,
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G053",
+        "line": 102,
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G053",
+        "line": 113,
+        "source": "src/sistemas/progresion/desbloqueos/core/imaginary-upgrades.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G054",
+        "line": 50,
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G055",
+        "line": 157,
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G055",
+        "line": 159,
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G056",
+        "line": 59,
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G056",
+        "line": 104,
+        "source": "src/sistemas/progresion/desbloqueos/core/infinity-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G057",
+        "line": 18,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 19
+      },
+      {
+        "cut": "7C.2",
+        "group": "G057",
+        "line": 19,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 20
+      },
+      {
+        "cut": "7C.2",
+        "group": "G058",
+        "line": 18,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 19
+      },
+      {
+        "cut": "7C.2",
+        "group": "G058",
+        "line": 80,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 81
+      },
+      {
+        "cut": "7B.2",
+        "group": "G059",
+        "line": 112,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G060",
+        "line": 74,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G060",
+        "line": 85,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G060",
+        "line": 94,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G060",
+        "line": 136,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G061",
+        "line": 90,
+        "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G061",
+        "line": 92,
+        "source": "src/sistemas/progresion/desbloqueos/core/perks.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G062",
+        "line": 74,
+        "source": "src/sistemas/progresion/desbloqueos/core/reality-upgrades.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G063",
+        "line": 53,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 54
+      },
+      {
+        "cut": "7C.2",
+        "group": "G063",
+        "line": 54,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 55
+      },
+      {
+        "cut": "7C.2",
+        "group": "G063",
+        "line": 56,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 57
+      },
+      {
+        "cut": "7C.2",
+        "group": "G064",
+        "line": 53,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1,
+        "certifiedLine": 54
+      },
+      {
+        "cut": "7B.2",
+        "group": "G065",
+        "line": 48,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G066",
+        "line": 36,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G066",
+        "line": 59,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G067",
+        "line": 36,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G068",
+        "line": 21,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G068",
+        "line": 23,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G068",
+        "line": 27,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G068",
+        "line": 32,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G069",
+        "line": 153,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/time-studies.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G070",
+        "line": 116,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G071",
+        "line": 116,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-theorems.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G072",
+        "line": 89,
+        "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G073",
+        "line": 248,
+        "source": "src/sistemas/progresion/niveles/core/celestials/V.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G074",
+        "line": 24,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G074",
+        "line": 49,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 32,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 41,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 42,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 69,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 100,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 100,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 108,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G075",
+        "line": 110,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G076",
+        "line": 106,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G076",
+        "line": 107,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G077",
+        "line": 70,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G077",
+        "line": 110,
+        "source": "src/sistemas/progresion/niveles/core/celestials/celestials.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G078",
+        "line": 24,
+        "source": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G078",
+        "line": 146,
+        "source": "src/sistemas/progresion/niveles/core/celestials/effarig.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G079",
+        "line": 23,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G079",
+        "line": 35,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G080",
+        "line": 35,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G081",
+        "line": 210,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G081",
+        "line": 216,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G082",
+        "line": 209,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G082",
+        "line": 215,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G083",
+        "line": 354,
+        "source": "src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G084",
+        "line": 130,
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/laitela.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G085",
+        "line": 288,
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G086",
+        "line": 80,
+        "source": "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G087",
+        "line": 46,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+        "family": "J",
+        "status": "PROTECCION_PROVISIONAL",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G088",
+        "line": 80,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G089",
+        "line": 251,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G089",
+        "line": 253,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G090",
+        "line": 239,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G090",
+        "line": 240,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G090",
+        "line": 242,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G090",
+        "line": 245,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G090",
+        "line": 248,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G091",
+        "line": 71,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G091",
+        "line": 72,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G091",
+        "line": 78,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G091",
+        "line": 79,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G092",
+        "line": 46,
+        "source": "src/sistemas/progresion/niveles/core/celestials/pelle/strikes.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G093",
+        "line": 70,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G094",
+        "line": 436,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G094",
+        "line": 440,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G094",
+        "line": 444,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G095",
+        "line": 450,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G096",
+        "line": 426,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G096",
+        "line": 429,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G096",
+        "line": 432,
+        "source": "src/sistemas/progresion/niveles/core/celestials/ra/ra.js",
+        "family": "H",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G097",
+        "line": 120,
+        "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G098",
+        "line": 165,
+        "source": "src/sistemas/progresion/niveles/core/celestials/teresa.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G099",
+        "line": 35,
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7B.2",
+        "group": "G100",
+        "line": 19,
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "family": "B",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G101",
+        "line": 116,
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G101",
+        "line": 118,
+        "source": "src/sistemas/progresion/prestigio/core/big-crunch.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G102",
+        "line": 28,
+        "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G102",
+        "line": 35,
+        "source": "src/sistemas/progresion/prestigio/core/dilation.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G103",
+        "line": 229,
+        "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G103",
+        "line": 231,
+        "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G104",
+        "line": 14,
+        "source": "src/sistemas/progresion/prestigio/core/eternity.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G105",
+        "line": 69,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G106",
+        "line": 37,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G107",
+        "line": 68,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G108",
+        "line": 92,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G109",
+        "line": 91,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G110",
+        "line": 91,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G111",
+        "line": 82,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G111",
+        "line": 83,
+        "source": "src/sistemas/progresion/prestigio/core/new-game.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7E.2",
+        "group": "G112",
+        "line": 222,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G113",
+        "line": 339,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G113",
+        "line": 339,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7H.3",
+        "group": "G114",
+        "line": 489,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G114",
+        "line": 490,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G115",
+        "line": 17,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G115",
+        "line": 149,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G115",
+        "line": 153,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G115",
+        "line": 342,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G116",
+        "line": 735,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G116",
+        "line": 829,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G117",
+        "line": 829,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7D.2",
+        "group": "G117",
+        "line": 829,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "C",
+        "status": "DESACOPLADA",
+        "occurrence": 2
+      },
+      {
+        "cut": "7E.2",
+        "group": "G118",
+        "line": 230,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "K",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7F.2",
+        "group": "G119-I",
+        "line": 148,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "I",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G119-J",
+        "line": 486,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "PROTECCION_PROVISIONAL",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G119-J",
+        "line": 512,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "PROTECCION_PROVISIONAL",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G119-J",
+        "line": 527,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "PROTECCION_PROVISIONAL",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G119-J",
+        "line": 530,
+        "source": "src/sistemas/progresion/prestigio/core/reality.js",
+        "family": "J",
+        "status": "PROTECCION_PROVISIONAL",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G120",
+        "line": 21,
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G120",
+        "line": 32,
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G121",
+        "line": 49,
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7H.3",
+        "group": "G122",
+        "line": 23,
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "family": "L",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      },
+      {
+        "cut": "7C.2",
+        "group": "G123",
+        "line": 146,
+        "source": "src/sistemas/progresion/prestigio/core/sacrifice.js",
+        "family": "A",
+        "status": "DESACOPLADA",
+        "occurrence": 1
+      }
+    ],
+    "lineShiftProofs": [
+      {
+        "group": "G063",
+        "oldLine": 53,
+        "baselineLine": 54,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+        "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+        "statementVerified": true
+      },
+      {
+        "group": "G063",
+        "oldLine": 54,
+        "baselineLine": 55,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+        "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+        "statementVerified": true
+      },
+      {
+        "group": "G063",
+        "oldLine": 56,
+        "baselineLine": 57,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+        "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+        "statementVerified": true
+      },
+      {
+        "group": "G064",
+        "oldLine": 53,
+        "baselineLine": 54,
+        "source": "src/sistemas/progresion/desbloqueos/core/time-studies/dilation-time-study.js",
+        "oldBlob": "2a1406f871abf8f836facb238f2b4d82d11f1356",
+        "baselineBlob": "592ca0d6ae24687160010d1851cb40010bedd5d0",
+        "statementVerified": true
+      },
+      {
+        "group": "G057",
+        "oldLine": 18,
+        "baselineLine": 19,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+        "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+        "statementVerified": true
+      },
+      {
+        "group": "G057",
+        "oldLine": 19,
+        "baselineLine": 20,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+        "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+        "statementVerified": true
+      },
+      {
+        "group": "G058",
+        "oldLine": 18,
+        "baselineLine": 19,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+        "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+        "statementVerified": true
+      },
+      {
+        "group": "G058",
+        "oldLine": 80,
+        "baselineLine": 81,
+        "source": "src/sistemas/progresion/desbloqueos/core/normal-challenges.js",
+        "oldBlob": "458f1ae4f28953a367a134d4bbe481181afe0c31",
+        "baselineBlob": "63fd7bba1bbf5dd2b41802aced4bc50e3a230aff",
+        "statementVerified": true
+      }
+    ]
+  },
+  "evidenceBlobs": {
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7B2-certificacion.json": "caa292b1a1f2d5e7563250735201fcd317bca85a",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Corte-7A-Informe.md": "b1731a121812beb7272e2c0c220927868aee521b",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7C2-certificacion.json": "06110ca3b70d418a7e38224f64c27c8e17e80822",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Corte-7A-Matriz.json": "8465904d6b3d5aad7f1cae75516c1da709285aba",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/certificacion-ejecucion-automator.json": "f141c5d8def66a2e0dfe95852229627f6487a170",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7f2-certificacion.json": "803b2f1d52126e6b9c24a299d0b674c116d9a39a",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7d2-certificacion.json": "342af1670a36839a79e84c2c43eb8a54db96fe5c",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-corte-7e2-certificacion.json": "e6244092ef43e733a03fbd98fcae74e41b07c35f",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7g2-ejecucion-mapa.json": "9666f161db66d846da4d6e9b5aa05f3dcf0957e4",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/dictamen-final-corte-7d1-g101.json": "4449fbe950e808f9fb19e5d714239b75a26d03b7",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7g1-mapa.json": "9d76a98c4b42f68868339293f1ea91cfade33d5c",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Certificacion-7H.3.json": "eb6e47ffd01bfbaf3838d1b48870a5dd12d0b767",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7h3-mapa.json": "5cb3540b6a7274b9bbc0ed907934222ea41c50cb",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7e2-mapa.json": "a108f511f66eaf4af6d3c1339b300f803956b988",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7d2-mapa.json": "f77360b73618ab816cc20284cffa81a13b2d2fd8",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7f2-mapa-equivalencia.json": "ed1d3464910731140e1d4f6fa4e3f8c4f1e4b002",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c2-mapa.json": "d2899086d36aeea6e691fb776be4f629f4044d76",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/ubicacion-corte-7g2.json": "c1092ba2a86083c4cd96f2031a47fb524ceb79e9",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/evidencia-evaluacion-automator.json": "30d3ab0f362b2179c3582345ed9044aa40549405",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/certificacion-preparacion-automator.json": "16361268237d44c79e23a80334d12b6628fddcd6",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7h1-mapa.json": "72eec356c9cc41ab666f7f579f1b657821e0ff4f",
+    "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-cobertura.json": "ca1abdcbcfaeffcbc3099a0bbf18c489be1bb14c",
+    "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7d1-mapa.json": "2f44304a9c7ce8432a751f5da46bc66a4fe831f7"
+  },
+  "chain": [
+    {
+      "cut": "7B.2",
+      "run": 52923465069,
+      "job": 163848871716,
+      "recordCommit": "55a14d3b706a5e0af74109bb17ace0e987f86861",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 61
+    },
+    {
+      "cut": "post-I2",
+      "run": 52889105104,
+      "job": 163736481727,
+      "recordCommit": "6f3b6e3db6a15e362acf631e4e725500c464499d",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 75
+    },
+    {
+      "cut": "7C.2",
+      "run": 53005902763,
+      "job": 164123397600,
+      "recordCommit": "97e681f1b8dc5f1cbdbb554e5534473b944ab334",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 46
+    },
+    {
+      "cut": "7D.2",
+      "run": 53020756603,
+      "job": 164173130189,
+      "recordCommit": "d026c624985fead2e28c970e284983c9e7674adf",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 31
+    },
+    {
+      "cut": "7E.2",
+      "run": 53047093945,
+      "job": 164260247983,
+      "recordCommit": "99b7c5c6180e25d9095374f830758578bba5e9f6",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 24
+    },
+    {
+      "cut": "7F.2",
+      "run": 53050994886,
+      "job": 164273098875,
+      "recordCommit": "d73d636c640811b10cadbdabf59237ff528e21af",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 19
+    },
+    {
+      "cut": "7H.3",
+      "run": 53077489274,
+      "job": 164359191685,
+      "recordCommit": "307376f1b6eee9bcb9602c1cd48ecac934fa58d6",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 1
+    },
+    {
+      "cut": "7G.2",
+      "run": 53058718203,
+      "job": 164298160958,
+      "recordCommit": "d54615976e07a8f11ec724e9d2234fbb0ed56a3e",
+      "runConclusion": "success",
+      "ancestor": true,
+      "behind": 0,
+      "commits": 12
+    }
+  ],
+  "priorAuthority": [
+    {
+      "label": "AF",
+      "ids": [
+        "AF-03",
+        "AF-04",
+        "AF-05",
+        "AF-06"
+      ],
+      "commit": "470654e13b80a876ba88248f5c21bff715b5223d",
+      "run": 52642808970,
+      "conclusions": [
+        {
+          "id": 162908542163,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "PW",
+      "ids": [
+        "PW-002",
+        "PW-003",
+        "PW-147",
+        "PW-150"
+      ],
+      "commit": "1796ee218d198314791deb8a96eaedaca2d8969c",
+      "run": 52644347607,
+      "conclusions": [
+        {
+          "id": 162913709243,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "label": "I2",
+      "commit": "0feb923a80e0928df1eb9ae8a28ce5ef682c52d4",
+      "run": 52887835926,
+      "conclusions": [
+        {
+          "id": 163732293062,
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "id": "G087:46",
+      "file": "src/sistemas/progresion/niveles/core/celestials/pelle/game-end.js",
+      "verifiedStatement": true,
+      "verifiedBlob": true
+    },
+    {
+      "id": "G119-J:486",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "verifiedStatement": true,
+      "verifiedBlob": true
+    },
+    {
+      "id": "G119-J:512",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "verifiedStatement": true,
+      "verifiedBlob": true
+    },
+    {
+      "id": "G119-J:527",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "verifiedStatement": true,
+      "verifiedBlob": true
+    },
+    {
+      "id": "G119-J:530",
+      "file": "src/sistemas/progresion/prestigio/core/reality.js",
+      "verifiedStatement": true,
+      "verifiedBlob": true
+    }
+  ],
+  "browser": {
+    "pass": 159,
+    "total": 159,
+    "wholeRun": 53076865473,
+    "wholeRunPassed": 158,
+    "focalRetry": 53077489274,
+    "focalRetryPassed": 1,
+    "pageErrors": 0,
+    "exactHistorical": 118,
+    "normalizedFocal": 8,
+    "discrepancies": 0,
+    "rerunInFinal": false
+  },
+  "contracts": {
+    "passed": 146,
+    "total": 146,
+    "failed": 0,
+    "lastRun": 53077489274
+  },
+  "metrics": {
+    "postI2": {
+      "files": 743,
+      "crossStatic": 226,
+      "crossImplicit": 6011,
+      "globalImplicit": 15158,
+      "moduleCycles": 0,
+      "staticSubsystemScc": [
+        19
+      ],
+      "combinedModuleScc": [
+        604
+      ],
+      "combinedSubsystemSccSizes": [
+        22
+      ],
+      "unresolvedStatic": 0,
+      "parseErrors": 0,
+      "coreToUI": 34,
+      "uiWriteSites": 166,
+      "unresolvedGlobalCandidates": 52,
+      "exportNotRegistered": 1,
+      "multiplePublication": 1,
+      "dynamicGlobalSites": 2
+    },
+    "post7H3": {
+      "files": 747,
+      "crossStatic": 229,
+      "crossImplicit": 5736,
+      "globalImplicit": 14968,
+      "moduleCycles": 0,
+      "staticSubsystemScc": [
+        20
+      ],
+      "combinedModuleScc": [
+        605
+      ],
+      "combinedSubsystemSccSizes": [
+        22
+      ],
+      "unresolvedStatic": 0,
+      "parseErrors": 0,
+      "coreToUI": 34,
+      "uiWriteSites": 163,
+      "unresolvedGlobalCandidates": 52,
+      "exportNotRegistered": 1,
+      "multiplePublication": 1,
+      "dynamicGlobalSites": 2
+    },
+    "deltaCrossImplicit": -275,
+    "relativeCrossImplicitPercent": -4.574945932457162,
+    "deltaCrossStatic": 3,
+    "deltaCoreToUI": 0,
+    "deltaUiWrites": -3,
+    "deltaGlobalImplicit": -190
+  },
+  "independent": [
+    {
+      "id": "G101:116",
+      "status": "defecto preexistente, intervención funcional/compatibilidad independiente"
+    },
+    {
+      "id": "emojiBulkExtra",
+      "status": "incremento adicional conservado, pendiente de decisión funcional"
+    },
+    {
+      "id": "7G-F01",
+      "status": "ID cero de bloque, reproducido"
+    },
+    {
+      "id": "7G-F02",
+      "status": "acceso temprano altura editor, alcance natural no demostrado"
+    },
+    {
+      "id": "7H-F01",
+      "status": "Sacrifice descripción omite factor TS304, intención pendiente; no corregido"
+    },
+    {
+      "id": "7H-F02",
+      "status": "Pelle: diferencia intencional de contrato, no defecto"
+    }
+  ],
+  "limits": [
+    "Contabilidad de referencias históricas, no un nuevo censo del grafo; 24 reubicadas no se cuentan como retiradas ni se suman a métricas del escáner.",
+    "0 ciclos de módulos estáticos no implica independencia global; SCC combinado 604→605 y de subsistemas estático 19→20, subsistemas combinados 22.",
+    "Persisten los candidatos globales y canales protegidos; no se prueba SSOT universal o ausencia de errores en todos los estados.",
+    "No fusión, no modificación de juego original, no intervención funcional independiente; verificación documental de evidencia, no repetición de auditorías."
+  ]
+}
