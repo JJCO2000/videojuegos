@@ -1,0 +1,149 @@
+{
+  "schema": "P1.2.3-B-focal-dictamen-v1",
+  "status": "NO_CERTIFICADO",
+  "base": "fde6321a598c4cfdbfb5944ac1fd1105d2dd8118",
+  "firstRun": {
+    "runId": 53114893637,
+    "jobId": 164476827981,
+    "commit": "e90b9716a34ade77932229a4f36f5c19611e10d4",
+    "conclusion": "failure",
+    "results": 9,
+    "checks": 32,
+    "passedChecks": 27,
+    "failedChecks": 5,
+    "errors": 0
+  },
+  "focalRetry": {
+    "runId": 53115142874,
+    "jobId": 164477600775,
+    "commit": "b0bb3ad68c2514bc428526514c664bd931a992de",
+    "conclusion": "success",
+    "runnerExit": 0,
+    "results": [
+      {
+        "id": "B102R",
+        "title": "ID real insufficient funds, representably below cost",
+        "status": "PASS",
+        "detail": {
+          "oldFixture": {
+            "cost": "100000000000000000",
+            "funds": "100000000000000000",
+            "strictlyBelow": false
+          },
+          "before": {
+            "balance": "50000000000000000",
+            "cost": "100000000000000000",
+            "baseAmount": 30,
+            "amount": "30",
+            "ec8": 50
+          },
+          "after": {
+            "balance": "50000000000000000",
+            "cost": "100000000000000000",
+            "baseAmount": 30,
+            "amount": "30",
+            "ec8": 50
+          },
+          "result": false,
+          "checks": {
+            "reject": true
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "blockedExternal": 2,
+    "blockedMedia": 1
+  },
+  "consolidated": {
+    "distinctChecks": 32,
+    "passed": 28,
+    "discrepancies": 4,
+    "scenarioExecutions": 10,
+    "originalScenarioExecutions": 9,
+    "isolatedRetry": 1,
+    "pageErrors": 0,
+    "runtimeFilesChanged": 0,
+    "priorAuditsRepeated": 0
+  },
+  "findings": [
+    {
+      "id": "B02-F01",
+      "classification": "DISCREPANCIA_ECONOMICA_HEREDADA_CONFIRMADA",
+      "source": "B101 boundedCost/autoBoundedCost",
+      "initial": "200000000",
+      "quantity": 20,
+      "expectedSequentialCost": "100100",
+      "observedDebit": "100000100",
+      "difference": "99900000",
+      "owner": "buyMaxDimension; quantity clamped to bulkLeft after getMaxBought, debit still based on uncapped logPrice",
+      "decision": "Independently authorize correction; do not change in certification."
+    },
+    {
+      "id": "B02-F02",
+      "classification": "DIFERENCIA_DE_POLITICA_HEREDADA",
+      "source": "B101 maximum; B107 max",
+      "ad": {
+        "quantity": 30,
+        "sequentialCost": "100100100",
+        "bulkCost": "100000100",
+        "difference": "100000"
+      },
+      "tick": {
+        "quantity": 2,
+        "sequentialCost": "11000",
+        "bulkCost": "10000",
+        "difference": "1000"
+      },
+      "owner": "ExponentialCostScaling.getMaxBought returns price of last affordable set; both consumers inherited; confirm intentional approximation versus cumulative contract",
+      "decision": "Independent functional decision; avoid silently changing economy."
+    },
+    {
+      "id": "B02-T01",
+      "classification": "FIXTURE_REFUTADA",
+      "source": "B102 reject / B102R",
+      "old": "1e17 - 1 rounds to 1e17; insufficient funds did not exist",
+      "new": "5e16 < 1e17, false and snapshot identical",
+      "decision": "Resolved harness issue; original evidence retained."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "B02",
+      "status": "BRECHA",
+      "reason": "Confirmed inherited bounded overcharge and cumulative price-policy discrepancy; evidence ID/TD/DM/Replicanti/dilation scoped."
+    },
+    {
+      "id": "B04",
+      "status": "ACREDITACION_PARCIAL",
+      "reason": "B109 controlled refusal after initial guards no resource/flag/inventory mutation; B102R and other natural rejections; I39 postcommit already preserved. No generic rollback/other partial failures demonstrated."
+    },
+    {
+      "id": "B06",
+      "status": "ACREDITACION_PARCIAL",
+      "reason": "Real DOM/keyboard/API equivalent for tickspeed single/max and Crunch. Max route equivalence independent of economic discrepancy. Remaining AD, boost, galaxy, Eternity, Reality, Sacrifice/Dilation/Replicanti Galaxy and Automator/Pause as applicable not fully exercised."
+    },
+    {
+      "id": "B08",
+      "status": "ACREDITACION_PARCIAL",
+      "reason": "Matched auto tick/route paths ID, TD, Replicanti, dtGain, tickspeed and AD bounded (same erroneous charge). Direct tick bypasses scheduler guards by design; DMD real auto, other prestige and policies not fully verified."
+    }
+  ],
+  "originalSourceBlobs": {
+    "AD": "a0ae3809855ae447cb7383a97628399df339434b",
+    "Tickspeed": "d3ae9977dbc0b87c670db08903814d9e56f1403b",
+    "math": "decc6c6235c13658887c22213e4622a44cf735cd"
+  },
+  "preserved": [
+    "main",
+    "original",
+    "runtime",
+    "A08",
+    "B09",
+    "G101:116",
+    "emoji",
+    "7G-F01/F02",
+    "all previous evidence"
+  ],
+  "next": "Decide inherited economic policy and authorize independent correction only where required; complete true route and auto-policy evidence grouped; no packet C."
+}
