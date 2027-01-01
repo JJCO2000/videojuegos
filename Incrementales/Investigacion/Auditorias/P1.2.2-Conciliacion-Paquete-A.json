@@ -1,0 +1,345 @@
+{
+  "schema": "p1.2.2-conciliacion-paquete-a-v1",
+  "status": "CONCILIACION_DOCUMENTAL_COMPLETA_PAQUETE_A_NO_CERRADO_GLOBALMENTE",
+  "certifiedCommit": "ff9fa9792cb951928f5770c819e7e25c9c503d82",
+  "verification": {
+    "run": 53110669789,
+    "job": 164463660149,
+    "conclusion": "success",
+    "contracts": {
+      "passed": 146,
+      "total": 146
+    },
+    "newRuns": 0,
+    "newTests": 0,
+    "browserNew": 0,
+    "historicalBrowser": 159,
+    "focal": {
+      "base": "31e1aa2090c32259fc739d094cd61ec8b3b47eb1",
+      "decimalVersion": "2.0.0",
+      "files": 4,
+      "counts": {
+        "ID": 15552,
+        "TD": 15552,
+        "EC11": 2016,
+        "aggregate": 2448,
+        "activity": 10368,
+        "order": 31104
+      },
+      "exactSourceReconstruction": true,
+      "exactDecimalAndReadOrder": true,
+      "scope": "Actual motor multiplier and UI value/active AST; controlled effect dependencies, numeric tiers as parsed by BreakdownEntryInfo; not all game states or browser."
+    },
+    "checks": [
+      {
+        "name": "A03-anchors",
+        "status": "PASS",
+        "detail": [
+          {
+            "type": "IDs de tiers históricos / etiquetas",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/dimension.js",
+            "line": 6,
+            "owner": "DimensionState",
+            "reason": "nombres e índices estables; no cardinalidad",
+            "blob": "52bfbc9be162d3a56de8fc9170a90a29950ae8fd"
+          },
+          {
+            "type": "hotkeys",
+            "file": "src/interfaz/acciones/core/hotkeys.js",
+            "line": 375,
+            "owner": "GameKeyboard",
+            "reason": "mapa de entrada fijo",
+            "blob": "682fbe0b9e2a423cad07f97f392b86c522cebbe5"
+          },
+          {
+            "type": "migraciones publicadas",
+            "file": "src/adaptadores/persistencia/core/storage/migrations.js",
+            "line": 121,
+            "owner": "migrations",
+            "reason": "esquema histórico",
+            "blob": "54123f1350dba9f53dfe1d8b9d8f7ed87be8caf1"
+          },
+          {
+            "type": "migraciones de desarrollo",
+            "file": "src/adaptadores/persistencia/core/storage/dev-migrations.js",
+            "line": 730,
+            "owner": "dev migrations",
+            "reason": "esquema histórico",
+            "blob": "d5a141cddc6e5f626bb28b98b261a33657b95452"
+          },
+          {
+            "type": "devtools",
+            "file": "src/adaptadores/plataforma/core/devtools.js",
+            "line": 83,
+            "owner": "devtools",
+            "reason": "diagnóstico no camino ordinario",
+            "blob": "a4abf54afb3f77e5313758303b36859e067a2155"
+          },
+          {
+            "type": "desbloqueos por nivel",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+            "line": 44,
+            "owner": "InfinityDimensionState",
+            "reason": "requisito por tier",
+            "blob": "396abddf3c0852947045a1339692d4d1d793238f"
+          },
+          {
+            "type": "costos por nivel",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+            "line": 328,
+            "owner": "AntimatterDimensionState",
+            "reason": "economía por tier",
+            "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+          },
+          {
+            "type": "bonos y logros por nivel",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+            "line": 117,
+            "owner": "applyNDMultipliers",
+            "reason": "identidad de logro y destino",
+            "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+          },
+          {
+            "type": "tope de compras y caso especial",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+            "line": 228,
+            "owner": "InfinityDimensionState",
+            "reason": "cap/especialización",
+            "blob": "396abddf3c0852947045a1339692d4d1d793238f"
+          },
+          {
+            "type": "regla particular de generación",
+            "file": "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js",
+            "line": 268,
+            "owner": "DarkMatterDimensions.tick",
+            "reason": "entidad fija, no última dimensión",
+            "blob": "bc4951e027be0f199f3c67bf10ddc5694d4b400d"
+          },
+          {
+            "type": "proyección particular",
+            "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+            "line": 112,
+            "owner": "AD",
+            "reason": "desglose por tier",
+            "blob": "dcd8d8bb3bccaca096d339fa92f958a9dd4d5e86"
+          },
+          {
+            "type": "reto específico",
+            "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+            "line": 414,
+            "owner": "AntimatterDimensionState",
+            "reason": "ID de regla de reto, no cardinalidad",
+            "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+          }
+        ]
+      },
+      {
+        "name": "A05-cost-decimal",
+        "status": "PASS",
+        "detail": {
+          "count": 440,
+          "violations": []
+        }
+      },
+      {
+        "name": "A07-production-decimal",
+        "status": "PASS",
+        "detail": {
+          "count": 600
+        }
+      },
+      {
+        "name": "A07-shared-factor-decimal",
+        "status": "PASS",
+        "detail": {
+          "count": 48
+        }
+      },
+      {
+        "name": "A07-tick-order",
+        "status": "PASS",
+        "detail": {
+          "count": 4
+        }
+      },
+      {
+        "name": "A05-ID-actual-assignment",
+        "status": "PASS",
+        "detail": {
+          "count": 32
+        }
+      },
+      {
+        "name": "A07-dark-tick",
+        "status": "PASS",
+        "detail": {
+          "count": 8
+        }
+      }
+    ]
+  },
+  "original": {
+    "PMA": {
+      "REF": {
+        "path": "Incrementales/Investigacion/Pruebas-de-referencia/REF-01-Informe-Linea-Base.md",
+        "blob": "43cf4c135d829e58f2c42d0feff711ce1441df90"
+      },
+      "CARD": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-SSOT.md",
+        "blob": "9c56060393875ce87f0cfd913b0604afbdfd6e7a"
+      },
+      "SS": {
+        "path": "Incrementales/Investigacion/Auditorias/AUD-SSOT-02.md",
+        "blob": "e83ac1715260d1c346ee88958136422ac3f0eaa2"
+      },
+      "FORM": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Formulas-Presentacion.md",
+        "blob": "4f3d28f603f406488b63990c2d648f52ef60cac3"
+      },
+      "H": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Certificacion-7H.3.json",
+        "blob": "eb6e47ffd01bfbaf3838d1b48870a5dd12d0b767"
+      },
+      "RUN": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Constancia-Cierre-P1.1n.json",
+        "blob": "913e31c2b05c2156d27223d0c8ebf3f43636ffc9"
+      },
+      "N": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Certificacion-Final-P1.1n.json",
+        "blob": "fbc43e5bfba46399f3ca9c8fe99b48feebe68ae3"
+      }
+    },
+    "contracts": [
+      {
+        "id": "T02",
+        "criterion": "familia original ficticia con N entidades; override de una sola entidad no modifica otras; cambio de default afecta exclusivamente consumidores de ese default. Probar N=1,4,8,12, valor inválido y sobrescritura con conflicto."
+      },
+      {
+        "id": "T03",
+        "criterion": "un parámetro cambia el precio base para partida nueva/reset; cada fórmula de escalado verifica precisión y monotonicidad cuando aplique."
+      },
+      {
+        "id": "T04",
+        "criterion": "mismo factor produce mismo valor y desglose; comprobar límites y orden de efectos."
+      }
+    ],
+    "matrix": "P1.2.1-Matriz-Aceptacion.json"
+  },
+  "criteria": [
+    {
+      "id": "A01",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": "I06 y 5 contratos de cardinalidad; 8/8/8/4",
+      "disposition": "No repetir.",
+      "original": "Descriptor común entre estado, accesores y vistas existentes",
+      "contract": [
+        "T02"
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "DIFERIDO",
+      "evidence": "T02/PMA, alcance experimental original",
+      "disposition": "Experimento separado con familia ficticia; no cambiar juego de referencia.",
+      "original": "Defaults, overrides, N=1,4,8,12, inválido y conflicto en familia ficticia",
+      "contract": [
+        "T02"
+      ]
+    },
+    {
+      "id": "A03",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": "12 clases de excepción con propietario, motivo, línea y blob; verificación actualizada tras A07; TimeDimensionState.purchaseExponent conserva especialización tier 8 (líneas 288–290)",
+      "disposition": "Cierre del inventario de excepciones críticas documentadas; no afirmar censo exhaustivo de literales.",
+      "original": "Trazabilidad de excepciones de IDs, tiers, esquema y migraciones",
+      "contract": [
+        "T02"
+      ]
+    },
+    {
+      "id": "A04",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": "SSOT-09/10: ID/TD 8 niveles, alteración temporal de propietario de un nivel con dobles, los siete restantes invariantes",
+      "disposition": "Reutilizar; distinguir prueba de propagación simbólica de precisión Decimal.",
+      "original": "Creación y reset derivan del dueño canónico en niveles verificados",
+      "contract": [
+        "T03"
+      ]
+    },
+    {
+      "id": "A05",
+      "status": "ACREDITADO_ACOTADO_BRECHA_FOCAL_T03",
+      "evidence": "440 filas Decimal; 32 asignaciones ID solapadas; cero violaciones de monotonía muestreada con política fija; 6B.2 I34–I39",
+      "disposition": "No repetir las series. Comprobar exclusivamente las políticas de cálculo no neutrales que faltan en T03.",
+      "original": "Catálogo de inicialización, resets, costo dinámico y escalado",
+      "contract": [
+        "T03"
+      ]
+    },
+    {
+      "id": "A06",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": "PROJ-02 108 casos; I15; I17; H203/H204; 48 AD",
+      "disposition": "Reutilizar dentro de su alcance; no equiparar potencial y efectivo.",
+      "original": "Factores compartidos, desglose y resultado en casos certificados",
+      "contract": [
+        "T04"
+      ]
+    },
+    {
+      "id": "A07",
+      "status": "PARCIAL_BRECHA_FOCAL_T04",
+      "evidence": "600 producciones con multiplicador controlado; 48 AD factor; 4 orden ID/TD; 8 DMD; F01/F02 31104 valores antes/después, 10368 activaciones, 2448 agregados incluidos; 146 contratos",
+      "disposition": "F01/F02 cerrados en alcance; completar factores efectivos no neutrales y su composición con el desglose por familia; no refactorizar.",
+      "original": "Unidades, factores, límites y orden de efectos de fórmulas críticas",
+      "contract": [
+        "T04"
+      ]
+    },
+    {
+      "id": "A08",
+      "status": "DECISION_INDEPENDIENTE",
+      "evidence": "7H-F01 Sacrifice/TS304; 7H-F02 intencional",
+      "disposition": "Mantener fórmula y descripción intactas hasta decisión autorizada.",
+      "original": "Divergencia descriptiva Sacrifice/TS304",
+      "contract": [
+        "T04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "A05-G01",
+      "contract": "T03",
+      "owner": "AntimatterDimensionState.costScale/cost; InfinityDimensionState.costMultiplier; DarkMatterDimensionState.adjustedStartingCost/intervalCostIncrease",
+      "evidenceGap": "El fixture fija dimensionMultDecrease=10, costBumps sin caso positivo; reward.applyEffect de EC12 es neutro y SingularityMilestone devuelve defaults. No se localizó evidencia específica de los efectos no neutrales en referencias revisadas.",
+      "minimum": "Variar cada política relevante aisladamente, contrastar Decimal antes/después y monotonía manteniendo cada política fija; incluir cruce de umbral de ID/hardcap donde sea aplicable a precio, no ejecutar compras masivas (B02). Reutilizar TD y 6B.2; si un caso histórico ya satisface aserción, omitirlo."
+    },
+    {
+      "id": "A05-G02",
+      "contract": "T03",
+      "owner": "Dueño de costos-dimensiones-base.js; propietarios AD/DMD existentes",
+      "evidenceGap": "SSOT-10 prueba cambio de precio base ID/TD simbólicamente; la nueva suite usa precios originales y reset. No demuestra en Decimal real propagación del cambio aislado del precio de un tier.",
+      "minimum": "En VM temporal, variar parámetro base seleccionado; comprobar inicio/reset y otros niveles sin cambio. Aplicar donde exista autoridad base pertinente; no externalizar tablas ni alterar precios del repositorio."
+    },
+    {
+      "id": "A07-G01",
+      "contract": "T04",
+      "owner": "getDimensionFinalMultiplierUncached/applyNDMultipliers/applyNDPowers; ID/TD multiplier; DMD powerDM/powerDE",
+      "evidenceGap": "600 tasas fijan multiplier; 48 AD solo prefijo de compras; ID/TD antes/después varían compra/glifo e ImaginaryUpgrade(14), pero neutralizan otros efectos; DMD tick sustituye powerDM/powerDE. No acredita interacción efectiva de factores multiplicativos y potencias, divisiones, caps, dilatación/Effarig/V/Pelle ni potencia DMD bajo condiciones relevantes.",
+      "minimum": "Matriz focal fórmula–desglose–unidad–consumidor: registrar resultado efectivo vs potencial; priorizar orden cuando dos efectos no conmutan, límites/guardas y cambio de unidad real/simulada; factores no neutrales de familias críticas con Decimal real. Excluir A08 y diferencias visuales legítimas. Reutilizar galaxias/tickspeed y F01/F02; un contraste real de navegador focal si no existe evidencia de la composición tras el cambio, sin repetir 159 escenarios."
+    }
+  ],
+  "independent": [
+    "A02",
+    "A08",
+    "G101:116",
+    "emojiBulkExtra",
+    "7G-F01",
+    "7G-F02",
+    "CO-110",
+    "AL-202"
+  ],
+  "scope": "Solo conciliación de pruebas existentes y lectura focal de fuentes; no modifica runtime, tests ni benchmark; no inicia B/C/D.",
+  "next": "Completar la evidencia focal T03/T04 agrupada; no refactorizar. No cerrar paquete A ni SSOT global hasta dictamen de brechas; A02 y A08 con canal separado."
+}
