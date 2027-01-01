@@ -1,0 +1,35 @@
+name: Incrementales - P1.1n Corte 7H.1 evaluacion agrupada
+on:
+  push:
+    branches: [p11/corte-7h1-evaluacion-restantes]
+    paths:
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7h1-mapa.json'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/verificar-7h1.cjs'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-evaluacion-7h1.cjs'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/resultados-7h1.json'
+      - '.github/workflows/incrementales-p11n-7h1.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Verify original and current reference positions and controlled characterization
+        run: |
+          set -euo pipefail
+          lab="Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          git diff --exit-code e5733a3d1dfd63bb6b5b180ee0d217cc3dc0e089 HEAD -- "$lab"
+          node "$audit/verificar-7h1.cjs" "$lab"
+          node "$audit/probe-evaluacion-7h1.cjs" "$lab" > "$RUNNER_TEMP/7h-result.json"
+          cmp "$RUNNER_TEMP/7h-result.json" "$audit/resultados-7h1.json"
+          node -e 'const x=require("./"+process.argv[1]);console.log("7H1_PROBE",x.sacrifice.cases,"sacrifice comparisons",x.pelle.active.length,"Pelle active types",x.history.rows.length,"history cases",x.colors.cases.length,"color cases",x.progress.endPausedWhileBar,x.progress.endResumesAfterExit)' "$audit/resultados-7h1.json"
+          git diff --exit-code

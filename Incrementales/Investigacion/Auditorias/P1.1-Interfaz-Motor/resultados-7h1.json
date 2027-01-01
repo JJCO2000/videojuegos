@@ -1,0 +1,357 @@
+{
+  "scope": "Controlled execution of original source excerpts; not real browser, Decimal or notation engine; no source writes.",
+  "sacrifice": {
+    "cases": 96,
+    "matchedWithoutTriad": 48,
+    "differWithTriad": 48,
+    "examples": [
+      {
+        "mode": "normal",
+        "triad": 1,
+        "description": "(log₁₀(AD1)/10)^2",
+        "displayedExponent": 2,
+        "effectiveExponent": 2
+      },
+      {
+        "mode": "normal",
+        "triad": 2,
+        "description": "(log₁₀(AD1)/10)^2",
+        "displayedExponent": 2,
+        "effectiveExponent": 4
+      },
+      {
+        "mode": "C8",
+        "triad": 1,
+        "description": "x",
+        "displayedExponent": 1,
+        "effectiveExponent": 1
+      },
+      {
+        "mode": "C8",
+        "triad": 2,
+        "description": "x",
+        "displayedExponent": 1,
+        "effectiveExponent": 2
+      },
+      {
+        "mode": "IC2",
+        "triad": 1,
+        "description": "AD1^0.008333333333333333",
+        "displayedExponent": 0.008333333333333333,
+        "effectiveExponent": 0.008333333333333333
+      },
+      {
+        "mode": "IC2",
+        "triad": 2,
+        "description": "AD1^0.008333333333333333",
+        "displayedExponent": 0.008333333333333333,
+        "effectiveExponent": 0.016666666666666666
+      }
+    ],
+    "hypothetical": {
+      "before": "(log₁₀(AD1)/10)^2",
+      "after": "(log₁₀(AD1)/10)^2.2",
+      "effectiveExponent": 2
+    },
+    "fixtureEffects": {
+      "32": 0.1,
+      "57": 0.1,
+      "88": 0.1
+    },
+    "actualDataTriadFactor": 2
+  },
+  "pelle": {
+    "active": [
+      {
+        "type": "infinity",
+        "shown": 2.51188643150958,
+        "applied": 2.51188643150958
+      },
+      {
+        "type": "time",
+        "shown": 7.943282347242814,
+        "applied": 7.943282347242814
+      },
+      {
+        "type": "replication",
+        "shown": 499.0773683929527,
+        "applied": 499.0773683929527
+      },
+      {
+        "type": "dilation",
+        "shown": 8,
+        "applied": 8
+      },
+      {
+        "type": "power",
+        "shown": 0.02,
+        "applied": 1.02
+      },
+      {
+        "type": "companion",
+        "shown": 0.34,
+        "applied": 1.34
+      }
+    ],
+    "ecAbove8": "identity in description and effect",
+    "hypotheticalInactive": "potential description differs from applied identity",
+    "locked": "description still shows potential",
+    "differentIntent": true
+  },
+  "history": {
+    "rows": [
+      {
+        "ec": 1,
+        "dil": false,
+        "name": "Standard",
+        "doomed": false,
+        "end": 0,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "Eternity Challenge 1 (2/5)",
+          0
+        ]
+      },
+      {
+        "ec": 1,
+        "dil": true,
+        "name": "Standard",
+        "doomed": false,
+        "end": 0,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "Dilated EC 1 (2/5)",
+          7
+        ]
+      },
+      {
+        "ec": 0,
+        "dil": true,
+        "name": "Standard",
+        "doomed": false,
+        "end": 0,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "Time Dilation",
+          7
+        ]
+      },
+      {
+        "ec": 0,
+        "dil": false,
+        "name": "Standard",
+        "doomed": false,
+        "end": 0,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "",
+          0
+        ]
+      },
+      {
+        "ec": 1,
+        "dil": false,
+        "name": "FixturePainful",
+        "doomed": false,
+        "end": 0,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "Eternity Challenge 1 (N2/N5)",
+          0
+        ]
+      },
+      {
+        "ec": 1,
+        "dil": false,
+        "name": "Standard",
+        "doomed": true,
+        "end": 5,
+        "row": [
+          11,
+          12,
+          13,
+          14,
+          "Eternity Challenge 1 (END/END)",
+          0
+        ]
+      }
+    ],
+    "invalidations": 6,
+    "roundTrip": "JSON only, not real storage serializer"
+  },
+  "progress": {
+    "normal": {
+      "max": 20002,
+      "current": 2,
+      "quick": true,
+      "infoHasBothCounts": true
+    },
+    "quick": {
+      "progress": {
+        "maxIter": 10002,
+        "remaining": 10000
+      },
+      "fastToggle": true,
+      "glyphSample": {
+        "toGenerate": 20000
+      }
+    },
+    "skip": {
+      "progress": {
+        "maxIter": 2,
+        "remaining": 0
+      },
+      "fastToggle": true,
+      "glyphSample": {
+        "toGenerate": 20000
+      }
+    },
+    "intervals": [
+      "stop",
+      "start"
+    ],
+    "endPausedWhileBar": true,
+    "endResumesAfterExit": true,
+    "scope": "Actual callbacks and GameEnd method; controlled iteration/progress, not actual Async sampling, real modal or RNG"
+  },
+  "colors": {
+    "cases": [
+      {
+        "theme": false,
+        "black": false,
+        "unlock": false,
+        "base": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ],
+        "glyph": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "theme": false,
+        "black": false,
+        "unlock": true,
+        "base": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ],
+        "glyph": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ]
+      },
+      {
+        "theme": false,
+        "black": true,
+        "unlock": false,
+        "base": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ],
+        "glyph": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "theme": false,
+        "black": true,
+        "unlock": true,
+        "base": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ],
+        "glyph": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ]
+      },
+      {
+        "theme": true,
+        "black": false,
+        "unlock": false,
+        "base": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ],
+        "glyph": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "theme": true,
+        "black": false,
+        "unlock": true,
+        "base": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ],
+        "glyph": [
+          "black",
+          "#C6C610",
+          "#28BDBD"
+        ]
+      },
+      {
+        "theme": true,
+        "black": true,
+        "unlock": false,
+        "base": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ],
+        "glyph": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "theme": true,
+        "black": true,
+        "unlock": true,
+        "base": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ],
+        "glyph": [
+          "#CCCCCC",
+          "#EEEE30",
+          "#60DDDD"
+        ]
+      }
+    ],
+    "scope": "Controlled theme, glyph palette and unlock guards; actual six accessor bodies."
+  }
+}
