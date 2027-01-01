@@ -3,7 +3,7 @@ const base="d8de0b0ecf32e1ae204223602842cb7e37da9632";
 const root=process.argv[2],map=require("./corte-7h3-mapa.json"),prior=require("./corte-7h1-mapa.json");
 const blob=s=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex");
 const lab="Incrementales/Laboratorio/Arquitectura-Objetivo/";
-const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"});
+const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8",cwd:process.env.GITHUB_WORKSPACE||process.cwd()});
 const current={};assert.equal(map.refs.length,48);assert.equal(new Set(map.refs.map(x=>x.id)).size,48);
 const actual=git("diff","--name-only",base,"HEAD","--",lab).trim().split("\n").map(f=>f.slice(lab.length)).sort();
 assert.deepEqual(actual,Object.keys(map.changes).sort());

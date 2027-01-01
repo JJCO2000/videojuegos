@@ -7,6 +7,7 @@ on:
       - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/**'
       - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/**'
       - '.github/workflows/incrementales-p11n-7h3.yml'
+      - 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/*7h3*'
 permissions:
   contents: read
 jobs:
