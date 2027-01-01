@@ -1,0 +1,837 @@
+{
+  "runnerExit": 0,
+  "results": [
+    {
+      "id": "G1P",
+      "title": "G1 bounded actual consumer G1P",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "before": {
+              "n": "10",
+              "p": 0.5,
+              "interval": 100,
+              "timer": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "after": {
+              "n": "327680",
+              "timer": 80.97741729709043,
+              "galaxies": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  20
+                ],
+                "result": 15
+              },
+              {
+                "name": "poissonDistributionPTRD",
+                "parent": 0,
+                "args": [
+                  20
+                ],
+                "result": 15
+              },
+              {
+                "name": "random",
+                "parent": 1,
+                "args": [],
+                "result": 0.05512719085310103
+              }
+            ],
+            "nTicks": 1,
+            "native": 1,
+            "primary": 0,
+            "output": 15,
+            "valid": true,
+            "route": true,
+            "outputOK": true,
+            "timerOK": true
+          },
+          {
+            "before": {
+              "n": "10",
+              "p": 0.5,
+              "interval": 100,
+              "timer": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "after": {
+              "n": "20971520",
+              "timer": 80.97741729709043,
+              "galaxies": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  20
+                ],
+                "result": 21
+              },
+              {
+                "name": "poissonDistributionPTRD",
+                "parent": 0,
+                "args": [
+                  20
+                ],
+                "result": 21
+              },
+              {
+                "name": "random",
+                "parent": 1,
+                "args": [],
+                "result": 0.2881790408499134
+              }
+            ],
+            "nTicks": 1,
+            "native": 1,
+            "primary": 0,
+            "output": 21,
+            "valid": true,
+            "route": true,
+            "outputOK": true,
+            "timerOK": true
+          },
+          {
+            "before": {
+              "n": "10",
+              "p": 0.5,
+              "interval": 100,
+              "timer": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "after": {
+              "n": "40960",
+              "timer": 80.97741729709043,
+              "galaxies": 0,
+              "seeds": [
+                1,
+                1000000,
+                1587224204295,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  20
+                ],
+                "result": 12
+              },
+              {
+                "name": "poissonDistributionPTRD",
+                "parent": 0,
+                "args": [
+                  20
+                ],
+                "result": 12
+              },
+              {
+                "name": "random",
+                "parent": 1,
+                "args": [],
+                "result": 0.749813581572031
+              },
+              {
+                "name": "fastRandom",
+                "parent": 1,
+                "args": [],
+                "result": 0.9984407846350223
+              },
+              {
+                "name": "random",
+                "parent": 1,
+                "args": [],
+                "result": 0.49508833978522304
+              },
+              {
+                "name": "fastRandom",
+                "parent": 1,
+                "args": [],
+                "result": 0.4546678182668984
+              }
+            ],
+            "nTicks": 1,
+            "native": 2,
+            "primary": 2,
+            "output": 12,
+            "valid": true,
+            "route": true,
+            "outputOK": true,
+            "timerOK": true
+          }
+        ],
+        "coverage": {
+          "direct": true,
+          "high": true,
+          "middle": true,
+          "rejection": true,
+          "primary": true,
+          "secondary": true
+        },
+        "checks": {
+          "fixture": true,
+          "bounded": true
+        },
+        "comparisons": {
+          "actualPTRD": true,
+          "growth": true,
+          "fractionalTimer": true,
+          "sources": true,
+          "rejection": true,
+          "subroutes": true
+        }
+      }
+    },
+    {
+      "id": "G1A",
+      "title": "G1 bounded actual consumer G1A",
+      "status": "PASS",
+      "detail": {
+        "inactive": {
+          "before": {
+            "time": 5000,
+            "inf": 5000,
+            "product": 4900,
+            "cap": 25000,
+            "u": 0.5,
+            "production": 1.5,
+            "yield": 1,
+            "unlocked": true,
+            "active": false,
+            "seeds": [
+              1,
+              1000000,
+              1104001642075,
+              1000000
+            ]
+          },
+          "after": {
+            "time": 5000,
+            "inf": 5000,
+            "product": 4900,
+            "cap": 25000,
+            "u": 0.5,
+            "production": 1.5,
+            "yield": 1,
+            "unlocked": true,
+            "active": false,
+            "seeds": [
+              1,
+              1000000,
+              1104001642075,
+              1000000
+            ]
+          },
+          "calls": []
+        },
+        "rows": [
+          {
+            "before": {
+              "time": 5000,
+              "inf": 5000,
+              "product": 4900,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "after": {
+              "time": 4967,
+              "inf": 4988,
+              "product": 4904.5,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  1
+                ],
+                "result": 2
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.9152615664061159
+              }
+            ],
+            "n": 2,
+            "times": 3,
+            "valid": true,
+            "route": true,
+            "support": true,
+            "accounting": true,
+            "unchanged": true
+          },
+          {
+            "before": {
+              "time": 5000,
+              "inf": 5000,
+              "product": 4900,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "after": {
+              "time": 4989,
+              "inf": 4996,
+              "product": 4901.5,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  1
+                ],
+                "result": 0
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.13653912930749357
+              }
+            ],
+            "n": 0,
+            "times": 1,
+            "valid": true,
+            "route": true,
+            "support": true,
+            "accounting": true,
+            "unchanged": true
+          },
+          {
+            "before": {
+              "time": 5000,
+              "inf": 5000,
+              "product": 4900,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "after": {
+              "time": 4989,
+              "inf": 4996,
+              "product": 4901.5,
+              "cap": 25000,
+              "u": 0.5,
+              "production": 1.5,
+              "yield": 1,
+              "unlocked": true,
+              "active": true,
+              "seeds": [
+                1,
+                1000000,
+                1104001642075,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "poissonDistribution",
+                "parent": null,
+                "args": [
+                  1
+                ],
+                "result": 0
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.07378947222605348
+              }
+            ],
+            "n": 0,
+            "times": 1,
+            "valid": true,
+            "route": true,
+            "support": true,
+            "accounting": true,
+            "unchanged": true
+          }
+        ],
+        "checks": {
+          "fixture": true,
+          "count": true,
+          "fullYieldScope": true
+        },
+        "comparisons": {
+          "inactiveGuard": true,
+          "poissonSmall": true,
+          "resources": true,
+          "seeds": true
+        }
+      }
+    },
+    {
+      "id": "G1R",
+      "title": "G1 bounded actual consumer G1R",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "guard": {
+              "available": true,
+              "unlocked": true,
+              "amplify": true,
+              "ratio": 10,
+              "effect": 0.1
+            },
+            "props": {
+              "simulatedRealities": 9,
+              "gainedRM": "1"
+            },
+            "before": {
+              "realities": "1",
+              "pp": "0",
+              "rm": "0",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "after": {
+              "realities": "13",
+              "pp": "12",
+              "rm": "10",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "binomialDistribution",
+                "parent": null,
+                "args": [
+                  10,
+                  0.1
+                ],
+                "result": 2
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.8185419556684792
+              }
+            ],
+            "multiplier": 10,
+            "bonus": 2,
+            "route": true,
+            "support": true,
+            "reward": true,
+            "rm": true
+          },
+          {
+            "guard": {
+              "available": true,
+              "unlocked": true,
+              "amplify": true,
+              "ratio": 10,
+              "effect": 0.1
+            },
+            "props": {
+              "simulatedRealities": 9,
+              "gainedRM": "1"
+            },
+            "before": {
+              "realities": "1",
+              "pp": "0",
+              "rm": "0",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "after": {
+              "realities": "11",
+              "pp": "10",
+              "rm": "10",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "binomialDistribution",
+                "parent": null,
+                "args": [
+                  10,
+                  0.1
+                ],
+                "result": 0
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.26113414857536554
+              }
+            ],
+            "multiplier": 10,
+            "bonus": 0,
+            "route": true,
+            "support": true,
+            "reward": true,
+            "rm": true
+          },
+          {
+            "guard": {
+              "available": true,
+              "unlocked": true,
+              "amplify": true,
+              "ratio": 10,
+              "effect": 0.1
+            },
+            "props": {
+              "simulatedRealities": 9,
+              "gainedRM": "1"
+            },
+            "before": {
+              "realities": "1",
+              "pp": "0",
+              "rm": "0",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "after": {
+              "realities": "14",
+              "pp": "13",
+              "rm": "10",
+              "seeds": [
+                123456789,
+                1000000,
+                1041260463618,
+                1000000
+              ]
+            },
+            "calls": [
+              {
+                "name": "binomialDistribution",
+                "parent": null,
+                "args": [
+                  10,
+                  0.1
+                ],
+                "result": 3
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.9372563008219004
+              }
+            ],
+            "multiplier": 10,
+            "bonus": 3,
+            "route": true,
+            "support": true,
+            "reward": true,
+            "rm": true
+          }
+        ],
+        "checks": {
+          "count": true,
+          "guard": true
+        },
+        "comparisons": {
+          "binomial": true,
+          "rewardAndPP": true,
+          "RMPreservedFormula": true
+        }
+      }
+    },
+    {
+      "id": "G1N",
+      "title": "Statistical Normal: pending pair and same-session vs fresh document",
+      "status": "PASS",
+      "detail": {
+        "warm": {
+          "first": {
+            "calls": [
+              {
+                "name": "normalDistribution",
+                "parent": null,
+                "args": [
+                  10,
+                  2
+                ],
+                "result": 11.79213372758542
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.863532408606261
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.6536265492904931
+              }
+            ],
+            "value": 11.79213372758542
+          },
+          "invalid": {
+            "calls": [
+              {
+                "name": "normalDistribution",
+                "parent": null,
+                "args": [
+                  "invalid",
+                  2
+                ],
+                "result": "NaN"
+              }
+            ],
+            "value": "NaN"
+          },
+          "second": {
+            "calls": [
+              {
+                "name": "normalDistribution",
+                "parent": null,
+                "args": [
+                  100,
+                  3
+                ],
+                "result": 101.13601695716042
+              }
+            ],
+            "value": 101.13601695716042
+          },
+          "third": {
+            "calls": [
+              {
+                "name": "normalDistribution",
+                "parent": null,
+                "args": [
+                  0,
+                  1
+                ],
+                "result": 1.129655775699916
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.5344474378507584
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.5744156208820641
+              }
+            ],
+            "value": 1.129655775699916
+          },
+          "spare": 0.3786723190534748,
+          "predFirst": 11.79213372758542,
+          "predSecond": 101.13601695716042,
+          "slot": 0,
+          "saveUnchanged": true,
+          "savedKeys": [],
+          "savedGlyphSeed": 1,
+          "checks": {
+            "firstDraws": true,
+            "validPair": true,
+            "checkpoint": true
+          },
+          "comparisons": {
+            "firstMath": true,
+            "invalidNoDraw": true,
+            "warmPending": true,
+            "nextDraws": true
+          }
+        },
+        "fresh": {
+          "fresh": {
+            "calls": [
+              {
+                "name": "normalDistribution",
+                "parent": null,
+                "args": [
+                  100,
+                  3
+                ],
+                "result": 95.41143893078437
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.7802036798093468
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.920979346614331
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.0603851736523211
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.8176410759333521
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.3323321542702615
+              },
+              {
+                "name": "fastRandom",
+                "parent": 0,
+                "args": [],
+                "result": 0.3798219026066363
+              }
+            ],
+            "value": 95.41143893078437
+          },
+          "checkpointMatches": true,
+          "fastDraws": 6,
+          "checks": {
+            "sameCheckpoint": true
+          },
+          "comparisons": {
+            "freshDrawsNewPair": true
+          }
+        },
+        "checks": {
+          "firstDraws": true,
+          "validPair": true,
+          "checkpoint": true,
+          "sameCheckpoint": true
+        },
+        "comparisons": {
+          "firstMath": true,
+          "invalidNoDraw": true,
+          "warmPending": true,
+          "nextDraws": true,
+          "freshDrawsNewPair": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 10,
+  "blockedMedia": 5,
+  "runId": 53181124377,
+  "jobId": 164684866015,
+  "commit": "8237574709c803bb18a23c7b40e7c67a34ef664a",
+  "base": "10287da911489f571ec1a6f6bfd7e00e2426e8fb",
+  "scope": "G1 bounded consumer/provider baseline; S06 end-to-end not exercised"
+}
