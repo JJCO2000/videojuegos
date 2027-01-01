@@ -1,0 +1,436 @@
+{
+  "schema": "P1.2.3-B-residual-v1",
+  "runId": 53116245429,
+  "jobId": 164481080974,
+  "commit": "7ceafdd86a4d6a802d8a92acbf67ee3424887cc0",
+  "conclusion": "failure",
+  "runnerExit": 0,
+  "results": [
+    {
+      "id": "B212",
+      "title": "Max All: DOM, key and API equivalence only, inherited pricing untouched",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "am": "200000",
+              "dims": [
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 1,
+                  "amount": "1"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 0,
+              "flag": false
+            },
+            "after": {
+              "am": "89000",
+              "dims": [
+                {
+                  "bought": 20,
+                  "amount": "20"
+                },
+                {
+                  "bought": 10,
+                  "amount": "10"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 2,
+              "flag": true
+            }
+          },
+          "button": {
+            "before": {
+              "am": "200000",
+              "dims": [
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 1,
+                  "amount": "1"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 0,
+              "flag": false
+            },
+            "after": {
+              "am": "89000",
+              "dims": [
+                {
+                  "bought": 20,
+                  "amount": "20"
+                },
+                {
+                  "bought": 10,
+                  "amount": "10"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 2,
+              "flag": true
+            }
+          },
+          "key": {
+            "before": {
+              "am": "200000",
+              "dims": [
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 1,
+                  "amount": "1"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 0,
+              "flag": false
+            },
+            "after": {
+              "am": "89000",
+              "dims": [
+                {
+                  "bought": 20,
+                  "amount": "20"
+                },
+                {
+                  "bought": 10,
+                  "amount": "10"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                },
+                {
+                  "bought": 0,
+                  "amount": "0"
+                }
+              ],
+              "tick": 2,
+              "flag": true
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B213",
+      "title": "Automator pause/resume real DOM and keyboard; cold-start policy separate",
+      "status": "PASS",
+      "detail": {
+        "rows": {},
+        "issues": {
+          "api": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'show')\n    at eval (eval at evaluate (:234:30), <anonymous>:4:27)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+          "button": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'show')\n    at eval (eval at evaluate (:234:30), <anonymous>:4:27)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+          "key": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'show')\n    at eval (eval at evaluate (:234:30), <anonymous>:4:27)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        "checks": {
+          "button": false,
+          "key": false,
+          "positive": false
+        }
+      }
+    },
+    {
+      "id": "B214",
+      "title": "Dilation actual entry with confirmation disabled: DOM/key/request",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "tp": "0",
+              "dt": "0"
+            },
+            "after": {
+              "active": true,
+              "eternities": "101",
+              "ep": "1",
+              "tp": "0",
+              "dt": "0"
+            }
+          },
+          "button": {
+            "before": {
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "tp": "0",
+              "dt": "0"
+            },
+            "after": {
+              "active": true,
+              "eternities": "101",
+              "ep": "1",
+              "tp": "0",
+              "dt": "0"
+            }
+          },
+          "key": {
+            "before": {
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "tp": "0",
+              "dt": "0"
+            },
+            "after": {
+              "active": true,
+              "eternities": "101",
+              "ep": "1",
+              "tp": "0",
+              "dt": "0"
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B215",
+      "title": "Big Crunch actual scheduler against existing manual public request",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "ip": "0",
+              "infinities": "1",
+              "bought": 0,
+              "canCrunch": true
+            },
+            "after": {
+              "ip": "1",
+              "infinities": "2",
+              "bought": 0,
+              "canCrunch": false
+            },
+            "eligible": null
+          },
+          "auto": {
+            "before": {
+              "ip": "0",
+              "infinities": "1",
+              "bought": 0,
+              "canCrunch": true
+            },
+            "after": {
+              "ip": "1",
+              "infinities": "2",
+              "bought": 0,
+              "canCrunch": false
+            },
+            "eligible": true
+          }
+        },
+        "issues": {},
+        "checks": {
+          "eligible": true,
+          "matched": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B216",
+      "title": "Sacrifice stale real modal: reject when eighth dimension disappears",
+      "status": "PASS",
+      "detail": {
+        "opened": true,
+        "before": {
+          "sacrificed": "0",
+          "am": "10",
+          "dims": [
+            "1e+40",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "noSacrifice": true
+        },
+        "after": {
+          "sacrificed": "0",
+          "am": "10",
+          "dims": [
+            "1e+40",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "noSacrifice": true
+        },
+        "checks": {
+          "stale": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 32,
+  "blockedMedia": 16,
+  "B213": "fixture used Tab.reality.automator; actual tab owner Tab.automation.automator; no route executed"
+}
