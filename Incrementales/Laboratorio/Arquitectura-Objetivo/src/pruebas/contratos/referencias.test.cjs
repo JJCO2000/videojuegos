@@ -51,6 +51,10 @@ eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/
 eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/ra/ra.js");
 // 7E.2: one exact new import in the existing prestige consumer.
 eventPresentationConsumers.add("src/sistemas/progresion/prestigio/core/new-game.js");
+// 7H.3: three exact new imports, all to the unchanged port owner.
+eventPresentationConsumers.add("src/sistemas/produccion/multiplicadores/core/glyph-effects.js");
+eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/celestials.js");
+eventPresentationConsumers.add("src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js");
 const tutorialOwner="src/motor/estado/core/tutorial.js",tutorialFacade="src/interfaz/proyecciones/core/tutorial.js";
 functionalConsumers.add("src/sistemas/progresion/desbloqueos/core/time-studies/ec-time-study.js");
 functionalConsumers.add("src/sistemas/progresion/prestigio/core/reality.js");

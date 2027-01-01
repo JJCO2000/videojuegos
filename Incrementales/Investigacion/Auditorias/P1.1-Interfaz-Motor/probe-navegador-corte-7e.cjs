@@ -62,6 +62,10 @@ module.exports=async function(browser,scenario){
  await run("E705","Manual Reality actual progression and perk refresh",()=>{
   GameIntervals.stop();player.options.offlineProgress=false;player.auto.autobuyersOn=false;player.options.animations.reality=false;
   player.dilation.studies=[1,2,3,4,5,6];Currency.eternityPoints.value=new Decimal("1e4000");player.records.thisReality.maxEP=new Decimal("1e4000");player.realities=0;
+  // The 154 achievement grants a stochastic 10% extra Reality on a <=5-second run.
+  // This scenario measures ordinary manual Reality and perk refresh, not this reward.
+  player.records.thisReality.time=6000;player.records.thisReality.realTime=6000;
+  if(Time.thisReality.totalSeconds<=5||Achievement(154).isUnlocked||simulatedRealityCount(false)!==0)throw Error("E705 ordinary Reality fixture");
   const original=PerkNetwork.updatePerkColor,trace=[];PerkNetwork.updatePerkColor=function(...a){trace.push(player.realities);return original.apply(this,a)};
   try{processManualReality(false,undefined);GameIntervals.stop();}finally{PerkNetwork.updatePerkColor=original}
   if(player.realities!==1||!trace.includes(1))throw Error("Reality/perk "+JSON.stringify({realities:player.realities,trace}));

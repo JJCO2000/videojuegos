@@ -68,13 +68,18 @@ test("LAYER-03 ports require exactly one adapter and preserve arguments and shar
   assert.throws(()=>p.PrestigePresentation.register({play(){}}),/Invalid/);
   let busy=false;
   const unexpected=()=>{throw Error('Unexpected 7E.2 operation in historical fixture');};
-  p.PrestigePresentation.register({isDisplaying:()=>busy,play:kind=>{calls.push(kind);busy=true;},unlockCompletionCosmetic:unexpected,restoreViewOptions:unexpected,restoreTheme:unexpected,refreshPerkColors:unexpected,applyRealityTheme:unexpected});
+  p.PrestigePresentation.register({isDisplaying:()=>busy,play:kind=>{calls.push(kind);busy=true;},unlockCompletionCosmetic:unexpected,restoreViewOptions:unexpected,restoreTheme:unexpected,refreshPerkColors:unexpected,applyRealityTheme:unexpected,glyphAlterationBaseColor:(...args)=>args,isDarkGlyphBackground:(...args)=>args});
   assert.equal(p.PrestigePresentation.isDisplaying,false);p.PrestigePresentation.play("bigCrunch");
   assert.equal(p.PrestigePresentation.isDisplaying,true);assert.deepEqual(calls,["bigCrunch"]);
   assert.throws(()=>p.PrestigePresentation.register({isDisplaying(){},play(){}}),/already registered/);
-  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,formatX:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args,isEmojiNotation:unexpected,restoreNotation:unexpected});
+  p.TextPresentation.register({wordCycle:(...args)=>args,randomCrossWords:(...args)=>args,distort:(...args)=>args,format:(...args)=>args,formatInt:(...args)=>args,formatX:(...args)=>args,formatPercents:(...args)=>args,formatRarity:(...args)=>args,formatPow:(...args)=>args,quantify:(...args)=>args,quantifyInt:(...args)=>args,isEmojiNotation:unexpected,restoreNotation:unexpected});
   assert.deepEqual(plain(p.TextPresentation.wordCycle(["a","b"],true)),[["a","b"],true]);
   assert.deepEqual(plain(p.TextPresentation.distort("test",7)),["test",7]);
+  assert.deepEqual(plain(p.TextPresentation.formatPercents(0.25,2)),[0.25,2]);
+  assert.deepEqual(plain(p.TextPresentation.formatPow(2,1,1)),[2,1,1]);
+  assert.deepEqual(plain(p.TextPresentation.formatRarity(100)),[100]);
+  assert.deepEqual(plain(p.PrestigePresentation.glyphAlterationBaseColor("boost",true)),["boost",true]);
+  assert.deepEqual(plain(p.PrestigePresentation.isDarkGlyphBackground("time")),["time"]);
 });
 test("LAYER-04 quote bit authority, deduplicated unlock and cached lazy line preserve history", () => {
   const f=load("src/sistemas/progresion/niveles/core/celestials/celestial-quotes.js"),

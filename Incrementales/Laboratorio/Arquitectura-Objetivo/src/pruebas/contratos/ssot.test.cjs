@@ -103,7 +103,7 @@ test('SSOT-06: all 10 achievement IDs and ordering unchanged, both consumers',()
 });
 function requirement(newer,level,rarity){
  const s=get('enslaved',newer),obj=node(s,n=>n.type==='VariableDeclarator'&&n.id.name==='ENSLAVED_UNLOCKS').init,run=prop(obj,'RUN');
- const c=context(newer,{player:{records:{bestReality:{glyphLevel:level,glyphStrength:rarity}}},strengthToRarity:v=>v,formatInt:String,formatRarity:String});
+ const c=context(newer,{player:{records:{bestReality:{glyphLevel:level,glyphStrength:rarity}}},strengthToRarity:v=>v,formatInt:String,formatRarity:String,TextPresentation:{formatInt:String,formatRarity:String}});
  if(newer){for(const n of ast(s).body)if(n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='RUN_REQUIREMENTS')||n.type==='FunctionDeclaration'&&n.id.name==='getRunRequirements')evalIn(c,code(s,n));}
  const a=evalIn(c,'(function'+code(s,prop(run,'secondaryRequirement'))+')'),b=evalIn(c,'(function'+code(s,prop(run,'description'))+')');
  return [a(),b()];

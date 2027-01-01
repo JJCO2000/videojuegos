@@ -6,7 +6,8 @@ const lab="Incrementales/Laboratorio/Arquitectura-Objetivo/";
 const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8",cwd:process.env.GITHUB_WORKSPACE||process.cwd()});
 const current={};assert.equal(map.refs.length,48);assert.equal(new Set(map.refs.map(x=>x.id)).size,48);
 const actual=git("diff","--name-only",base,"HEAD","--",lab).trim().split("\n").map(f=>f.slice(lab.length)).sort();
-assert.deepEqual(actual,Object.keys(map.changes).sort());
+const harness=["revertir-7g2.cjs","revertir-7h3.cjs","desacoplamiento-presentacion.test.cjs","referencias.test.cjs","ssot.test.cjs"].map(f=>"src/pruebas/contratos/"+f);
+assert.deepEqual(actual,[...Object.keys(map.changes),...harness].sort());
 for(const [file,sha] of Object.entries(map.changes)){const s=fs.readFileSync(path.join(root,file),"utf8");assert.equal(blob(s),sha,file);current[file]=s;}
 const counts={};let candidates=0,protectedCount=0;
 for(const r of map.refs){
@@ -22,4 +23,4 @@ for(const r of map.refs){
 assert.equal(candidates,43);assert.equal(protectedCount,5);
 const p=current["src/motor/comandos/core/presentation-ports.js"],oldp=git("show",base+":"+lab+"src/motor/comandos/core/presentation-ports.js");
 assert.equal((p.match(/createPort\("/g)||[]).length,(oldp.match(/createPort\("/g)||[]).length);
-console.log("7H3_IDENTITIES",JSON.stringify({candidates,protectedCount,counts,changedFiles:actual.length,newPorts:0}));
+console.log("7H3_IDENTITIES",JSON.stringify({candidates,protectedCount,counts,changedRuntimeFiles:Object.keys(map.changes).length,changedHarnessFiles:harness.length,newPorts:0}));

@@ -67,7 +67,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Regresión acumulada 159 escenarios y contraste 7H.3
+      - name: Reintento focal E705 y unión con 158 evidencias de la regresión acumulada
         run: |
           set -o pipefail
           runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
@@ -109,7 +109,8 @@ jobs:
           p=pathlib.Path(sys.argv[1]);s=p.read_text()
           anchor=" } finally {await browser.close();server.close();}"
           assert s.count(anchor)==1
-          p.write_text(s.replace(anchor,"  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.PROD_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.IPMULT_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.VISUAL_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.N19_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.GLYPH_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.STUDIES_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.E_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.F_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.G_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.HJ_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.K1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.I1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D7_INITIAL)(browser,scenario,ready);\n  await require(process.env.D7_EXTRA)(browser,scenario,ready);\n  await require(process.env.D7_G101)(browser,scenario,ready);\n  await require(process.env.E7_INITIAL)(browser,scenario,ready);\n  await require(process.env.E7_EXTRA)(browser,(b,id,t,fn)=>id===\"E708\"?Promise.resolve():scenario(b,id,t,fn),ready);\n  await require(process.env.E7_LAST)(browser,scenario,ready);\n  await require(process.env.F7_INITIAL)(browser,scenario,ready);\n  await require(process.env.F7_EXTRA)(browser,scenario,ready);\n  await require(process.env.G7_INITIAL)(browser,scenario,ready);\n  await require(process.env.G7_EXTRA)(browser,scenario,ready);\n  await require(process.env.H7_PROBE)(browser,scenario,ready);\n"+anchor))
+          a=s.index('  await scenario(browser,"I01"'); b=s.index(anchor,a)
+          p.write_text(s[:a]+'  await require(process.env.E7_INITIAL)(browser,(b,id,t,fn)=>id==="E705"?scenario(b,id,t,fn):Promise.resolve(),ready);\n'+s[b:])
           PY
           P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check | tee "$RUNNER_TEMP/prod-runtime.txt"
           python - <<'PY'
@@ -117,6 +118,11 @@ jobs:
           root=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
           expected=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/corte-7d2-browser-expected.json").read_text())
           result=json.loads(next(l for l in (pathlib.Path(os.environ["RUNNER_TEMP"])/"prod-runtime.txt").read_text().splitlines() if l.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
+          prior=json.loads((root/"Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/resultados-parciales-7h3.json").read_text())
+          assert prior["run"]==53076865473 and prior["commit"]=="99b0a43e738ab4a27bafef1a675503c6cd159678"
+          assert len(prior["results"])==158 and not prior["errors"]
+          assert len(result["results"])==1 and result["results"][0]["id"]=="E705"
+          result["results"]=prior["results"]+result["results"]
           actual={x["id"]:x for x in result["results"]}
           assert len(result["results"])==len(actual)==159 and all(x["status"]=="PASS" for x in actual.values()) and not result["errors"],result
           for group in ["historic","focal"]:

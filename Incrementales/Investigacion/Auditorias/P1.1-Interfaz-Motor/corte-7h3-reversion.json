@@ -1,0 +1,511 @@
+{
+  "files": {
+    "src/motor/simulacion/game.js": {
+      "before": "3824c97560fb3e46489f858d7b9e12174aa63511",
+      "after": "0ce3188aac6b541bd24e4ed8fdd548ffddbf5dda",
+      "patches": [
+        {
+          "at": 218,
+          "before": [
+            "    challenge = `${challText} ${currEC} (${formatInt(ec.completions)}/${formatInt(ec.maxCompletions)})`;"
+          ],
+          "after": [
+            "    challenge = `${challText} ${currEC} (${TextPresentation.formatInt(ec.completions)}/${TextPresentation.formatInt(ec.maxCompletions)})`;"
+          ]
+        }
+      ]
+    },
+    "src/motor/comandos/core/presentation-ports.js": {
+      "before": "f9f94bdbc00c018136892eb149595909d5d6de2e",
+      "after": "da3337e560a7133eed021e0754036c571ac91d5e",
+      "patches": [
+        {
+          "at": 20,
+          "before": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"formatX\", \"quantify\", \"quantifyInt\", \"isEmojiNotation\", \"restoreNotation\"]);"
+          ],
+          "after": [
+            "const text = createPort(\"TextPresentation\", [\"wordCycle\", \"randomCrossWords\", \"distort\", \"format\", \"formatInt\", \"formatX\", \"formatPercents\", \"formatRarity\", \"formatPow\", \"quantify\", \"quantifyInt\", \"isEmojiNotation\", \"restoreNotation\"]);"
+          ]
+        },
+        {
+          "at": 22,
+          "before": [
+            "const transitions = createPort(\"PrestigePresentation\", [\"isDisplaying\", \"play\", \"unlockCompletionCosmetic\", \"restoreViewOptions\", \"restoreTheme\", \"refreshPerkColors\", \"applyRealityTheme\"]);"
+          ],
+          "after": [
+            "const transitions = createPort(\"PrestigePresentation\", [\"isDisplaying\", \"play\", \"unlockCompletionCosmetic\", \"restoreViewOptions\", \"restoreTheme\", \"refreshPerkColors\", \"applyRealityTheme\", \"glyphAlterationBaseColor\", \"isDarkGlyphBackground\"]);"
+          ]
+        },
+        {
+          "at": 32,
+          "before": [],
+          "after": [
+            "  formatPercents: (...args) => text.call(\"formatPercents\", ...args),",
+            "  formatRarity: (...args) => text.call(\"formatRarity\", ...args),",
+            "  formatPow: (...args) => text.call(\"formatPow\", ...args),"
+          ]
+        },
+        {
+          "at": 56,
+          "before": [
+            "  applyRealityTheme: () => transitions.call(\"applyRealityTheme\")"
+          ],
+          "after": [
+            "  applyRealityTheme: () => transitions.call(\"applyRealityTheme\"),",
+            "  glyphAlterationBaseColor: (kind, isDark) => transitions.call(\"glyphAlterationBaseColor\", kind, isDark),",
+            "  isDarkGlyphBackground: type => transitions.call(\"isDarkGlyphBackground\", type)"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/glyph-effects.js": {
+      "before": "6449d38699e6115801b82e65a51e2e62bbadc99d",
+      "after": "bd983a144bdffa907d3e7776bc5f6cd2c9c185ca",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";",
+            ""
+          ]
+        },
+        {
+          "at": 63,
+          "before": [
+            "    this.formatEffect = setup.formatEffect ?? (x => format(x, 3, 3));"
+          ],
+          "after": [
+            "    this.formatEffect = setup.formatEffect ?? (x => TextPresentation.format(x, 3, 3));"
+          ]
+        },
+        {
+          "at": 77,
+          "before": [
+            "    this.formatSecondaryEffect = setup.formatSecondaryEffect || (x => format(x, 3, 3));"
+          ],
+          "after": [
+            "    this.formatSecondaryEffect = setup.formatSecondaryEffect || (x => TextPresentation.format(x, 3, 3));"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/produccion/multiplicadores/core/dimboost.js": {
+      "before": "e5bef2f52330354725416fb7bfa5ffef070ca070",
+      "after": "0e87607f786c78dcea20789fea9e45de941232ea",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 140,
+          "before": [
+            "    const formattedMultText = `give a ${formatX(DimBoost.power, 2, 1)} multiplier `;"
+          ],
+          "after": [
+            "    const formattedMultText = `give a ${TextPresentation.formatX(DimBoost.power, 2, 1)} multiplier `;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/celestials.js": {
+      "before": "4378b994f2c0fab3a2f77ed09462c2f41ac0617e",
+      "after": "eb6c50e9783840397a0ca6df90f5e6f41b9c00bb",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";",
+            ""
+          ]
+        },
+        {
+          "at": 25,
+          "before": [
+            "      You gain less Infinity Points and Eternity Points (x^${format(0.55, 2, 2)}).`;"
+          ],
+          "after": [
+            "      You gain less Infinity Points and Eternity Points (x^${TextPresentation.format(0.55, 2, 2)}).`;"
+          ]
+        },
+        {
+          "at": 33,
+          "before": [
+            "      Glyph levels are temporarily capped to ${formatInt(Effarig.glyphLevelCap)}, rarity is unaffected.`;"
+          ],
+          "after": [
+            "      Glyph levels are temporarily capped to ${TextPresentation.formatInt(Effarig.glyphLevelCap)}, rarity is unaffected.`;"
+          ]
+        },
+        {
+          "at": 42,
+          "before": [
+            "      return `Glyph levels are boosted to a minimum of ${formatInt(5000)}.",
+            "      Infinity, Time, and 8th Antimatter Dimension purchases are limited to ${formatInt(1)} each."
+          ],
+          "after": [
+            "      return `Glyph levels are boosted to a minimum of ${TextPresentation.formatInt(5000)}.",
+            "      Infinity, Time, and 8th Antimatter Dimension purchases are limited to ${TextPresentation.formatInt(1)} each."
+          ]
+        },
+        {
+          "at": 50,
+          "before": [
+            "      Stored game time is discharged at a reduced effectiveness (exponent^${format(0.55, 2, 2)}).`;"
+          ],
+          "after": [
+            "      Stored game time is discharged at a reduced effectiveness (exponent^${TextPresentation.format(0.55, 2, 2)}).`;"
+          ]
+        },
+        {
+          "at": 70,
+          "before": [
+            "      return `You only have ${formatInt(4)} Dimension Boosts and can not gain any more.",
+            "      The Tickspeed purchase multiplier is fixed at ${formatX(1.1245, 0, 3)}.`;"
+          ],
+          "after": [
+            "      return `You only have ${TextPresentation.formatInt(4)} Dimension Boosts and can not gain any more.",
+            "      The Tickspeed purchase multiplier is fixed at ${TextPresentation.formatX(1.1245, 0, 3)}.`;"
+          ]
+        },
+        {
+          "at": 101,
+          "before": [
+            "      Game speed is reduced to ${formatInt(1)} and gradually comes back over ${formatInt(10)} minutes."
+          ],
+          "after": [
+            "      Game speed is reduced to ${TextPresentation.formatInt(1)} and gradually comes back over ${TextPresentation.formatInt(10)} minutes."
+          ]
+        },
+        {
+          "at": 107,
+          "before": [
+            "      At ${formatPercents(1)} entropy, the Reality becomes destabilized\\",
+            "      and you gain a reward based on how quickly you reached ${formatPercents(1)}.",
+            "      Destabilizing the Reality in less than ${formatInt(30)} seconds makes it become significantly more difficult,\\"
+          ],
+          "after": [
+            "      At ${TextPresentation.formatPercents(1)} entropy, the Reality becomes destabilized\\",
+            "      and you gain a reward based on how quickly you reached ${TextPresentation.formatPercents(1)}.",
+            "      Destabilizing the Reality in less than ${TextPresentation.formatInt(30)} seconds makes it become significantly more difficult,\\"
+          ]
+        },
+        {
+          "at": 111,
+          "before": [
+            "      Doing this ${formatInt(8)} times will also give a ${formatX(8)} to Dark Energy gain.`;"
+          ],
+          "after": [
+            "      Doing this ${TextPresentation.formatInt(8)} times will also give a ${TextPresentation.formatX(8)} to Dark Energy gain.`;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/enslaved.js": {
+      "before": "223aa509e458efdfa52ee6a4dfd85cd961132d93",
+      "after": "32aa82f581246f35a7c82308865e264c6e8892f9",
+      "patches": [
+        {
+          "at": 22,
+          "before": [
+            "    description: () => `Increase the softcap to Tickspeed upgrades from Time Dimensions by ${formatInt(1e5)}`,"
+          ],
+          "after": [
+            "    description: () => `Increase the softcap to Tickspeed upgrades from Time Dimensions by ${TextPresentation.formatInt(1e5)}`,"
+          ]
+        },
+        {
+          "at": 34,
+          "before": [
+            "      ${formatInt(RUN_REQUIREMENTS.glyphLevel)} Glyph and ${hasRarityRequirement ? \"[\u2713]\" : \"[\u2717]\"} a ${formatRarity(RUN_REQUIREMENTS.glyphRarity)} rarity Glyph)`;"
+          ],
+          "after": [
+            "      ${TextPresentation.formatInt(RUN_REQUIREMENTS.glyphLevel)} Glyph and ${hasRarityRequirement ? \"[\u2713]\" : \"[\u2717]\"} a ${TextPresentation.formatRarity(RUN_REQUIREMENTS.glyphRarity)} rarity Glyph)`;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/ra/alchemy.js": {
+      "before": "b38380f6e514d2e08db803dc09ccaf604d63eae8",
+      "after": "3a6646d23e2655e308584278871a427e767ffffb",
+      "patches": [
+        {
+          "at": 0,
+          "before": [],
+          "after": [
+            "import { TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";",
+            ""
+          ]
+        },
+        {
+          "at": 71,
+          "before": [
+            "    return `${this.unlockedWith.name} Level ${formatInt(this.unlockedAt)}`;"
+          ],
+          "after": [
+            "    return `${this.unlockedWith.name} Level ${TextPresentation.formatInt(this.unlockedAt)}`;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/ra/ra.js": {
+      "before": "3c6e45a90e71a2e43a82a3d4ba5c0b5e33e2b405",
+      "after": "171723d66fd020f53b2c539d1bbeee1a964295a5",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { NavigationPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { NavigationPresentation, PrestigePresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 426,
+          "before": [
+            "  baseAdditionColor(isDark = Theme.current().isDark()) {",
+            "    return isDark ? \"#CCCCCC\" : \"black\";"
+          ],
+          "after": [
+            "  baseAdditionColor(isDark = undefined) {",
+            "    return PrestigePresentation.glyphAlterationBaseColor(\"addition\", isDark);"
+          ]
+        },
+        {
+          "at": 429,
+          "before": [
+            "  baseEmpowermentColor(isDark = Theme.current().isDark()) {",
+            "    return isDark ? \"#EEEE30\" : \"#C6C610\";"
+          ],
+          "after": [
+            "  baseEmpowermentColor(isDark = undefined) {",
+            "    return PrestigePresentation.glyphAlterationBaseColor(\"empowerment\", isDark);"
+          ]
+        },
+        {
+          "at": 432,
+          "before": [
+            "  baseBoostColor(isDark = Theme.current().isDark()) {",
+            "    return isDark ? \"#60DDDD\" : \"#28BDBD\";"
+          ],
+          "after": [
+            "  baseBoostColor(isDark = undefined) {",
+            "    return PrestigePresentation.glyphAlterationBaseColor(\"boost\", isDark);"
+          ]
+        },
+        {
+          "at": 436,
+          "before": [
+            "    const isDark = CosmeticGlyphTypes[type].currentColor.bg === \"black\";"
+          ],
+          "after": [
+            "    const isDark = PrestigePresentation.isDarkGlyphBackground(type);"
+          ]
+        },
+        {
+          "at": 440,
+          "before": [
+            "    const isDark = CosmeticGlyphTypes[type].currentColor.bg === \"black\";"
+          ],
+          "after": [
+            "    const isDark = PrestigePresentation.isDarkGlyphBackground(type);"
+          ]
+        },
+        {
+          "at": 444,
+          "before": [
+            "    const isDark = CosmeticGlyphTypes[type].currentColor.bg === \"black\";"
+          ],
+          "after": [
+            "    const isDark = PrestigePresentation.isDarkGlyphBackground(type);"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/pelle/pelle.js": {
+      "before": "840c96257c51714d089f5a032a78c3cdb474ec1e",
+      "after": "876cd7fd351e149a0f4ed79f5ea036e4ca5805a8",
+      "patches": [
+        {
+          "at": 238,
+          "before": [
+            "          ? formatX(Currency.infinityPoints.value.plus(1).pow(0.2), 2)",
+            "          : formatX(DC.D1, 2)} (based on current IP)`;"
+          ],
+          "after": [
+            "          ? TextPresentation.formatX(Currency.infinityPoints.value.plus(1).pow(0.2), 2)",
+            "          : TextPresentation.formatX(DC.D1, 2)} (based on current IP)`;"
+          ]
+        },
+        {
+          "at": 241,
+          "before": [
+            "        return `Eternity Point gain ${formatX(Currency.eternityPoints.value.plus(1).pow(0.3), 2)}"
+          ],
+          "after": [
+            "        return `Eternity Point gain ${TextPresentation.formatX(Currency.eternityPoints.value.plus(1).pow(0.3), 2)}"
+          ]
+        },
+        {
+          "at": 244,
+          "before": [
+            "        return `Replication speed ${formatX(10 ** 53 ** (PelleRifts.vacuum.percentage), 2)} \\"
+          ],
+          "after": [
+            "        return `Replication speed ${TextPresentation.formatX(10 ** 53 ** (PelleRifts.vacuum.percentage), 2)} \\"
+          ]
+        },
+        {
+          "at": 247,
+          "before": [
+            "        return `Dilated Time gain ${formatX(Decimal.pow(player.dilation.totalTachyonGalaxies, 1.5).max(1), 2)}"
+          ],
+          "after": [
+            "        return `Dilated Time gain ${TextPresentation.formatX(Decimal.pow(player.dilation.totalTachyonGalaxies, 1.5).max(1), 2)}"
+          ]
+        },
+        {
+          "at": 250,
+          "before": [
+            "        return `Galaxies are ${formatPercents(0.02)} stronger`;"
+          ],
+          "after": [
+            "        return `Galaxies are ${TextPresentation.formatPercents(0.02)} stronger`;"
+          ]
+        },
+        {
+          "at": 252,
+          "before": [
+            "        return `You feel ${formatPercents(0.34)} better`;"
+          ],
+          "after": [
+            "        return `You feel ${TextPresentation.formatPercents(0.34)} better`;"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/niveles/core/celestials/laitela/singularity.js": {
+      "before": "4fa3bda96f4e8df6ebf86ee8502fff3e7c79c54b",
+      "after": "af8b89ccc46acdb65da358cd652d093648bb165f",
+      "patches": [
+        {
+          "at": 79,
+          "before": [
+            "    return formatPercents(Math.clampMax(prog, 1));"
+          ],
+          "after": [
+            "    return TextPresentation.formatPercents(Math.clampMax(prog, 1));"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/sacrifice.js": {
+      "before": "22aef17dcd8db817bee761946507801f486631cb",
+      "after": "4558f4158bd91844deec3cd954f78aed455026a4",
+      "patches": [
+        {
+          "at": 0,
+          "before": [
+            "import { ModalPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ],
+          "after": [
+            "import { ModalPresentation, TextPresentation } from \"@/motor/comandos/core/presentation-ports.js\";"
+          ]
+        },
+        {
+          "at": 21,
+          "before": [
+            "    if (DimBoost.purchasedBoosts < 5) return `Requires ${formatInt(5)} Dimension Boosts`;"
+          ],
+          "after": [
+            "    if (DimBoost.purchasedBoosts < 5) return `Requires ${TextPresentation.formatInt(5)} Dimension Boosts`;"
+          ]
+        },
+        {
+          "at": 23,
+          "before": [
+            "    if (this.nextBoost.lte(1)) return `${formatX(1)} multiplier`;"
+          ],
+          "after": [
+            "    if (this.nextBoost.lte(1)) return `${TextPresentation.formatX(1)} multiplier`;"
+          ]
+        },
+        {
+          "at": 32,
+          "before": [
+            "    let base = `(log\u2081\u2080(AD1)/${formatInt(10)})`;"
+          ],
+          "after": [
+            "    let base = `(log\u2081\u2080(AD1)/${TextPresentation.formatInt(10)})`;"
+          ]
+        },
+        {
+          "at": 49,
+          "before": [
+            "    return base + (exponent === 1 ? \"\" : formatPow(exponent, places, places));"
+          ],
+          "after": [
+            "    return base + (exponent === 1 ? \"\" : TextPresentation.formatPow(exponent, places, places));"
+          ]
+        }
+      ]
+    },
+    "src/sistemas/progresion/prestigio/core/reality.js": {
+      "before": "d78c0e4b21ebdb095c0f13e24715d5223bf414f0",
+      "after": "a8b2eb22144f658c40a71f7fb6478ec0298ff170",
+      "patches": [
+        {
+          "at": 489,
+          "before": [
+            "            Reality you just completed ${formatInt(glyphsToProcess)} more times. Pressing \"Quick Glyphs\" with",
+            "            more than ${formatInt(glyphsToSample)} Glyphs remaining will speed up the calculation by automatically"
+          ],
+          "after": [
+            "            Reality you just completed ${TextPresentation.formatInt(glyphsToProcess)} more times. Pressing \"Quick Glyphs\" with",
+            "            more than ${TextPresentation.formatInt(glyphsToSample)} Glyphs remaining will speed up the calculation by automatically"
+          ]
+        }
+      ]
+    },
+    "src/interfaz/proyecciones/core/presentation-adapters.js": {
+      "before": "7a2e32b660ce7789658f8e06d26056bb9e482806",
+      "after": "ac178d99a24c7474827a37da7c64faacafb2f5ba",
+      "patches": [
+        {
+          "at": 12,
+          "before": [],
+          "after": [
+            "  formatPercents: (...args) => formatPercents(...args),",
+            "  formatRarity: (...args) => formatRarity(...args),",
+            "  formatPow: (...args) => formatPow(...args),"
+          ]
+        },
+        {
+          "at": 43,
+          "before": [],
+          "after": [
+            "  // The palette and live theme/background lookups belong to presentation. Unlock guards remain in GlyphAlteration.",
+            "  glyphAlterationBaseColor(kind, isDark = Theme.current().isDark()) {",
+            "    switch (kind) {",
+            "      case \"addition\": return isDark ? \"#CCCCCC\" : \"black\";",
+            "      case \"empowerment\": return isDark ? \"#EEEE30\" : \"#C6C610\";",
+            "      case \"boost\": return isDark ? \"#60DDDD\" : \"#28BDBD\";",
+            "      default: throw new Error(\"Unknown glyph alteration color\");",
+            "    }",
+            "  },",
+            "  isDarkGlyphBackground: type => CosmeticGlyphTypes[type].currentColor.bg === \"black\","
+          ]
+        }
+      ]
+    }
+  }
+}
