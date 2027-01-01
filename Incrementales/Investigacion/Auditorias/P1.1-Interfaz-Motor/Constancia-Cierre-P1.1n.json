@@ -1,0 +1,25 @@
+{
+  "status": "CERTIFICADO_EN_ALCANCE",
+  "certifiedCommit": "7aaffeb9f3ec38fa99ded25f1c4a7d7008f9630e",
+  "run": 53078674372,
+  "job": 164362963562,
+  "conclusion": "success",
+  "historical": 6278,
+  "initialImproper": 322,
+  "previousRemoved": 41,
+  "cut7": 281,
+  "unique": 281,
+  "disposition": {
+    "DESACOPLADA": 252,
+    "LEGITIMA_REUBICADA": 24,
+    "PROTECCION_PROVISIONAL": 5
+  },
+  "pendingWithoutDisposition": 0,
+  "evidenceBlobs": 23,
+  "certifiedAncestors": 8,
+  "browserReused": 159,
+  "contractsReused": 146,
+  "runtimeUnchanged": true,
+  "benchmarkUnchanged": true,
+  "scope": "inventoried and tested, not universal SSOT"
+}
