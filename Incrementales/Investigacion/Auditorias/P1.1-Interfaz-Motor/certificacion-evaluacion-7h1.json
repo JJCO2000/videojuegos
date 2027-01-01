@@ -1,0 +1,38 @@
+{
+  "schema": "P1.1n-7H.1-evaluation-certification",
+  "status": "EVALUACION_CERTIFICADA_ALCANCE_ESTATICO_CONTROLADO",
+  "base": "e5733a3d1dfd63bb6b5b180ee0d217cc3dc0e089",
+  "validatedCommit": "db1be6675283cfb44cc718c29fa28a2e0fb72fd5",
+  "workflow": {
+    "run": 53075041394,
+    "job": 164351272014,
+    "conclusion": "success"
+  },
+  "inventory": {
+    "references": 48,
+    "rows": 21,
+    "sourceProviderAndFocalFiles": 53,
+    "families": {
+      "H": 28,
+      "L": 11,
+      "J": 7,
+      "M": 2
+    },
+    "interventionCandidates": 43,
+    "provisionalProtection": 5
+  },
+  "controlled": {
+    "sacrifice": 96,
+    "withoutTriadEquivalent": 48,
+    "withTriadDifference": 48,
+    "pelleActiveTypes": 6,
+    "historyCases": 6,
+    "colorCases": 8,
+    "progressGuard": true,
+    "exactReplay": true
+  },
+  "runtimeModifiedFiles": 0,
+  "browserNewRun": false,
+  "scope": "Evaluation only. No full baseline or final protection decision. Prior browser equivalence remains historical because runtime unchanged.",
+  "next": "Build grouped behavioral baselines before any runtime change."
+}
