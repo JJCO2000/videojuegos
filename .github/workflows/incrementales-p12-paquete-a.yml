@@ -25,6 +25,8 @@ jobs:
       - name: Verificar alcance intacto
         run: git diff --exit-code 6ef32481e2ceab66811d99b5411994175e9d50ac HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
       - name: Comparaciones focales de autoridades y Decimal real
+        env:
+          P12A_CHECKS: A07-tick-order,A05-ID-actual-assignment,A07-dark-tick
         run: node Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs
       - name: Sin cambios de archivos versionados
         if: always()
