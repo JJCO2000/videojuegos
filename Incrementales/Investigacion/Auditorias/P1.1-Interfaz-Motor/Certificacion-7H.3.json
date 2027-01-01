@@ -1,0 +1,840 @@
+{
+  "schema": "P1.1n-7H.3-certification",
+  "status": "CERTIFICADO_ALCANCE_PROBADO",
+  "base": "d8de0b0ecf32e1ae204223602842cb7e37da9632",
+  "runtimeCommit": "9ec7af4535240e7770c54193d28a3c0e03c212a5",
+  "certifiedCommit": "307376f1b6eee9bcb9602c1cd48ecac934fa58d6",
+  "runs": [
+    {
+      "run": 53076806113,
+      "conclusion": "failure",
+      "scope": "path resolution only; no browser"
+    },
+    {
+      "run": 53076865473,
+      "job": 164357171315,
+      "conclusion": "failure",
+      "browser": {
+        "total": 159,
+        "passed": 158,
+        "failed": [
+          "E705"
+        ],
+        "pageErrors": 0
+      },
+      "contracts": {
+        "total": 146,
+        "passed": 125,
+        "failed": 21
+      },
+      "notes": "E705 stochastic achievement 154; historical contracts need exact 7H3 reversal and new operations fixtures."
+    },
+    {
+      "run": 53077489274,
+      "job": 164359191685,
+      "conclusion": "success",
+      "browser": {
+        "retried": 1,
+        "passed": 1,
+        "reused": 158
+      },
+      "contracts": {
+        "total": 146,
+        "passed": 146,
+        "failed": 0
+      },
+      "graph": {
+        "files": 747,
+        "crossStatic": 229,
+        "crossImplicit": 5736,
+        "moduleCycles": 0,
+        "unresolvedModuleReferences": 0,
+        "parseErrors": 0,
+        "globalCandidates": {
+          "unresolved": 52,
+          "exportNotRegistered": 1,
+          "multiplePublication": 1,
+          "dynamic": 2
+        }
+      }
+    }
+  ],
+  "browser": {
+    "total": 159,
+    "pass": 159,
+    "pageErrors": 0,
+    "fullRuns": 1,
+    "focalRetries": 1,
+    "exactHistoricComparisons": 118,
+    "normalizedFocalComparisons": 8,
+    "discrepancies": 0,
+    "coverage": {
+      "covered": 48,
+      "missing": [],
+      "counts": {
+        "G026:140": 11,
+        "G035:62": 1,
+        "G035:76": 1,
+        "G074:24": 1,
+        "G075:32": 1,
+        "G075:41": 1,
+        "G075:42": 1,
+        "G074:49": 1,
+        "G075:69": 1,
+        "G077:70": 1,
+        "G075:100#1": 1,
+        "G075:100#2": 1,
+        "G076:106": 1,
+        "G076:107": 1,
+        "G075:108": 1,
+        "G075:110": 1,
+        "G077:110": 1,
+        "G079:23": 1,
+        "G079:35": 1,
+        "G080:35": 1,
+        "G086:80": 1,
+        "G093:70": 1,
+        "G096:426": 4,
+        "G096:429": 4,
+        "G096:432": 4,
+        "G094:436": 3,
+        "G094:440": 3,
+        "G094:444": 3,
+        "G090:239": 2,
+        "G090:242": 4,
+        "G090:245": 4,
+        "G090:248": 4,
+        "G089:251": 4,
+        "G089:253": 4,
+        "G090:240": 2,
+        "G120:21": 11,
+        "G122:23": 1,
+        "G120:32": 48,
+        "G121:49": 47,
+        "G002-R:219#1": 2,
+        "G002-R:219#2": 2,
+        "G119-J:486": 3,
+        "G114:489": 231,
+        "G114:490": 231,
+        "G087:46": 6,
+        "G119-J:512": 1,
+        "G119-J:527": 114,
+        "G119-J:530": 3
+      }
+    },
+    "finalRetry": {
+      "id": "E705",
+      "title": "Manual Reality actual progression and perk refresh",
+      "status": "PASS",
+      "detail": {
+        "realities": 1,
+        "trace": [
+          1
+        ],
+        "glyphs": 2
+      }
+    },
+    "focal": [
+      {
+        "id": "H201",
+        "title": "Formato y catálogos reales",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "boost": "Reset your Dimensions to unlock the 5th Dimension and give a ×2.0 multiplier  to the 1st Dimension",
+            "glyph": [
+              "12.346",
+              "12.346"
+            ],
+            "celestial": [
+              {
+                "name": "Teresa",
+                "effects": "Glyph Time Theorem generation is disabled.\n      You gain less Infinity Points and Eternity Points (x^0.55)."
+              },
+              {
+                "name": "Effarig",
+                "effects": "All Dimension multipliers, game speed, and tickspeed are severely lowered, like Dilation.\n      Infinity Power reduces the production and game speed penalties and Time Shards reduce the tickspeed penalty.\n      Glyph levels are temporarily capped to 100, rarity is unaffected.",
+                "description": "You will exit Effarig's Reality when you complete a Layer of it for the first time."
+              },
+              {
+                "name": "The Nameless Ones",
+                "effects": "Glyph levels are boosted to a minimum of 5,000.\n      Infinity, Time, and 8th Antimatter Dimension purchases are limited to 1 each.\n      Antimatter Dimension multipliers are always Dilated (the Glyph effect still only applies in actual Dilation).\n      Time Study 192 (uncapped Replicanti) is locked.\n      The Black Hole is disabled.\n      Tachyon Particle production and Dilated Time production are severely reduced.\n      Time Theorem generation from Dilation Glyphs is disabled.\n      Certain challenge goals are increased.\n      Stored game time is discharged at a reduced effectiveness (exponent^0.55)."
+              },
+              {
+                "name": "V",
+                "effects": "All Dimension multipliers, Eternity Point gain, Infinity Point gain, and Dilated Time gain      per second are square-rooted. \n      The Replicanti interval is squared."
+              },
+              {
+                "name": "Ra",
+                "effects": "You only have 4 Dimension Boosts and can not gain any more.\n      The Tickspeed purchase multiplier is fixed at ×1.125."
+              },
+              {
+                "name": "Lai'tela",
+                "effects": "Infinity Point and Eternity Point gain are Dilated.\n      Game speed is reduced to 1 and gradually comes back over 10 minutes.\n      Black Hole storing, discharging, pulsing, and inversion are all disabled.\n      ",
+                "description": "Antimatter generates entropy inside of this Reality.      At 100% entropy, the Reality becomes destabilized      and you gain a reward based on how quickly you reached 100%.\n      Destabilizing the Reality in less than 30 seconds makes it become significantly more difficult,      in exchange for giving a much stronger reward.      Doing this 8 times will also give a ×8 to Dark Energy gain."
+              }
+            ],
+            "enslaved": [
+              "Increase the softcap to Tickspeed upgrades from Time Dimensions by 100,000",
+              "Unlock The Nameless Ones' Reality (requires [✗] a level\n      5,000 Glyph and [✗] a 100% rarity Glyph)"
+            ],
+            "progress": "0%",
+            "lock": "Effarig Level 2"
+          },
+          "coverage": {
+            "G026:140": 1,
+            "G035:62": 1,
+            "G035:76": 1,
+            "G074:24": 1,
+            "G075:32": 1,
+            "G075:41": 1,
+            "G075:42": 1,
+            "G074:49": 1,
+            "G075:69": 1,
+            "G077:70": 1,
+            "G075:100#1": 1,
+            "G075:100#2": 1,
+            "G076:106": 1,
+            "G076:107": 1,
+            "G075:108": 1,
+            "G075:110": 1,
+            "G077:110": 1,
+            "G079:23": 1,
+            "G079:35": 1,
+            "G080:35": 1,
+            "G086:80": 1,
+            "G093:70": 1
+          }
+        }
+      },
+      {
+        "id": "H202",
+        "title": "Temas y desbloqueos de color",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "out": [
+              {
+                "dark": false,
+                "colors": [
+                  "black",
+                  "#C6C610",
+                  "#28BDBD"
+                ],
+                "values": [
+                  null,
+                  null,
+                  null
+                ],
+                "isDark": false
+              },
+              {
+                "dark": true,
+                "colors": [
+                  "#CCCCCC",
+                  "#EEEE30",
+                  "#60DDDD"
+                ],
+                "values": [
+                  null,
+                  null,
+                  null
+                ],
+                "isDark": true
+              }
+            ],
+            "active": [
+              "#CCCCCC",
+              "#EEEE30",
+              "#60DDDD"
+            ],
+            "fixture": "unlock only"
+          },
+          "coverage": {
+            "G096:426": 4,
+            "G096:429": 4,
+            "G096:432": 4,
+            "G094:436": 3,
+            "G094:440": 3,
+            "G094:444": 3
+          }
+        }
+      },
+      {
+        "id": "H203",
+        "title": "Pelle potencial y aplicado",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "results": [
+              {
+                "ec": 0,
+                "type": "infinity",
+                "description": "Infinity Point gain ×100 (based on current IP)",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "time",
+                "description": "Eternity Point gain ×251\n          (based on current EP)",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "replication",
+                "description": "Replication speed ×10         (based on Vacuum)",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "dilation",
+                "description": "Dilated Time gain ×64\n          (based on Tachyon Galaxies)",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "power",
+                "description": "Galaxies are 2% stronger",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "companion",
+                "description": "You feel 34% better",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": null,
+                "description": "No Glyph equipped!",
+                "unlocked": false
+              },
+              {
+                "ec": 0,
+                "type": "effarig",
+                "description": "You cannot equip this Glyph while Doomed!",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "infinity",
+                "description": "Infinity Point gain ×1 (based on current IP)",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "time",
+                "description": "Eternity Point gain ×251\n          (based on current EP)",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "replication",
+                "description": "Replication speed ×10         (based on Vacuum)",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "dilation",
+                "description": "Dilated Time gain ×64\n          (based on Tachyon Galaxies)",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "power",
+                "description": "Galaxies are 2% stronger",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "companion",
+                "description": "You feel 34% better",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": null,
+                "description": "No Glyph equipped!",
+                "unlocked": false
+              },
+              {
+                "ec": 9,
+                "type": "effarig",
+                "description": "You cannot equip this Glyph while Doomed!",
+                "unlocked": false
+              }
+            ],
+            "fixture": "active type only; locked actual state"
+          },
+          "coverage": {
+            "G090:239": 2,
+            "G090:242": 4,
+            "G090:245": 4,
+            "G090:248": 4,
+            "G089:251": 4,
+            "G089:253": 4,
+            "G090:240": 2
+          }
+        }
+      },
+      {
+        "id": "H204",
+        "title": "Sacrifice: guardas y matriz matemática",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "low": "Requires 5 Dimension Boosts",
+            "weak": "×1 multiplier",
+            "rows": [
+              {
+                "mode": "normal",
+                "n": 0,
+                "exp": 2,
+                "text": "(log₁₀(AD1)/10)^2.0"
+              },
+              {
+                "mode": "normal",
+                "n": 1,
+                "exp": 2.2,
+                "text": "(log₁₀(AD1)/10)^2.2"
+              },
+              {
+                "mode": "normal",
+                "n": 2,
+                "exp": 2.2,
+                "text": "(log₁₀(AD1)/10)^2.2"
+              },
+              {
+                "mode": "normal",
+                "n": 3,
+                "exp": 2.4000000000000004,
+                "text": "(log₁₀(AD1)/10)^2.4"
+              },
+              {
+                "mode": "normal",
+                "n": 4,
+                "exp": 2.2,
+                "text": "(log₁₀(AD1)/10)^2.2"
+              },
+              {
+                "mode": "normal",
+                "n": 5,
+                "exp": 2.4200000000000004,
+                "text": "(log₁₀(AD1)/10)^2.4"
+              },
+              {
+                "mode": "normal",
+                "n": 6,
+                "exp": 2.4200000000000004,
+                "text": "(log₁₀(AD1)/10)^2.4"
+              },
+              {
+                "mode": "normal",
+                "n": 7,
+                "exp": 2.6400000000000006,
+                "text": "(log₁₀(AD1)/10)^2.6"
+              },
+              {
+                "mode": "normal",
+                "n": 8,
+                "exp": 2.4,
+                "text": "(log₁₀(AD1)/10)^2.4"
+              },
+              {
+                "mode": "normal",
+                "n": 9,
+                "exp": 2.64,
+                "text": "(log₁₀(AD1)/10)^2.6"
+              },
+              {
+                "mode": "normal",
+                "n": 10,
+                "exp": 2.64,
+                "text": "(log₁₀(AD1)/10)^2.6"
+              },
+              {
+                "mode": "normal",
+                "n": 11,
+                "exp": 2.8800000000000003,
+                "text": "(log₁₀(AD1)/10)^2.9"
+              },
+              {
+                "mode": "normal",
+                "n": 12,
+                "exp": 2.6,
+                "text": "(log₁₀(AD1)/10)^2.6"
+              },
+              {
+                "mode": "normal",
+                "n": 13,
+                "exp": 2.8600000000000003,
+                "text": "(log₁₀(AD1)/10)^2.9"
+              },
+              {
+                "mode": "normal",
+                "n": 14,
+                "exp": 2.8600000000000003,
+                "text": "(log₁₀(AD1)/10)^2.9"
+              },
+              {
+                "mode": "normal",
+                "n": 15,
+                "exp": 3.1200000000000006,
+                "text": "(log₁₀(AD1)/10)^3.1"
+              },
+              {
+                "mode": "C8",
+                "n": 0,
+                "exp": 1,
+                "text": "x"
+              },
+              {
+                "mode": "C8",
+                "n": 1,
+                "exp": 1.1,
+                "text": "x^1.1"
+              },
+              {
+                "mode": "C8",
+                "n": 2,
+                "exp": 1.1,
+                "text": "x^1.1"
+              },
+              {
+                "mode": "C8",
+                "n": 3,
+                "exp": 1.2000000000000002,
+                "text": "x^1.2"
+              },
+              {
+                "mode": "C8",
+                "n": 4,
+                "exp": 1.1,
+                "text": "x^1.1"
+              },
+              {
+                "mode": "C8",
+                "n": 5,
+                "exp": 1.2100000000000002,
+                "text": "x^1.2"
+              },
+              {
+                "mode": "C8",
+                "n": 6,
+                "exp": 1.2100000000000002,
+                "text": "x^1.2"
+              },
+              {
+                "mode": "C8",
+                "n": 7,
+                "exp": 1.3200000000000003,
+                "text": "x^1.3"
+              },
+              {
+                "mode": "C8",
+                "n": 8,
+                "exp": 1.2,
+                "text": "x^1.2"
+              },
+              {
+                "mode": "C8",
+                "n": 9,
+                "exp": 1.32,
+                "text": "x^1.3"
+              },
+              {
+                "mode": "C8",
+                "n": 10,
+                "exp": 1.32,
+                "text": "x^1.3"
+              },
+              {
+                "mode": "C8",
+                "n": 11,
+                "exp": 1.4400000000000002,
+                "text": "x^1.4"
+              },
+              {
+                "mode": "C8",
+                "n": 12,
+                "exp": 1.3,
+                "text": "x^1.3"
+              },
+              {
+                "mode": "C8",
+                "n": 13,
+                "exp": 1.4300000000000002,
+                "text": "x^1.4"
+              },
+              {
+                "mode": "C8",
+                "n": 14,
+                "exp": 1.4300000000000002,
+                "text": "x^1.4"
+              },
+              {
+                "mode": "C8",
+                "n": 15,
+                "exp": 1.5600000000000003,
+                "text": "x^1.6"
+              },
+              {
+                "mode": "IC2",
+                "n": 0,
+                "exp": 0.008333333333333333,
+                "text": "AD1^0.008"
+              },
+              {
+                "mode": "IC2",
+                "n": 1,
+                "exp": 0.009166666666666667,
+                "text": "AD1^0.009"
+              },
+              {
+                "mode": "IC2",
+                "n": 2,
+                "exp": 0.009166666666666667,
+                "text": "AD1^0.009"
+              },
+              {
+                "mode": "IC2",
+                "n": 3,
+                "exp": 0.010000000000000002,
+                "text": "AD1^0.010"
+              },
+              {
+                "mode": "IC2",
+                "n": 4,
+                "exp": 0.009166666666666667,
+                "text": "AD1^0.009"
+              },
+              {
+                "mode": "IC2",
+                "n": 5,
+                "exp": 0.010083333333333335,
+                "text": "AD1^0.010"
+              },
+              {
+                "mode": "IC2",
+                "n": 6,
+                "exp": 0.010083333333333335,
+                "text": "AD1^0.010"
+              },
+              {
+                "mode": "IC2",
+                "n": 7,
+                "exp": 0.011000000000000003,
+                "text": "AD1^0.011"
+              },
+              {
+                "mode": "IC2",
+                "n": 8,
+                "exp": 0.01,
+                "text": "AD1^0.010"
+              },
+              {
+                "mode": "IC2",
+                "n": 9,
+                "exp": 0.011,
+                "text": "AD1^0.011"
+              },
+              {
+                "mode": "IC2",
+                "n": 10,
+                "exp": 0.011,
+                "text": "AD1^0.011"
+              },
+              {
+                "mode": "IC2",
+                "n": 11,
+                "exp": 0.012000000000000002,
+                "text": "AD1^0.012"
+              },
+              {
+                "mode": "IC2",
+                "n": 12,
+                "exp": 0.010833333333333334,
+                "text": "AD1^0.011"
+              },
+              {
+                "mode": "IC2",
+                "n": 13,
+                "exp": 0.011916666666666667,
+                "text": "AD1^0.012"
+              },
+              {
+                "mode": "IC2",
+                "n": 14,
+                "exp": 0.011916666666666667,
+                "text": "AD1^0.012"
+              },
+              {
+                "mode": "IC2",
+                "n": 15,
+                "exp": 0.013000000000000003,
+                "text": "AD1^0.013"
+              }
+            ],
+            "triad": "G7H-F01 unchanged; inherited 96 controlled comparisons"
+          },
+          "coverage": {
+            "G120:21": 1,
+            "G122:23": 1,
+            "G120:32": 48,
+            "G121:49": 47
+          }
+        }
+      },
+      {
+        "id": "H205",
+        "title": "Historial Eternity y recarga real",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "rows": [
+              "",
+              "Eternity Challenge 1 (0/5)",
+              "Dilated EC 1 (0/5)",
+              "Time Dilation"
+            ],
+            "persisted": [
+              "Time Dilation",
+              "Dilated EC 1 (0/5)",
+              "Eternity Challenge 1 (0/5)",
+              ""
+            ]
+          },
+          "coverage": {
+            "G002-R:219#1": 2,
+            "G002-R:219#2": 2
+          }
+        }
+      },
+      {
+        "id": "H206",
+        "title": "Amplified Reality: muestreo Quick real y final",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "mode": "quick",
+            "count": 12000,
+            "info": "The game is currently calculating all the resources you would gain from repeating the\n            Reality you just completed 12,000 more times. Pressing \"Quick Glyphs\" with\n            more than 10,000 Glyphs remaining will speed up the calculation by automatically\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\n            related to Glyphs and stop the simulation after giving all other resources.\n            ",
+            "quickMax": 10100,
+            "progress": 106,
+            "first": [
+              "entry",
+              100
+            ],
+            "last": [
+              "exit"
+            ],
+            "remaining": 0,
+            "finalEnd": 3.05,
+            "fixture": "amplification count and batch duration; real Async and glyph processing"
+          },
+          "coverage": {
+            "G119-J:486": 1,
+            "G114:489": 213,
+            "G114:490": 213,
+            "G087:46": 2,
+            "G119-J:512": 1,
+            "G120:21": 1,
+            "G026:140": 1,
+            "G119-J:527": 106,
+            "G119-J:530": 1
+          }
+        }
+      },
+      {
+        "id": "H207",
+        "title": "Amplified Reality: Skip real y final",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "mode": "skip",
+            "count": 12000,
+            "info": "The game is currently calculating all the resources you would gain from repeating the\n            Reality you just completed 12,000 more times. Pressing \"Quick Glyphs\" with\n            more than 10,000 Glyphs remaining will speed up the calculation by automatically\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\n            related to Glyphs and stop the simulation after giving all other resources.\n            ",
+            "quickMax": null,
+            "progress": 1,
+            "first": [
+              "entry",
+              100
+            ],
+            "last": [
+              "exit"
+            ],
+            "remaining": 0,
+            "finalEnd": 3.05,
+            "fixture": "amplification count and batch duration; real Async and glyph processing"
+          },
+          "coverage": {
+            "G119-J:486": 1,
+            "G114:489": 3,
+            "G114:490": 3,
+            "G087:46": 2,
+            "G120:21": 1,
+            "G026:140": 1,
+            "G119-J:527": 1,
+            "G119-J:530": 1
+          }
+        }
+      },
+      {
+        "id": "H208",
+        "title": "Amplified Reality: finalización normal real",
+        "status": "PASS",
+        "detail": {
+          "detail": {
+            "mode": "normal",
+            "count": 150,
+            "info": "The game is currently calculating all the resources you would gain from repeating the\n            Reality you just completed 150 more times. Pressing \"Quick Glyphs\" with\n            more than 150 Glyphs remaining will speed up the calculation by automatically\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\n            related to Glyphs and stop the simulation after giving all other resources.\n            ",
+            "quickMax": null,
+            "progress": 7,
+            "first": [
+              "entry",
+              75
+            ],
+            "last": [
+              "exit"
+            ],
+            "remaining": 0,
+            "finalEnd": 3.05,
+            "fixture": "amplification count and batch duration; real Async and glyph processing"
+          },
+          "coverage": {
+            "G119-J:486": 1,
+            "G114:489": 15,
+            "G114:490": 15,
+            "G087:46": 2,
+            "G120:21": 8,
+            "G026:140": 8,
+            "G119-J:527": 7,
+            "G119-J:530": 1
+          }
+        }
+      }
+    ]
+  },
+  "intervention": {
+    "candidates": 43,
+    "implemented": 43,
+    "protected": 5,
+    "reusedExistingOperations": 30,
+    "threeNewFormattingOperationsCover": 7,
+    "twoNewAppearanceOperationsCover": 6,
+    "newPorts": 0,
+    "runtimeFiles": 13
+  },
+  "inventory": {
+    "total": 281,
+    "decoupled": 252,
+    "legitimateConversion": 24,
+    "provisionallyProtected": 5
+  },
+  "limits": [
+    "Equivalencia dentro de los estados y escenarios probados; cinco protocolos siguen protegidos.",
+    "WordCycle aleatorio y conteos de lotes no comparados byte a byte; los invariantes sí.",
+    "La regresión tuvo 158 éxitos en una ejecución acumulada y reintento aislado de E705, no 159 éxitos en una única corrida.",
+    "No se modifica la economía, las reglas ni los hallazgos funcionales independientes; no se fusiona rama principal."
+  ]
+}
