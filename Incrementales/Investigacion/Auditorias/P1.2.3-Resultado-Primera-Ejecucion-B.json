@@ -1,0 +1,539 @@
+{
+  "runId": 53114893637,
+  "jobId": 164476827981,
+  "commit": "e90b9716a34ade77932229a4f36f5c19611e10d4",
+  "conclusion": "failure",
+  "runnerExit": 0,
+  "results": [
+    {
+      "id": "B101",
+      "title": "AD maximum, bounded purchase and actual auto tick",
+      "status": "PASS",
+      "detail": {
+        "funds": "200000000",
+        "uncapped": {
+          "debits": [
+            "100",
+            "100000",
+            "100000000"
+          ],
+          "state": {
+            "bought": 30,
+            "amount": "30",
+            "balance": "99899900",
+            "next": "100000000000"
+          }
+        },
+        "bounded": {
+          "debits": [
+            "100",
+            "100000"
+          ],
+          "state": {
+            "bought": 20,
+            "amount": "20",
+            "balance": "199899900",
+            "next": "100000000"
+          }
+        },
+        "max": {
+          "bought": 30,
+          "amount": "30",
+          "balance": "99999900",
+          "next": "100000000000"
+        },
+        "limited": {
+          "bought": 20,
+          "amount": "20",
+          "balance": "99999900",
+          "next": "100000000"
+        },
+        "automated": {
+          "bought": 20,
+          "amount": "20",
+          "balance": "99999900",
+          "next": "100000000"
+        },
+        "reject": {
+          "bought": 20,
+          "amount": "20",
+          "balance": "99999999",
+          "next": "100000000"
+        },
+        "checks": {
+          "maximum": false,
+          "boundedCost": false,
+          "autoBoundedCost": false,
+          "autoSameOwner": true,
+          "rejection": true
+        }
+      }
+    },
+    {
+      "id": "B102",
+      "title": "ID maximum, exact sequential debit, cap and auto",
+      "status": "PASS",
+      "detail": {
+        "funds": "125125125000000.02",
+        "debit": [
+          "100000000",
+          "100000000000",
+          "100000000000000"
+        ],
+        "manual": {
+          "bought": 30,
+          "amount": "30",
+          "balance": "25025025000000",
+          "cost": "100000000000000000",
+          "capped": false
+        },
+        "max": {
+          "bought": 30,
+          "amount": "30",
+          "balance": "25025025000000",
+          "cost": "100000000000000000",
+          "capped": false
+        },
+        "auto": {
+          "bought": 30,
+          "amount": "30",
+          "balance": "25025025000000",
+          "cost": "100000000000000000",
+          "capped": false
+        },
+        "cap": {
+          "bought": 20000000,
+          "amount": "10",
+          "balance": "125125025000000",
+          "cost": "100000000000",
+          "capped": true
+        },
+        "checks": {
+          "maximum": true,
+          "auto": true,
+          "reject": false,
+          "cap": true
+        }
+      }
+    },
+    {
+      "id": "B103",
+      "title": "TD maximum with EP and matched automatic purchase policy",
+      "status": "PASS",
+      "detail": {
+        "funds": "1000000000000",
+        "debits": [
+          "1",
+          "3",
+          "9",
+          "27",
+          "81",
+          "243",
+          "729",
+          "2187",
+          "6561",
+          "19683",
+          "59049",
+          "177147",
+          "531441",
+          "1594323",
+          "4782969",
+          "14348907",
+          "43046721",
+          "129140163",
+          "387420489",
+          "1162261467",
+          "3486784401",
+          "10460353202.999998",
+          "31381059609",
+          "94143178827",
+          "282429536481"
+        ],
+        "manual": {
+          "bought": 25,
+          "amount": "25",
+          "balance": "576355695279",
+          "cost": "847288609443.0001"
+        },
+        "max": {
+          "bought": 25,
+          "amount": "25",
+          "balance": "576355695279",
+          "cost": "847288609443.0001"
+        },
+        "auto": {
+          "bought": 25,
+          "amount": "25",
+          "balance": "576355695279",
+          "cost": "847288609443.0001"
+        },
+        "checks": {
+          "maximum": true,
+          "auto": true,
+          "reject": true
+        }
+      }
+    },
+    {
+      "id": "B104",
+      "title": "Dark matter: bulk, insufficient funds and interval cap",
+      "status": "PASS",
+      "detail": {
+        "funds": "1000000",
+        "rows": [
+          {
+            "label": "interval",
+            "firstCost": "100",
+            "sequential": {
+              "interval": 2,
+              "dm": 0,
+              "de": 0,
+              "balance": "999400",
+              "next": [
+                "2500",
+                "100",
+                "100"
+              ]
+            },
+            "actual": {
+              "interval": 2,
+              "dm": 0,
+              "de": 0,
+              "balance": "999400",
+              "next": [
+                "2500",
+                "100",
+                "100"
+              ]
+            },
+            "difference": "0"
+          },
+          {
+            "label": "DM",
+            "firstCost": "100",
+            "sequential": {
+              "interval": 0,
+              "dm": 2,
+              "de": 0,
+              "balance": "998900.0000000001",
+              "next": [
+                "100",
+                "10000",
+                "100"
+              ]
+            },
+            "actual": {
+              "interval": 0,
+              "dm": 2,
+              "de": 0,
+              "balance": "998900.0000000001",
+              "next": [
+                "100",
+                "10000",
+                "100"
+              ]
+            },
+            "difference": "0"
+          },
+          {
+            "label": "DE",
+            "firstCost": "100",
+            "sequential": {
+              "interval": 0,
+              "dm": 0,
+              "de": 2,
+              "balance": "999735.0000000001",
+              "next": [
+                "100",
+                "100",
+                "272"
+              ]
+            },
+            "actual": {
+              "interval": 0,
+              "dm": 0,
+              "de": 2,
+              "balance": "999735.0000000001",
+              "next": [
+                "100",
+                "100",
+                "272"
+              ]
+            },
+            "difference": "0"
+          }
+        ],
+        "cap": 56,
+        "max": {
+          "interval": 5,
+          "dm": 4,
+          "de": 17,
+          "balance": "44809",
+          "next": [
+            "312500",
+            "1000000",
+            "497997"
+          ]
+        },
+        "checks": {
+          "intervalquantity": true,
+          "intervalrejection": true,
+          "DMquantity": true,
+          "DMrejection": true,
+          "DEquantity": true,
+          "DErejection": true,
+          "capReject": true,
+          "maximal": true
+        }
+      }
+    },
+    {
+      "id": "B105",
+      "title": "Replicanti three subtypes: manual repeated vs auto purchase",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "name": "chance",
+            "n": 2,
+            "funds": "2e+165",
+            "manual": {
+              "value": 0.99,
+              "base": "1e+180",
+              "balance": "1e+165",
+              "cost": "1e+180"
+            },
+            "auto": {
+              "value": 0.99,
+              "base": "1e+180",
+              "balance": "1e+165",
+              "cost": "1e+180"
+            }
+          },
+          {
+            "name": "interval",
+            "n": 2,
+            "funds": "2e+150",
+            "manual": {
+              "value": 81,
+              "base": "1e+160",
+              "balance": "9.999999999e+149",
+              "cost": "1e+160"
+            },
+            "auto": {
+              "value": 81,
+              "base": "1e+160",
+              "balance": "9.999999999e+149",
+              "cost": "1e+160"
+            }
+          },
+          {
+            "name": "galaxies",
+            "n": 2,
+            "funds": "2e+200",
+            "manual": {
+              "value": 2,
+              "base": "1e+225",
+              "balance": "1.99999e+200",
+              "cost": "1e+225"
+            },
+            "auto": {
+              "value": 2,
+              "base": "1e+225",
+              "balance": "1.99999e+200",
+              "cost": "1e+225"
+            }
+          }
+        ],
+        "checks": {
+          "chance": true,
+          "interval": true,
+          "galaxies": true
+        }
+      }
+    },
+    {
+      "id": "B106",
+      "title": "Dilation actual bulk, bounded dtGain auto tick and controlled rejection",
+      "status": "PASS",
+      "detail": {
+        "funds": "1115000",
+        "costs": [
+          "10000",
+          "100000",
+          "1000000"
+        ],
+        "manual": {
+          "amount": 3,
+          "balance": "5000",
+          "next": "10000000"
+        },
+        "bulk": {
+          "amount": 3,
+          "balance": "5000",
+          "next": "10000000"
+        },
+        "auto": {
+          "amount": 1,
+          "balance": "1105000",
+          "next": "100000"
+        },
+        "limit": 1,
+        "checks": {
+          "bulk": true,
+          "auto": true,
+          "reject": true
+        }
+      }
+    },
+    {
+      "id": "B107",
+      "title": "Tickspeed button, real keyboard, direct API and auto tick",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "kind": "single",
+            "expected": {
+              "bought": 1,
+              "balance": "11500",
+              "cost": "10000",
+              "last": 1234
+            },
+            "states": {
+              "button": {
+                "bought": 1,
+                "balance": "11500",
+                "cost": "10000",
+                "last": 1234
+              },
+              "key": {
+                "bought": 1,
+                "balance": "11500",
+                "cost": "10000",
+                "last": 1234
+              },
+              "api": {
+                "bought": 1,
+                "balance": "11500",
+                "cost": "10000",
+                "last": 1234
+              },
+              "auto": {
+                "bought": 1,
+                "balance": "11500",
+                "cost": "10000",
+                "last": 1234
+              }
+            },
+            "match": true
+          },
+          {
+            "kind": "max",
+            "expected": {
+              "bought": 2,
+              "balance": "1500",
+              "cost": "100000",
+              "last": 1234
+            },
+            "states": {
+              "button": {
+                "bought": 2,
+                "balance": "2500",
+                "cost": "100000",
+                "last": 1234
+              },
+              "key": {
+                "bought": 2,
+                "balance": "2500",
+                "cost": "100000",
+                "last": 1234
+              },
+              "api": {
+                "bought": 2,
+                "balance": "2500",
+                "cost": "100000",
+                "last": 1234
+              },
+              "auto": {
+                "bought": 2,
+                "balance": "2500",
+                "cost": "100000",
+                "last": 1234
+              }
+            },
+            "match": false
+          }
+        ],
+        "checks": {
+          "single": true,
+          "max": false
+        }
+      }
+    },
+    {
+      "id": "B108",
+      "title": "Crunch DOM, keyboard and public request with matched confirmation policy",
+      "status": "PASS",
+      "detail": {
+        "states": {
+          "button": {
+            "ip": "1",
+            "infinities": "2",
+            "bought": 0,
+            "canCrunch": false
+          },
+          "key": {
+            "ip": "1",
+            "infinities": "2",
+            "bought": 0,
+            "canCrunch": false
+          },
+          "api": {
+            "ip": "1",
+            "infinities": "2",
+            "bought": 0,
+            "canCrunch": false
+          }
+        },
+        "checks": {
+          "positive": true,
+          "button": true,
+          "key": true
+        }
+      }
+    },
+    {
+      "id": "B109",
+      "title": "Controlled insertion refusal after validation; no economic commit",
+      "status": "PASS",
+      "detail": {
+        "dependency": "insertion refusal injected; real command and economic state; not a natural failure or general rollback",
+        "called": 1,
+        "result": "no-space",
+        "before": {
+          "resource": 4000,
+          "flag": false,
+          "inventory": []
+        },
+        "after": {
+          "resource": 4000,
+          "flag": false,
+          "inventory": []
+        },
+        "checks": {
+          "controlledRefusal": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 18,
+  "blockedMedia": 9,
+  "interpretation": {
+    "B101": "Inherited bulk pricing; bounded quantity charges unbounded last lot, discrepancy confirmed; uncapped last-lot pricing versus cumulative policy needs decision.",
+    "B102": "Rejected test oracle: cost-minus-one at 1e17 may round to cost; focal B102R must verify representable shortfall. Do not classify as functional defect yet.",
+    "B107": "Real routes equal each other; max purchase debits 10000 rather than sum 11000, inherited last-price calculation; policy decision.",
+    "B109": "Controlled insertion refusal only; no general rollback."
+  }
+}
