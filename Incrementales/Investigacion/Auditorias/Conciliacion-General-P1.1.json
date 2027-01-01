@@ -1,0 +1,507 @@
+{
+  "schema": "p1-conciliacion-general-v1",
+  "base": "5e6a8bf8446e7fe56c506529a71f32d2c11e106a",
+  "mainObserved": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "scope": "documental, no nueva auditoría, runtime ni pruebas",
+  "status": {
+    "P11": "PAQUETES_CERTIFICADOS_EN_ALCANCE_CON_EXCEPCIONES",
+    "P11n": "CERRADO",
+    "P12": "PENDIENTE_NO_INICIADA",
+    "P1": "NO_CERTIFICADO_GLOBALMENTE"
+  },
+  "roadmapNote": "PMA-01 v1.0 etiqueta P1 como línea base y P2 como contratos/mapa; los informes posteriores definen P1.2 como certificación global SSOT. No confundir P1.2 con fase P2 ni inventar subfases.",
+  "stages": [
+    [
+      "P1.1 inicial — cardinalidad",
+      "P1.1-Informe-SSOT.md",
+      52198209008,
+      "21/21",
+      "6/6",
+      "Descriptor canónico; 64 consumos, 22 consumidores, 8 plantillas; no generalización arbitraria N."
+    ],
+    [
+      "P1.1 inicial — pausa",
+      "P1.1-Informe-Autoridad.md",
+      52199582833,
+      "25/25",
+      "7/7",
+      "Autoridad común de pausa manual; política automática preservada."
+    ],
+    [
+      "P1.1 inicial — economía/progresión",
+      "P1.1-Informe-Economia-Ciclos.md",
+      52201128081,
+      "32/32",
+      "8/8",
+      "Seis comandos seleccionados; dos SCC de módulos originales resueltas."
+    ],
+    [
+      "P1.1d",
+      "P1.1-Informe-Matriz-Autoridad.md",
+      52202390630,
+      "36/36",
+      "8/8",
+      "212 sitios de escrituras clasificados; 8 corregidos; 25 + 6 fachadas canalizadas."
+    ],
+    [
+      "P1.1e",
+      "P1.1-Informe-Cierre-Escrituras.md",
+      52203527574,
+      "46/46",
+      "10/10",
+      "31 pendientes de escrituras/fachadas tratados."
+    ],
+    [
+      "P1.1f–i",
+      "P1.1-Informe-Desacoplamiento.md",
+      52205368920,
+      "52/52",
+      "12/12",
+      "22 inversiones retiradas; composición y Discord protegido."
+    ],
+    [
+      "P1.1j",
+      "P1.1-Informe-Globales.md",
+      52237684671,
+      "54/54",
+      "13/13",
+      "353 sitios Decimal retirados de capas bajas; inventario global restante."
+    ],
+    [
+      "P1.1k",
+      "P1.1-Informe-Eventos.md",
+      52239286062,
+      "57/57",
+      "14/14",
+      "53 identidades; 408 lecturas globales migradas, 61 protegidas y una publicación."
+    ],
+    [
+      "P1.1l",
+      "P1.1-Informe-Certificacion-Final-Presentacion.md",
+      52247702508,
+      "66/66",
+      "17/17",
+      "847 de 862 tratadas; 6 canalizadas a m/n y 9 protegidas."
+    ],
+    [
+      "P1.1m",
+      "P1.1-Informe-Certificacion-Final-Player.md",
+      52639581200,
+      "95/95",
+      "22/22",
+      "2603/2603 históricas con disposición; CO-110 y AL-202 excepciones."
+    ],
+    [
+      "P1.1n",
+      "P1.1-Interfaz-Motor/Dictamen-Final-P1.1n.md",
+      53078674372,
+      "146/146 reutilizadas",
+      "159/159 reutilizados",
+      "322 = 293 retiradas + 24 legítimas reubicadas + 5 protegidas provisionales; AF-03–06 y PW-002/003/147/150 resueltas."
+    ]
+  ],
+  "authority": [
+    [
+      "FAM",
+      "Parcial",
+      "Cardinalidad 8/8/8/4 canónica, I06 y contratos SSOT; no demuestra N configurable, precedencia/overrides ni migración por N."
+    ],
+    [
+      "COST",
+      "Parcial",
+      "R06–09, SSOT-09/10 y pruebas de compra/reset; precisión extrema y catálogo exhaustivo de costos/escalado no certificados."
+    ],
+    [
+      "PROD",
+      "Parcial",
+      "R10–13; factores compartidos P1.1l y compras/producción P1.1n; falta matriz global fórmula–desglose y excepciones (7H-F01)."
+    ],
+    [
+      "ECON",
+      "Parcial",
+      "P1.1 economía/ciclos, EVID/PLAYER/PACK y regresiones de compra; autoridad/atomicidad certificadas en comandos ensayados, no en todo el dominio."
+    ],
+    [
+      "PROG",
+      "Parcial",
+      "Comandos, requisitos, citas, AF, PW y prestigio probados; toda trayectoria natural y todos los desbloqueos no certificados."
+    ],
+    [
+      "AUTO",
+      "Parcial",
+      "Replicanti/dilatación y Automator tratados; falta demostración global de manual/auto y políticas, 7G-F01/F02."
+    ],
+    [
+      "TIME",
+      "Parcial",
+      "Pausa deliberada/automática e I04, simulación I2 y H3; no determinismo integral con reloj/particiones iguales o tolerancias predefinidas para todas las simulaciones."
+    ],
+    [
+      "RNG",
+      "Parcial",
+      "R18 reproducibilidad aislada; contratos de glifos conservan fórmula/RNG; falta prueba integral seed, persistencia y trayectoria."
+    ],
+    [
+      "STATE",
+      "Parcial",
+      "I01–03/recarga/migración, P1.1m/n y excepciones; matriz completa de formatos/migraciones y revisión CO-110 no certificadas."
+    ],
+    [
+      "UI",
+      "Parcial",
+      "P1.1d–n, 22 inversiones históricas, 293 retiradas de inventario posterior; no sumar inventarios, 34 aristas directas visibles, SCC y cinco protecciones provisionales; headless sin renderer no demostrado."
+    ],
+    [
+      "EXT",
+      "Protegido / limitado",
+      "Red y medios bloqueados en perfil de diagnóstico; adaptadores/compras/cloud fuera de cambio. T10 parcial por aislamiento, no certificación de cada servicio real."
+    ]
+  ],
+  "gates": [
+    [
+      "T02",
+      "Parcial",
+      "SSOT e I06; N=1/4/8/12, override/conflicto y propagación ejecutable no certificados."
+    ],
+    [
+      "T03",
+      "Parcial",
+      "SSOT-09/10 y reset/compra; no todos los precios, precisión, escala y monotonía."
+    ],
+    [
+      "T04",
+      "Parcial",
+      "P1.1l y P1.1n; falta matriz global de factores/límites/orden y 7H-F01."
+    ],
+    [
+      "T05",
+      "Parcial",
+      "Compras exactas/rechazo/manual-auto seleccionados; no todas las transacciones/repetición/rollback."
+    ],
+    [
+      "T06",
+      "Parcial",
+      "Pausa, comandos, AF/PW y escenarios P1.1n; falta paridad de todas las entradas con reloj igual."
+    ],
+    [
+      "T07",
+      "Parcial",
+      "R18, I04, I2, H3; falta trayectoria integral determinista con seed y particiones de ticks."
+    ],
+    [
+      "T08",
+      "Parcial",
+      "I01–03, presets, recargas y player; falta matriz completa, CO-110 protegido."
+    ],
+    [
+      "T09",
+      "Parcial",
+      "Cero SCC estáticas de archivos e imports sin resolver; no independencia del grafo agregado/dinámico ni arranque headless."
+    ],
+    [
+      "T10",
+      "Protegido / parcial",
+      "Perfil aislado bloqueó red y medios; sin compras, nube o servicios reales; falta contrato completo de adaptadores según autorización."
+    ]
+  ],
+  "pending": [
+    [
+      "P-01",
+      "Registro de autoridad exhaustivo (PMA §4) y SSOT global",
+      "P1.2",
+      "Catálogo de fuentes críticas, propietarios, consumidores, scope y criterio de aceptación; reutilizar matrices P1.1; no duplicar valores."
+    ],
+    [
+      "P-02",
+      "Jerarquía general→particular y overrides",
+      "P1.2 / posterior diseño original",
+      "Distinguir descriptor local de generalización; comprobar T02/T03 en modelo original autorizado; no cambiar cardinalidad existente."
+    ],
+    [
+      "P-03",
+      "Fronteras, relación direccional agregada y dependencias dinámicas",
+      "P1.2",
+      "P1.1j propuso revisar 296 relaciones agregadas; Corte 7 certifica 281 referencias individuales, no acredita por sí mismo esa matriz. Recuperar correspondencia existente, evaluar únicamente faltantes y composición. No asumir todo cruce indebido."
+    ],
+    [
+      "P-04",
+      "Determinismo, precisión y persistencia integral",
+      "P1.2 / gate posterior",
+      "Reutilizar I01–I04, I2, H3; completar solo T03/T07/T08 no cubiertos, sin cambiar fórmula, reloj o serialización."
+    ],
+    [
+      "P-05",
+      "Build normal y paquete offline autocontenido",
+      "Gate separado protegido",
+      "13 omisiones temporales, 14 estilos; R21 permanece parcial. Requiere activos originales autorizados o proyecto propio, entorno reproducible; no reconstruir recursos excluidos."
+    ],
+    [
+      "P-06",
+      "Hallazgos candidatos de globales",
+      "P1.2",
+      "52 candidatos no resueltos, 1 export no registrado, 1 publicación múltiple, 2 dinámicos; comprobar solapamiento y clasificación. P1.1j reportó Guard.isTimeSpan/fuzzyMatch sin cobertura; verificar vigencia de evidencia antes de decidir."
+    ]
+  ],
+  "independent": [
+    [
+      "G101:116",
+      "Compatibilidad de guardado no canónico; defecto reproducido",
+      "Decisión funcional independiente"
+    ],
+    [
+      "emojiBulkExtra",
+      "Incremento adicional del contador emoji conservado",
+      "Decisión sobre semántica, no corrección silenciosa"
+    ],
+    [
+      "7G-F01",
+      "ID cero de bloque",
+      "Decisión funcional independiente"
+    ],
+    [
+      "7G-F02",
+      "Lectura temprana altura editor; alcance natural no demostrado",
+      "Primero demostrar alcance natural"
+    ],
+    [
+      "7H-F01",
+      "Sacrifice/TS304: divergencia de descripción y cálculo",
+      "Decidir intención y preservar matemática hasta autorizar"
+    ],
+    [
+      "7H-F02",
+      "Diferencia intencional de contratos Pelle",
+      "Conservar, no clasificar como defecto"
+    ],
+    [
+      "CO-110",
+      "Comparación de partidas usa player global",
+      "Canalizado a guardados/nube; no modificar sin autorización"
+    ],
+    [
+      "AL-202",
+      "Excepción protegida de cosméticos",
+      "Mantener protección; revisar solo si autorizado"
+    ],
+    [
+      "G087:46 y G119-J:486/512/527/530",
+      "Cinco dependencias provisionales intactas",
+      "Evaluar justificación en P1.2, no retirarlas automáticamente"
+    ]
+  ],
+  "evidence": [
+    {
+      "path": "Incrementales/Investigacion/PMA-01-Plan-Maestro-Arquitectura.md",
+      "sha": "44244e7c65bd2c3d3c00f8d848caccfe729acd93"
+    },
+    {
+      "path": "Incrementales/Investigacion/Pruebas-de-referencia/REF-01-Informe-Linea-Base.md",
+      "sha": "43cf4c135d829e58f2c42d0feff711ce1441df90"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/AUD-SSOT-02.md",
+      "sha": "e83ac1715260d1c346ee88958136422ac3f0eaa2"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P0.2-Informe.md",
+      "sha": "9fed5bb771e57bdc92e95bb1dcf54f8465a15580"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P0.3-Informe-Integracion.md",
+      "sha": "10b8227f434f6d0dc366a332873b1ce7e268d276"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-SSOT.md",
+      "sha": "9c56060393875ce87f0cfd913b0604afbdfd6e7a"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Autoridad.md",
+      "sha": "2c22bc0065eccefe44db452278a24950259be314"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Economia-Ciclos.md",
+      "sha": "ead0f874a13dded7ff515df09f696a6df4809ad3"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Matriz-Autoridad.md",
+      "sha": "d6272b63de585208605d42d070773d80c719cffc"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Cierre-Escrituras.md",
+      "sha": "8f3f9a58b3c82fc4fdc54b058437de25b34e4650"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Desacoplamiento.md",
+      "sha": "a2264829ee7b289e6135b235d12140379e067fa6"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Globales.md",
+      "sha": "1fce8400df75fd7b2baa9c7e694b62a69015cf1c"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Eventos.md",
+      "sha": "72693088964d7e7eefd505e2f1dcf31dbf00c25d"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Certificacion-Final-Presentacion.md",
+      "sha": "435c7b56f74bb589ec3012b16ac03434b684a36a"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Certificacion-Final-Player.md",
+      "sha": "a0e3e00a8fd8e733b429b163f7ac6b0dd7fd71c1"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Dictamen-Final-P1.1n.md",
+      "sha": "7897e3fbe898c2680c3b31f79b19265bbfa0f4cb"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Autoridad-Funcional-Interfaz.md",
+      "sha": "8431d5f4e4105e0d003914a4c29db96f8b435a02"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Informe-Escrituras-Interfaz.md",
+      "sha": "4ab5de64811316549e00fdf5a199e36e0aad5f16"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Certificacion-Final-P1.1n.json",
+      "sha": "fbc43e5bfba46399f3ca9c8fe99b48feebe68ae3"
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/Constancia-Cierre-P1.1n.json",
+      "sha": "913e31c2b05c2156d27223d0c8ebf3f43636ffc9"
+    },
+    {
+      "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/README.md",
+      "sha": "eb22fda03a60995d618dd6e54ae1079672c0c793"
+    }
+  ],
+  "runs": [
+    {
+      "run": 52196322072,
+      "jobs": [
+        {
+          "id": 161407538370,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52198209008,
+      "jobs": [
+        {
+          "id": 161413647946,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52199582833,
+      "jobs": [
+        {
+          "id": 161418042107,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52201128081,
+      "jobs": [
+        {
+          "id": 161422923010,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52202390630,
+      "jobs": [
+        {
+          "id": 161426974426,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52203527574,
+      "jobs": [
+        {
+          "id": 161430598367,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52205368920,
+      "jobs": [
+        {
+          "id": 161436523058,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52237684671,
+      "jobs": [
+        {
+          "id": 161539699087,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52239286062,
+      "jobs": [
+        {
+          "id": 161544806758,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52247702508,
+      "jobs": [
+        {
+          "id": 161571495066,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 52639581200,
+      "jobs": [
+        {
+          "id": 162897745557,
+          "conclusion": "success",
+          "name": "runtime"
+        }
+      ]
+    },
+    {
+      "run": 53078674372,
+      "jobs": [
+        {
+          "id": 164362963562,
+          "conclusion": "success",
+          "name": "reconciliation"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "documents": 21,
+    "successfulHistoricalRuns": 12,
+    "authorityAreas": 11,
+    "objectiveContracts": 9,
+    "newRuntimeTests": 0,
+    "modifiedRuntimeFiles": 0
+  },
+  "recommendation": "P1.2 — certificación global SSOT: primero matriz de trazabilidad y criterios por objetivo, contrastar evidencias y cubrir exclusivamente huecos; no comenzar implementación sin decisión de alcance."
+}
