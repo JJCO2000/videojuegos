@@ -1,0 +1,75 @@
+name: Incrementales - P1.2.3 B02-F01 corrección focal
+on:
+  push:
+    branches: [p12/correccion-b02-f01]
+    paths:
+      - 'Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B02F01.cjs'
+      - 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js'
+      - '.github/workflows/incrementales-p123-b02-f01.yml'
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - name: Verificar alcance exacto de la intervención
+        run: |
+          set -eu
+          cd "$GITHUB_WORKSPACE"
+          base=9f58b98aca6acd480ea0a7d3d510770fd974774c
+          test "$(git diff --name-only "$base" HEAD -- Incrementales/Laboratorio)" = 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js'
+          git diff --exit-code "$base" HEAD -- Incrementales/Benchmarking
+          git diff --exit-code "$base" HEAD -- 'Incrementales/Investigacion/Auditorias/P1.2.3-Matriz-Paquete-B.md' 'Incrementales/Investigacion/Auditorias/P1.2.3-Evidencia-Paquete-B.json' 'Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Consolidado-Complemento-B.json'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Instalar navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Ejecutar únicamente escenarios focales B
+        run: |
+          set -eu
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          runner="$lab/src/pruebas/integrales/p03-runtime.cjs"
+          export B_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B02F01.cjs"
+          trap 'git restore --worktree -- "$lab"' EXIT
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          a=s.index('  await scenario(browser,"I01"');b=s.index(' } finally {await browser.close();server.close();}',a)
+          p.write_text(s[:a]+'  await require(process.env.B_PROBE)(browser,scenario,ready);\n'+s[b:])
+          PY
+          set +e
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check > "$RUNNER_TEMP/b-runtime.txt" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/b-runtime.txt"
+          python - "$RUNNER_TEMP/b-runtime.txt" "$status" <<'PY'
+          import sys,json
+          lines=open(sys.argv[1]).read().splitlines()
+          raw=next((l.split("P03_RUNTIME_RESULT ",1)[1] for l in lines if "P03_RUNTIME_RESULT " in l),None)
+          assert raw, "Runner emitted no structured result"
+          result=json.loads(raw)
+          summary={"runnerExit":int(sys.argv[2]),"results":result["results"],"errors":result["errors"],"blockedExternal":result["blockedExternal"],"blockedMedia":result["blockedMedia"]}
+          print("B02F01_RESULT "+json.dumps(summary,separators=(",",":")))
+          ids=[x["id"] for x in result["results"]]
+          assert ids==["B02F01-AD","B02F01-SCALE","B02F01-NC6","B02F01-SPECIAL","B02F02-TS"],ids
+          # Distinguish failing fixture and contractual findings. Preserve all results, even red.
+          checks=[(r["id"],k,v) for r in result["results"] for k,v in r.get("detail",{}).get("checks",{}).items()]
+          print("B02F01_CHECKS "+json.dumps({"checks":len(checks),"failed":[[i,k] for i,k,v in checks if v is not True],"scenarioFailures":[r["id"] for r in result["results"] if r["status"]!="PASS"],"errors":result["errors"]}))
+          assert int(sys.argv[2])==0 and not result["errors"] and all(r["status"]=="PASS" for r in result["results"]), "Fixture/runtime failures; see preserved result"
+          assert all(v is True for i,k,v in checks), "Economic/route discrepancies: not certified"
+          PY
+      - name: Verificar restauración
+        if: always()
+        run: git diff --exit-code

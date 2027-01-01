@@ -307,17 +307,21 @@ export function buyMaxDimension(tier, bulk = Infinity) {
   }
 
   // This is the bulk-buy math, explicitly ignored if abnormal cost increases are active
-  const maxBought = dimension.costScale.getMaxBought(
-    Math.floor(dimension.bought / 10) + dimension.costBumps, dimension.currencyAmount, 10
-  );
+  const costScale = dimension.costScale;
+  const currentPurchases = Math.floor(dimension.bought / 10) + dimension.costBumps;
+  const maxBought = costScale.getMaxBought(currentPurchases, dimension.currencyAmount, 10);
   if (maxBought === null) {
     return;
   }
   let buying = maxBought.quantity;
   if (buying > bulkLeft) buying = bulkLeft;
+  // Keep last-lot pricing, but charge the last lot actually acquired if the bulk limit binds.
+  const bulkCost = buying < maxBought.quantity
+    ? costScale.calculateCost(currentPurchases + buying - 1).times(10)
+    : Decimal.pow10(maxBought.logPrice);
   dimension.amount = dimension.amount.plus(10 * buying).round();
   dimension.bought += 10 * buying;
-  dimension.currencyAmount = dimension.currencyAmount.minus(Decimal.pow10(maxBought.logPrice));
+  dimension.currencyAmount = dimension.currencyAmount.minus(bulkCost);
 }
 
 class AntimatterDimensionState extends DimensionState {
