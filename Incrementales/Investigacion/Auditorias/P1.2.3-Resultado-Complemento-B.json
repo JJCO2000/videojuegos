@@ -1,0 +1,1045 @@
+{
+  "schema": "P1.2.3-B-complemento-v1",
+  "runId": 53115880622,
+  "jobId": 164479915438,
+  "commit": "c576c6e1a21c3c7fe6ba05518ede87e1b6b11e67",
+  "conclusion": "success",
+  "runnerExit": 0,
+  "results": [
+    {
+      "id": "B201",
+      "title": "AD full initial group: DOM, digit hotkey and public operation",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "am": "1000",
+              "bought": 0,
+              "amount": "0",
+              "cost": "10"
+            },
+            "after": {
+              "am": "900",
+              "bought": 10,
+              "amount": "10",
+              "cost": "10000"
+            }
+          },
+          "button": {
+            "before": {
+              "am": "1000",
+              "bought": 0,
+              "amount": "0",
+              "cost": "10"
+            },
+            "after": {
+              "am": "900",
+              "bought": 10,
+              "amount": "10",
+              "cost": "10000"
+            }
+          },
+          "key": {
+            "before": {
+              "am": "1000",
+              "bought": 0,
+              "amount": "0",
+              "cost": "10"
+            },
+            "after": {
+              "am": "900",
+              "bought": 10,
+              "amount": "10",
+              "cost": "10000"
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B202",
+      "title": "Dimension Boost route equality plus cancel and stale confirmation",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "am": "1000",
+              "boost": 0,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "20",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 1,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "button": {
+            "before": {
+              "am": "1000",
+              "boost": 0,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "20",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 1,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "key": {
+            "before": {
+              "am": "1000",
+              "boost": 0,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "20",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 1,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "auto": {
+            "before": {
+              "am": "1000",
+              "boost": 0,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "20",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 1,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "auto": true,
+          "positive": true,
+          "cancel": true,
+          "stale": true
+        },
+        "stale": {
+          "opened": true,
+          "pre": {
+            "am": "1000",
+            "boost": 0,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "20",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "cancelled": {
+            "am": "1000",
+            "boost": 0,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "20",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "before": {
+            "am": "1000",
+            "boost": 0,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "after": {
+            "am": "1000",
+            "boost": 0,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "checks": {
+            "cancel": true,
+            "stale": true
+          }
+        }
+      }
+    },
+    {
+      "id": "B203",
+      "title": "Galaxy route equality plus cancel and stale confirmation",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "am": "1000",
+              "boost": 4,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "80"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 0,
+              "galaxy": 1,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "button": {
+            "before": {
+              "am": "1000",
+              "boost": 4,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "80"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 0,
+              "galaxy": 1,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "key": {
+            "before": {
+              "am": "1000",
+              "boost": 4,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "80"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 0,
+              "galaxy": 1,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "auto": {
+            "before": {
+              "am": "1000",
+              "boost": 4,
+              "galaxy": 0,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "80"
+              ]
+            },
+            "after": {
+              "am": "10",
+              "boost": 0,
+              "galaxy": 1,
+              "amounts": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "auto": true,
+          "positive": true,
+          "cancel": true,
+          "stale": true
+        },
+        "stale": {
+          "opened": true,
+          "pre": {
+            "am": "1000",
+            "boost": 4,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "80"
+            ]
+          },
+          "cancelled": {
+            "am": "1000",
+            "boost": 4,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "80"
+            ]
+          },
+          "before": {
+            "am": "1000",
+            "boost": 4,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "after": {
+            "am": "1000",
+            "boost": 4,
+            "galaxy": 0,
+            "amounts": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "checks": {
+            "cancel": true,
+            "stale": true
+          }
+        }
+      }
+    },
+    {
+      "id": "B204",
+      "title": "Sacrifice matched button, key and API",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "sacrificed": "0",
+              "am": "10",
+              "dims": [
+                "1e+40",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            },
+            "after": {
+              "sacrificed": "1e+40",
+              "am": "10",
+              "dims": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            }
+          },
+          "button": {
+            "before": {
+              "sacrificed": "0",
+              "am": "10",
+              "dims": [
+                "1e+40",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            },
+            "after": {
+              "sacrificed": "1e+40",
+              "am": "10",
+              "dims": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            }
+          },
+          "key": {
+            "before": {
+              "sacrificed": "0",
+              "am": "10",
+              "dims": [
+                "1e+40",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            },
+            "after": {
+              "sacrificed": "1e+40",
+              "am": "10",
+              "dims": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "10"
+              ]
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B205",
+      "title": "Eternity actual DOM, hotkey, API and matched auto execution",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "ep": "0",
+              "eternities": "100",
+              "ip": "1.7976931348623157e+308",
+              "can": true
+            },
+            "after": {
+              "ep": "1",
+              "eternities": "101",
+              "ip": "5e+25",
+              "can": false
+            }
+          },
+          "button": {
+            "before": {
+              "ep": "0",
+              "eternities": "100",
+              "ip": "1.7976931348623157e+308",
+              "can": true
+            },
+            "after": {
+              "ep": "1",
+              "eternities": "101",
+              "ip": "5e+25",
+              "can": false
+            }
+          },
+          "key": {
+            "before": {
+              "ep": "0",
+              "eternities": "100",
+              "ip": "1.7976931348623157e+308",
+              "can": true
+            },
+            "after": {
+              "ep": "1",
+              "eternities": "101",
+              "ip": "5e+25",
+              "can": false
+            }
+          },
+          "auto": {
+            "before": {
+              "ep": "0",
+              "eternities": "100",
+              "ip": "1.7976931348623157e+308",
+              "can": true
+            },
+            "after": {
+              "ep": "1",
+              "eternities": "101",
+              "ip": "5e+25",
+              "can": false
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "auto": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B206",
+      "title": "Dilation entry request, actual DOM and key, cancellation without mutation",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "after": {
+              "open": true,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "cancelled": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            }
+          },
+          "button": {
+            "before": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "after": {
+              "open": true,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "cancelled": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            }
+          },
+          "key": {
+            "before": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "after": {
+              "open": true,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            },
+            "cancelled": {
+              "open": false,
+              "active": false,
+              "eternities": "100",
+              "ep": "0",
+              "dt": "0"
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true,
+          "cancel_api": true,
+          "cancel_button": true,
+          "cancel_key": true
+        }
+      }
+    },
+    {
+      "id": "B207",
+      "title": "Reality selection confirmation DOM/hotkey/API, no unwanted prestige",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "open": false,
+              "active": false,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            },
+            "after": {
+              "open": true,
+              "active": true,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            }
+          },
+          "button": {
+            "before": {
+              "open": false,
+              "active": false,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            },
+            "after": {
+              "open": true,
+              "active": true,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            }
+          },
+          "key": {
+            "before": {
+              "open": false,
+              "active": false,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            },
+            "after": {
+              "open": true,
+              "active": true,
+              "realities": 0,
+              "rm": "0",
+              "ep": "1e+4000",
+              "inventory": 0
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B208",
+      "title": "Replicanti Galaxy button/key/API and matched autobuyer",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "rg": 0,
+              "amount": "1.7976931348623157e+308",
+              "timer": 42,
+              "galaxies": 0
+            },
+            "after": {
+              "rg": 1,
+              "amount": "1",
+              "timer": 0,
+              "galaxies": 0
+            }
+          },
+          "button": {
+            "before": {
+              "rg": 0,
+              "amount": "1.7976931348623157e+308",
+              "timer": 42,
+              "galaxies": 0
+            },
+            "after": {
+              "rg": 1,
+              "amount": "1",
+              "timer": 0,
+              "galaxies": 0
+            }
+          },
+          "key": {
+            "before": {
+              "rg": 0,
+              "amount": "1.7976931348623157e+308",
+              "timer": 42,
+              "galaxies": 0
+            },
+            "after": {
+              "rg": 1,
+              "amount": "1",
+              "timer": 0,
+              "galaxies": 0
+            }
+          },
+          "auto": {
+            "before": {
+              "rg": 0,
+              "amount": "1.7976931348623157e+308",
+              "timer": 42,
+              "galaxies": 0
+            },
+            "after": {
+              "rg": 1,
+              "amount": "1",
+              "timer": 0,
+              "galaxies": 0
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "auto": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B209",
+      "title": "Black Hole header button, real hotkey and manual API",
+      "status": "PASS",
+      "detail": {
+        "rows": {
+          "api": {
+            "before": {
+              "paused": false,
+              "release": true
+            },
+            "after": {
+              "paused": true,
+              "release": false
+            }
+          },
+          "button": {
+            "before": {
+              "paused": false,
+              "release": true
+            },
+            "after": {
+              "paused": true,
+              "release": false
+            }
+          },
+          "key": {
+            "before": {
+              "paused": false,
+              "release": true
+            },
+            "after": {
+              "paused": true,
+              "release": false
+            }
+          }
+        },
+        "issues": {},
+        "checks": {
+          "button": true,
+          "key": true,
+          "positive": true
+        }
+      }
+    },
+    {
+      "id": "B210",
+      "title": "Real DMD scheduler: eligible tick and denied tick",
+      "status": "PASS",
+      "detail": {
+        "maxTier": 1,
+        "manual": {
+          "balance": "293727",
+          "interval": 6,
+          "dm": 4,
+          "de": 18
+        },
+        "auto": {
+          "balance": "293727",
+          "interval": 6,
+          "dm": 4,
+          "de": 18
+        },
+        "deniedEligibility": false,
+        "eligible": true,
+        "immediately": false,
+        "checks": {
+          "denied": true,
+          "matched": true,
+          "interval": true
+        }
+      }
+    },
+    {
+      "id": "B211",
+      "title": "Scheduler AD single: eligibility, global switch and insufficiency",
+      "status": "PASS",
+      "detail": {
+        "manual": {
+          "am": "990",
+          "bought": 1,
+          "amount": "1",
+          "next": "10"
+        },
+        "auto": {
+          "am": "990",
+          "bought": 1,
+          "amount": "1",
+          "next": "10"
+        },
+        "eligible": true,
+        "denied": false,
+        "lowCan": false,
+        "checks": {
+          "globalSwitch": true,
+          "matched": true,
+          "insufficient": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 88,
+  "blockedMedia": 44,
+  "pricingComparison": [
+    {
+      "id": "MATH",
+      "original": {
+        "path": "Incrementales/Benchmarking/Antimatter-Dimensions/src/core/math.js",
+        "sha": "decc6c6235c13658887c22213e4622a44cf735cd"
+      },
+      "current": {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/formulas/generales/core/math.js",
+        "sha": "3becf2f6c9f6aab9ce4142ecde15dd69688eef09"
+      },
+      "exact": true,
+      "originalLines": 32,
+      "currentLines": 32
+    },
+    {
+      "id": "AD",
+      "original": {
+        "path": "Incrementales/Benchmarking/Antimatter-Dimensions/src/core/dimensions/antimatter-dimension.js",
+        "sha": "a0ae3809855ae447cb7383a97628399df339434b"
+      },
+      "current": {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+        "sha": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+      },
+      "exact": true,
+      "originalLines": 47,
+      "currentLines": 47
+    },
+    {
+      "id": "TS",
+      "original": {
+        "path": "Incrementales/Benchmarking/Antimatter-Dimensions/src/core/tickspeed.js",
+        "sha": "d3ae9977dbc0b87c670db08903814d9e56f1403b"
+      },
+      "current": {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/multiplicadores/core/tickspeed.js",
+        "sha": "a67c8c7c7a817f3cb5b3d1d0f0446134dadaddf0"
+      },
+      "exact": true,
+      "originalLines": 30,
+      "currentLines": 30
+    }
+  ]
+}
