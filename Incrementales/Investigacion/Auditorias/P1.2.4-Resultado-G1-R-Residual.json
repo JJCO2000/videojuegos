@@ -1,0 +1,2255 @@
+{
+  "sourceSHA256": "4ccaeb84d039df79056e78a6417034779ff4bae79b09bca4f7c96a913e52d169",
+  "node": "v22.23.5",
+  "rows": [
+    {
+      "id": "B00",
+      "category": "boundary",
+      "args": [
+        10,
+        0
+      ],
+      "value": 0,
+      "routeExpected": [
+        "binomialDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            10,
+            0
+          ],
+          "result": 0
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "category": "boundary",
+      "args": [
+        0,
+        0.5
+      ],
+      "value": 0,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            0,
+            0.5
+          ],
+          "result": 0
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            0,
+            0.5
+          ],
+          "result": 0
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6102930738124996
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "category": "boundary",
+      "args": [
+        1,
+        1
+      ],
+      "value": 1,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            1,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            1,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.2031788555905223
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "category": "boundary",
+      "args": [
+        2,
+        1
+      ],
+      "value": 1,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": false
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            2,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            2,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.8544747431296855
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "category": "boundary",
+      "args": [
+        14,
+        1
+      ],
+      "value": 1,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": false
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            14,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            14,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.23173978156410158
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "category": "boundary",
+      "args": [
+        15,
+        1
+      ],
+      "value": 15,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution"
+      ],
+      "routeOK": false,
+      "checks": {
+        "exact": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            15,
+            1
+          ],
+          "result": 15
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "category": "boundary",
+      "args": [
+        59,
+        0.25
+      ],
+      "value": 9,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            59,
+            0.25
+          ],
+          "result": 9
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            59,
+            0.25
+          ],
+          "result": 9
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.03809185768477619
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "boundary",
+      "args": [
+        60,
+        0.25
+      ],
+      "value": 11,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            60,
+            0.25
+          ],
+          "result": 11
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            60,
+            0.25
+          ],
+          "result": 11
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6909552379511297
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.154713288648054
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "category": "boundary",
+      "args": [
+        61,
+        0.25
+      ],
+      "value": 17,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 4,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            61,
+            0.25
+          ],
+          "result": 17
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            61,
+            0.25
+          ],
+          "result": 17
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.5809769877232611
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.9971634487155825
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.7445216167252511
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6741866338998079
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "category": "boundary",
+      "args": [
+        60,
+        0.75
+      ],
+      "value": 46,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": false,
+      "checks": {
+        "support": true,
+        "symmetry": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            60,
+            0.75
+          ],
+          "result": 46
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            60,
+            0.25
+          ],
+          "result": 14
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.1662284468766302
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "category": "boundary",
+      "args": [
+        14,
+        0.75
+      ],
+      "value": 8,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            14,
+            0.75
+          ],
+          "result": 8
+        },
+        {
+          "name": "binomialDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            14,
+            0.75
+          ],
+          "result": 8
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.06004361831583083
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "category": "boundary",
+      "args": [
+        39996,
+        0.5
+      ],
+      "value": 19890,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            39996,
+            0.5
+          ],
+          "result": 19890
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            39996,
+            0.5
+          ],
+          "result": 19890
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.09041544096544385
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "category": "boundary",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20037,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20037
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20037
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.5036065145395696
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "category": "boundary",
+      "args": [
+        40004,
+        0.5
+      ],
+      "value": 19990,
+      "routeExpected": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "rounded": true,
+        "normalParams": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40004,
+            0.5
+          ],
+          "result": 19990
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 0,
+          "args": [
+            20002,
+            100.00499987500625
+          ],
+          "result": 19989.763535128357
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.48094260785728693
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.7546376015525311
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "category": "boundary",
+      "args": [
+        40008,
+        0.5
+      ],
+      "value": 20168,
+      "routeExpected": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "rounded": true,
+        "normalParams": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40008,
+            0.5
+          ],
+          "result": 20168
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 0,
+          "args": [
+            20004,
+            100.00999950005
+          ],
+          "result": 20167.507148134115
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "category": "boundary",
+      "args": [
+        4e+32,
+        0.25
+      ],
+      "value": 1.0000000000000002e+32,
+      "routeExpected": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "rounded": true,
+        "normalParams": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            4e+32,
+            0.25
+          ],
+          "result": 1.0000000000000002e+32
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 0,
+          "args": [
+            1e+32,
+            8660254037844386
+          ],
+          "result": 1.0000000000000002e+32
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6297130575403571
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.3893328739795834
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "category": "boundary",
+      "args": [
+        8e+32,
+        0.25
+      ],
+      "value": 2e+32,
+      "routeExpected": [
+        "binomialDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            8e+32,
+            0.25
+          ],
+          "result": 2e+32
+        }
+      ]
+    },
+    {
+      "id": "P00",
+      "category": "boundary",
+      "args": [
+        0
+      ],
+      "value": 0,
+      "routeExpected": [
+        "poissonDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            0
+          ],
+          "result": 0
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "category": "boundary",
+      "args": [
+        19.999
+      ],
+      "value": 17,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionSmallExpected"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionSmallExpected"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            19.999
+          ],
+          "result": 17
+        },
+        {
+          "name": "poissonDistributionSmallExpected",
+          "parent": 0,
+          "args": [
+            19.999
+          ],
+          "result": 17
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.22696850239299238
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "boundary",
+      "args": [
+        20
+      ],
+      "value": 17,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            20
+          ],
+          "result": 17
+        },
+        {
+          "name": "poissonDistributionPTRD",
+          "parent": 0,
+          "args": [
+            20
+          ],
+          "result": 17
+        },
+        {
+          "name": "nativeRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.7481736550030587
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.26724119554273784
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "boundary",
+      "args": [
+        20.001
+      ],
+      "value": 18,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            20.001
+          ],
+          "result": 18
+        },
+        {
+          "name": "poissonDistributionPTRD",
+          "parent": 0,
+          "args": [
+            20.001
+          ],
+          "result": 18
+        },
+        {
+          "name": "nativeRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.92487749301381
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.34861848573200405
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "category": "boundary",
+      "args": [
+        9999
+      ],
+      "value": 9903,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            9999
+          ],
+          "result": 9903
+        },
+        {
+          "name": "poissonDistributionPTRD",
+          "parent": 0,
+          "args": [
+            9999
+          ],
+          "result": 9903
+        },
+        {
+          "name": "nativeRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.11741296074323393
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "boundary",
+      "args": [
+        10000
+      ],
+      "value": 9971,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            10000
+          ],
+          "result": 9971
+        },
+        {
+          "name": "poissonDistributionPTRD",
+          "parent": 0,
+          "args": [
+            10000
+          ],
+          "result": 9971
+        },
+        {
+          "name": "nativeRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.29987189083134047
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "category": "boundary",
+      "args": [
+        10001
+      ],
+      "value": 9866,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "formula": true,
+        "normalParams": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            10001
+          ],
+          "result": 9866
+        },
+        {
+          "name": "poissonDistributionViaNormal",
+          "parent": 0,
+          "args": [
+            10001
+          ],
+          "result": 9866
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 1,
+          "args": [
+            100.00499987500625,
+            0.5
+          ],
+          "result": 99.33179381589943
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "category": "boundary",
+      "args": [
+        10002
+      ],
+      "value": 10026,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "formula": true,
+        "normalParams": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            10002
+          ],
+          "result": 10026
+        },
+        {
+          "name": "poissonDistributionViaNormal",
+          "parent": 0,
+          "args": [
+            10002
+          ],
+          "result": 10026
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 1,
+          "args": [
+            100.00999950005,
+            0.5
+          ],
+          "result": 100.13432523016455
+        },
+        {
+          "name": "fastRandom",
+          "parent": 2,
+          "args": [],
+          "result": 0.6314246072433889
+        },
+        {
+          "name": "fastRandom",
+          "parent": 2,
+          "args": [],
+          "result": 0.09553384128957987
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "category": "boundary",
+      "args": [
+        1e+32
+      ],
+      "value": 1e+32,
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "formula": true,
+        "normalParams": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            1e+32
+          ],
+          "result": 1e+32
+        },
+        {
+          "name": "poissonDistributionViaNormal",
+          "parent": 0,
+          "args": [
+            1e+32
+          ],
+          "result": 1e+32
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 1,
+          "args": [
+            10000000000000000,
+            0.5
+          ],
+          "result": 10000000000000000
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "category": "boundary",
+      "args": [
+        2e+32
+      ],
+      "value": 2e+32,
+      "routeExpected": [
+        "poissonDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "exact": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            2e+32
+          ],
+          "result": 2e+32
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "category": "boundary",
+      "args": [
+        {
+          "decimal": "20"
+        }
+      ],
+      "value": {
+        "decimal": "19"
+      },
+      "routeExpected": [
+        "poissonDistribution",
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeObserved": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeOK": false,
+      "checks": {
+        "decimal": true,
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            {
+              "decimal": "20"
+            }
+          ],
+          "result": {
+            "decimal": "19"
+          }
+        },
+        {
+          "name": "poissonDistributionPTRD",
+          "parent": 0,
+          "args": [
+            20
+          ],
+          "result": 19
+        },
+        {
+          "name": "nativeRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.19072489538268877
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "category": "boundary",
+      "args": [
+        {
+          "decimal": "1e+33"
+        }
+      ],
+      "value": {
+        "decimal": "1e+33"
+      },
+      "routeExpected": [
+        "poissonDistribution"
+      ],
+      "routeObserved": [
+        "poissonDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "decimal": true,
+        "mean": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "poissonDistribution",
+          "parent": null,
+          "args": [
+            {
+              "decimal": "1e+33"
+            }
+          ],
+          "result": {
+            "decimal": "1e+33"
+          }
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "category": "boundary",
+      "args": [
+        {
+          "decimal": "60"
+        },
+        {
+          "decimal": "0.25"
+        }
+      ],
+      "value": {
+        "decimal": "12"
+      },
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": false,
+      "checks": {
+        "decimal": true,
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            {
+              "decimal": "60"
+            },
+            {
+              "decimal": "0.25"
+            }
+          ],
+          "result": {
+            "decimal": "12"
+          }
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            60,
+            0.25
+          ],
+          "result": 12
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.08405790477991104
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "boundary",
+      "args": [
+        {
+          "decimal": "1e+309"
+        },
+        1e-300
+      ],
+      "value": {
+        "decimal": "999976814"
+      },
+      "routeExpected": [
+        "binomialDistribution",
+        "poissonDistribution",
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeOK": false,
+      "checks": {
+        "decimal": true,
+        "finite": true,
+        "support": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            {
+              "decimal": "1e+309"
+            },
+            1e-300
+          ],
+          "result": {
+            "decimal": "999976814"
+          }
+        },
+        {
+          "name": "poissonDistribution",
+          "parent": 0,
+          "args": [
+            {
+              "decimal": "1000000000"
+            }
+          ],
+          "result": {
+            "decimal": "999976814"
+          }
+        },
+        {
+          "name": "poissonDistributionViaNormal",
+          "parent": 1,
+          "args": [
+            1000000000
+          ],
+          "result": 999976814
+        },
+        {
+          "name": "normalDistribution",
+          "parent": 2,
+          "args": [
+            31622.776601683792,
+            0.5
+          ],
+          "result": 31622.410005212085
+        },
+        {
+          "name": "fastRandom",
+          "parent": 3,
+          "args": [],
+          "result": 0.4752517621964216
+        },
+        {
+          "name": "fastRandom",
+          "parent": 3,
+          "args": [],
+          "result": 0.4147607968188822
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "boundary",
+      "args": [
+        {
+          "decimal": "1e+309"
+        },
+        1e-270
+      ],
+      "value": {
+        "decimal": "1e+39"
+      },
+      "routeExpected": [
+        "binomialDistribution"
+      ],
+      "routeObserved": [
+        "binomialDistribution"
+      ],
+      "routeOK": true,
+      "checks": {
+        "decimal": true,
+        "mean": true,
+        "zeroDraw": true
+      },
+      "draws": 0,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            {
+              "decimal": "1e+309"
+            },
+            1e-270
+          ],
+          "result": {
+            "decimal": "1e+39"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20071,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20071
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20071
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6019268769305199
+        }
+      ],
+      "btrd": {
+        "first": 0.6019268769305199,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T02",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20080,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20080
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20080
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6257127679418772
+        }
+      ],
+      "btrd": {
+        "first": 0.6257127679418772,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T03",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20097,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20097
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20097
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6648413650691509
+        }
+      ],
+      "btrd": {
+        "first": 0.6648413650691509,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T04",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20083,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20083
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20083
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6325834901072085
+        }
+      ],
+      "btrd": {
+        "first": 0.6325834901072085,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T05",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20024,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20024
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20024
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.4658201409038156
+        }
+      ],
+      "btrd": {
+        "first": 0.4658201409038156,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T06",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20073,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20073
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20073
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.6059448386076838
+        }
+      ],
+      "btrd": {
+        "first": 0.6059448386076838,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T07",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20027,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 3,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20027
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20027
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.8256352490279824
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.4451227879617363
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.47279217885807157
+        }
+      ],
+      "btrd": {
+        "first": 0.8256352490279824,
+        "kind": "middle",
+        "rejection": true,
+        "draws": 3
+      }
+    },
+    {
+      "id": "T08",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20188,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 2,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20188
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20188
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.9023978295736015
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.35599226388148963
+        }
+      ],
+      "btrd": {
+        "first": 0.9023978295736015,
+        "kind": "middle",
+        "rejection": false,
+        "draws": 2
+      }
+    },
+    {
+      "id": "T09",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 19970,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 19970
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 19970
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.2926889124792069
+        }
+      ],
+      "btrd": {
+        "first": 0.2926889124792069,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T10",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 19845,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 19845
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 19845
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.023684113286435604
+        }
+      ],
+      "btrd": {
+        "first": 0.023684113286435604,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T11",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20002,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20002
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20002
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.3935997791122645
+        }
+      ],
+      "btrd": {
+        "first": 0.3935997791122645,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    },
+    {
+      "id": "T12",
+      "category": "BTRD-coverage",
+      "args": [
+        40000,
+        0.5
+      ],
+      "value": 20015,
+      "routeExpected": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeObserved": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeOK": true,
+      "checks": {
+        "support": true
+      },
+      "draws": 1,
+      "calls": [
+        {
+          "name": "binomialDistribution",
+          "parent": null,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20015
+        },
+        {
+          "name": "binomialDistributionBTRD",
+          "parent": 0,
+          "args": [
+            40000,
+            0.5
+          ],
+          "result": 20015
+        },
+        {
+          "name": "fastRandom",
+          "parent": 1,
+          "args": [],
+          "result": 0.4376829215325415
+        }
+      ],
+      "btrd": {
+        "first": 0.4376829215325415,
+        "kind": "direct",
+        "rejection": false,
+        "draws": 1
+      }
+    }
+  ],
+  "coverage": {
+    "direct": true,
+    "high": false,
+    "middle": true,
+    "rejection": true
+  },
+  "summary": {
+    "cases": 44,
+    "routePass": 39,
+    "checks": 73,
+    "checkPass": 71,
+    "draws": 47,
+    "discrepancies": [
+      "B03",
+      "B04",
+      "B05",
+      "B09",
+      "P10",
+      "D01",
+      "D02"
+    ]
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "rawSummary": {
+    "cases": 44,
+    "routePass": 39,
+    "checks": 73,
+    "checkPass": 71,
+    "draws": 47,
+    "discrepancies": [
+      "B03",
+      "B04",
+      "B05",
+      "B09",
+      "P10",
+      "D01",
+      "D02"
+    ]
+  },
+  "reconciled": {
+    "routesCompatible": 44,
+    "directlyMatched": 39,
+    "staticWithObservedSupport": [
+      "B05",
+      "B09",
+      "P10",
+      "D01",
+      "D02"
+    ],
+    "contractFailures": [
+      "B03",
+      "B04"
+    ],
+    "cases": 44,
+    "draws": 47
+  },
+  "btrd": [
+    {
+      "id": "B07",
+      "n": 60,
+      "p": 0.25,
+      "kv": 0.4841289759930519,
+      "first": 0.6909552379511297,
+      "kind": "high",
+      "reject": false,
+      "count": 2
+    },
+    {
+      "id": "B08",
+      "n": 61,
+      "p": 0.25,
+      "kv": 0.48729140953610006,
+      "first": 0.5809769877232611,
+      "kind": "high",
+      "reject": true,
+      "count": 4
+    },
+    {
+      "id": "B09",
+      "n": 60,
+      "p": 0.25,
+      "kv": 0.4841289759930519,
+      "first": 0.1662284468766302,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "B11",
+      "n": 39996,
+      "p": 0.5,
+      "kv": 0.9034735035789633,
+      "first": 0.09041544096544385,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "B12",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.5036065145395696,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "D01",
+      "n": 60,
+      "p": 0.25,
+      "kv": 0.4841289759930519,
+      "first": 0.08405790477991104,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T01",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.6019268769305199,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T02",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.6257127679418772,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T03",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.6648413650691509,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T04",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.6325834901072085,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T05",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.4658201409038156,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T06",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.6059448386076838,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T07",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.8256352490279824,
+      "kind": "middle",
+      "reject": true,
+      "count": 3
+    },
+    {
+      "id": "T08",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.9023978295736015,
+      "kind": "middle",
+      "reject": false,
+      "count": 2
+    },
+    {
+      "id": "T09",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.2926889124792069,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T10",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.023684113286435604,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T11",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.3935997791122645,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    },
+    {
+      "id": "T12",
+      "n": 40000,
+      "p": 0.5,
+      "kv": 0.9034743261853236,
+      "first": 0.4376829215325415,
+      "kind": "direct",
+      "reject": false,
+      "count": 1
+    }
+  ],
+  "rows": [
+    {
+      "id": "B00",
+      "expectedVisible": [
+        "binomialDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B01",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B02",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B03",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": false
+    },
+    {
+      "id": "B04",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": false
+    },
+    {
+      "id": "B05",
+      "expectedVisible": [
+        "binomialDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B06",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B07",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B08",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B09",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B10",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B11",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B12",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B13",
+      "expectedVisible": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B14",
+      "expectedVisible": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B15",
+      "expectedVisible": [
+        "binomialDistribution",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "B16",
+      "expectedVisible": [
+        "binomialDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P00",
+      "expectedVisible": [
+        "poissonDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P01",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionSmallExpected"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P02",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P03",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P04",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P05",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P06",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P07",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P08",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P09",
+      "expectedVisible": [
+        "poissonDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P10",
+      "expectedVisible": [
+        "poissonDistribution",
+        "poissonDistributionPTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "P11",
+      "expectedVisible": [
+        "poissonDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "D01",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "D02",
+      "expectedVisible": [
+        "binomialDistribution",
+        "poissonDistribution",
+        "poissonDistributionViaNormal",
+        "normalDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "D03",
+      "expectedVisible": [
+        "binomialDistribution"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T01",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T02",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T03",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T04",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T05",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T06",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T07",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T08",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T09",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T10",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T11",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    },
+    {
+      "id": "T12",
+      "expectedVisible": [
+        "binomialDistribution",
+        "binomialDistributionBTRD"
+      ],
+      "routeVisibleOK": true,
+      "supporting": true,
+      "contractOK": true
+    }
+  ]
+}
