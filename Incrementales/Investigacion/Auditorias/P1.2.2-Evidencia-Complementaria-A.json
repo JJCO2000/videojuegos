@@ -1,0 +1,300 @@
+{
+  "schema": "p1.2.2-certificacion-focal-complementaria-v1",
+  "status": "CERTIFICADO_Y_CERRADO_EN_ALCANCE_AUTORIZADO",
+  "base": "5d4e080385c5e3b83d0c627a45a93520d935e3bf",
+  "certifiedCommit": "13f5ed8946984f50497c2ad111463b76afc6c5fc",
+  "run": 53111901299,
+  "jobs": {
+    "focal": 164467492124,
+    "browser": 164467492478
+  },
+  "conclusion": "success",
+  "results": {
+    "decimalVersion": "2.0.0",
+    "results": [
+      {
+        "id": "A05-G01",
+        "status": "PASS",
+        "detail": {
+          "comparisons": 230,
+          "scope": "AD positive bumps/variable scale; ID nonneutral EC12 and finite cap boundaries; DMD nonneutral cost policies; reference equivalence and monotonic within policy, no purchases"
+        }
+      },
+      {
+        "id": "A05-G02",
+        "status": "PASS",
+        "detail": {
+          "families": 4,
+          "levels": 28,
+          "examples": [
+            {
+              "f": "id",
+              "t": 2,
+              "before": "1:9",
+              "after": "1:10"
+            },
+            {
+              "f": "td",
+              "t": 6,
+              "before": "1:2650",
+              "after": "1:2350"
+            },
+            {
+              "f": "ad",
+              "t": 2,
+              "before": "1:2",
+              "after": "2.0000000000000004:2"
+            },
+            {
+              "f": "dm",
+              "t": 2,
+              "before": [
+                "1.44:8",
+                "1.44:8",
+                "1.44:8"
+              ],
+              "after": [
+                "1.728:11",
+                "1.728:11",
+                "1.728:11"
+              ]
+            }
+          ],
+          "scope": "Temporary exact substitutions to owner source only inside VM; actual state initialization/reset and unchanged other tiers"
+        }
+      },
+      {
+        "id": "A07-G01",
+        "status": "PASS",
+        "detail": {
+          "comparisons": 125,
+          "scope": "actual effect helpers, common multipliers, final chains, selected projections and rates; nonneutral providers controlled; DMD actual powers/interval; independent order-sensitive assertions; potential and effective bounds distinguished"
+        }
+      }
+    ]
+  },
+  "browser": {
+    "results": [
+      {
+        "id": "P12A-C01",
+        "title": "Real runtime: ID/TD total, dilation, EC7/EC11 and units",
+        "status": "PASS",
+        "detail": {
+          "rows": 24,
+          "results": [
+            [
+              "ID",
+              "normal",
+              1,
+              "2500",
+              "12500"
+            ],
+            [
+              "ID",
+              "normal",
+              4,
+              "25",
+              "125"
+            ],
+            [
+              "ID",
+              "normal",
+              8,
+              "25",
+              "125"
+            ],
+            [
+              "ID",
+              "dilation",
+              1,
+              "318.2124821945571",
+              "1591.0624109727853"
+            ],
+            [
+              "ID",
+              "dilation",
+              4,
+              "19.303283644739068",
+              "96.51641822369534"
+            ],
+            [
+              "ID",
+              "dilation",
+              8,
+              "19.303283644739068",
+              "96.51641822369534"
+            ],
+            [
+              "ID",
+              "EC7",
+              1,
+              "2500",
+              "12500"
+            ],
+            [
+              "ID",
+              "EC7",
+              4,
+              "25",
+              "125"
+            ],
+            [
+              "ID",
+              "EC7",
+              8,
+              "25",
+              "125"
+            ],
+            [
+              "ID",
+              "EC11",
+              1,
+              "1",
+              "5"
+            ],
+            [
+              "ID",
+              "EC11",
+              4,
+              "1",
+              "5"
+            ],
+            [
+              "ID",
+              "EC11",
+              8,
+              "1",
+              "5"
+            ],
+            [
+              "TD",
+              "normal",
+              1,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "normal",
+              4,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "normal",
+              8,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "dilation",
+              1,
+              "2910814.379362137",
+              "14554071.896810684"
+            ],
+            [
+              "TD",
+              "dilation",
+              4,
+              "2910814.379362137",
+              "14554071.896810684"
+            ],
+            [
+              "TD",
+              "dilation",
+              8,
+              "2910814.379362137",
+              "14554071.896810684"
+            ],
+            [
+              "TD",
+              "EC7",
+              1,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "EC7",
+              4,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "EC7",
+              8,
+              "1099511627776",
+              "5497558138880"
+            ],
+            [
+              "TD",
+              "EC11",
+              1,
+              "1",
+              "5"
+            ],
+            [
+              "TD",
+              "EC11",
+              4,
+              "1",
+              "5"
+            ],
+            [
+              "TD",
+              "EC11",
+              8,
+              "1",
+              "5"
+            ]
+          ],
+          "syntheticState": true,
+          "externalServices": false
+        }
+      }
+    ],
+    "errors": [],
+    "blockedExternal": 2,
+    "blockedMedia": 1
+  },
+  "criteria": {
+    "A01": "ACREDITADO_ACOTADO_REUTILIZADO",
+    "A02": "DIFERIDO_EXPERIMENTO_ORIGINAL_SEPARADO",
+    "A03": "ACREDITADO_ACOTADO_REUTILIZADO",
+    "A04": "ACREDITADO_ACOTADO_REUTILIZADO",
+    "A05": "ACREDITADO_EN_ALCANCE_T03_COMPLEMENTADO",
+    "A06": "ACREDITADO_ACOTADO_REUTILIZADO",
+    "A07": "ACREDITADO_EN_ALCANCE_T04_COMPLEMENTADO",
+    "A08": "DECISION_INDEPENDIENTE_NO_INTERVENIDA"
+  },
+  "gaps": {
+    "A05-G01": "CERRADO_EN_ALCANCE",
+    "A05-G02": "CERRADO_EN_ALCANCE",
+    "A07-G01": "CERRADO_EN_ALCANCE"
+  },
+  "reuse": {
+    "contracts": 146,
+    "priorFocalRun": 53110669789,
+    "historicalBrowser": 159,
+    "historicalRunsRepeated": 0
+  },
+  "proof": {
+    "runtimeDiff": 0,
+    "benchmarkDiff": 0,
+    "temporaryBrowserRunnerRestored": true,
+    "newRuntimeFiles": 0,
+    "newWorkflowExecutions": 1,
+    "mainMerged": false,
+    "packageBStarted": false
+  },
+  "limits": [
+    "Not an exhaustive proof of all effect combinations, natural progression states, prices or global SSOT; VM uses actual extracted source/Decimal and actual effect application helpers with controlled providers.",
+    "A05 ID EC12 applies actual costMultiplier and finite hardcap getters; price projections use owner factor, no new purchase execution or bulk transactions (B). Previous neutral exact assignment tests reused.",
+    "Actual browser is diagnostic synthetic ID/TD only. Fresh EC7 has unit tick multiplier in browser; isolated non-unit tick fixture provides sensitivity. No AD/DMD natural progression browser or real user saves, no external commercial interactions. Full normal build/mode-airplane certification remains separate.",
+    "A02 and A08 retain their independent dispositions; no claim of closure of all original T02–T04 obligations outside authorized scope."
+  ],
+  "next": "P1.2.3/paquete B: recover the original B02/B04/B06/B08 matrix; group common command–route–policy–state evidence, do not start without authorization; A02/A08 remain independent."
+}
