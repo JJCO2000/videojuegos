@@ -1,0 +1,1045 @@
+{
+  "schema": "P1.2.3-B02-F01-correccion-y-conciliacion-v1",
+  "base": "9f58b98aca6acd480ea0a7d3d510770fd974774c",
+  "candidate": "b4e4a69fb0c2608658fe260de3a597781f2a9819",
+  "main": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "runId": 53173100429,
+  "jobId": 164659499192,
+  "conclusion": "success",
+  "status": "B02_F01_ACREDITADO_B02_F02_PRESERVADO_PROVISIONAL_PAQUETE_B_CERRADO_ACOTADO",
+  "runnerExit": 0,
+  "results": [
+    {
+      "id": "B02F01-AD",
+      "title": "Bounded AD, exact/short funds, partial, bumps and automatic owner",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "name": "bounded",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000"
+            ],
+            "ref": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "autoBounded",
+            "route": "auto",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000"
+            ],
+            "ref": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "uncapped",
+            "route": "api",
+            "cap": null,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000",
+              "100000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99899900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "equalCap",
+            "route": "api",
+            "cap": 3,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000",
+              "100000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99899900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "nonbindingCap",
+            "route": "api",
+            "cap": 4,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000",
+              "100000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99899900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "99999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "oneLot",
+            "route": "api",
+            "cap": 1,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100"
+            ],
+            "ref": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "199999900",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "199999900",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "199999900",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "exactFirst",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "100",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100"
+            ],
+            "ref": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "0",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "0",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "0",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "shortFirst",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "99",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [],
+            "ref": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "99",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "expected": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "99",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "actual": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "99",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            }
+          },
+          {
+            "name": "exactTail",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "100100",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000"
+            ],
+            "ref": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "0",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "0",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "0",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "shortTail",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "100099",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100"
+            ],
+            "ref": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "99999",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "99999",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 10,
+              "amount": "10",
+              "balance": "99999",
+              "next": "100000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "partial",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 7,
+              "amount": "7",
+              "balance": "200000000",
+              "next": "30",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "30",
+              "100000"
+            ],
+            "ref": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899970",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899970",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899970",
+              "next": "100000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "costBumps",
+            "route": "api",
+            "cap": 2,
+            "initial": {
+              "bought": 17,
+              "amount": "17",
+              "balance": "200000000000000000000",
+              "next": "30000000000",
+              "bumps": 2,
+              "last": 0
+            },
+            "costs": [
+              "30000000000",
+              "100000000000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899970000000000",
+              "next": "100000000000000000",
+              "bumps": 2,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899970000000000",
+              "next": "100000000000000000",
+              "bumps": 2,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899970000000000",
+              "next": "100000000000000000",
+              "bumps": 2,
+              "last": 1234
+            }
+          },
+          {
+            "name": "cappedApproximation",
+            "route": "api",
+            "cap": 3,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000",
+              "100000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899899900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "autoCappedApproximation",
+            "route": "auto",
+            "cap": 3,
+            "initial": {
+              "bought": 0,
+              "amount": "0",
+              "balance": "200000000000000",
+              "next": "100",
+              "bumps": 0,
+              "last": 0
+            },
+            "costs": [
+              "100",
+              "100000",
+              "100000000"
+            ],
+            "ref": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899899900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "expected": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 30,
+              "amount": "30",
+              "balance": "199999899999900",
+              "next": "100000000000",
+              "bumps": 0,
+              "last": 1234
+            }
+          }
+        ],
+        "checks": {
+          "bounded_explicit": true,
+          "bounded": true,
+          "autoBounded_explicit": true,
+          "autoBounded": true,
+          "uncapped_explicit": true,
+          "uncapped": true,
+          "equalCap_explicit": true,
+          "equalCap": true,
+          "nonbindingCap_explicit": true,
+          "nonbindingCap": true,
+          "oneLot_explicit": true,
+          "oneLot": true,
+          "exactFirst_explicit": true,
+          "exactFirst": true,
+          "shortFirst_explicit": true,
+          "shortFirst": true,
+          "exactTail_explicit": true,
+          "exactTail": true,
+          "shortTail_explicit": true,
+          "shortTail": true,
+          "partial_explicit": true,
+          "partial": true,
+          "costBumps": true,
+          "cappedApproximation_explicit": true,
+          "cappedApproximation": true,
+          "autoCappedApproximation_explicit": true,
+          "autoCappedApproximation": true
+        }
+      }
+    },
+    {
+      "id": "B02F01-SCALE",
+      "title": "Actual Decimal prices before/at/after scaling threshold and extreme funds",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "name": "before",
+            "threshold": 103,
+            "index": 102,
+            "funds": "2e+311",
+            "first": "1e+305",
+            "tail": "1e+308",
+            "max": {
+              "quantity": 2,
+              "logPrice": 311
+            },
+            "ref": {
+              "bought": 1030,
+              "amount": "1030",
+              "balance": "1.998999e+311",
+              "next": "1e+311",
+              "last": 1234
+            },
+            "actual": {
+              "bought": 1030,
+              "amount": "1030",
+              "balance": "1.998999e+311",
+              "next": "1e+311",
+              "last": 1234
+            },
+            "legacy": {
+              "bought": 1040,
+              "balance": "9.99999e+310"
+            },
+            "uncapped": {
+              "bought": 1040,
+              "amount": "1040",
+              "balance": "9.99999e+310",
+              "next": "1e+315",
+              "last": 1234
+            }
+          },
+          {
+            "name": "at",
+            "threshold": 103,
+            "index": 103,
+            "funds": "2e+315",
+            "first": "1e+308",
+            "tail": "1e+311",
+            "max": {
+              "quantity": 2,
+              "logPrice": 315
+            },
+            "ref": {
+              "bought": 1040,
+              "amount": "1040",
+              "balance": "1.9998999e+315",
+              "next": "1e+315",
+              "last": 1234
+            },
+            "actual": {
+              "bought": 1040,
+              "amount": "1040",
+              "balance": "1.9998999e+315",
+              "next": "1e+315",
+              "last": 1234
+            },
+            "legacy": {
+              "bought": 1050,
+              "balance": "9.999999e+314"
+            },
+            "uncapped": {
+              "bought": 1050,
+              "amount": "1050",
+              "balance": "9.999999e+314",
+              "next": "1e+320",
+              "last": 1234
+            }
+          },
+          {
+            "name": "after",
+            "threshold": 103,
+            "index": 104,
+            "funds": "2e+320",
+            "first": "1e+311",
+            "tail": "1e+315",
+            "max": {
+              "quantity": 2,
+              "logPrice": 320
+            },
+            "ref": {
+              "bought": 1050,
+              "amount": "1050",
+              "balance": "1.999989999e+320",
+              "next": "1e+320",
+              "last": 1234
+            },
+            "actual": {
+              "bought": 1050,
+              "amount": "1050",
+              "balance": "1.999989999e+320",
+              "next": "1e+320",
+              "last": 1234
+            },
+            "legacy": {
+              "bought": 1060,
+              "balance": "9.99999999e+319"
+            },
+            "uncapped": {
+              "bought": 1060,
+              "amount": "1060",
+              "balance": "9.99999999e+319",
+              "next": "1e+326",
+              "last": 1234
+            }
+          },
+          {
+            "name": "extreme",
+            "threshold": 103,
+            "index": 124,
+            "funds": "2e+630",
+            "first": "1e+581",
+            "tail": "1e+605",
+            "max": {
+              "quantity": 2,
+              "logPrice": 630
+            },
+            "ref": {
+              "bought": 1250,
+              "amount": "1250",
+              "balance": "2e+630",
+              "next": "1e+630",
+              "last": 1234
+            },
+            "actual": {
+              "bought": 1250,
+              "amount": "1250",
+              "balance": "2e+630",
+              "next": "1e+630",
+              "last": 1234
+            },
+            "legacy": {
+              "bought": 1260,
+              "balance": "1e+630"
+            },
+            "uncapped": {
+              "bought": 1260,
+              "amount": "1260",
+              "balance": "1e+630",
+              "next": "1e+656",
+              "last": 1234
+            }
+          }
+        ],
+        "checks": {
+          "before_quantity": true,
+          "before_debit": true,
+          "before_next": true,
+          "before_legacy": true,
+          "at_quantity": true,
+          "at_debit": true,
+          "at_next": true,
+          "at_legacy": true,
+          "after_quantity": true,
+          "after_debit": true,
+          "after_next": true,
+          "after_legacy": true,
+          "extreme_quantity": true,
+          "extreme_debit": true,
+          "extreme_next": true,
+          "extreme_legacy": true
+        }
+      }
+    },
+    {
+      "id": "B02F01-NC6",
+      "title": "NC6 alternate currency and non-power-of-ten scale",
+      "status": "PASS",
+      "detail": {
+        "first": "1000",
+        "tail": "10000000",
+        "max": {
+          "quantity": 2,
+          "logPrice": 11
+        },
+        "ref": {
+          "bought": 20,
+          "amount": "20",
+          "wallet": "999989999000",
+          "am": "12345",
+          "next": "100000000000",
+          "last": 1234
+        },
+        "actual": {
+          "bought": 20,
+          "amount": "20",
+          "wallet": "999989999000",
+          "am": "12345",
+          "next": "100000000000",
+          "last": 1234
+        },
+        "checks": {
+          "quantity": true,
+          "alternateCurrency": true,
+          "amUntouched": true,
+          "next": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "id": "B02F01-SPECIAL",
+      "title": "Preserve NC9/IC5 iterative paths and Enslaved single AD8",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "name": "NC9",
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "tickBumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "tickBumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "IC5",
+            "expected": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "tickBumps": 0,
+              "last": 1234
+            },
+            "actual": {
+              "bought": 20,
+              "amount": "20",
+              "balance": "199899900",
+              "next": "100000000",
+              "bumps": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "tickBumps": 0,
+              "last": 1234
+            }
+          },
+          {
+            "name": "Enslaved",
+            "ref": {
+              "bought": 1,
+              "amount": "1",
+              "balance": "1.99e+26"
+            },
+            "actual": {
+              "bought": 1,
+              "amount": "1",
+              "balance": "1.99e+26"
+            }
+          }
+        ],
+        "checks": {
+          "NC9": true,
+          "IC5": true,
+          "Enslaved": true
+        }
+      }
+    },
+    {
+      "id": "B02F02-TS",
+      "title": "Preserve only the relevant historical Tickspeed max price",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "bought": 2,
+          "balance": "2500",
+          "cost": "100000",
+          "last": 1234
+        },
+        "checks": {
+          "historical": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blockedExternal": 10,
+  "blockedMedia": 5,
+  "summary": {
+    "scenarios": 5,
+    "checks": 52,
+    "pass": 52,
+    "fail": 0,
+    "previousChecks": 89,
+    "previousPass": 85,
+    "previousDiscrepancies": 4,
+    "F01Reconciled": 2,
+    "F02PreservedDifferences": 2,
+    "reconciledPassOrRecertified": 87,
+    "oldChecksReexecutedAsFullSuite": false,
+    "runtimeFilesChanged": 1,
+    "priorAuditsRepeated": 0,
+    "mainMerged": false
+  },
+  "files": [
+    {
+      "filename": ".github/workflows/incrementales-p123-b02-f01.yml",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B02F01.cjs",
+      "status": "added",
+      "additions": 156,
+      "deletions": 0,
+      "changes": 156,
+      "previous_filename": null
+    },
+    {
+      "filename": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 4,
+      "changes": 12,
+      "previous_filename": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "B01",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B02",
+      "status": "ACREDITADO_ACOTADO_CON_F02_PRESERVADA_PROVISIONALMENTE"
+    },
+    {
+      "id": "B03",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B04",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B05",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B06",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B07",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B08",
+      "status": "ACREDITADO_ACOTADO"
+    },
+    {
+      "id": "B09",
+      "status": "DECISION_INDEPENDIENTE"
+    }
+  ],
+  "limits": [
+    "Only selected scenarios with synthetic disposable states in real browser; no global guarantee.",
+    "Scale balance relative tolerance 1e-12; extreme debit may not affect representable balance.",
+    "B02-F02 policy difference remains; no cumulative exact pricing certification.",
+    "Old 85/89 result retained; 87/89 reconciliation is not a rerun of the same 89."
+  ]
+}
