@@ -210,8 +210,7 @@ class TimeDimensionState extends DimensionState {
       );
 
     const dim = TimeDimension(tier);
-    const bought = tier === 8 ? Math.clampMax(dim.bought, 1e8) : dim.bought;
-    mult = mult.times(Decimal.pow(dim.powerMultiplier, bought));
+    mult = mult.times(dim.purchaseMultiplier);
 
     mult = mult.pow(getAdjustedGlyphEffect("timepow"));
     mult = mult.pow(getAdjustedGlyphEffect("effarigdimensions"));
@@ -284,6 +283,15 @@ class TimeDimensionState extends DimensionState {
     return DC.D4
       .timesEffectsOf(this._tier === 8 ? GlyphSacrifice.time : null)
       .pow(ImaginaryUpgrade(14).effectOrDefault(1));
+  }
+
+  get purchaseExponent() {
+    return this.tier === 8 ? Math.clampMax(this.bought, 1e8) : this.bought;
+  }
+
+  get purchaseMultiplier() {
+    const bought = this.purchaseExponent;
+    return Decimal.pow(this.powerMultiplier, bought);
   }
 
   get e6000ScalingAmount() {

@@ -150,7 +150,7 @@ class InfinityDimensionState extends DimensionState {
         tier === 4 ? TimeStudy(72) : null,
         tier === 1 ? EternityChallenge(2).reward : null
       );
-    mult = mult.times(Decimal.pow(this.powerMultiplier, Math.floor(this.baseAmount / 10)));
+    mult = mult.times(this.purchaseMultiplier);
 
 
     if (tier === 1) {
@@ -206,6 +206,14 @@ class InfinityDimensionState extends DimensionState {
     return new Decimal(this._powerMultiplier)
       .timesEffectsOf(this._tier === 8 ? GlyphSacrifice.infinity : null)
       .pow(ImaginaryUpgrade(14).effectOrDefault(1));
+  }
+
+  get purchaseExponent() {
+    return Math.floor(this.baseAmount / 10);
+  }
+
+  get purchaseMultiplier() {
+    return Decimal.pow(this.powerMultiplier, this.purchaseExponent);
   }
 
   get purchases() {

@@ -1,0 +1,28 @@
+name: Incrementales - P1.2.2 A07 autoridad
+on:
+  push:
+    branches: [p12/cierre-a07-autoridad]
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Contraste A07 F01 y F02
+        run: node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/verificar-a07-autoridad.cjs"
+      - name: Regresion del paquete A certificada anteriormente
+        run: node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs"
+      - name: Contratos acumulados
+        run: node --test ../../../pruebas/contratos/*.test.cjs

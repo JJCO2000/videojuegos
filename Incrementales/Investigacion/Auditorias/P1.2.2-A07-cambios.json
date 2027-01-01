@@ -1,0 +1,72 @@
+[
+  {
+    "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+    "replacements": [
+      {
+        "before": "    mult = mult.times(Decimal.pow(this.powerMultiplier, Math.floor(this.baseAmount / 10)));",
+        "after": "    mult = mult.times(this.purchaseMultiplier);",
+        "count": 1
+      },
+      {
+        "before": "  get purchases() {",
+        "after": "  get purchaseExponent() {\n    return Math.floor(this.baseAmount / 10);\n  }\n\n  get purchaseMultiplier() {\n    return Decimal.pow(this.powerMultiplier, this.purchaseExponent);\n  }\n\n  get purchases() {",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
+    "replacements": [
+      {
+        "before": "    const bought = tier === 8 ? Math.clampMax(dim.bought, 1e8) : dim.bought;\n    mult = mult.times(Decimal.pow(dim.powerMultiplier, bought));",
+        "after": "    mult = mult.times(dim.purchaseMultiplier);",
+        "count": 1
+      },
+      {
+        "before": "  get e6000ScalingAmount() {",
+        "after": "  get purchaseExponent() {\n    return this.tier === 8 ? Math.clampMax(this.bought, 1e8) : this.bought;\n  }\n\n  get purchaseMultiplier() {\n    const bought = this.purchaseExponent;\n    return Decimal.pow(this.powerMultiplier, bought);\n  }\n\n  get e6000ScalingAmount() {",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+    "replacements": [
+      {
+        "before": "      const getMult = id => Decimal.pow(InfinityDimension(id).powerMultiplier,\n        Math.floor(InfinityDimension(id).baseAmount / 10));",
+        "after": "      const getMult = id => InfinityDimension(id).purchaseMultiplier;",
+        "count": 1
+      },
+      {
+        "before": "Math.floor(InfinityDimension(id).baseAmount / 10)",
+        "after": "InfinityDimension(id).purchaseExponent",
+        "count": 3
+      },
+      {
+        "before": "Math.floor(InfinityDimension(8).baseAmount / 10)",
+        "after": "InfinityDimension(8).purchaseExponent",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js",
+    "replacements": [
+      {
+        "before": "      const getMult = td => {\n        const d = TimeDimension(td);\n        const bought = td === 8 ? Math.clampMax(d.bought, 1e8) : d.bought;\n        return Decimal.pow(d.powerMultiplier, bought);\n      };",
+        "after": "      const getMult = td => TimeDimension(td).purchaseMultiplier;",
+        "count": 1
+      },
+      {
+        "before": "td === 8 ? Math.clampMax(TimeDimension(td).bought, 1e8) : TimeDimension(td).bought",
+        "after": "TimeDimension(td).purchaseExponent",
+        "count": 1
+      },
+      {
+        "before": "Math.clampMax(TimeDimension(8).bought, 1e8)",
+        "after": "TimeDimension(8).purchaseExponent",
+        "count": 1
+      }
+    ]
+  }
+]

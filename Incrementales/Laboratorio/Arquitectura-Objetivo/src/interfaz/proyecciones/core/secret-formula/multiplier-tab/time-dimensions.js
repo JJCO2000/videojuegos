@@ -41,11 +41,7 @@ export const TD = {
   purchase: {
     name: dim => (dim ? `Purchased TD ${dim}` : "Purchases"),
     multValue: dim => {
-      const getMult = td => {
-        const d = TimeDimension(td);
-        const bought = td === 8 ? Math.clampMax(d.bought, 1e8) : d.bought;
-        return Decimal.pow(d.powerMultiplier, bought);
-      };
+      const getMult = td => TimeDimension(td).purchaseMultiplier;
       if (dim) return getMult(dim);
       return TimeDimensions.all
         .filter(td => td.isProducing)
@@ -70,7 +66,7 @@ export const TD = {
     name: "Base purchases",
     multValue: dim => {
       const getMult = td => Decimal.pow(4,
-        td === 8 ? Math.clampMax(TimeDimension(td).bought, 1e8) : TimeDimension(td).bought);
+        TimeDimension(td).purchaseExponent);
       if (dim) return getMult(dim);
       return TimeDimensions.all
         .filter(td => td.isProducing)
@@ -85,7 +81,7 @@ export const TD = {
   timeGlyphSacrifice: {
     name: "Time Glyph Sacrifice",
     multValue: () => (TimeDimension(8).isProducing
-      ? Decimal.pow(GlyphSacrifice.time.effectValue, Math.clampMax(TimeDimension(8).bought, 1e8))
+      ? Decimal.pow(GlyphSacrifice.time.effectValue, TimeDimension(8).purchaseExponent)
       : DC.D1),
     isActive: () => GlyphSacrifice.time.effectValue > 1,
     icon: MultiplierTabIcons.SACRIFICE("time"),
