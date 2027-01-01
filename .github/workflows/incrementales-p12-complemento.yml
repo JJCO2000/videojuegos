@@ -1,0 +1,68 @@
+name: Incrementales - P1.2.2 complemento focal
+on:
+  push:
+    branches: [p12/certificacion-focal-complementaria]
+    paths:
+      - '.github/workflows/incrementales-p12-complemento.yml'
+      - 'Incrementales/Investigacion/Auditorias/verificar-complemento-a.cjs'
+      - 'Incrementales/Investigacion/Auditorias/probe-complemento-a.cjs'
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: T03 y T04 - exclusivamente brechas focales
+        run: node "$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/verificar-complemento-a.cjs"
+      - name: Verificar fuentes intactas
+        run: |
+          git diff --exit-code 5d4e080385c5e3b83d0c627a45a93520d935e3bf HEAD -- Incrementales/Laboratorio Incrementales/Benchmarking
+          git diff --exit-code -- "$GITHUB_WORKSPACE/Incrementales/Laboratorio" "$GITHUB_WORKSPACE/Incrementales/Benchmarking"
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Navegador aislado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Contraste focal de navegador, sin repetir regresion previa
+        run: |
+          set -euo pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          cp "$runner" "$RUNNER_TEMP/runner-original.cjs"
+          trap 'cp "$RUNNER_TEMP/runner-original.cjs" "$runner"' EXIT
+          export FOCAL_A_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/probe-complemento-a.cjs"
+          node - "$runner" <<'NODE'
+          const fs=require("node:fs"),assert=require("node:assert/strict");
+          const p=process.argv[2],s=fs.readFileSync(p,"utf8");
+          const a=s.indexOf('const browser=await chromium.launch'),start=s.indexOf(' try {',a),end=s.lastIndexOf(' } finally {await browser.close();server.close();}');
+          assert(a>=0&&start>a&&end>start);
+          fs.writeFileSync(p,s.slice(0,start)+' try {\n await require(process.env.FOCAL_A_PROBE)(browser,scenario);\n'+s.slice(end));
+          NODE
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check
+          cp "$RUNNER_TEMP/runner-original.cjs" "$runner"
+          cmp "$RUNNER_TEMP/runner-original.cjs" "$runner"
+          git diff --exit-code -- "$GITHUB_WORKSPACE/Incrementales/Laboratorio" "$GITHUB_WORKSPACE/Incrementales/Benchmarking"
