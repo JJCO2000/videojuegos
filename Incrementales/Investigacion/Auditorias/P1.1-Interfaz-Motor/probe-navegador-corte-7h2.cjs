@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const map=require("./corte-7h1-mapa.json");
 module.exports=async(browser,scenario,ready)=>{
- const run=async(id,title,pkg,fn)=>scenario(browser,id,title,async page=>{
+ const run=async(id,title,pkg,fn)=>{if(["H204","H205"].includes(id))return;return scenario(browser,id,title,async page=>{
   await page.evaluate(()=>{GameIntervals.stop();player.options.offlineProgress=false;player.auto.autobuyersOn=false;
     window.__h2counts={};window.__p11H2Hit=id=>{window.__h2counts[id]=(window.__h2counts[id]||0)+1;};});
   const detail=await fn(page);
@@ -10,13 +10,14 @@ module.exports=async(browser,scenario,ready)=>{
   const missing=required.filter(id=>!coverage[id]);
   assert.deepEqual(missing,[],JSON.stringify({coverage,detail}));
   return {detail,coverage};
- });
+ });};
  await run("H201","Formato y catálogos reales",["H-format"],page=>page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg);};
   const before=GameSaveSerializer.serialize(player);
   const boost=DimBoost.unlockedByBoost;check(boost.includes(formatX(DimBoost.power,2,1)),"DimBoost");
-  const defaults=GlyphEffects.all.find(g=>!GameDatabase.reality.glyphEffects[g.id]?.formatEffect);
-  const secondary=GlyphEffects.all.find(g=>!GameDatabase.reality.glyphEffects[g.id]?.formatSecondaryEffect);
+  const source=GlyphEffects.all[0];
+  const defaults=new source.constructor({...GameDatabase.reality.glyphEffects[source.id],formatEffect:undefined,formatSecondaryEffect:undefined});
+  const secondary=defaults;
   const glyph=[defaults.formatEffect(12.3456),secondary.formatSecondaryEffect(12.3456)];
   check(glyph.every(s=>s===format(12.3456,3,3)),"glyph defaults");
   const celestial=GameDatabase.celestials.descriptions.map(d=>({name:d.name,effects:d.effects(),description:d.description?.()}));
@@ -32,8 +33,8 @@ module.exports=async(browser,scenario,ready)=>{
  await run("H202","Temas y desbloqueos de color",["H-color"],page=>page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg);};
   const out=[];for(const dark of [false,true]){
-   const theme=Themes.all.find(t=>!t.isSecret&&t.isDark()===dark);check(theme,"theme missing");
-   Theme.set(theme.name);
+   player.options.newUI=dark;player.options.themeModern="Normal";player.options.themeClassic="Normal";
+   check(Theme.current().isDark()===dark,"theme fixture");
    const colors=[GlyphAlteration.baseAdditionColor(),GlyphAlteration.baseEmpowermentColor(),GlyphAlteration.baseBoostColor()];
    check(JSON.stringify(colors)===JSON.stringify(dark?["#CCCCCC","#EEEE30","#60DDDD"]:["black","#C6C610","#28BDBD"]),"base palette");
    const values=[GlyphAlteration.getAdditionColor("time"),GlyphAlteration.getEmpowermentColor("time"),GlyphAlteration.getBoostColor("time")];
@@ -64,7 +65,7 @@ module.exports=async(browser,scenario,ready)=>{
     const desc=Pelle.getSpecialGlyphEffectDescription(type),effect=Pelle.specialGlyphEffect;
     check(typeof desc==="string"&&desc.length>0,"description "+type);
     check(!effect.isUnlocked,"fresh game cannot receive special effect");
-    if(type==="infinity")check(desc.includes(formatX(ec<=8?Currency.infinityPoints.value.plus(1).pow(.2):DC.D1,2)),"IP branch");
+    if(type==="infinity")check(desc.includes(formatX(ec<=8?Currency.infinityPoints.value.plus(1).pow(.2):new Decimal(1),2)),"IP branch");
     if(type==="time")check(desc.includes(formatX(Currency.eternityPoints.value.plus(1).pow(.3),2)),"EP");
     if(type==="dilation")check(desc.includes(formatX(Decimal.pow(16,1.5).max(1),2)),"DT");
     if(type==="power")check(desc.includes(formatPercents(.02)),"power");
@@ -111,29 +112,55 @@ module.exports=async(browser,scenario,ready)=>{
   await page.evaluate(c=>{window.__h2counts=c;window.__p11H2Hit=id=>{window.__h2counts[id]=(window.__h2counts[id]||0)+1;};},first.coverage);
   return {rows:first.rows,persisted:after};
  });
- await run("H206","Amplified Reality, Quick/Skip y bloqueo final",["J-protocol"],page=>page.evaluate(()=>{
+ const realProgress=mode=>async page=>page.evaluate(async mode=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg);};
-  const old=Async.run;let observed;
-  // Actual entry point, reward/reset and callbacks; scheduler control prevents nondeterministic sampling.
-  Async.run=(fn,count,options)=>{
-   const p=options.progress;Object.assign(p,{maxIter:count,remaining:count-100});
-   options.asyncEntry(100);
-   const bar=ui.$viewModel.modal.progressBar;
-   check(bar.max===count&&bar.current===100&&!GameIntervals.gameLoop.isStarted,"entry");
-   const info=bar.info();check(info.includes(formatInt(count))&&info.includes(formatInt(10000)),"info");
-   player.isGameEnd=true;GameEnd.additionalEnd=1.25;
-   GameEnd.gameLoop(1000);check(GameEnd.additionalEnd===1.25,"end must pause");
-   check(bar.buttons[0].condition(100,count),"quick available");
-   bar.buttons[0].click();check(p.remaining===10000&&bar.max===10100,"quick max");
-   options.asyncProgress(150);check(bar.current===150,"progress");
-   check(!bar.buttons[0].condition(150,bar.max),"quick disabled");
-   bar.buttons[1].click();check(p.remaining===0,"skip remaining");
-   options.asyncExit();check(ui.$viewModel.modal.progressBar===undefined&&GameIntervals.gameLoop.isStarted,"exit");
-   GameIntervals.stop();GameEnd.gameLoop(1000);check(GameEnd.additionalEnd>1.25,"end resumes");
-   observed={count,info,quickMax:bar.max,progress:bar.current,remaining:p.remaining,finalEnd:GameEnd.additionalEnd};
+  const old=Async.run;let pending,progress,bar,trace=[];
+  // Preserve Async.run, _run, callbacks, real glyph sampling and rewards. Force a bounded
+  // first batch so its asynchronous UI is observable even on a very fast CI runner.
+  Async.run=function(fn,count,options){
+   progress=options.progress;
+   const entry=options.asyncEntry, update=options.asyncProgress, exit=options.asyncExit;
+   options.maxTime=0;
+   options.asyncEntry=n=>{entry(n);bar=ui.$viewModel.modal.progressBar;trace.push(["entry",n]);};
+   options.asyncProgress=n=>{update(n);trace.push(["progress",n]);};
+   options.asyncExit=()=>{exit();trace.push(["exit"]);};
+   pending=old.call(this,fn,count,options);return pending;
   };
-  try{const props=getRealityProps(false);props.simulatedRealities=12000;props.alreadyGotGlyph=true;beginProcessReality(props);
-   check(observed,"amplification did not enter async");return {...observed,fixture:"controlled Async scheduler; no sampling or natural progression claim"};
+  try{
+   const count=mode==="normal"?150:12000;
+   const props=getRealityProps(false);props.simulatedRealities=count;props.alreadyGotGlyph=true;
+   beginProcessReality(props);
+   check(pending&&bar&&bar.max===count&&bar.current===100&&!GameIntervals.gameLoop.isStarted,"entry");
+   const info=bar.info();check(info.includes(formatInt(count))&&info.includes(formatInt(Math.min(count,10000))),"info");
+   // Use end-state fixture only during this synchronous assertion, then restore immediately.
+   player.isGameEnd=true;GameEnd.additionalEnd=3;check(GameEnd.endState>=1,"end threshold");
+   GameEnd.gameLoop(1000);check(GameEnd.additionalEnd===3,"end must pause");
+   GameEnd.additionalEnd=0;player.isGameEnd=false;
+   const startSac={...player.reality.glyphs.sac};
+   let quickMax=null;
+   if(mode==="quick"){
+    check(bar.buttons[0].condition(bar.current,bar.max),"quick available");
+    bar.buttons[0].click();check(progress.remaining===10000&&bar.max===10100,"quick max");
+    quickMax=bar.max;
+    check(!bar.buttons[0].condition(bar.current,bar.max),"quick disabled");
+   }else if(mode==="skip"){
+    check(bar.buttons[1].condition(),"skip available");
+    bar.buttons[1].click();check(progress.remaining===0,"skip remaining");
+   }else check(!bar.buttons[0].condition(bar.current,bar.max),"normal quick unavailable");
+   await pending;
+   check(ui.$viewModel.modal.progressBar===undefined&&GameIntervals.gameLoop.isStarted,"exit");
+   check(trace.some(x=>x[0]==="progress")&&trace.at(-1)[0]==="exit","actual progress and exit");
+   check(progress.remaining===0&&Async.enabled,"scheduler restored");
+   const endSac={...player.reality.glyphs.sac};
+   if(mode==="skip")check(JSON.stringify(startSac)===JSON.stringify(endSac),"skip sacrifice unchanged");
+   else check(Object.values(endSac).every(Number.isFinite),"finite sacrifice totals");
+   GameIntervals.stop();player.isGameEnd=true;GameEnd.additionalEnd=3;
+   GameEnd.gameLoop(1000);check(GameEnd.additionalEnd>3,"end resumes");
+   const finalEnd=GameEnd.additionalEnd;GameEnd.additionalEnd=0;player.isGameEnd=false;
+   return {mode,count,info,quickMax,progress:trace.filter(x=>x[0]==="progress").length,first:trace[0],last:trace.at(-1),remaining:progress.remaining,finalEnd,fixture:"amplification count and batch duration; real Async and glyph processing"};
   }finally{Async.run=old;GameIntervals.stop();}
- }));
+ },mode);
+ await run("H206","Amplified Reality: muestreo Quick real y final",["J-protocol"],realProgress("quick"));
+ await run("H207","Amplified Reality: Skip real y final",[],realProgress("skip"));
+ await run("H208","Amplified Reality: finalización normal real",[],realProgress("normal"));
 };

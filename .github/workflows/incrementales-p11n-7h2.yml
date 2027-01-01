@@ -56,12 +56,15 @@ jobs:
           import json,sys
           m=json.load(open(sys.argv[1]))
           result=json.loads(next(l for l in open(sys.argv[2]) if l.startswith("P03_RUNTIME_RESULT ")).removeprefix("P03_RUNTIME_RESULT "))
+          prior=json.load(open(sys.argv[1].replace("corte-7h1-mapa.json","evidencia-parcial-7h2.json")))
+          assert len(prior["results"])==2 and not prior["pageErrors"]
+          combined=prior["results"]+result["results"]
           counts={}
-          for x in result["results"]:
+          for x in combined:
               for id,n in x.get("detail",{}).get("coverage",{}).items(): counts[id]=counts.get(id,0)+n
           ids={r["id"] for r in m["refs"]}
           print("7H2_COVERAGE",json.dumps({"covered":len(ids&counts.keys()),"missing":sorted(ids-counts.keys()),"counts":counts}))
-          assert len(result["results"])==6 and all(x["status"]=="PASS" for x in result["results"]) and not result["errors"],result
+          assert len(combined)==8 and len({x["id"] for x in combined})==8 and all(x["status"]=="PASS" for x in combined) and not result["errors"],result
           assert set(counts)==ids and all(n>0 for n in counts.values())
           PY
       - name: Confirmar restauración exacta

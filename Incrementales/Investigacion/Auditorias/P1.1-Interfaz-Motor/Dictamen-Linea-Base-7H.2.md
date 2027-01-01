@@ -9,11 +9,13 @@ Base: 4d7018df4db34d892a0ff82f7b6c2a1314fbec95 (7H.1); laboratorio idéntico al 
 | Formato y apariencia | 28 | H201, H202 |
 | Descripciones y autoridades matemáticas | 11 | H203, H204 |
 | Historial y persistencia | 2 | H205 |
-| Simulación amplificada y final | 7 | H206 |
-| Total | 48 | 6 |
+| Simulación amplificada y final | 7 | H206–H208 |
+| Total | 48 | 8 |
 
 Instrumentación desechable, 48 coordenadas exactas en 12 archivos, verificando blobs. Cada lectura registra exclusivamente su identificador al evaluarse; no se agrega ningún puerto. Los escenarios deben cubrir sus referencias asignadas y no provocar errores de página. El flujo restaura íntegramente los archivos temporales al terminar; no modifica consumidores persistentes. No repite auditorías históricas.
 
-Los escenarios de color, Pelle y Sacrifice incluyen estados controlados declarados; no constituyen una progresión natural de principio a fin. H206 controla el planificador Async, ejecuta la entrada real de Reality y sus callbacks, mide entrada, Quick/Skip, avance, salida y pausa/reanudación de GameEnd. No simula el muestreo completo ni demuestra su alcance natural: los cinco accesos de protocolo siguen protegidos provisionalmente hasta completar evidencia integral. Los resultados observados se conservarán íntegros, incluida cualquier falla.
+Los escenarios de color, Pelle y Sacrifice incluyen estados controlados declarados; no constituyen una progresión natural de principio a fin. H206–H208 conservan el planificador Async real, la entrada real de Reality, el procesamiento de glifos y los callbacks; fuerzan únicamente duración del lote y cantidad amplificada para observar Quick, Skip, finalización normal y pausa/reanudación de GameEnd. No prueban la progresión natural hasta desbloquear una Reality amplificada. La protección provisional se mantiene hasta el dictamen. Los dos formatos por defecto de GlyphEffectConfig requieren una configuración de prueba, pues el catálogo actual proporciona explícitamente el formato primario.
+
+Primer intento integral: run 53075679381, dos escenarios superados (H204 y H205, seis referencias), cuatro fallidos por defectos del arnés. Se archiva evidencia-parcial-7h2.json y se omite su reejecución: no se altera el runtime, la instrumentación ni los dos escenarios anteriores. Los resultados observados se conservarán íntegros, incluida cualquier falla.
 
 No resolver G101:116, contador emoji, G7-F01/G7-F02 ni G7H-F01 (divergencia descripción/autoridad Sacrifice con estudio 304). No fusionar principal, modificar consumidores ni iniciar intervención.
