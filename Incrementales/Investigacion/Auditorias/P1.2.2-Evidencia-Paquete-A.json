@@ -1,0 +1,1071 @@
+{
+  "schema": "P1.2.2-paquete-A-v1",
+  "base": "6ef32481e2ceab66811d99b5411994175e9d50ac",
+  "verifiedHead": "f1c7b49b7734b66331db7d7aaa90111ae56170a1",
+  "scope": "read-only lab, real locked Decimal in AST fragments, controlled policy dependencies; no new browser",
+  "status": "PARCIAL_A03_A05_ACREDITADOS_ACOTADOS_A07_ABIERTO",
+  "criteria": {
+    "A01": "reutilizado",
+    "A02": "diferido",
+    "A03": "ACREDITADO_ACOTADO_12_CLASES_DOCUMENTADAS",
+    "A04": "reutilizado",
+    "A05": "ACREDITADO_ACOTADO_CUATRO_FAMILIAS_Y_6B",
+    "A06": "reutilizado",
+    "A07": "PARCIAL: 2 duplicaciones estructurales por dictaminar; resto no exhaustivo",
+    "A08": "decisión independiente 7H-F01"
+  },
+  "runs": [
+    {
+      "run": 53080554856,
+      "job": 164369040671,
+      "status": "failure",
+      "cause": "ruta del comprobador incorrecta; sin runtime modificado"
+    },
+    {
+      "run": 53080588906,
+      "job": 164369148732,
+      "status": "failure",
+      "result": {
+        "schema": "P1.2.2-focal-decimal-v1",
+        "decimalVersion": "2.0.0",
+        "checks": [
+          {
+            "name": "A03-anchors",
+            "status": "PASS",
+            "detail": {
+              "entries": [
+                {
+                  "type": "IDs de tiers históricos / etiquetas",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/dimension.js",
+                  "line": 6,
+                  "owner": "DimensionState",
+                  "reason": "nombres e índices estables; no cardinalidad",
+                  "blob": "52bfbc9be162d3a56de8fc9170a90a29950ae8fd"
+                },
+                {
+                  "type": "hotkeys",
+                  "file": "src/interfaz/acciones/core/hotkeys.js",
+                  "line": 375,
+                  "owner": "GameKeyboard",
+                  "reason": "mapa de entrada fijo",
+                  "blob": "682fbe0b9e2a423cad07f97f392b86c522cebbe5"
+                },
+                {
+                  "type": "migraciones publicadas",
+                  "file": "src/adaptadores/persistencia/core/storage/migrations.js",
+                  "line": 121,
+                  "owner": "migrations",
+                  "reason": "esquema histórico",
+                  "blob": "54123f1350dba9f53dfe1d8b9d8f7ed87be8caf1"
+                },
+                {
+                  "type": "migraciones de desarrollo",
+                  "file": "src/adaptadores/persistencia/core/storage/dev-migrations.js",
+                  "line": 730,
+                  "owner": "dev migrations",
+                  "reason": "esquema histórico",
+                  "blob": "d5a141cddc6e5f626bb28b98b261a33657b95452"
+                },
+                {
+                  "type": "devtools",
+                  "file": "src/adaptadores/plataforma/core/devtools.js",
+                  "line": 83,
+                  "owner": "devtools",
+                  "reason": "diagnóstico no camino ordinario",
+                  "blob": "a4abf54afb3f77e5313758303b36859e067a2155"
+                },
+                {
+                  "type": "desbloqueos por nivel",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+                  "line": 44,
+                  "owner": "InfinityDimensionState",
+                  "reason": "requisito por tier",
+                  "blob": "892dc693656a87d73ce4668e203d5e64acc41f3f"
+                },
+                {
+                  "type": "costos por nivel",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+                  "line": 328,
+                  "owner": "AntimatterDimensionState",
+                  "reason": "economía por tier",
+                  "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+                },
+                {
+                  "type": "bonos y logros por nivel",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+                  "line": 117,
+                  "owner": "applyNDMultipliers",
+                  "reason": "identidad de logro y destino",
+                  "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+                },
+                {
+                  "type": "tope de compras y caso especial",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+                  "line": 220,
+                  "owner": "InfinityDimensionState",
+                  "reason": "cap/especialización",
+                  "blob": "892dc693656a87d73ce4668e203d5e64acc41f3f"
+                },
+                {
+                  "type": "regla particular de generación",
+                  "file": "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js",
+                  "line": 268,
+                  "owner": "DarkMatterDimensions.tick",
+                  "reason": "entidad fija, no última dimensión",
+                  "blob": "bc4951e027be0f199f3c67bf10ddc5694d4b400d"
+                },
+                {
+                  "type": "proyección particular",
+                  "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+                  "line": 112,
+                  "owner": "AD",
+                  "reason": "desglose por tier",
+                  "blob": "dcd8d8bb3bccaca096d339fa92f958a9dd4d5e86"
+                },
+                {
+                  "type": "reto específico",
+                  "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+                  "line": 414,
+                  "owner": "AntimatterDimensionState",
+                  "reason": "ID de regla de reto, no cardinalidad",
+                  "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+                }
+              ],
+              "scope": "documented exceptions from cardinality report, not exhaustive literal census"
+            }
+          },
+          {
+            "name": "A05-cost-decimal",
+            "status": "PASS",
+            "detail": {
+              "comparisons": 440,
+              "byFamily": {
+                "ad": 144,
+                "id": 40,
+                "td": 192,
+                "dm": 64
+              },
+              "monotonicityViolations": [],
+              "legacyEquivalent": true,
+              "examples": [
+                [
+                  "id",
+                  1,
+                  "init/reset",
+                  "1:8",
+                  "1:8",
+                  "1:8",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  2,
+                  "init/reset",
+                  "1:9",
+                  "1:9",
+                  "1:9",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  3,
+                  "init/reset",
+                  "1:10",
+                  "1:10",
+                  "1:10",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  4,
+                  "init/reset",
+                  "1:20",
+                  "1:20",
+                  "1:20",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  5,
+                  "init/reset",
+                  "1:140",
+                  "1:140",
+                  "1:140",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  6,
+                  "init/reset",
+                  "1:200",
+                  "1:200",
+                  "1:200",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  7,
+                  "init/reset",
+                  "1:250",
+                  "1:250",
+                  "1:250",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "id",
+                  8,
+                  "init/reset",
+                  "1:280",
+                  "1:280",
+                  "1:280",
+                  0,
+                  0,
+                  false
+                ],
+                [
+                  "td",
+                  1,
+                  "init/reset",
+                  "1:0",
+                  "1:0",
+                  "1:0",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  2,
+                  "init/reset",
+                  "5:0",
+                  "5:0",
+                  "5:0",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  3,
+                  "init/reset",
+                  "1:2",
+                  "1:2",
+                  "1:2",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  4,
+                  "init/reset",
+                  "1:3",
+                  "1:3",
+                  "1:3",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  5,
+                  "init/reset",
+                  "1:2350",
+                  "1:2350",
+                  "1:2350",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  6,
+                  "init/reset",
+                  "1:2650",
+                  "1:2650",
+                  "1:2650",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  7,
+                  "init/reset",
+                  "1:3000",
+                  "1:3000",
+                  "1:3000",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "td",
+                  8,
+                  "init/reset",
+                  "1:3350",
+                  "1:3350",
+                  "1:3350",
+                  0,
+                  "0:0"
+                ],
+                [
+                  "dm",
+                  1,
+                  "initial/reset",
+                  "0:0",
+                  "1:0",
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "dm",
+                  2,
+                  "initial/reset",
+                  "0:0",
+                  "1:0",
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "dm",
+                  3,
+                  "initial/reset",
+                  "0:0",
+                  "1:0",
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "dm",
+                  4,
+                  "initial/reset",
+                  "0:0",
+                  "1:0",
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "name": "A07-production-decimal",
+            "status": "PASS",
+            "detail": {
+              "comparisons": 600,
+              "units": "diff milliseconds; rate per simulated second; display provider speed multiplier",
+              "legacyEquivalent": true
+            }
+          },
+          {
+            "name": "A07-shared-factor-decimal",
+            "status": "PASS",
+            "detail": {
+              "comparisons": 48,
+              "motorAndProjectionEqual": true,
+              "legacyEquivalent": true
+            }
+          },
+          {
+            "name": "A07-tick-order",
+            "status": "FAIL",
+            "error": "TypeError: Cannot read properties of undefined (reading 'reality')",
+            "stack": "evalmachine.<anonymous>:14\n    player.requirementChecks.reality.maxID1 = player.requirementChecks.reality.maxID1\n                             ^\n\nTypeError: Cannot read properties of undefined (reading 'reality')\n    at evalmachine.<anonymous>:14:30\n    at evalmachine.<anonymous>:16:5\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at run (/home/runner/work/videojuegos/videojuegos/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs:8:740)\n    at tickTrace (/home/runner/work/videojuegos/videojuegos/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs:28:563)\n    at /home/runner/work/videojuegos/videojuegos/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs:35:41\n    at check (/home/runner/work/videojuegos/videojuegos/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs:30:42)\n    at Object.<anonymous> (/home/runner/work/videojuegos/videojuegos/Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs:35:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)"
+          }
+        ],
+        "limits": [
+          "Actual AST fragments from both frozen reference and current laboratory, actual locked Decimal, controlled dependencies. Not browser, not complete game simulation; no arbitrary entity count.",
+          "Monotonicity within fixed policy; explicit legacy divergence and policy transitions are recorded rather than silently corrected."
+        ]
+      },
+      "cause": "fixture aislado de tick no contenía requirementChecks.reality; 4 comprobaciones PASS; no divergencia de motor demostrada"
+    },
+    {
+      "run": 53080702001,
+      "job": 164369520267,
+      "status": "success",
+      "result": {
+        "schema": "P1.2.2-focal-decimal-v1",
+        "decimalVersion": "2.0.0",
+        "checks": [
+          {
+            "name": "A07-tick-order",
+            "status": "PASS",
+            "detail": {
+              "scenarios": 4,
+              "trace": [
+                [
+                  "id",
+                  0,
+                  [
+                    [
+                      "dim",
+                      8,
+                      7,
+                      100
+                    ],
+                    [
+                      "dim",
+                      7,
+                      6,
+                      100
+                    ],
+                    [
+                      "dim",
+                      6,
+                      5,
+                      100
+                    ],
+                    [
+                      "dim",
+                      5,
+                      4,
+                      100
+                    ],
+                    [
+                      "dim",
+                      4,
+                      3,
+                      100
+                    ],
+                    [
+                      "dim",
+                      3,
+                      2,
+                      100
+                    ],
+                    [
+                      "dim",
+                      2,
+                      1,
+                      100
+                    ],
+                    [
+                      "currency",
+                      1,
+                      1000
+                    ]
+                  ]
+                ],
+                [
+                  "id",
+                  7,
+                  [
+                    [
+                      "dim",
+                      8,
+                      7,
+                      100
+                    ],
+                    [
+                      "dim",
+                      7,
+                      6,
+                      100
+                    ],
+                    [
+                      "dim",
+                      6,
+                      5,
+                      100
+                    ],
+                    [
+                      "dim",
+                      5,
+                      4,
+                      100
+                    ],
+                    [
+                      "dim",
+                      4,
+                      3,
+                      100
+                    ],
+                    [
+                      "dim",
+                      3,
+                      2,
+                      100
+                    ],
+                    [
+                      "dim",
+                      2,
+                      1,
+                      100
+                    ],
+                    [
+                      "dim",
+                      1,
+                      7,
+                      1000
+                    ]
+                  ]
+                ],
+                [
+                  "td",
+                  0,
+                  [
+                    [
+                      "dim",
+                      8,
+                      7,
+                      100
+                    ],
+                    [
+                      "dim",
+                      7,
+                      6,
+                      100
+                    ],
+                    [
+                      "dim",
+                      6,
+                      5,
+                      100
+                    ],
+                    [
+                      "dim",
+                      5,
+                      4,
+                      100
+                    ],
+                    [
+                      "dim",
+                      4,
+                      3,
+                      100
+                    ],
+                    [
+                      "dim",
+                      3,
+                      2,
+                      100
+                    ],
+                    [
+                      "dim",
+                      2,
+                      1,
+                      100
+                    ],
+                    [
+                      "currency",
+                      1,
+                      1000
+                    ]
+                  ]
+                ],
+                [
+                  "td",
+                  7,
+                  [
+                    [
+                      "dim",
+                      8,
+                      7,
+                      100
+                    ],
+                    [
+                      "dim",
+                      7,
+                      6,
+                      100
+                    ],
+                    [
+                      "dim",
+                      6,
+                      5,
+                      100
+                    ],
+                    [
+                      "dim",
+                      5,
+                      4,
+                      100
+                    ],
+                    [
+                      "dim",
+                      4,
+                      3,
+                      100
+                    ],
+                    [
+                      "dim",
+                      3,
+                      2,
+                      100
+                    ],
+                    [
+                      "dim",
+                      2,
+                      1,
+                      100
+                    ],
+                    [
+                      "dim",
+                      1,
+                      8,
+                      1000
+                    ]
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "name": "A05-ID-actual-assignment",
+            "status": "PASS",
+            "detail": {
+              "comparisons": 32,
+              "legacyEquivalent": true,
+              "actualAssignment": true
+            }
+          },
+          {
+            "name": "A07-dark-tick",
+            "status": "PASS",
+            "detail": {
+              "scenarios": 8,
+              "legacyEquivalent": true,
+              "realDiffUnit": "ms",
+              "boundary": "interval strict comparison",
+              "trace": [
+                [
+                  999,
+                  false,
+                  "0:0",
+                  0,
+                  [
+                    [
+                      "1:0",
+                      999
+                    ],
+                    [
+                      "2:0",
+                      999
+                    ],
+                    [
+                      "3:0",
+                      999
+                    ],
+                    [
+                      "4:0",
+                      999
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  999,
+                  true,
+                  "0:0",
+                  0,
+                  [
+                    [
+                      "1:0",
+                      999
+                    ],
+                    [
+                      "2:0",
+                      999
+                    ],
+                    [
+                      "3:0",
+                      999
+                    ],
+                    [
+                      "5.998:0",
+                      999
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  1000,
+                  false,
+                  "0:0",
+                  0,
+                  [
+                    [
+                      "1:0",
+                      1000
+                    ],
+                    [
+                      "2:0",
+                      1000
+                    ],
+                    [
+                      "3:0",
+                      1000
+                    ],
+                    [
+                      "4:0",
+                      1000
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  1000,
+                  true,
+                  "0:0",
+                  0,
+                  [
+                    [
+                      "1:0",
+                      1000
+                    ],
+                    [
+                      "2:0",
+                      1000
+                    ],
+                    [
+                      "3:0",
+                      1000
+                    ],
+                    [
+                      "6:0",
+                      1000
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  1001,
+                  false,
+                  "9.8:1",
+                  12,
+                  [
+                    [
+                      "4.9:1",
+                      1
+                    ],
+                    [
+                      "2.4:1",
+                      1
+                    ],
+                    [
+                      "1.1:1",
+                      1
+                    ],
+                    [
+                      "4:0",
+                      1
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  1001,
+                  true,
+                  "9.8:1",
+                  12,
+                  [
+                    [
+                      "4.9:1",
+                      1
+                    ],
+                    [
+                      "2.4:1",
+                      1
+                    ],
+                    [
+                      "1.1:1",
+                      1
+                    ],
+                    [
+                      "6.002:0",
+                      1
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  2001,
+                  false,
+                  "1.252:3",
+                  24,
+                  [
+                    [
+                      "3.13:2",
+                      1
+                    ],
+                    [
+                      "7.8:1",
+                      1
+                    ],
+                    [
+                      "1.9:1",
+                      1
+                    ],
+                    [
+                      "4:0",
+                      1
+                    ]
+                  ],
+                  3
+                ],
+                [
+                  2001,
+                  true,
+                  "1.252:3",
+                  24,
+                  [
+                    [
+                      "3.13:2",
+                      1
+                    ],
+                    [
+                      "7.8:1",
+                      1
+                    ],
+                    [
+                      "1.9:1",
+                      1
+                    ],
+                    [
+                      "8.002:0",
+                      1
+                    ]
+                  ],
+                  3
+                ]
+              ]
+            }
+          }
+        ],
+        "limits": [
+          "Actual AST fragments from both frozen reference and current laboratory, actual locked Decimal, controlled dependencies. Not browser, not complete game simulation; no arbitrary entity count.",
+          "Monotonicity within fixed policy; explicit legacy divergence and policy transitions are recorded rather than silently corrected."
+        ]
+      },
+      "scope": "solo tick-order corregido, asignación real ID y DMD tick; no repetir cuatro aprobados"
+    }
+  ],
+  "passedChecks": [
+    "A03-anchors",
+    "A05-cost-decimal",
+    "A07-production-decimal",
+    "A07-shared-factor-decimal",
+    "A07-tick-order",
+    "A05-ID-actual-assignment",
+    "A07-dark-tick"
+  ],
+  "catalog": [
+    [
+      "FAM",
+      "Cardinalidad estructural",
+      "cardinalidad-dimensiones.js; DimensionState",
+      "Estado, acceso, UI y automatizadores",
+      "I06 y contratos históricos; 12 clases de excepción documentadas",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "COST-AD",
+      "Antimatter",
+      "AntimatterDimensionState; ExponentialCostScaling",
+      "Costo calculado desde comprado/bump, reset de cantidad y contadores; reglas NC6 propias",
+      "144 filas comparadas con Decimal; monotonía muestreada sin violaciones",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "COST-ID",
+      "Infinity",
+      "costos-dimensiones-base.js; InfinityDimensionState",
+      "Estado, constructor, reset, precio actual; incremento real de precio",
+      "40 filas y 32 comparaciones de asignación AST real",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "COST-TD",
+      "Time",
+      "costos-dimensiones-base.js; TimeDimensionState.nextCost",
+      "Estado, constructor, reset, escalamiento y política descuento; precio dinámico",
+      "192 filas en políticas fijas, límites muestreados, sin violación monotonía",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "COST-DM",
+      "Dark Matter",
+      "DarkMatterDimensionState; costos intervalo/poder DM/DE",
+      "Costos derivados del estado de upgrades, reset de upgrades",
+      "64 filas; diferencia inicial/reset de cantidad 0→1 preservada como legado, no declarada deseada universalmente",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "COST-PR",
+      "Tickspeed/Replicanti",
+      "Dueños Tickspeed y ReplicantiUpgradeState",
+      "Costo/base/caps/restricciones y escalamiento",
+      "6B I34–I39 con Decimal real, 6/6 exactos; matriz 311 aislada; reutilizada",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "PROD-AD",
+      "Producción AD",
+      "AntimatterDimensionState.productionPerSecond; DimensionState.productionForDiff",
+      "Tick simulado ms; tasa por segundo; receptor moneda/dimensión; desglose de compra con fórmula compartida",
+      "Producción controlada y 48 comparaciones de factor AD motor/desglose exactas",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "PROD-ID",
+      "Producción ID",
+      "InfinityDimensionState.productionPerSecond/tick",
+      "Desglose ID lee powerMultiplier/baseAmount; tasa por segundo y cascada diff/10",
+      "Comparación de tasa/tiempo y orden; A07-F01 repetición de exponente",
+      "PARCIAL"
+    ],
+    [
+      "PROD-TD",
+      "Producción TD",
+      "TimeDimensionState.productionPerSecond/tick",
+      "Tasa/segundo, cascada diff/10, proyección usa tope tier 8",
+      "Comparación tasa/tiempo y orden; A07-F02 tope/factor repetidos",
+      "PARCIAL"
+    ],
+    [
+      "PROD-DM",
+      "Producción DM/DE",
+      "DarkMatterDimensionState; DarkMatterDimensions.tick",
+      "Intervalo real ms, ticks enteros, DE/segundo, generación fija de entidad 4",
+      "8 escenarios comparados; no juego integral, no reordenar",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "PROD-GAL",
+      "Galaxias/tickspeed",
+      "galaxy-strength.js y Tickspeed",
+      "Tres consumidores y factores compartidos de galaxias, proyección de tickspeed",
+      "P1.1l PROJ-02/I15; 108 casos sintéticos, 6B reutilizado",
+      "ACREDITADO_ACOTADO"
+    ],
+    [
+      "PROD-DESC",
+      "Descripción matemática",
+      "Sacrifice y Pelle",
+      "Contratos efectivos/visuales",
+      "H203/H204; 7H-F01 diverge, 7H-F02 intencional y conservado",
+      "DECISION"
+    ]
+  ],
+  "sourceFiles": [
+    {
+      "file": "src/sistemas/produccion/unidades/core/dimensions/antimatter-dimension.js",
+      "blob": "e03bed32ba391c8c5b3d6ad2a2278c4292f989ed"
+    },
+    {
+      "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+      "blob": "892dc693656a87d73ce4668e203d5e64acc41f3f"
+    },
+    {
+      "file": "src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
+      "blob": "6b509ad36d61e6fdec4a2f82491c970cd3a7ae18"
+    },
+    {
+      "file": "src/sistemas/produccion/unidades/core/celestials/laitela/dark-matter-dimension.js",
+      "blob": "bc4951e027be0f199f3c67bf10ddc5694d4b400d"
+    },
+    {
+      "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/antimatter-dimensions.js",
+      "blob": "dcd8d8bb3bccaca096d339fa92f958a9dd4d5e86"
+    },
+    {
+      "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+      "blob": "c4c1f884a49799c463553aaf2f1c72aebf97f9a2"
+    },
+    {
+      "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js",
+      "blob": "17a406bf6099032779164d91d9b65520c23912c1"
+    },
+    {
+      "file": "src/sistemas/produccion/multiplicadores/core/galaxy-strength.js",
+      "blob": "beff520c53f3fb2641ae58bc3166e6ba3ffc0dec"
+    },
+    {
+      "file": "src/sistemas/produccion/unidades/core/dimensions/dimension.js",
+      "blob": "52bfbc9be162d3a56de8fc9170a90a29950ae8fd"
+    },
+    {
+      "file": "src/datos/dominios/produccion/costos-dimensiones-base.js",
+      "blob": "8aae66dff214f10a9b3111cf13342c61a277c69e"
+    },
+    {
+      "file": "src/datos/dominios/produccion/cardinalidad-dimensiones.js",
+      "blob": "dc83948a30ef214178b3101e0a4b63670af5180d"
+    },
+    {
+      "file": "src/formulas/dominios/produccion/multiplicador-por-compras.js",
+      "blob": "53acca76533e67ed861c1e9c07a312f298d1a926"
+    }
+  ],
+  "findings": [
+    {
+      "id": "A07-F01",
+      "kind": "duplicación estructural de regla (sin discrepancia conductual demostrada)",
+      "rule": "Exponente de compras de Infinity Dimensions, usa potencia del propietario y baseAmount/10 redondeado hacia abajo en motor y desglose",
+      "motor": {
+        "file": "src/sistemas/produccion/unidades/core/dimensions/infinity-dimension.js",
+        "line": 153,
+        "blob": "892dc693656a87d73ce4668e203d5e64acc41f3f"
+      },
+      "projection": {
+        "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/infinity-dimensions.js",
+        "line": 43,
+        "blob": "c4c1f884a49799c463553aaf2f1c72aebf97f9a2"
+      },
+      "decision": "No alterar matemática; determinar si la proyección debe delegar al dueño existente o si es contrato descriptivo expresamente protegido."
+    },
+    {
+      "id": "A07-F02",
+      "kind": "duplicación estructural de regla (sin discrepancia conductual demostrada)",
+      "rule": "Exponente de compras Time Dimensions: tope especial de nivel 8 y potencia, repetidos en motor y desglose",
+      "motor": {
+        "file": "src/sistemas/produccion/unidades/core/dimensions/time-dimension.js",
+        "line": 213,
+        "blob": "6b509ad36d61e6fdec4a2f82491c970cd3a7ae18"
+      },
+      "projection": {
+        "file": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/time-dimensions.js",
+        "line": 46,
+        "blob": "17a406bf6099032779164d91d9b65520c23912c1"
+      },
+      "decision": "No alterar tope ni factor; justificar excepción o proponer operación única mínima posteriormente."
+    }
+  ],
+  "reused": {
+    "formulas": {
+      "run": 52241428364,
+      "report": "P1.1-Informe-Formulas-Presentacion.md",
+      "blob": "4f3d28f603f406488b63990c2d648f52ef60cac3"
+    },
+    "production": {
+      "run": 52770720906,
+      "report": "P1.1-Interfaz-Motor/Informe-Corte-6B-Certificacion.md",
+      "blob": "4bbc16cad659e401cd1dfa316c4a1e17fac5932c"
+    },
+    "p11n": {
+      "contracts": 146,
+      "browser": 159
+    }
+  },
+  "next": "Dictaminar A07-F01/F02 respecto de SSOT sin corregir reglas ni iniciar B. A07 mantiene evidencia no exhaustiva por demás factores; ampliar solo si criterio exige y se autoriza."
+}
