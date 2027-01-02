@@ -1,0 +1,135 @@
+{
+  "schema": "P2-R0.2-evidencia-entorno-v1",
+  "date": "2027-01-02",
+  "status": "PASS_ENTORNO_AISLADO_CON_LIMITACION_P05",
+  "frozen": "47743447fc7407fb4bcd8972aee97b488e01761f",
+  "main": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "workflowCommit": "4d8ff1a94d2fe209037d9ac976015d3bc2e03f01",
+  "run": 53258610871,
+  "job": 164932209002,
+  "conclusion": "success",
+  "attempts": [
+    {
+      "run": 53258382940,
+      "conclusion": "failure",
+      "scope": "workflow rejected before job; runner context moved into steps"
+    },
+    {
+      "run": 53258444292,
+      "job": 164931672146,
+      "conclusion": "failure",
+      "scope": "identity, dependencies, preflight and browser passed; final clean checkout check failed; untracked node_modules confirmed in subsequent run"
+    },
+    {
+      "run": 53258610871,
+      "job": 164932209002,
+      "conclusion": "success",
+      "scope": "fresh run with removal of disposable npm installation only"
+    }
+  ],
+  "environment": {
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "installedPackages": 1391,
+    "runner": "ubuntu-24.04",
+    "scope": {
+      "rawStatus": "BLOCKED",
+      "rawExit": 1,
+      "layout": 7,
+      "dependencies": 41,
+      "missingOrDifferent": 0,
+      "resourceRefs": 27,
+      "missingResources": [
+        {
+          "file": "src/interfaz/componentes/public/index.html",
+          "spec": "icon.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/public/index.html",
+          "spec": "images/stars-bg.webm",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/public/index.html",
+          "spec": "images/realityanimbg.webm",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/dark-bg.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/s1-bg.svg",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/snow1.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/snow2.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/snow3.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/s2-bg.svg",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/s5-bg.jpg",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/stars-bg.png",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/s8-bg.jpg",
+          "exists": false
+        },
+        {
+          "file": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "spec": "../../../../public/images/s12-bg.jpg",
+          "exists": false
+        }
+      ],
+      "normalBuild": "BLOCKED_P05",
+      "environment": "READY_WITH_CATALOG_LIMITATION"
+    },
+    "browser": {
+      "node": "v22.23.5",
+      "playwright": "1.51.1",
+      "chromium": "134.0.6998.35",
+      "requests": 0,
+      "gameLoaded": false
+    }
+  },
+  "integrity": {
+    "initial": "PASS",
+    "trackedDiff": "empty",
+    "untrackedBeforeCleanup": "node_modules only",
+    "untrackedAfterCleanup": "empty",
+    "dist": "absent",
+    "candidate": "47743447fc7407fb4bcd8972aee97b488e01761f",
+    "mainVerification": "identical",
+    "originalTrees": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+    "architectureTree": "2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2",
+    "runtimeFilesChanged": 0
+  },
+  "functionalTestsRun": 0,
+  "normalBuild": "BLOCKED_P05",
+  "next": "R1: contracts and existing A07 authority verifier; no new corrections"
+}
