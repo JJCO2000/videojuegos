@@ -38,6 +38,8 @@ jobs:
         working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
         run: |
           set -euo pipefail
+          test ! -e node_modules
+          test ! -e dist
           node --version
           npm --version
           npm ci --ignore-scripts --no-audit --no-fund
@@ -112,6 +114,14 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
           git diff --exit-code HEAD --
+          echo "R02_STATUS_BEFORE_INSTALL_CLEANUP"
+          git status --porcelain --untracked-files=normal
+          deps="$LAB/src/adaptadores/plataforma/configuracion/node_modules"
+          test -z "$(git ls-tree -r HEAD -- "$deps")"
+          # Only remove the disposable installation created by npm ci, never tracked sources.
+          rm -rf -- "$deps"
+          echo "R02_STATUS_AFTER_INSTALL_CLEANUP"
+          git status --porcelain --untracked-files=all
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
           test ! -e "$LAB/src/adaptadores/plataforma/configuracion/dist"
