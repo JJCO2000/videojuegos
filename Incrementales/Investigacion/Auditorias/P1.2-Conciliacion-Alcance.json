@@ -1,0 +1,1228 @@
+{
+  "schema": "p1.2-conciliacion-alcance-v1",
+  "base": "cf8c8170ec22c8a4797b462a7d132caa4b26b6d2",
+  "mainObserved": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+  "status": "DOCUMENTAL_CONCILIADO_P12_ABIERTO",
+  "authorityAreas": [
+    "FAM",
+    "COST",
+    "PROD",
+    "ECON",
+    "PROG",
+    "AUTO",
+    "TIME",
+    "RNG",
+    "STATE",
+    "UI",
+    "EXT"
+  ],
+  "contractLines": [
+    {
+      "id": "T02",
+      "criterion": "familia original ficticia con N entidades; override de una sola entidad no modifica otras; cambio de default afecta exclusivamente consumidores de ese default. Probar N=1,4,8,12, valor inválido y sobrescritura con conflicto."
+    },
+    {
+      "id": "T03",
+      "criterion": "un parámetro cambia el precio base para partida nueva/reset; cada fórmula de escalado verifica precisión y monotonicidad cuando aplique."
+    },
+    {
+      "id": "T04",
+      "criterion": "mismo factor produce mismo valor y desglose; comprobar límites y orden de efectos."
+    },
+    {
+      "id": "T05",
+      "criterion": "fondos insuficientes, exactos, excedentes, compra máxima, manual/auto, repetir comando y rollback."
+    },
+    {
+      "id": "T06",
+      "criterion": "mismo estado inicial, comando y reloj desde botón, atajo y API producen mismo estado final; excepciones por política explícitas."
+    },
+    {
+      "id": "T07",
+      "criterion": "mismo estado, semilla y secuencia de tiempos generan misma trayectoria; online/offline con idéntica partición de ticks se compara exactamente, con particiones distintas por tolerancia documentada."
+    },
+    {
+      "id": "T08",
+      "criterion": "reinicio, save/load, cambio de slot, error de formato, migración, caché invalidada y estado transitorio."
+    },
+    {
+      "id": "T09",
+      "criterion": "grafo estático sin ciclos entre capas críticas; análisis de globals/alias; ejecución headless sin renderer."
+    },
+    {
+      "id": "T10",
+      "criterion": "servicios externos simulados; sesión y datos comerciales no accesibles; no pruebas de compra real."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "A01",
+      "packet": "A",
+      "authority": [
+        "FAM"
+      ],
+      "contract": [
+        "T02"
+      ],
+      "criterion": "Descriptor común entre estado, accesores y vistas existentes",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "CARD",
+          "locator": "I06 y 5 contratos"
+        }
+      ],
+      "minimumAction": "Conservar cardinalidad real; no repetir I06.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Conservar cardinalidad real; no repetir I06."
+    },
+    {
+      "id": "A02",
+      "packet": "A",
+      "authority": [
+        "FAM"
+      ],
+      "contract": [
+        "T02"
+      ],
+      "criterion": "Defaults, overrides, N=1,4,8,12, inválido y conflicto en familia ficticia",
+      "status": "DIFERIDO",
+      "evidence": [
+        {
+          "source": "PMA",
+          "locator": "T02"
+        },
+        {
+          "source": "CARD",
+          "locator": "exclusiones"
+        }
+      ],
+      "minimumAction": "Experimento original separado; no modificar cardinalidad existente.",
+      "originalStatus": "DIFERIDO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Experimento original separado; no modificar cardinalidad existente."
+    },
+    {
+      "id": "A03",
+      "packet": "A",
+      "authority": [
+        "FAM"
+      ],
+      "contract": [
+        "T02"
+      ],
+      "criterion": "Trazabilidad de excepciones de IDs, tiers, esquema y migraciones",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "CARD",
+          "locator": "exclusiones"
+        },
+        {
+          "source": "CON",
+          "locator": "P-02"
+        }
+      ],
+      "minimumAction": "Recuperar propietario, alcance y motivo de cada excepción crítica de matrices existentes.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.2-Conciliacion-Paquete-A.md",
+      "qualification": "12 clases de excepciones documentadas; no censo universal.",
+      "next": "Preservar, no repetir."
+    },
+    {
+      "id": "A04",
+      "packet": "A",
+      "authority": [
+        "COST"
+      ],
+      "contract": [
+        "T03"
+      ],
+      "criterion": "Creación y reset derivan del dueño canónico en niveles verificados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "SS",
+          "locator": "SSOT-09/10"
+        },
+        {
+          "source": "REF",
+          "locator": "R06–R09"
+        }
+      ],
+      "minimumAction": "Variación local VM con dobles; no extrapolar precisión.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Variación local VM con dobles; no extrapolar precisión."
+    },
+    {
+      "id": "A05",
+      "packet": "A",
+      "authority": [
+        "COST"
+      ],
+      "contract": [
+        "T03"
+      ],
+      "criterion": "Catálogo de inicialización, resets, costo dinámico y escalado",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "SS",
+          "locator": "SSOT-09/10"
+        },
+        {
+          "source": "REF",
+          "locator": "R06–R12"
+        },
+        {
+          "source": "CARD",
+          "locator": "exclusiones"
+        }
+      ],
+      "minimumAction": "Cruzar fuentes de costo y reset; completar solo relaciones faltantes con Decimal real y límites/monotonía cuando aplique.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.2-Dictamen-Complementario-A.md",
+      "qualification": "A05-G01/G02: políticas no neutras, 230 filas y variación de 28 niveles en alcance.",
+      "next": "Preservar, no repetir."
+    },
+    {
+      "id": "A06",
+      "packet": "A",
+      "authority": [
+        "PROD"
+      ],
+      "contract": [
+        "T04"
+      ],
+      "criterion": "Factores compartidos, desglose y resultado en casos certificados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "FORM",
+          "locator": "PROJ-02/I15"
+        },
+        {
+          "source": "PRES",
+          "locator": "I17"
+        },
+        {
+          "source": "H",
+          "locator": "H203/H204"
+        }
+      ],
+      "minimumAction": "Reutilizar comparaciones y distinguir valor potencial del efectivo.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Reutilizar comparaciones y distinguir valor potencial del efectivo."
+    },
+    {
+      "id": "A07",
+      "packet": "A",
+      "authority": [
+        "PROD"
+      ],
+      "contract": [
+        "T04"
+      ],
+      "criterion": "Unidades, factores, límites y orden de efectos de fórmulas críticas",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R10–R13"
+        },
+        {
+          "source": "FORM",
+          "locator": "PROJ-02/I15"
+        },
+        {
+          "source": "H",
+          "locator": "H203/H204"
+        }
+      ],
+      "minimumAction": "Matriz fórmula–desglose–unidad–consumidor; complementar solo factores y límites sin evidencia real.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.2-Dictamen-Complementario-A.md",
+      "qualification": "A07-G01: factores y orden; F01/F02 centralizaron autoridad de ID/TD sin cambiar expresiones.",
+      "next": "Preservar, no repetir; A08 independiente."
+    },
+    {
+      "id": "A08",
+      "packet": "A",
+      "authority": [
+        "PROD"
+      ],
+      "contract": [
+        "T04"
+      ],
+      "criterion": "Divergencia descriptiva Sacrifice/TS304",
+      "status": "DECISION",
+      "evidence": [
+        {
+          "source": "N",
+          "locator": "7H-F01"
+        }
+      ],
+      "minimumAction": "Decidir intención independientemente; no corregir fórmula ni descripción.",
+      "originalStatus": "DECISION",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Decidir intención independientemente; no corregir fórmula ni descripción."
+    },
+    {
+      "id": "B01",
+      "packet": "B",
+      "authority": [
+        "ECON"
+      ],
+      "contract": [
+        "T05"
+      ],
+      "criterion": "Fondos insuficientes, exactos, múltiple/acumulada en helper y comandos seleccionados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R14"
+        },
+        {
+          "source": "INT",
+          "locator": "I01"
+        },
+        {
+          "source": "EC",
+          "locator": "ECON/I08"
+        },
+        {
+          "source": "AF",
+          "locator": "I24"
+        }
+      ],
+      "minimumAction": "Distinguir helper Number de compra Decimal real.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Distinguir helper Number de compra Decimal real."
+    },
+    {
+      "id": "B02",
+      "packet": "B",
+      "authority": [
+        "ECON"
+      ],
+      "contract": [
+        "T05"
+      ],
+      "criterion": "Compra máxima, excedentes y rechazo sin mutación por familia crítica",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R14"
+        },
+        {
+          "source": "EC",
+          "locator": "I08"
+        },
+        {
+          "source": "N",
+          "locator": "regresión acumulada"
+        }
+      ],
+      "minimumAction": "Cruzar matrices de compras manuales/auto, completar celdas sin evidencia, cotejar divisa, costo, cantidad y estado tras rechazo.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md",
+      "qualification": "F01 corregido con autorización; F02 preservado provisionalmente, no equivalencia acumulativa exacta.",
+      "next": "No reabrir sin nueva decisión."
+    },
+    {
+      "id": "B03",
+      "packet": "B",
+      "authority": [
+        "ECON"
+      ],
+      "contract": [
+        "T05"
+      ],
+      "criterion": "Repetición e idempotencia en comandos seleccionados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "EC",
+          "locator": "ECON/I08"
+        },
+        {
+          "source": "AF",
+          "locator": "I24"
+        }
+      ],
+      "minimumAction": "Un débito y efecto permitido por comando probado.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Un débito y efecto permitido por comando probado."
+    },
+    {
+      "id": "B04",
+      "packet": "B",
+      "authority": [
+        "ECON"
+      ],
+      "contract": [
+        "T05"
+      ],
+      "criterion": "Rollback lógico ante fallo controlado y alcance de atomicidad",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "EC",
+          "locator": "exclusión de rollback de excepciones inesperadas"
+        }
+      ],
+      "minimumAction": "Distinguir rechazo previo vs fallo tras mutación; snapshot antes/después donde contrato exige rollback; no inventar ACID.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md",
+      "qualification": "Rechazo/cancelación/fallo controlado precommit; no rollback general de excepciones.",
+      "next": "No imponer ACID."
+    },
+    {
+      "id": "B05",
+      "packet": "B",
+      "authority": [
+        "PROG"
+      ],
+      "contract": [
+        "T06"
+      ],
+      "criterion": "Pausa y diferencia manual/automática; compras y prestigio seleccionados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PAUSE",
+          "locator": "I07"
+        },
+        {
+          "source": "EC",
+          "locator": "I08"
+        },
+        {
+          "source": "INT",
+          "locator": "I05"
+        },
+        {
+          "source": "AF",
+          "locator": "I24"
+        }
+      ],
+      "minimumAction": "Preservar política automática y no repetir escenarios.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Preservar política automática y no repetir escenarios."
+    },
+    {
+      "id": "B06",
+      "packet": "B",
+      "authority": [
+        "PROG"
+      ],
+      "contract": [
+        "T06"
+      ],
+      "criterion": "Mismo estado y reloj por botón/atajo/API en comandos críticos",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PAUSE",
+          "locator": "I07"
+        },
+        {
+          "source": "AF",
+          "locator": "I23/I24"
+        },
+        {
+          "source": "PW",
+          "locator": "I25/I26"
+        }
+      ],
+      "minimumAction": "Comparar transición, efectos, eventos y estado final solo en rutas equivalentes faltantes.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md",
+      "qualification": "Rutas homólogas verificadas; políticas funcionales distintas excluidas.",
+      "next": "Conservar."
+    },
+    {
+      "id": "B07",
+      "packet": "B",
+      "authority": [
+        "AUTO"
+      ],
+      "contract": [
+        "T05",
+        "T06"
+      ],
+      "criterion": "Autoridades y políticas compartidas ya intervenidas",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PLAYER",
+          "locator": "I21/I22"
+        },
+        {
+          "source": "WR",
+          "locator": "I10"
+        },
+        {
+          "source": "G",
+          "locator": "G701–G705"
+        },
+        {
+          "source": "N",
+          "locator": "7G.2"
+        }
+      ],
+      "minimumAction": "Replicanti/dilatación y conversión Automator en alcance certificado.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Replicanti/dilatación y conversión Automator en alcance certificado."
+    },
+    {
+      "id": "B08",
+      "packet": "B",
+      "authority": [
+        "AUTO"
+      ],
+      "contract": [
+        "T05",
+        "T06"
+      ],
+      "criterion": "Equivalencia manual/auto con políticas específicas documentadas",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PLAYER",
+          "locator": "I21/I22"
+        },
+        {
+          "source": "G",
+          "locator": "conversión/editor"
+        },
+        {
+          "source": "N",
+          "locator": "7G"
+        }
+      ],
+      "minimumAction": "Compartir B02/B06; matriz comando–política–efecto y mismo dueño/saldo/estado cuando condiciones coinciden.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md",
+      "qualification": "API/auto coherentes en comandos seleccionados; no toda planificación temporal.",
+      "next": "Conservar."
+    },
+    {
+      "id": "B09",
+      "packet": "B",
+      "authority": [
+        "PROG",
+        "AUTO"
+      ],
+      "contract": [
+        "T06"
+      ],
+      "criterion": "G101:116, emoji adicional y 7G-F01/F02",
+      "status": "DECISION",
+      "evidence": [
+        {
+          "source": "N",
+          "locator": "independientes"
+        }
+      ],
+      "minimumAction": "Preservar; F02 requiere demostrar alcance natural antes de proponer corrección.",
+      "originalStatus": "DECISION",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Preservar; F02 requiere demostrar alcance natural antes de proponer corrección."
+    },
+    {
+      "id": "C01",
+      "packet": "C",
+      "authority": [
+        "TIME"
+      ],
+      "contract": [
+        "T07"
+      ],
+      "criterion": "Offline sintético, pausa y ciclo de simulación comprobados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "INT",
+          "locator": "I04"
+        },
+        {
+          "source": "PAUSE",
+          "locator": "I07"
+        },
+        {
+          "source": "N",
+          "locator": "I2"
+        },
+        {
+          "source": "H",
+          "locator": "H206–208"
+        }
+      ],
+      "minimumAction": "Progreso positivo no equivale a determinismo.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Progreso positivo no equivale a determinismo."
+    },
+    {
+      "id": "C02",
+      "packet": "C",
+      "authority": [
+        "TIME"
+      ],
+      "contract": [
+        "T07"
+      ],
+      "criterion": "Mismo estado, reloj, seed, secuencia y partición, trayectoria exacta",
+      "status": "PARCIAL",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R18"
+        },
+        {
+          "source": "INT",
+          "locator": "I04"
+        },
+        {
+          "source": "N",
+          "locator": "I2"
+        }
+      ],
+      "minimumAction": "Fixture de reloj/seed y estado por tick; igualdad exacta usando tipos reales, aislar relojes cosméticos.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.4-Dictamen-Focal-Paquete-C.md",
+      "qualification": "C201 exacto para estado seleccionado y partición igual; C202 reproduce C02/C05-F01.",
+      "next": "Mantener bloqueado T07 integral; decisión conjunta C05."
+    },
+    {
+      "id": "C03",
+      "packet": "C",
+      "authority": [
+        "TIME"
+      ],
+      "contract": [
+        "T07"
+      ],
+      "criterion": "Distinta partición online/offline y tolerancia predefinida",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "INT",
+          "locator": "I04"
+        },
+        {
+          "source": "CARD",
+          "locator": "límites offline"
+        }
+      ],
+      "minimumAction": "Fijar métricas/tolerancias antes; comparar misma duración y condiciones.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.4-Dictamen-C03-R2.md",
+      "qualification": "9 escenarios/18 trayectorias; 43/43 comparaciones focales; regímenes distintos caracterizados, no equivalencia universal.",
+      "next": "Preservar políticas; R2P/R2K separados."
+    },
+    {
+      "id": "C04",
+      "packet": "C",
+      "authority": [
+        "RNG"
+      ],
+      "contract": [
+        "T07"
+      ],
+      "criterion": "Secuencia reproducible aislada y muestreo certificado",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R18"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "EVID-01–07"
+        },
+        {
+          "source": "H",
+          "locator": "H206–208"
+        }
+      ],
+      "minimumAction": "Cinco pasos aislados y caminos muestreados no prueban restauración completa.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Cinco pasos aislados y caminos muestreados no prueban restauración completa."
+    },
+    {
+      "id": "C05",
+      "packet": "C",
+      "authority": [
+        "RNG"
+      ],
+      "contract": [
+        "T07"
+      ],
+      "criterion": "Persistencia/restauración de seed y separación cosmético/dominio",
+      "status": "PARCIAL",
+      "evidence": [
+        {
+          "source": "REF",
+          "locator": "R18"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "límites"
+        },
+        {
+          "source": "H",
+          "locator": "H206–208"
+        }
+      ],
+      "minimumAction": "Compartir fixture con C02/C08; comparar secuencia tras save/load y actividad cosmética.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.4-Dictamen-G1-RNG.md",
+      "qualification": "Glifos real/fake/música probados; primario/spare/PTRD sin restauración integral.",
+      "next": "Mismo hallazgo C02/C05-F01; congelar G2–G6."
+    },
+    {
+      "id": "C06",
+      "packet": "C",
+      "authority": [
+        "STATE"
+      ],
+      "contract": [
+        "T08"
+      ],
+      "criterion": "Compra/tick/save-load, slots, respaldo, migración 24→25 y formato inválido",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "INT",
+          "locator": "I01–I03"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "I19–I22"
+        }
+      ],
+      "minimumAction": "No repetir casos; no cubre todas las versiones.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "No repetir casos; no cubre todas las versiones."
+    },
+    {
+      "id": "C07",
+      "packet": "C",
+      "authority": [
+        "STATE"
+      ],
+      "contract": [
+        "T08"
+      ],
+      "criterion": "Reset/prestigio, invalidación de caché y recarga de historial en casos certificados",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "INT",
+          "locator": "I05"
+        },
+        {
+          "source": "WR",
+          "locator": "I09/I10"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "EVID-01–07"
+        },
+        {
+          "source": "H",
+          "locator": "H205"
+        }
+      ],
+      "minimumAction": "No generalizar a todas las cachés.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "No generalizar a todas las cachés."
+    },
+    {
+      "id": "C08",
+      "packet": "C",
+      "authority": [
+        "STATE"
+      ],
+      "contract": [
+        "T08"
+      ],
+      "criterion": "Matriz de dueño persistente/transitorio/derivado, resets, migraciones e invalidaciones restantes",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PLAYER",
+          "locator": "2603 sitios"
+        },
+        {
+          "source": "INT",
+          "locator": "I01–I05"
+        },
+        {
+          "source": "H",
+          "locator": "H205"
+        }
+      ],
+      "minimumAction": "Vincular estado y políticas; complementar solo invariantes sin evidencia en fixtures autorizadas.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "P1.2.4-Dictamen-Focal-Paquete-C.md",
+      "qualification": "C204/C205 y anteriores: estado, derivados, reinicio y migración focal.",
+      "next": "Conservar alcance; no repetir."
+    },
+    {
+      "id": "C09",
+      "packet": "C",
+      "authority": [
+        "STATE"
+      ],
+      "contract": [
+        "T08"
+      ],
+      "criterion": "CO-110 y AL-202; guardados reales/nube y cosméticos protegidos",
+      "status": "PROTEGIDO",
+      "evidence": [
+        {
+          "source": "PLAYER",
+          "locator": "excepciones"
+        },
+        {
+          "source": "CON",
+          "locator": "registro independiente"
+        }
+      ],
+      "minimumAction": "No modificar; CO-110 requiere autorización separada.",
+      "originalStatus": "PROTEGIDO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "No modificar; CO-110 requiere autorización separada."
+    },
+    {
+      "id": "D01",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T06",
+        "T09"
+      ],
+      "criterion": "Autoridad de comandos y proyecciones en inventarios intervenidos",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "PRES",
+          "locator": "847/862"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "2603"
+        },
+        {
+          "source": "N",
+          "locator": "281/281 y AF/PW"
+        }
+      ],
+      "minimumAction": "No sumar universos ni retirar observaciones legítimas.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "No sumar universos ni retirar observaciones legítimas."
+    },
+    {
+      "id": "D02",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T09"
+      ],
+      "criterion": "Grafo de archivos: cero ciclos estáticos, imports no resueltos y parseos fallidos",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "N",
+          "locator": "métricas post7H3"
+        }
+      ],
+      "minimumAction": "No confundir con capas críticas independientes.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "No confundir con capas críticas independientes."
+    },
+    {
+      "id": "D03",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T09"
+      ],
+      "criterion": "Dirección entre capas críticas, composición y mapa de relaciones",
+      "status": "BRECHA",
+      "evidence": [
+        {
+          "source": "GLOBAL",
+          "locator": "propuesta 296 relaciones"
+        },
+        {
+          "source": "N",
+          "locator": "34 cruces core→UI y SCC 20/22"
+        }
+      ],
+      "minimumAction": "Cruzar mapa existente con grafo certificado; distinguir composición, observación e inversión; registrar faltantes, no eliminar aristas por conteo.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "Conciliacion-General-P1.1.md",
+      "qualification": "34 cruces núcleo→UI; mapa agregado 296 relaciones no equivale a inventario 281; SCC agregadas pendientes.",
+      "next": "Conciliar mapa y grafo existente; no retirar por conteo."
+    },
+    {
+      "id": "D04",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T09"
+      ],
+      "criterion": "Globals y alias, publicaciones y candidatos dinámicos residuales",
+      "status": "BRECHA",
+      "evidence": [
+        {
+          "source": "GLOBAL",
+          "locator": "inventario"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "excepciones"
+        },
+        {
+          "source": "N",
+          "locator": "52/1/1/2"
+        }
+      ],
+      "minimumAction": "Conciliar identidades y revisar solo sin disposición/autoridad; candidatos pueden solaparse.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "Conciliacion-General-P1.1.md",
+      "qualification": "52 candidatos globales, 1 export, 1 publicación múltiple, 2 dinámicos; solapamiento sin resolver.",
+      "next": "Trazar identidades, dueños y decisiones anteriores; no tratar candidatos como defectos."
+    },
+    {
+      "id": "D05",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T09"
+      ],
+      "criterion": "Arranque y ejecución del motor sin renderer real",
+      "status": "BRECHA",
+      "evidence": [
+        {
+          "source": "PRES",
+          "locator": "navegador diagnóstico"
+        },
+        {
+          "source": "N",
+          "locator": "alcance"
+        }
+      ],
+      "minimumAction": "Definir arranque sin importar/inicializar renderer, operaciones críticas con proveedor de prueba permitido; si impide el runtime actual, bloqueo, no refactor.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "Conciliacion-General-P1.1.md",
+      "qualification": "Diagnóstico con Chromium no demuestra ejecución sin renderer.",
+      "next": "Revisar evidencia de bootstrap; si no existe arranque sin renderer, registrar bloqueo. No refactor."
+    },
+    {
+      "id": "D06",
+      "packet": "D",
+      "authority": [
+        "UI"
+      ],
+      "contract": [
+        "T09"
+      ],
+      "criterion": "Cinco protecciones provisionales de progreso/final",
+      "status": "PROTEGIDO",
+      "evidence": [
+        {
+          "source": "N",
+          "locator": "5 blobs y líneas intactas"
+        },
+        {
+          "source": "H",
+          "locator": "H206–208"
+        }
+      ],
+      "minimumAction": "Preservar; reevaluar justificación con D03, sin corrección automática.",
+      "originalStatus": "PROTEGIDO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Preservar; reevaluar justificación con D03, sin corrección automática."
+    },
+    {
+      "id": "D07",
+      "packet": "D",
+      "authority": [
+        "EXT"
+      ],
+      "contract": [
+        "T10"
+      ],
+      "criterion": "Aislamiento de diagnóstico: bloqueo red/medios y no compras reales",
+      "status": "ACREDITADO_ACOTADO",
+      "evidence": [
+        {
+          "source": "INT",
+          "locator": "perfil aislado"
+        },
+        {
+          "source": "PRES",
+          "locator": "CI"
+        },
+        {
+          "source": "N",
+          "locator": "regresión"
+        }
+      ],
+      "minimumAction": "Reutilizar logs; no abrir cuentas ni acceder a datos comerciales.",
+      "originalStatus": "ACREDITADO_ACOTADO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Reutilizar logs; no abrir cuentas ni acceder a datos comerciales."
+    },
+    {
+      "id": "D08",
+      "packet": "D",
+      "authority": [
+        "EXT"
+      ],
+      "contract": [
+        "T10"
+      ],
+      "criterion": "Dueños de adaptadores y contratos simulados no acreditados por bloqueo de red",
+      "status": "BRECHA",
+      "evidence": [
+        {
+          "source": "CON",
+          "locator": "EXT/T10"
+        },
+        {
+          "source": "INT",
+          "locator": "alcance"
+        },
+        {
+          "source": "PLAYER",
+          "locator": "protegidos"
+        }
+      ],
+      "minimumAction": "Conciliar simulaciones existentes; complementar solo mocks permitidos; si necesita acceder o cambiar servicios protegidos, bloquear.",
+      "originalStatus": "BRECHA",
+      "latestEvidence": "Conciliacion-General-P1.1.md",
+      "qualification": "Bloqueo de red no acredita contratos simulados de cada adaptador.",
+      "next": "Reusar mocks y pruebas; definir solo brecha autorizada; no servicios reales."
+    },
+    {
+      "id": "D09",
+      "packet": "D",
+      "authority": [
+        "EXT"
+      ],
+      "contract": [
+        "T10"
+      ],
+      "criterion": "Compra comercial, nube, plataforma real; build normal y paquete modo avión como gate separado",
+      "status": "PROTEGIDO",
+      "evidence": [
+        {
+          "source": "CON",
+          "locator": "P-05"
+        },
+        {
+          "source": "INT",
+          "locator": "límites"
+        }
+      ],
+      "minimumAction": "Fuera de intervención inmediata; no recuperar activos excluidos ni probar compras reales.",
+      "originalStatus": "PROTEGIDO",
+      "latestEvidence": "P1.2.1-Matriz-Aceptacion.md",
+      "qualification": "Se mantiene el dictamen y el alcance originales; sin nueva ejecución.",
+      "next": "Fuera de intervención inmediata; no recuperar activos excluidos ni probar compras reales."
+    }
+  ],
+  "counts": {
+    "ACREDITADO_ACOTADO": 23,
+    "DIFERIDO": 1,
+    "DECISION": 2,
+    "PARCIAL": 2,
+    "PROTEGIDO": 3,
+    "BRECHA": 4
+  },
+  "packetCounts": {
+    "A": {
+      "ACREDITADO_ACOTADO": 6,
+      "DIFERIDO": 1,
+      "DECISION": 1
+    },
+    "B": {
+      "ACREDITADO_ACOTADO": 8,
+      "DECISION": 1
+    },
+    "C": {
+      "ACREDITADO_ACOTADO": 6,
+      "PARCIAL": 2,
+      "PROTEGIDO": 1
+    },
+    "D": {
+      "ACREDITADO_ACOTADO": 3,
+      "BRECHA": 4,
+      "PROTEGIDO": 2
+    }
+  },
+  "pending": [
+    [
+      "P-01",
+      "Registro/SSOT",
+      "A–D",
+      "23 acreditados acotadamente, no catálogo global exhaustivo; completar decisiones y límites, no duplicar datos."
+    ],
+    [
+      "P-02",
+      "Jerarquía/overrides",
+      "A01–A05",
+      "A acreditado acotado; A02 experimento original diferido, sin modificar cardinalidades."
+    ],
+    [
+      "P-03",
+      "Fronteras y dinámicas",
+      "D03–D06",
+      "D pendiente; distinguir composición de inversión, proteger cinco excepciones."
+    ],
+    [
+      "P-04",
+      "Determinismo, precisión y persistencia",
+      "A05/C02–C08",
+      "C02/C05-F01 único impedimento demostrado en C; C03 alcance acotado; no rediseñar matemáticas."
+    ],
+    [
+      "P-05",
+      "Build normal y offline autocontenido",
+      "D09 / gate separado",
+      "Protegido y no certificado; no confundir diagnóstico con build normal."
+    ],
+    [
+      "P-06",
+      "Globales residuales",
+      "D04",
+      "Pendiente de conciliación; no tratar candidatos como errores."
+    ]
+  ],
+  "issues": [
+    {
+      "id": "C02/C05-F01",
+      "kind": "BRECHA_CONTRATO",
+      "criteria": [
+        "C02",
+        "C05"
+      ],
+      "contract": "T07",
+      "status": "ABIERTO_BLOQUEA_ACREDITACION_INTEGRAL_T07",
+      "decision": "Conservar evidencia; G2-G6 suspendidos. No escoger PRNG ni cambiar distribución. Tras D, presentar decisión explícita: corrección mínima autorizada o aceptación de alcance limitado sin declarar T07 cumplido.",
+      "evidence": [
+        "P1.2.4-Dictamen-Focal-Paquete-C.md",
+        "P1.2.4-Dictamen-G1-RNG.md",
+        "P1.2.4-Disposicion-C02-C05-F01.md"
+      ]
+    },
+    {
+      "id": "C03-R2P/R2K",
+      "kind": "POLITICA_ECONOMICA_HEREDADA",
+      "criteria": [
+        "C03"
+      ],
+      "contract": "T07",
+      "status": "DOCUMENTADA_NO_CORREGIR",
+      "decision": "No son defectos de implementación demostrados; preserve métodos y residual originales. Si se evalúa balance, hacerlo como decisión funcional separada.",
+      "evidence": [
+        "P1.2.4-Dictamen-C03-R2.md"
+      ]
+    },
+    {
+      "id": "G1-R-F01",
+      "kind": "DEFECTO_MATEMATICO_HEREDADO",
+      "criteria": [],
+      "contract": "relacionado con T07, no nuevo criterio",
+      "status": "CONFIRMADO_PROVEEDOR_ALCANCE_FUNCIONAL_NO_CERTIFICADO",
+      "decision": "No corregir en certificación SSOT; evaluar criticidad y alcance en puerta funcional independiente. El bloque RNG es exacto respecto al benchmark.",
+      "evidence": [
+        "P1.2.4-Dictamen-G1-R-Residual.md"
+      ]
+    },
+    {
+      "id": "B02-F01",
+      "kind": "CORRECCION_FUNCIONAL_AUTORIZADA",
+      "criteria": [
+        "B02"
+      ],
+      "contract": "T05",
+      "status": "CORREGIDO_ACOTADO",
+      "decision": "Preservar la corrección aprobada; no fingir equivalencia histórica del caso corregido.",
+      "evidence": [
+        "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md"
+      ]
+    },
+    {
+      "id": "B02-F02",
+      "kind": "EXCEPCION_FUNCIONAL",
+      "criteria": [
+        "B02"
+      ],
+      "contract": "T05",
+      "status": "PRESERVADO_PROVISIONAL",
+      "decision": "No reabrir sin autorización; no declarar igualdad acumulativa exacta.",
+      "evidence": [
+        "P1.2.3-Dictamen-Correccion-B02-F01-y-Cierre-B.md"
+      ]
+    }
+  ],
+  "guards": {
+    "newTests": 0,
+    "engineChanges": 0,
+    "economyChanges": 0,
+    "mainMerge": false,
+    "packetDStarted": false,
+    "G2Started": false
+  },
+  "decision": "Propuesta: pasar a D únicamente tras autorización de arranque; C abierto, G2–G6 suspendidos; después dictamen global con impedimentos y decisiones explícitas, no aprobación silenciosa."
+}
