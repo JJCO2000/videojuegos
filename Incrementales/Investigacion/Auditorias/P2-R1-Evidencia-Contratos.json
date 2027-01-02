@@ -1,0 +1,1003 @@
+{
+  "schema": "P2-R1-evidencia-regresion-contratos-v1",
+  "date": "2027-01-02",
+  "status": "PASS_R1_ALCANCE_EXISTENTE",
+  "frozen": {
+    "head": "47743447fc7407fb4bcd8972aee97b488e01761f",
+    "tree": "0ff2ea758ab33f6f8a2b92dd83be2c544418d330",
+    "main": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+    "branch": "p12/certificacion-paquete-d",
+    "benchmarkTree": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+    "originalLabTree": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+    "architectureTree": "2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2"
+  },
+  "workflowCommit": "0849250231a7de6f4c8037eae9eb68f6fe10c72e",
+  "run": 53259404502,
+  "job": 164934718567,
+  "conclusion": "success",
+  "environment": {
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "runner": "ubuntu-24.04",
+    "reference": "P2-R0.2-Evidencia-Entorno.json"
+  },
+  "contractResult": {
+    "expectedFileCount": 39,
+    "observedFileCount": 39,
+    "expectedHistoricalCount": 146,
+    "observedCount": 146,
+    "pass": 146,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit": 0,
+    "files": [
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/7b2-presentacion.test.cjs",
+        "blob": "ae86098c72973b56dabf327f9b8df7ca380a7367"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/7c2-presentacion.test.cjs",
+        "blob": "eab00bf9fc54bdc6ee62fc40011def68cda9df63"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-escrituras.test.cjs",
+        "blob": "40cd9e28205cdaf3c812d1788c42348df93929b3"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-funcional-player.test.cjs",
+        "blob": "ee21f31217e82bc3332dfb44cddf05bd5bf50823"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-interfaz.test.cjs",
+        "blob": "7bc6ad999e17dbf68b5351efd515819e8f4f43d4"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-pendientes.test.cjs",
+        "blob": "a7adb4de3a8a884774f6857492f98503b46519a8"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-player.test.cjs",
+        "blob": "149d4f3f1970cdd92695e6af5aea88da1497c76f"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/b3-presentacion.test.cjs",
+        "blob": "5f1eb22b4cc5461f758c666cea5f4748d65dd3fa"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/c2-presentacion.test.cjs",
+        "blob": "38dcf59ba6de76d918215b1243782fd2f6286cb5"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/cardinalidad.test.cjs",
+        "blob": "47a57bc834ffa211901cc5689deb7687f217d55c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/catalogo-presentacion.test.cjs",
+        "blob": "90579ed9b202bf1c04138f900ac37565250febc1"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/cierre-paquetes-player.test.cjs",
+        "blob": "117624f928887a6fe247b4acf2869d8e82d8e174"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/compilacion-rutas.test.cjs",
+        "blob": "69a4d75db65df33e2a914f70db0b4beeef2aba4c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.test.cjs",
+        "blob": "78c95763cf31b3bd402cc42e599cb60210b52915"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/d3-presentacion.test.cjs",
+        "blob": "55f270500066ca9d82e00c865317a351d911bdfa"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/desacoplamiento-presentacion.test.cjs",
+        "blob": "11f95b3fdfa678e30de4baabb083c99f6a81005b"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/duplicaciones-player.test.cjs",
+        "blob": "f675a3f578ef5f0375543beac80ad996a813ca26"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/e2-presentacion.test.cjs",
+        "blob": "f8f1617d03b6c8859f8968c8c783341076f2c3cd"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/economia-progresion.test.cjs",
+        "blob": "6534dc7b260d07d5596dffdc2906027c46cfc763"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/escrituras-interfaz.test.cjs",
+        "blob": "19c7f40a407cc5790008740dff4d034cbf48ad9c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/eventos-economia.test.cjs",
+        "blob": "6b7cb83cf29ceb47246d01987cbd15e12824a232"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/evidencia-player.test.cjs",
+        "blob": "a0f925b2e1823befa8416ecc71b6de9df8ce6580"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/f2-presentacion.test.cjs",
+        "blob": "9b45a7a9627e8f97510194b14994b70e8c584f92"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/g2-presentacion.test.cjs",
+        "blob": "076e5902e6e107349e0a2020051401c49eb94b9a"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/globales-decimal.test.cjs",
+        "blob": "8d886bdb81f72548c33771c4efd6f266778f77ad"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/hj2-presentacion.test.cjs",
+        "blob": "b51a2cc3a3f21d5db02ab354a40a76be9fd15ee7"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/i2-presentacion.test.cjs",
+        "blob": "5924ecb79a41a5106cb355ad79491e36aeb05a45"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/k2-presentacion.test.cjs",
+        "blob": "8aa340b88e0f21c5048f51817f545f52c5937ec9"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/limites-alias-player.test.cjs",
+        "blob": "8d7e1cf175063b0169de7f9c4d3aae1818a68c93"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/n19-presentacion.test.cjs",
+        "blob": "f3d39f503ecbb3cbfce4e7337e00a99e4a3e2775"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/notificaciones-monetarias.test.cjs",
+        "blob": "8823b085ec4159f77176718cbe5113e8ceabfa68"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/pausa.test.cjs",
+        "blob": "77c242b06730c2a47bc55fbcacf14ac6560e37fb"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/presentacion-manual.test.cjs",
+        "blob": "8cb51c855292c4c9eced01be44d4f30c86ebe21b"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/produccion-presentacion.test.cjs",
+        "blob": "4cdff8ae466af20c527f8d48c9c9fb1bdae04ef8"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/recursos.test.cjs",
+        "blob": "7ffa4cb905263acf4a01cfca698a1b1373f3c3bc"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs",
+        "blob": "6553fc3b24b39f09886b193844d8f478a2c9aa95"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/separacion-formulas.test.cjs",
+        "blob": "b0fa05bd38a90ed66c094d5991be46a0f60a39d6"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/ssot.test.cjs",
+        "blob": "83ed82eed0f952f4c5734ce5d459b2587406237e"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/u01-presentacion.test.cjs",
+        "blob": "7da80fc9bd70e30216f36c335bc3c460cc0dade9"
+      }
+    ],
+    "cases": [
+      {
+        "ordinal": 1,
+        "name": "7B2 exact predecessor and scope: 12 consumers, 2 existing boundary files",
+        "status": "ok"
+      },
+      {
+        "ordinal": 2,
+        "name": "7B2-B same registered port, synchronous live receiver, return and error",
+        "status": "ok"
+      },
+      {
+        "ordinal": 3,
+        "name": "7B2-F single formatter delegation: live implementation, exact args, result and thrown error",
+        "status": "ok"
+      },
+      {
+        "ordinal": 4,
+        "name": "7C2 exact predecessor for all 26 consumers and two boundary files",
+        "status": "ok"
+      },
+      {
+        "ordinal": 5,
+        "name": "7C2 modal port: live receiver, arguments, identity, return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 6,
+        "name": "7C2 formatX uses the existing text port; live function, precision, return and error",
+        "status": "ok"
+      },
+      {
+        "ordinal": 7,
+        "name": "AUTH-01 news query is pure and handles mask boundaries",
+        "status": "ok"
+      },
+      {
+        "ordinal": 8,
+        "name": "AUTH-02 speedrun history projection does not rewrite persistent IDs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 9,
+        "name": "AUTH-03 only canonical option watchers persist slider values",
+        "status": "ok"
+      },
+      {
+        "ordinal": 10,
+        "name": "AUTH-04 inversion command retains formula and rejects unavailable, invalid or locked inputs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 11,
+        "name": "AF-T01a exact source reconstruction and same catalogue, eligibility and display names",
+        "status": "ok"
+      },
+      {
+        "ordinal": 12,
+        "name": "AF-T01b registration preserves rejection, duplicate and ordering of UI effects",
+        "status": "ok"
+      },
+      {
+        "ordinal": 13,
+        "name": "AF-T02 threshold, duplicate counts, families, mask boundaries and restored state",
+        "status": "ok"
+      },
+      {
+        "ordinal": 14,
+        "name": "AF-T02b ticker still checks immediately after recording, with one canonical threshold",
+        "status": "ok"
+      },
+      {
+        "ordinal": 15,
+        "name": "AF-N01 exact predecessor hashes, two new modules and bounded composition",
+        "status": "ok"
+      },
+      {
+        "ordinal": 16,
+        "name": "AF-N02 port rejects incomplete or duplicate providers and observes live state synchronously",
+        "status": "ok"
+      },
+      {
+        "ordinal": 17,
+        "name": "AF-T03 actual effective notation fallback, short circuit, real time and threshold",
+        "status": "ok"
+      },
+      {
+        "ordinal": 18,
+        "name": "AF-T04 actual navigation getter, interruption, real clock and threshold",
+        "status": "ok"
+      },
+      {
+        "ordinal": 19,
+        "name": "AF-T05 actual purchase and navigation bodies preserve guards, quote-panel-tab ordering, hidden flags, notification and event",
+        "status": "ok"
+      },
+      {
+        "ordinal": 20,
+        "name": "PEND-01 editor selection rejects missing IDs and repairs numeric identity once",
+        "status": "ok"
+      },
+      {
+        "ordinal": 21,
+        "name": "PEND-02 delete preserves unrelated running script, rejects absent ID, and replaces last script",
+        "status": "ok"
+      },
+      {
+        "ordinal": 22,
+        "name": "PEND-03 fallback preserves persisted text, recompiles, and notifies after transition",
+        "status": "ok"
+      },
+      {
+        "ordinal": 23,
+        "name": "PEND-04 constants and order clear together; cache and redo owner preserve unrelated state",
+        "status": "ok"
+      },
+      {
+        "ordinal": 24,
+        "name": "PEND-05 preset snapshot isolates slot, live glyph and other slots; range and name rules",
+        "status": "ok"
+      },
+      {
+        "ordinal": 25,
+        "name": "PEND-06 imported filter validates shape and numbers; malformed input leaves state untouched",
+        "status": "ok"
+      },
+      {
+        "ordinal": 26,
+        "name": "PEND-07 manual glyph weights preserve old proportional rounding and reject invalid or auto-mode writes",
+        "status": "ok"
+      },
+      {
+        "ordinal": 27,
+        "name": "PEND-08 existing preferred-path setters validate and copy user selection",
+        "status": "ok"
+      },
+      {
+        "ordinal": 28,
+        "name": "PEND-09 credits timer override does not mutate persisted rate or other interval schedules",
+        "status": "ok"
+      },
+      {
+        "ordinal": 29,
+        "name": "PEND-10 manual reality snapshot uses same owner and inputs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 30,
+        "name": "PLAYER-01 exact reconstruction of all pre-change blobs, including news relocation",
+        "status": "ok"
+      },
+      {
+        "ordinal": 31,
+        "name": "PLAYER-02 rift currency setter preserves spend and percentage across inputs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 32,
+        "name": "PLAYER-03 achievement post-increment and unlock guard preserve old behavior",
+        "status": "ok"
+      },
+      {
+        "ordinal": 33,
+        "name": "PLAYER-04 news writes, duplicates, boundaries, migration and pure queries match prior owner",
+        "status": "ok"
+      },
+      {
+        "ordinal": 34,
+        "name": "B3-01: six exact predecessor blobs, five removed direct calls, no replacement of original authority",
+        "status": "ok"
+      },
+      {
+        "ordinal": 35,
+        "name": "B3-02: all three existing-provider routes preserve live receiver, arguments, return, exceptions and registration",
+        "status": "ok"
+      },
+      {
+        "ordinal": 36,
+        "name": "C2-01: exactly three redirections through existing port, exact predecessor hash",
+        "status": "ok"
+      },
+      {
+        "ordinal": 37,
+        "name": "P1.1-01 seven persistent arrays preserve exact legacy index sequences",
+        "status": "ok"
+      },
+      {
+        "ordinal": 38,
+        "name": "P1.1-02 actual accessors and autobuyer getter counts match legacy",
+        "status": "ok"
+      },
+      {
+        "ordinal": 39,
+        "name": "P1.1-03 eight template loops project exactly the original cardinality",
+        "status": "ok"
+      },
+      {
+        "ordinal": 40,
+        "name": "P1.1-04 hypothetical smaller counts propagate in structural fragments only",
+        "status": "ok"
+      },
+      {
+        "ordinal": 41,
+        "name": "P1.1-05 multiplier projection arrays and loops preserve sentinel and legacy size",
+        "status": "ok"
+      },
+      {
+        "ordinal": 42,
+        "name": "CAT-01: exact previous blobs reconstructed from 700 relocated callbacks, remaining classified",
+        "status": "ok"
+      },
+      {
+        "ordinal": 43,
+        "name": "CAT-02: actual registry enforces single ownership, preserves getter invocation, and rejects missing/duplicate entries",
+        "status": "ok"
+      },
+      {
+        "ordinal": 44,
+        "name": "CAT-03: all real generated bridges delegate only to their unique registered callback; keys/descriptor and arity preserved",
+        "status": "ok"
+      },
+      {
+        "ordinal": 45,
+        "name": "PACK-01 exact predecessor blobs and new owner identity",
+        "status": "ok"
+      },
+      {
+        "ordinal": 46,
+        "name": "PACK-02 Teresa grant: unlock/reset remain distinct and equivalent with all guards",
+        "status": "ok"
+      },
+      {
+        "ordinal": 47,
+        "name": "PACK-03 manual preset operations preserve naming, validation, slots, UI event order",
+        "status": "ok"
+      },
+      {
+        "ordinal": 48,
+        "name": "PACK-04 preset projections expose snapshots and refresh after a write",
+        "status": "ok"
+      },
+      {
+        "ordinal": 49,
+        "name": "PACK-05 Automator query preserves strict lookup, exposes copy, and leaves live editing separate",
+        "status": "ok"
+      },
+      {
+        "ordinal": 50,
+        "name": "PACK-06 cosmetic map queries preserve values and never mutate persisted fields",
+        "status": "ok"
+      },
+      {
+        "ordinal": 51,
+        "name": "PACK-07 preference getter copy does not bypass unchanged setter",
+        "status": "ok"
+      },
+      {
+        "ordinal": 52,
+        "name": "P0.2-01: configuration resolves the classified entry, template, and existing generated modules",
+        "status": "ok"
+      },
+      {
+        "ordinal": 53,
+        "name": "P0.2-02: existing build hooks point to canonical targets rather than the former layout",
+        "status": "ok"
+      },
+      {
+        "ordinal": 54,
+        "name": "P0.2-03: original manifest and lock are aligned for direct dependency declarations",
+        "status": "ok"
+      },
+      {
+        "ordinal": 55,
+        "name": "EVENT-01: all consumers preserve their exact previous blobs and protected files are untouched",
+        "status": "ok"
+      },
+      {
+        "ordinal": 56,
+        "name": "EVENT-02: canonical contract is standalone, contains exactly 53 ordered legacy keys and retains the same alias instance",
+        "status": "ok"
+      },
+      {
+        "ordinal": 57,
+        "name": "EVENT-03: EventHub preserves order, argument envelope, duplicate registration and offAll semantics",
+        "status": "ok"
+      },
+      {
+        "ordinal": 58,
+        "name": "D3: exact redirections via existing port and predecessor hash src/sistemas/progresion/niveles/core/celestials/V.js",
+        "status": "ok"
+      },
+      {
+        "ordinal": 59,
+        "name": "D3: exact redirections via existing port and predecessor hash src/sistemas/progresion/niveles/core/celestials/enslaved.js",
+        "status": "ok"
+      },
+      {
+        "ordinal": 60,
+        "name": "LAYER-01 saved enum IDs and display labels are exactly legacy values",
+        "status": "ok"
+      },
+      {
+        "ordinal": 61,
+        "name": "LAYER-02 numerical parser bodies identical; invalid and formatted inputs preserve existing behavior",
+        "status": "ok"
+      },
+      {
+        "ordinal": 62,
+        "name": "LAYER-03 ports require exactly one adapter and preserve arguments and shared busy flag",
+        "status": "ok"
+      },
+      {
+        "ordinal": 63,
+        "name": "LAYER-04 quote bit authority, deduplicated unlock and cached lazy line preserve history",
+        "status": "ok"
+      },
+      {
+        "ordinal": 64,
+        "name": "LAYER-05 prestige animation mapping shares existing handler and exact durations",
+        "status": "ok"
+      },
+      {
+        "ordinal": 65,
+        "name": "LAYER-06 prestige delay and business statements preserved except presentation call",
+        "status": "ok"
+      },
+      {
+        "ordinal": 66,
+        "name": "7E2 synchronous new operations use live authorities, preserve receiver, order and errors",
+        "status": "ok"
+      },
+      {
+        "ordinal": 67,
+        "name": "DUP-01 reconstruct exact sources and ensure one authority per duplicated operation",
+        "status": "ok"
+      },
+      {
+        "ordinal": 68,
+        "name": "DUP-02 Replicanti APIs preserve identity and one write even after state replacement",
+        "status": "ok"
+      },
+      {
+        "ordinal": 69,
+        "name": "DUP-03 both actual dilation purchase paths preserve debit, guard, effect and ID10 distinction",
+        "status": "ok"
+      },
+      {
+        "ordinal": 70,
+        "name": "E2-01: exact source, port and adapter predecessor blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 71,
+        "name": "E2-02: infinity route forwards exact receiver, arguments, return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 72,
+        "name": "ECON-01 reduce goal: canonical ID, eligibility and funds; one debit and original completion sequence",
+        "status": "ok"
+      },
+      {
+        "ordinal": 73,
+        "name": "ECON-02 study reward claimed once, no reward outside run",
+        "status": "ok"
+      },
+      {
+        "ordinal": 74,
+        "name": "ECON-03 hint purchase checks current availability and funds, no debit when exhausted",
+        "status": "ok"
+      },
+      {
+        "ordinal": 75,
+        "name": "ECON-04 galaxy unlock uses existing access criterion and emits once",
+        "status": "ok"
+      },
+      {
+        "ordinal": 76,
+        "name": "ECON-05 glyph creation only consumes current resource after successful insert",
+        "status": "ok"
+      },
+      {
+        "ordinal": 77,
+        "name": "ECON-06 extracted preview enum retains all three states and fallback behavior",
+        "status": "ok"
+      },
+      {
+        "ordinal": 78,
+        "name": "PW-N01 exact predecessor and bounded owner identity",
+        "status": "ok"
+      },
+      {
+        "ordinal": 79,
+        "name": "PW-002/003 same quote, debit, selection, guard and repeated purchase for both modes",
+        "status": "ok"
+      },
+      {
+        "ordinal": 80,
+        "name": "PW-N03 sidebar manual selection retains raw mode, shared authority and live state replacement",
+        "status": "ok"
+      },
+      {
+        "ordinal": 81,
+        "name": "PW-147/150 old text and state match explicit consumption and legacy getter, including wrap and queue lower boundary",
+        "status": "ok"
+      },
+      {
+        "ordinal": 82,
+        "name": "PW-N05 ticker consumes one text per preparation; ordinary and dynamic paths preserve cadence",
+        "status": "ok"
+      },
+      {
+        "ordinal": 83,
+        "name": "C5-01: exact predecessor reconstruction, three former GameUI consumers and single registration",
+        "status": "ok"
+      },
+      {
+        "ordinal": 84,
+        "name": "C5-02: missing, invalid and duplicate providers rejected; exact argument and return forwarding",
+        "status": "ok"
+      },
+      {
+        "ordinal": 85,
+        "name": "C5-03: real adapter resolves GameUI lazily, preserves receiver, argument identity, result and exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 86,
+        "name": "EVID-01: historical patches reverse to exact predecessor blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 87,
+        "name": "EVID-02 DW-047/061: clock coordination, storage cap and hint timing",
+        "status": "ok"
+      },
+      {
+        "ordinal": 88,
+        "name": "EVID-03 DW-059/060: EC timer consumed in tick and free ticks never removed by production",
+        "status": "ok"
+      },
+      {
+        "ordinal": 89,
+        "name": "EVID-04 DW-073–076: same tick updates base, next threshold and softcapped total in order",
+        "status": "ok"
+      },
+      {
+        "ordinal": 90,
+        "name": "EVID-05 DW-439/445: bulk purchase and snapshot restoration are distinct domain transactions",
+        "status": "ok"
+      },
+      {
+        "ordinal": 91,
+        "name": "EVID-06 DW-124: old malformed import expands slots, fixed parser rejects before side effects",
+        "status": "ok"
+      },
+      {
+        "ordinal": 92,
+        "name": "EVID-07 DW-515/516: both sampled branches retain allocation and invalidate a primed cache once",
+        "status": "ok"
+      },
+      {
+        "ordinal": 93,
+        "name": "F2-01: exact source, port and adapter predecessor blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 94,
+        "name": "F2-02: blackHole route forwards exact receiver, arguments, return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 95,
+        "name": "G2-01: exact source, port and adapter predecessor blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 96,
+        "name": "G2-02: strike route forwards exact receiver, arguments, return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 97,
+        "name": "GLOBAL-01: only explicit Decimal import added; exact prior blob preserved in each selected file",
+        "status": "ok"
+      },
+      {
+        "ordinal": 98,
+        "name": "GLOBAL-02: shared constructor uses existing dependency; legacy bootstrap alias retained",
+        "status": "ok"
+      },
+      {
+        "ordinal": 99,
+        "name": "HJ2-01: exact predecessor blobs and no change to port or adapter",
+        "status": "ok"
+      },
+      {
+        "ordinal": 100,
+        "name": "HJ2-02: success and requestUpdate resolve live receiver, forward return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 101,
+        "name": "I2-01: four exact call substitutions, preserved protected and startup references, port and adapter byte-identical",
+        "status": "ok"
+      },
+      {
+        "ordinal": 102,
+        "name": "I2-02: requestUpdate remains synchronous for repeated calls, live receiver, exact return and exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 103,
+        "name": "K2-01: exact source, port and adapter predecessor blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 104,
+        "name": "K2-02: automator and error preserve live receiver, arguments, return and synchronous exception",
+        "status": "ok"
+      },
+      {
+        "ordinal": 105,
+        "name": "ALIAS-01: exact runtime patches reconstruct pre-cut blobs",
+        "status": "ok"
+      },
+      {
+        "ordinal": 106,
+        "name": "ALIAS-02: reset all preserves state, map replacement and event order",
+        "status": "ok"
+      },
+      {
+        "ordinal": 107,
+        "name": "ALIAS-03: reset one preserves map identities, undefined keys, and other types",
+        "status": "ok"
+      },
+      {
+        "ordinal": 108,
+        "name": "ALIAS-04: history snapshots preserve values and prevent nested writes into save",
+        "status": "ok"
+      },
+      {
+        "ordinal": 109,
+        "name": "C6C-N19-01: three exact predecessor blobs; one call and one import in N19",
+        "status": "ok"
+      },
+      {
+        "ordinal": 110,
+        "name": "C6C-N19-02: live provider and method receiver, exact arguments and return identity, synchronous repeated use",
+        "status": "ok"
+      },
+      {
+        "ordinal": 111,
+        "name": "C6C-N19-03: missing, incomplete or duplicate registration and exceptions cannot silently succeed",
+        "status": "ok"
+      },
+      {
+        "ordinal": 112,
+        "name": "C6C-N19-04: consumer rejection with unavailable registration retains flags, permitted path stays independent",
+        "status": "ok"
+      },
+      {
+        "ordinal": 113,
+        "name": "C5B-01: three exact predecessor blobs, single sync boundary and no direct presentation reference in currency",
+        "status": "ok"
+      },
+      {
+        "ordinal": 114,
+        "name": "C5B-02: missing, invalid and duplicate providers rejected; delegate immediate call",
+        "status": "ok"
+      },
+      {
+        "ordinal": 115,
+        "name": "C5B-03: adapter resolves both live authorities at call time, receivers, order and repeated invocation",
+        "status": "ok"
+      },
+      {
+        "ordinal": 116,
+        "name": "C5B-04: exceptions short-circuit, retain previous effects and never silently succeed",
+        "status": "ok"
+      },
+      {
+        "ordinal": 117,
+        "name": "PAUSE-01 all deliberate off routes disable auto-release on successful pause",
+        "status": "ok"
+      },
+      {
+        "ordinal": 118,
+        "name": "PAUSE-02 automatic policy preserved; unpause never re-enables/disables release",
+        "status": "ok"
+      },
+      {
+        "ordinal": 119,
+        "name": "PAUSE-03 rejected and locked transitions do not mutate state",
+        "status": "ok"
+      },
+      {
+        "ordinal": 120,
+        "name": "PAUSE-04 projections have explicit input and no auto-release watcher; domain owns write",
+        "status": "ok"
+      },
+      {
+        "ordinal": 121,
+        "name": "MANUAL-01: 21 audited references; 8 exact pre-intervention data blobs and all prior sidecars reconstructed",
+        "status": "ok"
+      },
+      {
+        "ordinal": 122,
+        "name": "MANUAL-02: compare real old and new shared formatters, alias identity, and captured callbacks across cases",
+        "status": "ok"
+      },
+      {
+        "ordinal": 123,
+        "name": "MANUAL-03: factory closure preserves observable order and receiver on both maxed and non-maxed routes",
+        "status": "ok"
+      },
+      {
+        "ordinal": 124,
+        "name": "C6B-01: exact predecessor blobs; two imports and two update invocations only",
+        "status": "ok"
+      },
+      {
+        "ordinal": 125,
+        "name": "C6B-02: existing port resolves live UI receiver synchronously, repeated calls and return identity",
+        "status": "ok"
+      },
+      {
+        "ordinal": 126,
+        "name": "C6B-03: missing/incomplete/duplicate registration and exceptions do not silently succeed",
+        "status": "ok"
+      },
+      {
+        "ordinal": 127,
+        "name": "REC-01: canonical catalog has unique IDs, category, provenance and actual literal source references",
+        "status": "ok"
+      },
+      {
+        "ordinal": 128,
+        "name": "REC-02: only the 13 audited compile/HTML references are eligible for explicit temporary omission",
+        "status": "ok"
+      },
+      {
+        "ordinal": 129,
+        "name": "P0.1: all original internal references preserve their exact destination; SSOT owners resolve",
+        "status": "ok"
+      },
+      {
+        "ordinal": 130,
+        "name": "P1.1c: no static module dependency cycles in mapped sources and explicit owners",
+        "status": "ok"
+      },
+      {
+        "ordinal": 131,
+        "name": "PROJ-01: 20 projections relocated exactly once; every prior blob reconstructs from narrow authorized patches",
+        "status": "ok"
+      },
+      {
+        "ordinal": 132,
+        "name": "PROJ-02: shared galaxy factors preserve exact original evaluation statements and numerical cases",
+        "status": "ok"
+      },
+      {
+        "ordinal": 133,
+        "name": "PROJ-03: production and projections share one owner; legacy UI database alias and direct UI consumers coincide by import",
+        "status": "ok"
+      },
+      {
+        "ordinal": 134,
+        "name": "SSOT-01: 16 initial cost values select the original DC keys",
+        "status": "ok"
+      },
+      {
+        "ordinal": 135,
+        "name": "SSOT-02: 16 constructor values and Infinity IP requirement exactly equal original",
+        "status": "ok"
+      },
+      {
+        "ordinal": 136,
+        "name": "SSOT-03: both costs derive from one owner; no tables remain in consumer constructors",
+        "status": "ok"
+      },
+      {
+        "ordinal": 137,
+        "name": "SSOT-04: purchase multiplier, motor and display match legacy 2×3×8 individual cases",
+        "status": "ok"
+      },
+      {
+        "ordinal": 138,
+        "name": "SSOT-05: aggregate multiplier keeps original producing filter/order",
+        "status": "ok"
+      },
+      {
+        "ordinal": 139,
+        "name": "SSOT-06: all 10 achievement IDs and ordering unchanged, both consumers",
+        "status": "ok"
+      },
+      {
+        "ordinal": 140,
+        "name": "SSOT-07: exact requirement logic and visible description preserved at 9 boundaries",
+        "status": "ok"
+      },
+      {
+        "ordinal": 141,
+        "name": "SSOT-08: new imports resolve to their sole owner; no syntax errors in modified files",
+        "status": "ok"
+      },
+      {
+        "ordinal": 142,
+        "name": "SSOT-09: both eight-tier families share initial and reset costs; reset state matches legacy",
+        "status": "ok"
+      },
+      {
+        "ordinal": 143,
+        "name": "SSOT-10: change the single owner in memory; startup and reset follow, other tiers unchanged",
+        "status": "ok"
+      },
+      {
+        "ordinal": 144,
+        "name": "C6C-01: exactly one import and one call; all remaining U01 source bytes equal predecessor",
+        "status": "ok"
+      },
+      {
+        "ordinal": 145,
+        "name": "C6C-02: blocked purchase does not touch an unregistered port; committed purchase propagates missing registration",
+        "status": "ok"
+      },
+      {
+        "ordinal": 146,
+        "name": "C6C-03: actual route resolves the live UI receiver synchronously and propagates identical error after commit",
+        "status": "ok"
+      }
+    ],
+    "comparison": {
+      "historicalJob": 164359191685,
+      "missing": [],
+      "extra": [],
+      "changedBlobs": [],
+      "duplicateNames": [],
+      "orderEqual": true
+    }
+  },
+  "a07": {
+    "exit": 0,
+    "result": {
+      "base": "31e1aa2090c32259fc739d094cd61ec8b3b47eb1",
+      "decimalVersion": "2.0.0",
+      "files": 4,
+      "counts": {
+        "ID": 15552,
+        "TD": 15552,
+        "EC11": 2016,
+        "aggregate": 2448,
+        "activity": 10368,
+        "order": 31104
+      },
+      "exactSourceReconstruction": true,
+      "exactDecimalAndReadOrder": true,
+      "scope": "Actual motor multiplier and UI value/active AST; controlled effect dependencies, numeric tiers as parsed by BreakdownEntryInfo; not all game states or browser."
+    },
+    "script": {
+      "path": "Incrementales/Investigacion/Auditorias/verificar-a07-autoridad.cjs",
+      "blob": "9466cf30419b8e2338368e8e6d7a1169bf9facf8",
+      "manifest": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.2-A07-cambios.json",
+        "blob": "fbcde7bbaa7a9fbbfe8b29c6ff6ee86c9ba31a0b"
+      },
+      "case": "A07_RESULT (single existing aggregate with fixed matrix)",
+      "requiresGitHistory": "31e1aa2090c32259fc739d094cd61ec8b3b47eb1"
+    }
+  },
+  "integrity": {
+    "checkoutCleanInitial": true,
+    "trackedDiffEmpty": true,
+    "untrackedBeforeCleanup": "node_modules only",
+    "untrackedAfterCleanup": "empty",
+    "dist": "absent",
+    "main": "identical",
+    "sourceChanges": 0,
+    "economyChanges": 0,
+    "sourceRestored": true
+  },
+  "limits": [
+    "No browser integration or game session; only historical contracts and exact A07 fixed matrix.",
+    "A07 counters are overlapping assertions/read traces, not independent gameplay scenarios.",
+    "P-05 and registered historical functional differences remain unchanged; no new corrections or reversions.",
+    "No fresh runtime A/B/C results in R1; R2 not started."
+  ],
+  "rawMarkers": [
+    "2027-01-02T06:20:28.6363764Z R1_FROZEN_IDENTITY_OK 47743447fc7407fb4bcd8972aee97b488e01761f",
+    "2027-01-02T06:20:31.9945135Z # tests 146",
+    "2027-01-02T06:20:31.9945242Z # suites 0",
+    "2027-01-02T06:20:31.9945354Z # pass 146",
+    "2027-01-02T06:20:31.9945463Z # fail 0",
+    "2027-01-02T06:20:31.9945572Z # cancelled 0",
+    "2027-01-02T06:20:31.9945686Z # skipped 0",
+    "2027-01-02T06:20:31.9945794Z # todo 0",
+    "2027-01-02T06:20:31.9946053Z R1_CONTRACTS_EXIT=0",
+    "2027-01-02T06:20:43.0907383Z R1_LOCK_INSTALL_OK",
+    "2027-01-02T06:20:58.1344465Z R1_A07_EXIT=0",
+    "2027-01-02T06:20:58.1529536Z R1_STATUS_BEFORE_INSTALL_CLEANUP",
+    "2027-01-02T06:21:04.4300612Z R1_STATUS_AFTER_INSTALL_CLEANUP",
+    "2027-01-02T06:21:04.4534018Z R1_SOURCE_INTEGRITY_OK 47743447fc7407fb4bcd8972aee97b488e01761f",
+    "2027-01-02T06:21:04.4675255Z R1_RAW_GATE prepare=success contracts=success install=success a07=success integrity=success"
+  ],
+  "cleanup": [
+    "2027-01-02T06:20:58.1529536Z R1_STATUS_BEFORE_INSTALL_CLEANUP",
+    "2027-01-02T06:20:58.1615783Z ?? Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/node_modules/",
+    "2027-01-02T06:21:04.4300612Z R1_STATUS_AFTER_INSTALL_CLEANUP",
+    "2027-01-02T06:21:04.4534018Z R1_SOURCE_INTEGRITY_OK 47743447fc7407fb4bcd8972aee97b488e01761f"
+  ]
+}
