@@ -85,6 +85,28 @@ P1-001/002/003: propietarios, duplicaciones, regla central; reutilizar registros
 
 No se asignan PASS nuevos ni se reejecutan pruebas. En P2 la meta es comprobar lo que existe, no arreglar cada hallazgo. Se usará la comparación de referencia original y copia experimental, más estado/tiempo/seed y evidencia ya existente donde aplique. Si una discrepancia es legado, se registra y se conserva; si es una desviación introducida no ratificada, se canaliza a decisión. No usar tolerancias para ocultar discrepancias deterministas. Sin nuevas capas, puertos, configuración, generalización N, cambio de RNG o balance, conexión online, descargas de recursos excluidos ni publicación.
 
-**Decisión pendiente antes de ejecutar otra etapa:** ratificar qué excepciones históricas se conservan en la copia experimental (principalmente B02-F01 y R15, además de validaciones/consultas/caché identificadas), o exigir comparación estricta del comportamiento original para cada una. Se recomienda congelar ambas referencias y no revertir en bloque; cualquier reversión futura requerirá autorización específica, diff mínimo y comprobación de que no rompe reorganizaciones posteriores. Esto no es un nuevo proyecto de corrección. Si no se obtiene evidencia o aprobación, mantener gate integral bloqueado, sin forzar P2. P-05 sigue separado y protegido; A/B certificación acotada, C/D límites conservados, G2–G6 suspendidos.
+**Disposición ratificada por el usuario (2027-01-01):** las correcciones históricas y cualquier diferencia funcional que se detecte pasan al registro de revisión funcional futura; estudiar individualmente, no revertir en bloque ni corregir ahora. La ratificación es de la separación de alcance, no aprobación automática de cada resultado corregido. Se autoriza preparar P2 y se acuerda la necesidad de una regresión integral del alcance existente; las discrepancias deben quedar visibles y la certificación integral continúa condicionada. P-05 sigue separado y protegido; A/B certificación acotada, C/D límites conservados, G2–G6 suspendidos. Véase [preparación P2](P2-Preparacion-Regresion-Integral.md).
 
 Control de esta intervención: 0 ejecuciones nuevas, 0 cambios de código o economía, 0 reversiones, sin fusión. Rama de trabajo sólo recibe este documento; main intacta.
+
+## 7. Registro de revisión funcional futura (canónico, no backlog de implementación actual)
+
+El usuario solicita destacar lo ya corregido para poder revisarlo después. Se conserva cada cambio en la copia experimental **tal como está** hasta su revisión individual. Las siguientes entradas indexan las evidencias y efectos descritos en §2–3; no son un mandato de corregir, revertir ni ratificar económicamente, ni un conteo de defectos disjuntos. Sus IDs históricos no se renumeran.
+
+| Entrada de seguimiento | Intervención histórica aplicada o diferencia de contrato | Estado para revisión futura |
+|---|---|---|
+| RF-01 / B02-F01 | Débito de compra masiva limitada (§2, 99,900,000 AM de diferencia en B101) | Aplicada; destacada, autorización económica específica pendiente de ratificación inequívoca. |
+| RF-02 / R15 | Pausa deliberada y auto-release (§3) | Aplicada; revisar política original/actual por ruta. |
+| RF-03 / P1.1 economía/progresión | Guardas de seis comandos de dominio y rechazos adicionales | Aplicadas; distinguir entradas normales y obsoletas/repetidas. |
+| RF-04 / P1.1d | NewsHandler.hasSeenNews: consulta sin mutar historial | Aplicada; diferencia observable de consultas y posible desbloqueo. |
+| RF-05 / P1.1d | Opciones redundantes, proyección de récord, validación Black Hole | Aplicadas; diferencias de efectos laterales/entradas. |
+| RF-06 / P1.1e | Recuperación/selección/borrado de Automator, presets glifos | Aplicadas; identidad, eventos, guardas y casos inválidos. |
+| RF-07 / P1.1e | Validación filtros/pesos, invalidación de chequeo, créditos 33 ms | Aplicadas; contratos y eventual momento de evaluación. |
+| RF-08 / EVID-06 | Importación Automator, slots válidos y registros completos | Aplicada; rechazo de entrada antes aceptada. |
+| RF-09 / EVID-07 | Invalidación de caché de sacrificio amplificado Reality | Aplicada; recomputación de derivado anteriormente obsoleto. |
+| RF-10 / P1.1m cortes 9/11 | Snapshots de alias y contenedores | Aplicadas; cambios de identidad/contrato de referencia. |
+| RF-11 / P1.1n AF-03–06 y posteriores | Fail-fast de proveedor de presentación | Aplicada; condición de integración inválida, no cambio económico demostrado. |
+
+Por separado, los hallazgos **no corregidos** ya enumerados en §4 y en la [conciliación de alcance](P1.2-Conciliacion-Alcance.md) (B02-F02, C02/C05-F01, C03-R2P/R2K, G1-R-F01, G101:116, emoji, 7G-F01/F02, 7H-F01/F02, CO-110, AL-202 y demás protegidos) conservan su disposición; no clasificarlos como cambios aplicados. D05 es limitación arquitectónica, no error de juego demostrado. No crear proyecto de reparación a partir de esta lista.
+
+Procedimiento para toda diferencia nueva en P2: registrar identidad, fuente/commit/fixture, regla original, resultado previo y actual, alcance, clasificación (legado, diferencia introducida, evidencia insuficiente o equivalencia), posible efecto y prueba asociada. Añadir a este registro si es realmente una diferencia funcional nueva, sin duplicar un caso ya identificado. **Toda corrección futura requiere decisión individual, preservación de las reorganizaciones que funcionan, diff mínimo y regresión autorizada.** No modificar el criterio de prueba para ocultar diferencias; los casos siguen visibles en los resultados crudos. Este registro pertenece al plan de revisión funcional posterior, no a la reorganización SSOT vigente ni a un permiso de implementación. 
