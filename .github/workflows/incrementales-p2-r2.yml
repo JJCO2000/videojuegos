@@ -1,0 +1,191 @@
+name: Incrementales - P2 R2 integracion acumulada
+on:
+  push:
+    branches: [p12/certificacion-paquete-d]
+    paths:
+      - '.github/workflows/incrementales-p2-r2.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FROZEN_SHA: '47743447fc7407fb4bcd8972aee97b488e01761f'
+      LAB: Incrementales/Laboratorio/Arquitectura-Objetivo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '47743447fc7407fb4bcd8972aee97b488e01761f'
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            Incrementales/Laboratorio/Arquitectura-Objetivo
+            Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22.23.5'
+      - name: Confirmar candidato y 29 probes congelados
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          test "$(git rev-parse HEAD^{tree})" = 0ff2ea758ab33f6f8a2b92dd83be2c544418d330
+          test "$(git rev-parse HEAD:Incrementales/Benchmarking/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:Incrementales/Laboratorio/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git hash-object 'Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs')" = 'f4a5b2a38086eba222ad8129dfa33e6d0020c724'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs')" = 'e57f91c20f1922c49b985ad3035d53588953b630'
+          echo 'R2_PROBE 1 e57f91c20f1922c49b985ad3035d53588953b630 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs')" = 'b44347bb8505ea795b455fd2301f29d589f726f6'
+          echo 'R2_PROBE 2 b44347bb8505ea795b455fd2301f29d589f726f6 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs')" = '2dcc78212df245861164dfc40cff8fb6daefed99'
+          echo 'R2_PROBE 3 2dcc78212df245861164dfc40cff8fb6daefed99 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs')" = '0f75c853ade69bc7f4be413942048335e78eff96'
+          echo 'R2_PROBE 4 0f75c853ade69bc7f4be413942048335e78eff96 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs')" = 'f9652c9d12a7926b3646eb226c3b7ac38f77dd94'
+          echo 'R2_PROBE 5 f9652c9d12a7926b3646eb226c3b7ac38f77dd94 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs')" = '84d21d2f8656e44196ded2c988ce0d3550151f41'
+          echo 'R2_PROBE 6 84d21d2f8656e44196ded2c988ce0d3550151f41 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs')" = '109e31e0f36d99ed6f49001228f4a11f53ae13e7'
+          echo 'R2_PROBE 7 109e31e0f36d99ed6f49001228f4a11f53ae13e7 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs')" = '99893dab6d9846a9a54dee92765f11fb43c67edc'
+          echo 'R2_PROBE 8 99893dab6d9846a9a54dee92765f11fb43c67edc Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs')" = 'ec04523282387d924952a8be039b5d40fea01f2b'
+          echo 'R2_PROBE 9 ec04523282387d924952a8be039b5d40fea01f2b Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs')" = '3a91e98258e5829cc75bc81a6ba536ae337e07a5'
+          echo 'R2_PROBE 10 3a91e98258e5829cc75bc81a6ba536ae337e07a5 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs')" = '84d2993dfe4350be18fe1e142002b23c44690e47'
+          echo 'R2_PROBE 11 84d2993dfe4350be18fe1e142002b23c44690e47 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs')" = '41a5f2315a4d33d941473f7387129f8d0153635f'
+          echo 'R2_PROBE 12 41a5f2315a4d33d941473f7387129f8d0153635f Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs')" = '75b65c57c897421a986d1d2559f9f47e95198785'
+          echo 'R2_PROBE 13 75b65c57c897421a986d1d2559f9f47e95198785 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs')" = 'ccbfbe998b81c2ce2cc906b007027e6f5c0bdf46'
+          echo 'R2_PROBE 14 ccbfbe998b81c2ce2cc906b007027e6f5c0bdf46 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs')" = '0229ea6d7aa2aa23974f29b8b764aa64ac1ac2ea'
+          echo 'R2_PROBE 15 0229ea6d7aa2aa23974f29b8b764aa64ac1ac2ea Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs')" = '927e598a7097521d927ab225f5ea8a76b60ccd59'
+          echo 'R2_PROBE 16 927e598a7097521d927ab225f5ea8a76b60ccd59 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs')" = '2f8fb6288ed179296583b3f2258ee2819537454f'
+          echo 'R2_PROBE 17 2f8fb6288ed179296583b3f2258ee2819537454f Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs')" = 'a0276811003bffaff156500d016f507c30340340'
+          echo 'R2_PROBE 18 a0276811003bffaff156500d016f507c30340340 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs')" = '596fcbd838925daf00dd6a423478e2e50d46c3a7'
+          echo 'R2_PROBE 19 596fcbd838925daf00dd6a423478e2e50d46c3a7 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs')" = '54baacd324b68a2a604af3f023a8e19b035d5eb6'
+          echo 'R2_PROBE 20 54baacd324b68a2a604af3f023a8e19b035d5eb6 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs')" = '8548a69c4419816fa1a26ddef85f59b9a575ed40'
+          echo 'R2_PROBE 21 8548a69c4419816fa1a26ddef85f59b9a575ed40 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs')" = 'bf80c00a72621bc3b5e4dccaafa0b41e0be3e684'
+          echo 'R2_PROBE 22 bf80c00a72621bc3b5e4dccaafa0b41e0be3e684 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-complemento.cjs')" = '96f05caa7ebdffc1ad117961ec9b670be133429f'
+          echo 'R2_PROBE 23 96f05caa7ebdffc1ad117961ec9b670be133429f Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-complemento.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-ultimo.cjs')" = '03e2c8c538240ba0eb593cb9618bd718b783622d'
+          echo 'R2_PROBE 24 03e2c8c538240ba0eb593cb9618bd718b783622d Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-ultimo.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs')" = 'a36d490ffac9793f0796d2fbdba170f83ee74f6e'
+          echo 'R2_PROBE 25 a36d490ffac9793f0796d2fbdba170f83ee74f6e Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs')" = 'cf90cb1298c4139e36dcf37f19750659f971bc06'
+          echo 'R2_PROBE 26 cf90cb1298c4139e36dcf37f19750659f971bc06 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2.cjs')" = 'ba269ea07a5b71aea0ce5efb9bbd0135a35cd9d4'
+          echo 'R2_PROBE 27 ba269ea07a5b71aea0ce5efb9bbd0135a35cd9d4 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2-complemento.cjs')" = '1a7f01c9a6d30447d5eb6fa629c8bf299054fdd3'
+          echo 'R2_PROBE 28 1a7f01c9a6d30447d5eb6fa629c8bf299054fdd3 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2-complemento.cjs'
+          test "$(git hash-object 'Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7h3.cjs')" = '20be50f09d68a6b4a47d34fa425e98e8a6e0bfd6'
+          echo 'R2_PROBE 29 20be50f09d68a6b4a47d34fa425e98e8a6e0bfd6 Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7h3.cjs'
+          echo "R2_FROZEN_IDENTITY_OK $(git rev-parse HEAD)"
+      - name: Instalar lockfile y navegador aislado
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          test ! -e node_modules
+          test ! -e dist
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/p2-chromium"
+          npm install --prefix "$RUNNER_TEMP/p03-browser" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/p03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Una regresion nueva con runner y 29 probes historicos
+        id: runtime
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          runner="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs"
+          export C7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs"
+          export B7_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs"
+          export EC03_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs"
+          export PROD_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs"
+          export IPMULT_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs"
+          export VISUAL_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs"
+          export N19_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs"
+          export GLYPH_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs"
+          export STUDIES_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs"
+          export B_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs"
+          export C_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs"
+          export D_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs"
+          export E_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs"
+          export F_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs"
+          export G_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs"
+          export HJ_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs"
+          export K1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs"
+          export I1_BROWSER_PROBE="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs"
+          export D7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs"
+          export D7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs"
+          export D7_G101="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs"
+          export E7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs"
+          export E7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-complemento.cjs"
+          export E7_LAST="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-ultimo.cjs"
+          export F7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs"
+          export F7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs"
+          export G7_INITIAL="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2.cjs"
+          export G7_EXTRA="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2-complemento.cjs"
+          lab="$GITHUB_WORKSPACE/Incrementales/Laboratorio/Arquitectura-Objetivo"
+          audit="$GITHUB_WORKSPACE/Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor"
+          export H7_PROBE="$audit/probe-navegador-corte-7h3.cjs"
+          restore_instrumentation() {
+            rc=$?
+            trap - EXIT
+            git restore --worktree -- "$lab" || exit 1
+            git diff --exit-code HEAD -- || exit 1
+            echo R2_INSTRUMENTATION_RESTORED
+            exit "$rc"
+          }
+          trap restore_instrumentation EXIT
+          node "$audit/instrumentar-corte-7h3.cjs" "$lab"
+          python - "$runner" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          anchor=" } finally {await browser.close();server.close();}"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,"  await require(process.env.EC03_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.PROD_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.IPMULT_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.VISUAL_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.N19_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.GLYPH_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.STUDIES_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.E_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.F_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.G_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.HJ_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.K1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.I1_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.B7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.C7_BROWSER_PROBE)(browser,scenario,ready);\n  await require(process.env.D7_INITIAL)(browser,scenario,ready);\n  await require(process.env.D7_EXTRA)(browser,scenario,ready);\n  await require(process.env.D7_G101)(browser,scenario,ready);\n  await require(process.env.E7_INITIAL)(browser,scenario,ready);\n  await require(process.env.E7_EXTRA)(browser,(b,id,t,fn)=>id===\"E708\"?Promise.resolve():scenario(b,id,t,fn),ready);\n  await require(process.env.E7_LAST)(browser,scenario,ready);\n  await require(process.env.F7_INITIAL)(browser,scenario,ready);\n  await require(process.env.F7_EXTRA)(browser,scenario,ready);\n  await require(process.env.G7_INITIAL)(browser,scenario,ready);\n  await require(process.env.G7_EXTRA)(browser,scenario,ready);\n  await require(process.env.H7_PROBE)(browser,scenario,ready);\n"+anchor))
+          PY
+          git diff --name-only HEAD
+          # Remember the exact disposable instrumentation before the existing diagnostic.
+          before=$(git diff --binary HEAD | sha256sum)
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/p2-chromium"
+          rc=0
+          P03_PLAYWRIGHT="$RUNNER_TEMP/p03-browser/node_modules/playwright" node build/diagnostico-recursos.cjs --ci-disposable --runtime-check > "$RUNNER_TEMP/p2-r2-runtime.txt" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/p2-r2-runtime.txt"
+          echo "R2_RUNTIME_RAW_EXIT=$rc"
+          after=$(git diff --binary HEAD | sha256sum)
+          test "$before" = "$after"
+          echo R2_DIAGNOSTIC_RESTORED_INSTRUMENTED_SOURCES
+          exit "$rc"
+      - name: Integridad final incluso ante divergencia
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          git diff --exit-code HEAD --
+          echo R2_STATUS_BEFORE_INSTALL_CLEANUP
+          git status --porcelain --untracked-files=normal
+          deps="$LAB/src/adaptadores/plataforma/configuracion/node_modules"
+          test -z "$(git ls-tree -r HEAD -- "$deps")"
+          rm -rf -- "$deps"
+          echo R2_STATUS_AFTER_INSTALL_CLEANUP
+          git status --porcelain --untracked-files=all
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test ! -e "$LAB/src/adaptadores/plataforma/configuracion/dist"
+          echo "R2_SOURCE_INTEGRITY_OK $(git rev-parse HEAD)"
