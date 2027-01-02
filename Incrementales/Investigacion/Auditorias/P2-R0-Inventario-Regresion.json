@@ -1,0 +1,3015 @@
+{
+  "schema": "P2-R0-inventario-regresion-v1",
+  "frozen": {
+    "head": "47743447fc7407fb4bcd8972aee97b488e01761f",
+    "tree": "0ff2ea758ab33f6f8a2b92dd83be2c544418d330",
+    "main": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff",
+    "branch": "p12/certificacion-paquete-d",
+    "benchmarkTree": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+    "originalLabTree": "3c30b3831f21437c92040cf66fd239a9de68fa73",
+    "architectureTree": "2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2"
+  },
+  "status": "preparacion documental verificada; preflight real pendiente; cero nuevas pruebas funcionales",
+  "R0": {
+    "resources": {
+      "catalog": {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/recursos/catalogo.json",
+        "blob": "a758e4776e1af0675c66f2c2bf7ea8ae0e85f5cf"
+      },
+      "entries": 61,
+      "absent": 56,
+      "dynamic": 5,
+      "refCount": 84,
+      "omissionRefs": [
+        {
+          "id": "visual:icon.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "icon.png",
+          "tratamientoDiagnostico": "omitir-html",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/index.html",
+          "blob": "da4a1a8e69d35c6a8b933f4b159cf6257a8b4940",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/dark-bg.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/dark-bg.png",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/realityanimbg.webm",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "images/realityanimbg.webm",
+          "tratamientoDiagnostico": "omitir-html",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/index.html",
+          "blob": "da4a1a8e69d35c6a8b933f4b159cf6257a8b4940",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/s1-bg.svg",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s1-bg.svg",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/s12-bg.jpg",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s12-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/s2-bg.svg",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s2-bg.svg",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/s5-bg.jpg",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s5-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/s8-bg.jpg",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/s8-bg.jpg",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/snow1.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow1.png",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/snow2.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow2.png",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/snow3.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/snow3.png",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/stars-bg.png",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "literal": "../../../../public/images/stars-bg.png",
+          "tratamientoDiagnostico": "omitir-css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/tabs/celestial-pelle/FadeAway.vue",
+          "blob": "b5fe10d571f91add8ac410576bbc833bd98a228a",
+          "literalVerified": true
+        },
+        {
+          "id": "visual:images/stars-bg.webm",
+          "cat": "visual",
+          "status": "ausente-en-laboratorio",
+          "archivo": "src/interfaz/componentes/public/index.html",
+          "literal": "images/stars-bg.webm",
+          "tratamientoDiagnostico": "omitir-html",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/index.html",
+          "blob": "da4a1a8e69d35c6a8b933f4b159cf6257a8b4940",
+          "literalVerified": true
+        }
+      ],
+      "publicStyles": [
+        {
+          "href": "stylesheets/fontawesome/css/all.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/fontawesome/css/all.css",
+          "blob": "9c2adee7ef736146159196dcc30725d5c4af1551"
+        },
+        {
+          "href": "stylesheets/codemirror/codemirror.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/codemirror/codemirror.css",
+          "blob": "74392027d0ad4c60a054ed142e29264cc8b4e96a"
+        },
+        {
+          "href": "stylesheets/codemirror/show-hint.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/codemirror/show-hint.css",
+          "blob": "c01161f9aec9d690a1535bb560892cf79cddc0f2"
+        },
+        {
+          "href": "stylesheets/codemirror/lint.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/codemirror/lint.css",
+          "blob": "5911477d5e26a6f92d4ab5a8251af64bca844c3f"
+        },
+        {
+          "href": "stylesheets/codemirror/panda-syntax.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/codemirror/panda-syntax.css",
+          "blob": "de14e911244b9d838d1c8d07ebaa2c3c1e5ccab4"
+        },
+        {
+          "href": "stylesheets/codemirror/liquibyte.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/codemirror/liquibyte.css",
+          "blob": "1270e8ddcd29395c4275759cf049ea8289fd3169"
+        },
+        {
+          "href": "stylesheets/vue-sfc-classes.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/vue-sfc-classes.css",
+          "blob": "c8d06012b28f1a511cd708ed1a18597d0d7cd3de"
+        },
+        {
+          "href": "stylesheets/ad-slider-component.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/ad-slider-component.css",
+          "blob": "a563f958b0d843b0a106dd456db4ac8cd8015eef"
+        },
+        {
+          "href": "stylesheets/glyphs.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/glyphs.css",
+          "blob": "8b3c75564876ccb142092d3cb0258f5f7500652e"
+        },
+        {
+          "href": "stylesheets/styles.css?3",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/styles.css",
+          "blob": "65880c8e5c8d3e2aaf8ff2401fbcac749076d0cc"
+        },
+        {
+          "href": "stylesheets/automator.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/automator.css",
+          "blob": "a41b6e5f1f1cefd1e7f7c301f600c2542883b01d"
+        },
+        {
+          "href": "stylesheets/time-studies.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/time-studies.css",
+          "blob": "2f42b502157737768e5dc8d9909fa6e2dc4a6ea7"
+        },
+        {
+          "href": "stylesheets/tooltips.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/tooltips.css",
+          "blob": "751fb2c0655929548dee68c03e8a2e94b93e5bd8"
+        },
+        {
+          "href": "stylesheets/vis-network.css",
+          "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/interfaz/componentes/public/stylesheets/vis-network.css",
+          "blob": "28698dd361abdc02db85e41aa306a2167af0b43f"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/package.json",
+        "blob": "57b6cbfeff40990603db9f9f6297e130c9f19d1a"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/package-lock.json",
+        "blob": "4111397bd244e126e510aaa35e4d8ce8b2d789e4"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/build/preflight.cjs",
+        "blob": "d3fde0d52e78235a18bfbc96a1b87d6cb5b2ef6a"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/build/rutas-build.cjs",
+        "blob": "46f41f1052682767c0d1293906773a3aa92994f2"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion/build/diagnostico-recursos.cjs",
+        "blob": "c28c3a33485528c83cd601d5def5c0b1cdaa232c"
+      }
+    ],
+    "lock": {
+      "version": 2,
+      "rootIncluded": 1393,
+      "direct": 41,
+      "missing": 0,
+      "directMismatch": 0
+    },
+    "environment": {
+      "historical": {
+        "node": "22",
+        "runner": "ubuntu-24.04",
+        "playwright": "1.51.1",
+        "checkoutDepth": 0,
+        "nodeObserved": "22.23.5"
+      },
+      "local": {
+        "gitWorktree": false,
+        "node": "24.24.0",
+        "npm": "11.21.3",
+        "chromium": "launcher present; binary missing",
+        "playwright": "global resolution only; historical version unverified"
+      },
+      "required": "fresh isolated CI, preflight only before functional suites; no normal build certificate"
+    },
+    "executionGate": {
+      "required": [
+        "checkout exact frozen commit with history",
+        "verify clean tree and protected SHA",
+        "npm ci --ignore-scripts --no-audit --no-fund",
+        "run existing build/preflight.cjs with its existing arguments and check installed dependencies",
+        "install isolated playwright@1.51.1 and matching chromium with dependencies; verify browser launch in disposable context, without game",
+        "verify catalog omission policy and no external game requests",
+        "record actual versions, exit and logs; confirm clean source afterward"
+      ],
+      "notAuthorized": [
+        "normal build reconstruction",
+        "production patches",
+        "real services",
+        "new corrections",
+        "random distribution or economy changes",
+        "full functional regression until R0 execution passes"
+      ]
+    }
+  },
+  "R1": {
+    "files": [
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/7b2-presentacion.test.cjs",
+        "blob": "ae86098c72973b56dabf327f9b8df7ca380a7367"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/7c2-presentacion.test.cjs",
+        "blob": "eab00bf9fc54bdc6ee62fc40011def68cda9df63"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-escrituras.test.cjs",
+        "blob": "40cd9e28205cdaf3c812d1788c42348df93929b3"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-funcional-player.test.cjs",
+        "blob": "ee21f31217e82bc3332dfb44cddf05bd5bf50823"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-interfaz.test.cjs",
+        "blob": "7bc6ad999e17dbf68b5351efd515819e8f4f43d4"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-pendientes.test.cjs",
+        "blob": "a7adb4de3a8a884774f6857492f98503b46519a8"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-player.test.cjs",
+        "blob": "149d4f3f1970cdd92695e6af5aea88da1497c76f"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/b3-presentacion.test.cjs",
+        "blob": "5f1eb22b4cc5461f758c666cea5f4748d65dd3fa"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/c2-presentacion.test.cjs",
+        "blob": "38dcf59ba6de76d918215b1243782fd2f6286cb5"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/cardinalidad.test.cjs",
+        "blob": "47a57bc834ffa211901cc5689deb7687f217d55c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/catalogo-presentacion.test.cjs",
+        "blob": "90579ed9b202bf1c04138f900ac37565250febc1"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/cierre-paquetes-player.test.cjs",
+        "blob": "117624f928887a6fe247b4acf2869d8e82d8e174"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/compilacion-rutas.test.cjs",
+        "blob": "69a4d75db65df33e2a914f70db0b4beeef2aba4c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.test.cjs",
+        "blob": "78c95763cf31b3bd402cc42e599cb60210b52915"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/d3-presentacion.test.cjs",
+        "blob": "55f270500066ca9d82e00c865317a351d911bdfa"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/desacoplamiento-presentacion.test.cjs",
+        "blob": "11f95b3fdfa678e30de4baabb083c99f6a81005b"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/duplicaciones-player.test.cjs",
+        "blob": "f675a3f578ef5f0375543beac80ad996a813ca26"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/e2-presentacion.test.cjs",
+        "blob": "f8f1617d03b6c8859f8968c8c783341076f2c3cd"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/economia-progresion.test.cjs",
+        "blob": "6534dc7b260d07d5596dffdc2906027c46cfc763"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/escrituras-interfaz.test.cjs",
+        "blob": "19c7f40a407cc5790008740dff4d034cbf48ad9c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/eventos-economia.test.cjs",
+        "blob": "6b7cb83cf29ceb47246d01987cbd15e12824a232"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/evidencia-player.test.cjs",
+        "blob": "a0f925b2e1823befa8416ecc71b6de9df8ce6580"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/f2-presentacion.test.cjs",
+        "blob": "9b45a7a9627e8f97510194b14994b70e8c584f92"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/g2-presentacion.test.cjs",
+        "blob": "076e5902e6e107349e0a2020051401c49eb94b9a"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/globales-decimal.test.cjs",
+        "blob": "8d886bdb81f72548c33771c4efd6f266778f77ad"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/hj2-presentacion.test.cjs",
+        "blob": "b51a2cc3a3f21d5db02ab354a40a76be9fd15ee7"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/i2-presentacion.test.cjs",
+        "blob": "5924ecb79a41a5106cb355ad79491e36aeb05a45"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/k2-presentacion.test.cjs",
+        "blob": "8aa340b88e0f21c5048f51817f545f52c5937ec9"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/limites-alias-player.test.cjs",
+        "blob": "8d7e1cf175063b0169de7f9c4d3aae1818a68c93"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/n19-presentacion.test.cjs",
+        "blob": "f3d39f503ecbb3cbfce4e7337e00a99e4a3e2775"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/notificaciones-monetarias.test.cjs",
+        "blob": "8823b085ec4159f77176718cbe5113e8ceabfa68"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/pausa.test.cjs",
+        "blob": "77c242b06730c2a47bc55fbcacf14ac6560e37fb"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/presentacion-manual.test.cjs",
+        "blob": "8cb51c855292c4c9eced01be44d4f30c86ebe21b"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/produccion-presentacion.test.cjs",
+        "blob": "4cdff8ae466af20c527f8d48c9c9fb1bdae04ef8"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/recursos.test.cjs",
+        "blob": "7ffa4cb905263acf4a01cfca698a1b1373f3c3bc"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias.test.cjs",
+        "blob": "6553fc3b24b39f09886b193844d8f478a2c9aa95"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/separacion-formulas.test.cjs",
+        "blob": "b0fa05bd38a90ed66c094d5991be46a0f60a39d6"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/ssot.test.cjs",
+        "blob": "83ed82eed0f952f4c5734ce5d459b2587406237e"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/u01-presentacion.test.cjs",
+        "blob": "7da80fc9bd70e30216f36c335bc3c460cc0dade9"
+      }
+    ],
+    "support": [
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-funcional-player.json",
+        "blob": "8536af48178893661626db2134f98bf797dc7ec0"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-interfaz.json",
+        "blob": "249f33493a18318ba8a044f6739f777aaabcae7b"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/autoridad-player.json",
+        "blob": "503f318459f6dc11baeb33176bcaa42b8bc74045"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/catalogo-presentacion.json",
+        "blob": "cb8b5c5a9a72fb189d707fde3916724d2073e2b8"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/cierre-paquetes-player.json",
+        "blob": "7bf31807ca1fe78c4d970988c9568d5fbcc7ab75"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/contratos-eventos.json",
+        "blob": "67aa79db84dcf7a556f6cfd03cf8a4b61601e323"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7b-linea-base.cjs",
+        "blob": "d40d065556561c5fde85215132754c9ef107957c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7b-linea-base.json",
+        "blob": "9ccbebca4b0727228f53a52cc24c189fdcac77fb"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-cobertura.json",
+        "blob": "ca1abdcbcfaeffcbc3099a0bbf18c489be1bb14c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-escenarios-adicionales.cjs",
+        "blob": "f699451d69947c7ad4c6ff06985c365af1d81a56"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-linea-base.cjs",
+        "blob": "5a1da81594db2c6e28b73b6372a7aae0165963f4"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c1-linea-base.json",
+        "blob": "219a6260a7363f8a967fc191f52fcf2e2dd37915"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/corte-7c2-mapa.json",
+        "blob": "d2899086d36aeea6e691fb776be4f629f4044d76"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/duplicaciones-player.json",
+        "blob": "ec975c74b6e9c846f478d09f58d4a1e89184cc90"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/escrituras-interfaz.json",
+        "blob": "0a7940a255ca5e552ad427049a19ee73e522dc6f"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/evidencia-player.json",
+        "blob": "ae350a26c63a306fe6fdea398b2b2eb5039b2fee"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/globales-decimal.json",
+        "blob": "b0c67881efc2ac1b9f5962157399a2d31bebd072"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/limites-alias-player.json",
+        "blob": "da74314a3baa73d0f072f32b86cd7ecea36c725f"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/presentacion-manual.json",
+        "blob": "55ff3ab0430edabdedf95fb9ef82478f54329054"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/referencias-p11f.json",
+        "blob": "c30e9789fef0db4893c6d796a3f5405c754fa1b6"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7b2.cjs",
+        "blob": "86b20a47596017fe02dd4dc44f5ec2bd55097059"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7c2.cjs",
+        "blob": "7d4fd207df545f27035cfc4263f5276089834f37"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7d2.cjs",
+        "blob": "6901c28240c08249ab30fa16aa600a9c02c8ca23"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7e2.cjs",
+        "blob": "95a6e42c537c65793dc0d4d1c63e828242169738"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7f2.cjs",
+        "blob": "82bf58e71fe604bc2ce9c8e0bf267d0a296526d3"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7g2.cjs",
+        "blob": "cb3159a9368e474c506290dd0cb114ff016c7192"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-7h3.cjs",
+        "blob": "1402993fa084e2f140d02bb23d455a57cd13f865"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-a07.cjs",
+        "blob": "c2b3c494bad8fd576bead25c68853499004f1056"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-autoridad-funcional-player.cjs",
+        "blob": "7c13ca28e3652e605bbf987f0a44c068bfb749a2"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-autoridad-interfaz.cjs",
+        "blob": "6780cc4cb06ea4cf4ee6f10ab85beb2f23e4116c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-autoridad-player.cjs",
+        "blob": "21098110963361f34459aea993e54e4e5f3062ba"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-b3.cjs",
+        "blob": "dd04222c07106f475d6246ee37ac59fc37815ef6"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-c2.cjs",
+        "blob": "a3ddd85e2c33b0abbdd510c085f46fd65ed2e892"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-catalogo.cjs",
+        "blob": "8b0b4458c4dbb9d3d2369b0211a43bf80901ebfe"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-cierre-paquetes-player.cjs",
+        "blob": "c05364fe13c78b0cb4f1d75f2c4b2b805f00c683"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-d3.cjs",
+        "blob": "2453c990dfc6ddb8bc494f6348e014ecfe925172"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-duplicaciones-player.cjs",
+        "blob": "8f60a639e676927a7d3fd83d0e7f2045f2f872a7"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-e2.cjs",
+        "blob": "9440d51215b19ca87dcb020911b826f025da97c5"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-ec03.cjs",
+        "blob": "c5df2306fef91f880a59d2e9a28a1389507eb1ba"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-escrituras-interfaz.cjs",
+        "blob": "0ee8b05544e58aac262edb059dde32301bcac5f7"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-eventos-economia.cjs",
+        "blob": "7ad8402aeab1c45424781e319bc11ddcb98a34f0"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-evidencia-player.cjs",
+        "blob": "37dd74244fc899325703ffc14e598f706b801f90"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-f2.cjs",
+        "blob": "3488a97372a61d4edcc54914f75ac604ae597b3d"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-g2.cjs",
+        "blob": "587298f90368f5446434b617f9ff2f1fe925863d"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-hj2.cjs",
+        "blob": "22f8f1a323b3b1e704d95ccced5974737bac4ad9"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-i2.cjs",
+        "blob": "15d7c87b220c71ea934e29226e5ad960b37cad78"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-k2.cjs",
+        "blob": "9657ffd6416862be641d16679733ed8a3b7ba8ea"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-limites-alias-player.cjs",
+        "blob": "ec1c1aa2aec0cdc91f4beae4d8fafd679e21821c"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-n19.cjs",
+        "blob": "a34065af52f6da82835b25a1df1dc4c173b05ec1"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-presentacion-manual.cjs",
+        "blob": "44660214a977735063c57b5c7f5365e3a8ac0ecc"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-produccion.cjs",
+        "blob": "579a65700b8d963a98969fd28440e8a88fa3cbcb"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-proyecciones.cjs",
+        "blob": "238e0a327a97d042f6be0196d32ae4fd7c3dcecc"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/revertir-u01.cjs",
+        "blob": "8573cb741c4197c680015ec9406e042e1ebf4cb3"
+      },
+      {
+        "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/contratos/separacion-formulas.json",
+        "blob": "49ed7ae0db33b976d4b55c11ea9369f89e7e387d"
+      }
+    ],
+    "historicalTerms": {
+      "run": 53077489274,
+      "job": 164359191685,
+      "cases": [
+        {
+          "ordinal": 1,
+          "name": "7B2 exact predecessor and scope: 12 consumers, 2 existing boundary files"
+        },
+        {
+          "ordinal": 2,
+          "name": "7B2-B same registered port, synchronous live receiver, return and error"
+        },
+        {
+          "ordinal": 3,
+          "name": "7B2-F single formatter delegation: live implementation, exact args, result and thrown error"
+        },
+        {
+          "ordinal": 4,
+          "name": "7C2 exact predecessor for all 26 consumers and two boundary files"
+        },
+        {
+          "ordinal": 5,
+          "name": "7C2 modal port: live receiver, arguments, identity, return and synchronous exception"
+        },
+        {
+          "ordinal": 6,
+          "name": "7C2 formatX uses the existing text port; live function, precision, return and error"
+        },
+        {
+          "ordinal": 7,
+          "name": "AUTH-01 news query is pure and handles mask boundaries"
+        },
+        {
+          "ordinal": 8,
+          "name": "AUTH-02 speedrun history projection does not rewrite persistent IDs"
+        },
+        {
+          "ordinal": 9,
+          "name": "AUTH-03 only canonical option watchers persist slider values"
+        },
+        {
+          "ordinal": 10,
+          "name": "AUTH-04 inversion command retains formula and rejects unavailable, invalid or locked inputs"
+        },
+        {
+          "ordinal": 11,
+          "name": "AF-T01a exact source reconstruction and same catalogue, eligibility and display names"
+        },
+        {
+          "ordinal": 12,
+          "name": "AF-T01b registration preserves rejection, duplicate and ordering of UI effects"
+        },
+        {
+          "ordinal": 13,
+          "name": "AF-T02 threshold, duplicate counts, families, mask boundaries and restored state"
+        },
+        {
+          "ordinal": 14,
+          "name": "AF-T02b ticker still checks immediately after recording, with one canonical threshold"
+        },
+        {
+          "ordinal": 15,
+          "name": "AF-N01 exact predecessor hashes, two new modules and bounded composition"
+        },
+        {
+          "ordinal": 16,
+          "name": "AF-N02 port rejects incomplete or duplicate providers and observes live state synchronously"
+        },
+        {
+          "ordinal": 17,
+          "name": "AF-T03 actual effective notation fallback, short circuit, real time and threshold"
+        },
+        {
+          "ordinal": 18,
+          "name": "AF-T04 actual navigation getter, interruption, real clock and threshold"
+        },
+        {
+          "ordinal": 19,
+          "name": "AF-T05 actual purchase and navigation bodies preserve guards, quote-panel-tab ordering, hidden flags, notification and event"
+        },
+        {
+          "ordinal": 20,
+          "name": "PEND-01 editor selection rejects missing IDs and repairs numeric identity once"
+        },
+        {
+          "ordinal": 21,
+          "name": "PEND-02 delete preserves unrelated running script, rejects absent ID, and replaces last script"
+        },
+        {
+          "ordinal": 22,
+          "name": "PEND-03 fallback preserves persisted text, recompiles, and notifies after transition"
+        },
+        {
+          "ordinal": 23,
+          "name": "PEND-04 constants and order clear together; cache and redo owner preserve unrelated state"
+        },
+        {
+          "ordinal": 24,
+          "name": "PEND-05 preset snapshot isolates slot, live glyph and other slots; range and name rules"
+        },
+        {
+          "ordinal": 25,
+          "name": "PEND-06 imported filter validates shape and numbers; malformed input leaves state untouched"
+        },
+        {
+          "ordinal": 26,
+          "name": "PEND-07 manual glyph weights preserve old proportional rounding and reject invalid or auto-mode writes"
+        },
+        {
+          "ordinal": 27,
+          "name": "PEND-08 existing preferred-path setters validate and copy user selection"
+        },
+        {
+          "ordinal": 28,
+          "name": "PEND-09 credits timer override does not mutate persisted rate or other interval schedules"
+        },
+        {
+          "ordinal": 29,
+          "name": "PEND-10 manual reality snapshot uses same owner and inputs"
+        },
+        {
+          "ordinal": 30,
+          "name": "PLAYER-01 exact reconstruction of all pre-change blobs, including news relocation"
+        },
+        {
+          "ordinal": 31,
+          "name": "PLAYER-02 rift currency setter preserves spend and percentage across inputs"
+        },
+        {
+          "ordinal": 32,
+          "name": "PLAYER-03 achievement post-increment and unlock guard preserve old behavior"
+        },
+        {
+          "ordinal": 33,
+          "name": "PLAYER-04 news writes, duplicates, boundaries, migration and pure queries match prior owner"
+        },
+        {
+          "ordinal": 34,
+          "name": "B3-01: six exact predecessor blobs, five removed direct calls, no replacement of original authority"
+        },
+        {
+          "ordinal": 35,
+          "name": "B3-02: all three existing-provider routes preserve live receiver, arguments, return, exceptions and registration"
+        },
+        {
+          "ordinal": 36,
+          "name": "C2-01: exactly three redirections through existing port, exact predecessor hash"
+        },
+        {
+          "ordinal": 37,
+          "name": "P1.1-01 seven persistent arrays preserve exact legacy index sequences"
+        },
+        {
+          "ordinal": 38,
+          "name": "P1.1-02 actual accessors and autobuyer getter counts match legacy"
+        },
+        {
+          "ordinal": 39,
+          "name": "P1.1-03 eight template loops project exactly the original cardinality"
+        },
+        {
+          "ordinal": 40,
+          "name": "P1.1-04 hypothetical smaller counts propagate in structural fragments only"
+        },
+        {
+          "ordinal": 41,
+          "name": "P1.1-05 multiplier projection arrays and loops preserve sentinel and legacy size"
+        },
+        {
+          "ordinal": 42,
+          "name": "CAT-01: exact previous blobs reconstructed from 700 relocated callbacks, remaining classified"
+        },
+        {
+          "ordinal": 43,
+          "name": "CAT-02: actual registry enforces single ownership, preserves getter invocation, and rejects missing/duplicate entries"
+        },
+        {
+          "ordinal": 44,
+          "name": "CAT-03: all real generated bridges delegate only to their unique registered callback; keys/descriptor and arity preserved"
+        },
+        {
+          "ordinal": 45,
+          "name": "PACK-01 exact predecessor blobs and new owner identity"
+        },
+        {
+          "ordinal": 46,
+          "name": "PACK-02 Teresa grant: unlock/reset remain distinct and equivalent with all guards"
+        },
+        {
+          "ordinal": 47,
+          "name": "PACK-03 manual preset operations preserve naming, validation, slots, UI event order"
+        },
+        {
+          "ordinal": 48,
+          "name": "PACK-04 preset projections expose snapshots and refresh after a write"
+        },
+        {
+          "ordinal": 49,
+          "name": "PACK-05 Automator query preserves strict lookup, exposes copy, and leaves live editing separate"
+        },
+        {
+          "ordinal": 50,
+          "name": "PACK-06 cosmetic map queries preserve values and never mutate persisted fields"
+        },
+        {
+          "ordinal": 51,
+          "name": "PACK-07 preference getter copy does not bypass unchanged setter"
+        },
+        {
+          "ordinal": 52,
+          "name": "P0.2-01: configuration resolves the classified entry, template, and existing generated modules"
+        },
+        {
+          "ordinal": 53,
+          "name": "P0.2-02: existing build hooks point to canonical targets rather than the former layout"
+        },
+        {
+          "ordinal": 54,
+          "name": "P0.2-03: original manifest and lock are aligned for direct dependency declarations"
+        },
+        {
+          "ordinal": 55,
+          "name": "EVENT-01: all consumers preserve their exact previous blobs and protected files are untouched"
+        },
+        {
+          "ordinal": 56,
+          "name": "EVENT-02: canonical contract is standalone, contains exactly 53 ordered legacy keys and retains the same alias instance"
+        },
+        {
+          "ordinal": 57,
+          "name": "EVENT-03: EventHub preserves order, argument envelope, duplicate registration and offAll semantics"
+        },
+        {
+          "ordinal": 58,
+          "name": "D3: exact redirections via existing port and predecessor hash src/sistemas/progresion/niveles/core/celestials/V.js"
+        },
+        {
+          "ordinal": 59,
+          "name": "D3: exact redirections via existing port and predecessor hash src/sistemas/progresion/niveles/core/celestials/enslaved.js"
+        },
+        {
+          "ordinal": 60,
+          "name": "LAYER-01 saved enum IDs and display labels are exactly legacy values"
+        },
+        {
+          "ordinal": 61,
+          "name": "LAYER-02 numerical parser bodies identical; invalid and formatted inputs preserve existing behavior"
+        },
+        {
+          "ordinal": 62,
+          "name": "LAYER-03 ports require exactly one adapter and preserve arguments and shared busy flag"
+        },
+        {
+          "ordinal": 63,
+          "name": "LAYER-04 quote bit authority, deduplicated unlock and cached lazy line preserve history"
+        },
+        {
+          "ordinal": 64,
+          "name": "LAYER-05 prestige animation mapping shares existing handler and exact durations"
+        },
+        {
+          "ordinal": 65,
+          "name": "LAYER-06 prestige delay and business statements preserved except presentation call"
+        },
+        {
+          "ordinal": 66,
+          "name": "7E2 synchronous new operations use live authorities, preserve receiver, order and errors"
+        },
+        {
+          "ordinal": 67,
+          "name": "DUP-01 reconstruct exact sources and ensure one authority per duplicated operation"
+        },
+        {
+          "ordinal": 68,
+          "name": "DUP-02 Replicanti APIs preserve identity and one write even after state replacement"
+        },
+        {
+          "ordinal": 69,
+          "name": "DUP-03 both actual dilation purchase paths preserve debit, guard, effect and ID10 distinction"
+        },
+        {
+          "ordinal": 70,
+          "name": "E2-01: exact source, port and adapter predecessor blobs"
+        },
+        {
+          "ordinal": 71,
+          "name": "E2-02: infinity route forwards exact receiver, arguments, return and synchronous exception"
+        },
+        {
+          "ordinal": 72,
+          "name": "ECON-01 reduce goal: canonical ID, eligibility and funds; one debit and original completion sequence"
+        },
+        {
+          "ordinal": 73,
+          "name": "ECON-02 study reward claimed once, no reward outside run"
+        },
+        {
+          "ordinal": 74,
+          "name": "ECON-03 hint purchase checks current availability and funds, no debit when exhausted"
+        },
+        {
+          "ordinal": 75,
+          "name": "ECON-04 galaxy unlock uses existing access criterion and emits once"
+        },
+        {
+          "ordinal": 76,
+          "name": "ECON-05 glyph creation only consumes current resource after successful insert"
+        },
+        {
+          "ordinal": 77,
+          "name": "ECON-06 extracted preview enum retains all three states and fallback behavior"
+        },
+        {
+          "ordinal": 78,
+          "name": "PW-N01 exact predecessor and bounded owner identity"
+        },
+        {
+          "ordinal": 79,
+          "name": "PW-002/003 same quote, debit, selection, guard and repeated purchase for both modes"
+        },
+        {
+          "ordinal": 80,
+          "name": "PW-N03 sidebar manual selection retains raw mode, shared authority and live state replacement"
+        },
+        {
+          "ordinal": 81,
+          "name": "PW-147/150 old text and state match explicit consumption and legacy getter, including wrap and queue lower boundary"
+        },
+        {
+          "ordinal": 82,
+          "name": "PW-N05 ticker consumes one text per preparation; ordinary and dynamic paths preserve cadence"
+        },
+        {
+          "ordinal": 83,
+          "name": "C5-01: exact predecessor reconstruction, three former GameUI consumers and single registration"
+        },
+        {
+          "ordinal": 84,
+          "name": "C5-02: missing, invalid and duplicate providers rejected; exact argument and return forwarding"
+        },
+        {
+          "ordinal": 85,
+          "name": "C5-03: real adapter resolves GameUI lazily, preserves receiver, argument identity, result and exception"
+        },
+        {
+          "ordinal": 86,
+          "name": "EVID-01: historical patches reverse to exact predecessor blobs"
+        },
+        {
+          "ordinal": 87,
+          "name": "EVID-02 DW-047/061: clock coordination, storage cap and hint timing"
+        },
+        {
+          "ordinal": 88,
+          "name": "EVID-03 DW-059/060: EC timer consumed in tick and free ticks never removed by production"
+        },
+        {
+          "ordinal": 89,
+          "name": "EVID-04 DW-073–076: same tick updates base, next threshold and softcapped total in order"
+        },
+        {
+          "ordinal": 90,
+          "name": "EVID-05 DW-439/445: bulk purchase and snapshot restoration are distinct domain transactions"
+        },
+        {
+          "ordinal": 91,
+          "name": "EVID-06 DW-124: old malformed import expands slots, fixed parser rejects before side effects"
+        },
+        {
+          "ordinal": 92,
+          "name": "EVID-07 DW-515/516: both sampled branches retain allocation and invalidate a primed cache once"
+        },
+        {
+          "ordinal": 93,
+          "name": "F2-01: exact source, port and adapter predecessor blobs"
+        },
+        {
+          "ordinal": 94,
+          "name": "F2-02: blackHole route forwards exact receiver, arguments, return and synchronous exception"
+        },
+        {
+          "ordinal": 95,
+          "name": "G2-01: exact source, port and adapter predecessor blobs"
+        },
+        {
+          "ordinal": 96,
+          "name": "G2-02: strike route forwards exact receiver, arguments, return and synchronous exception"
+        },
+        {
+          "ordinal": 97,
+          "name": "GLOBAL-01: only explicit Decimal import added; exact prior blob preserved in each selected file"
+        },
+        {
+          "ordinal": 98,
+          "name": "GLOBAL-02: shared constructor uses existing dependency; legacy bootstrap alias retained"
+        },
+        {
+          "ordinal": 99,
+          "name": "HJ2-01: exact predecessor blobs and no change to port or adapter"
+        },
+        {
+          "ordinal": 100,
+          "name": "HJ2-02: success and requestUpdate resolve live receiver, forward return and synchronous exception"
+        },
+        {
+          "ordinal": 101,
+          "name": "I2-01: four exact call substitutions, preserved protected and startup references, port and adapter byte-identical"
+        },
+        {
+          "ordinal": 102,
+          "name": "I2-02: requestUpdate remains synchronous for repeated calls, live receiver, exact return and exception"
+        },
+        {
+          "ordinal": 103,
+          "name": "K2-01: exact source, port and adapter predecessor blobs"
+        },
+        {
+          "ordinal": 104,
+          "name": "K2-02: automator and error preserve live receiver, arguments, return and synchronous exception"
+        },
+        {
+          "ordinal": 105,
+          "name": "ALIAS-01: exact runtime patches reconstruct pre-cut blobs"
+        },
+        {
+          "ordinal": 106,
+          "name": "ALIAS-02: reset all preserves state, map replacement and event order"
+        },
+        {
+          "ordinal": 107,
+          "name": "ALIAS-03: reset one preserves map identities, undefined keys, and other types"
+        },
+        {
+          "ordinal": 108,
+          "name": "ALIAS-04: history snapshots preserve values and prevent nested writes into save"
+        },
+        {
+          "ordinal": 109,
+          "name": "C6C-N19-01: three exact predecessor blobs; one call and one import in N19"
+        },
+        {
+          "ordinal": 110,
+          "name": "C6C-N19-02: live provider and method receiver, exact arguments and return identity, synchronous repeated use"
+        },
+        {
+          "ordinal": 111,
+          "name": "C6C-N19-03: missing, incomplete or duplicate registration and exceptions cannot silently succeed"
+        },
+        {
+          "ordinal": 112,
+          "name": "C6C-N19-04: consumer rejection with unavailable registration retains flags, permitted path stays independent"
+        },
+        {
+          "ordinal": 113,
+          "name": "C5B-01: three exact predecessor blobs, single sync boundary and no direct presentation reference in currency"
+        },
+        {
+          "ordinal": 114,
+          "name": "C5B-02: missing, invalid and duplicate providers rejected; delegate immediate call"
+        },
+        {
+          "ordinal": 115,
+          "name": "C5B-03: adapter resolves both live authorities at call time, receivers, order and repeated invocation"
+        },
+        {
+          "ordinal": 116,
+          "name": "C5B-04: exceptions short-circuit, retain previous effects and never silently succeed"
+        },
+        {
+          "ordinal": 117,
+          "name": "PAUSE-01 all deliberate off routes disable auto-release on successful pause"
+        },
+        {
+          "ordinal": 118,
+          "name": "PAUSE-02 automatic policy preserved; unpause never re-enables/disables release"
+        },
+        {
+          "ordinal": 119,
+          "name": "PAUSE-03 rejected and locked transitions do not mutate state"
+        },
+        {
+          "ordinal": 120,
+          "name": "PAUSE-04 projections have explicit input and no auto-release watcher; domain owns write"
+        },
+        {
+          "ordinal": 121,
+          "name": "MANUAL-01: 21 audited references; 8 exact pre-intervention data blobs and all prior sidecars reconstructed"
+        },
+        {
+          "ordinal": 122,
+          "name": "MANUAL-02: compare real old and new shared formatters, alias identity, and captured callbacks across cases"
+        },
+        {
+          "ordinal": 123,
+          "name": "MANUAL-03: factory closure preserves observable order and receiver on both maxed and non-maxed routes"
+        },
+        {
+          "ordinal": 124,
+          "name": "C6B-01: exact predecessor blobs; two imports and two update invocations only"
+        },
+        {
+          "ordinal": 125,
+          "name": "C6B-02: existing port resolves live UI receiver synchronously, repeated calls and return identity"
+        },
+        {
+          "ordinal": 126,
+          "name": "C6B-03: missing/incomplete/duplicate registration and exceptions do not silently succeed"
+        },
+        {
+          "ordinal": 127,
+          "name": "REC-01: canonical catalog has unique IDs, category, provenance and actual literal source references"
+        },
+        {
+          "ordinal": 128,
+          "name": "REC-02: only the 13 audited compile/HTML references are eligible for explicit temporary omission"
+        },
+        {
+          "ordinal": 129,
+          "name": "P0.1: all original internal references preserve their exact destination; SSOT owners resolve"
+        },
+        {
+          "ordinal": 130,
+          "name": "P1.1c: no static module dependency cycles in mapped sources and explicit owners"
+        },
+        {
+          "ordinal": 131,
+          "name": "PROJ-01: 20 projections relocated exactly once; every prior blob reconstructs from narrow authorized patches"
+        },
+        {
+          "ordinal": 132,
+          "name": "PROJ-02: shared galaxy factors preserve exact original evaluation statements and numerical cases"
+        },
+        {
+          "ordinal": 133,
+          "name": "PROJ-03: production and projections share one owner; legacy UI database alias and direct UI consumers coincide by import"
+        },
+        {
+          "ordinal": 134,
+          "name": "SSOT-01: 16 initial cost values select the original DC keys"
+        },
+        {
+          "ordinal": 135,
+          "name": "SSOT-02: 16 constructor values and Infinity IP requirement exactly equal original"
+        },
+        {
+          "ordinal": 136,
+          "name": "SSOT-03: both costs derive from one owner; no tables remain in consumer constructors"
+        },
+        {
+          "ordinal": 137,
+          "name": "SSOT-04: purchase multiplier, motor and display match legacy 2×3×8 individual cases"
+        },
+        {
+          "ordinal": 138,
+          "name": "SSOT-05: aggregate multiplier keeps original producing filter/order"
+        },
+        {
+          "ordinal": 139,
+          "name": "SSOT-06: all 10 achievement IDs and ordering unchanged, both consumers"
+        },
+        {
+          "ordinal": 140,
+          "name": "SSOT-07: exact requirement logic and visible description preserved at 9 boundaries"
+        },
+        {
+          "ordinal": 141,
+          "name": "SSOT-08: new imports resolve to their sole owner; no syntax errors in modified files"
+        },
+        {
+          "ordinal": 142,
+          "name": "SSOT-09: both eight-tier families share initial and reset costs; reset state matches legacy"
+        },
+        {
+          "ordinal": 143,
+          "name": "SSOT-10: change the single owner in memory; startup and reset follow, other tiers unchanged"
+        },
+        {
+          "ordinal": 144,
+          "name": "C6C-01: exactly one import and one call; all remaining U01 source bytes equal predecessor"
+        },
+        {
+          "ordinal": 145,
+          "name": "C6C-02: blocked purchase does not touch an unregistered port; committed purchase propagates missing registration"
+        },
+        {
+          "ordinal": 146,
+          "name": "C6C-03: actual route resolves the live UI receiver synchronously and propagates identical error after commit"
+        }
+      ],
+      "notCurrentDiscovery": true,
+      "currentTestFilesChangedSinceP11nCertifiedRuntime": 0,
+      "supportChanged": [
+        "revertir-7h3.cjs",
+        "revertir-a07.cjs",
+        "revertir-proyecciones.cjs"
+      ]
+    },
+    "a07": {
+      "path": "Incrementales/Investigacion/Auditorias/verificar-a07-autoridad.cjs",
+      "blob": "9466cf30419b8e2338368e8e6d7a1169bf9facf8",
+      "manifest": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.2-A07-cambios.json",
+        "blob": "fbcde7bbaa7a9fbbfe8b29c6ff6ee86c9ba31a0b"
+      },
+      "case": "A07_RESULT (single existing aggregate with fixed matrix)",
+      "requiresGitHistory": "31e1aa2090c32259fc739d094cd61ec8b3b47eb1"
+    }
+  },
+  "R2": {
+    "runner": {
+      "path": "Incrementales/Laboratorio/Arquitectura-Objetivo/src/pruebas/integrales/p03-runtime.cjs",
+      "blob": "f4a5b2a38086eba222ad8129dfa33e6d0020c724"
+    },
+    "historicalFullWorkflow": {
+      "ref": "99b0a43e738ab4a27bafef1a675503c6cd159678",
+      "path": ".github/workflows/incrementales-p11n-7h3.yml"
+    },
+    "currentRetryWorkflow": {
+      "path": ".github/workflows/incrementales-p11n-7h3.yml",
+      "blob": "86e6133e39f53d0d96adefa1a12aabc4425967cd"
+    },
+    "orderedProbes": [
+      {
+        "order": 1,
+        "variable": "EC03_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ec03.cjs",
+        "blob": "e57f91c20f1922c49b985ad3035d53588953b630"
+      },
+      {
+        "order": 2,
+        "variable": "PROD_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-produccion.cjs",
+        "blob": "b44347bb8505ea795b455fd2301f29d589f726f6"
+      },
+      {
+        "order": 3,
+        "variable": "IPMULT_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-ipmult.cjs",
+        "blob": "2dcc78212df245861164dfc40cff8fb6daefed99"
+      },
+      {
+        "order": 4,
+        "variable": "VISUAL_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-notificaciones-visuales.cjs",
+        "blob": "0f75c853ade69bc7f4be413942048335e78eff96"
+      },
+      {
+        "order": 5,
+        "variable": "N19_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-n19-rifts.cjs",
+        "blob": "f9652c9d12a7926b3646eb226c3b7ac38f77dd94"
+      },
+      {
+        "order": 6,
+        "variable": "GLYPH_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-glifos-notificaciones.cjs",
+        "blob": "84d21d2f8656e44196ded2c988ce0d3550151f41"
+      },
+      {
+        "order": 7,
+        "variable": "STUDIES_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-estudios-temporales.cjs",
+        "blob": "109e31e0f36d99ed6f49001228f4a11f53ae13e7"
+      },
+      {
+        "order": 8,
+        "variable": "B_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-logros-mejoras.cjs",
+        "blob": "99893dab6d9846a9a54dee92765f11fb43c67edc"
+      },
+      {
+        "order": 9,
+        "variable": "C_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-teresa-musicales.cjs",
+        "blob": "ec04523282387d924952a8be039b5d40fea01f2b"
+      },
+      {
+        "order": 10,
+        "variable": "D_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-v-nameless.cjs",
+        "blob": "3a91e98258e5829cc75bc81a6ba536ae337e07a5"
+      },
+      {
+        "order": 11,
+        "variable": "E_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-infinity-challenges.cjs",
+        "blob": "84d2993dfe4350be18fe1e142002b23c44690e47"
+      },
+      {
+        "order": 12,
+        "variable": "F_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-singularity-notificaciones.cjs",
+        "blob": "41a5f2315a4d33d941473f7387129f8d0153635f"
+      },
+      {
+        "order": 13,
+        "variable": "G_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-pelle-strikes.cjs",
+        "blob": "75b65c57c897421a986d1d2559f9f47e95198785"
+      },
+      {
+        "order": 14,
+        "variable": "HJ_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-speedrun-autobuyers.cjs",
+        "blob": "ccbfbe998b81c2ce2cc906b007027e6f5c0bdf46"
+      },
+      {
+        "order": 15,
+        "variable": "K1_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-automator-notificaciones.cjs",
+        "blob": "0229ea6d7aa2aa23974f29b8b764aa64ac1ac2ea"
+      },
+      {
+        "order": 16,
+        "variable": "I1_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-simulacion-i1.cjs",
+        "blob": "927e598a7097521d927ab225f5ea8a76b60ccd59"
+      },
+      {
+        "order": 17,
+        "variable": "B7_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7b.cjs",
+        "blob": "2f8fb6288ed179296583b3f2258ee2819537454f"
+      },
+      {
+        "order": 18,
+        "variable": "C7_BROWSER_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7c.cjs",
+        "blob": "a0276811003bffaff156500d016f507c30340340"
+      },
+      {
+        "order": 19,
+        "variable": "D7_INITIAL",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d.cjs",
+        "blob": "596fcbd838925daf00dd6a423478e2e50d46c3a7"
+      },
+      {
+        "order": 20,
+        "variable": "D7_EXTRA",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7d-complemento.cjs",
+        "blob": "54baacd324b68a2a604af3f023a8e19b035d5eb6"
+      },
+      {
+        "order": 21,
+        "variable": "D7_G101",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-g101-alcanzabilidad.cjs",
+        "blob": "8548a69c4419816fa1a26ddef85f59b9a575ed40"
+      },
+      {
+        "order": 22,
+        "variable": "E7_INITIAL",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e.cjs",
+        "blob": "bf80c00a72621bc3b5e4dccaafa0b41e0be3e684"
+      },
+      {
+        "order": 23,
+        "variable": "E7_EXTRA",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-complemento.cjs",
+        "blob": "96f05caa7ebdffc1ad117961ec9b670be133429f"
+      },
+      {
+        "order": 24,
+        "variable": "E7_LAST",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7e-ultimo.cjs",
+        "blob": "03e2c8c538240ba0eb593cb9618bd718b783622d"
+      },
+      {
+        "order": 25,
+        "variable": "F7_INITIAL",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f.cjs",
+        "blob": "a36d490ffac9793f0796d2fbdba170f83ee74f6e"
+      },
+      {
+        "order": 26,
+        "variable": "F7_EXTRA",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7f-complemento.cjs",
+        "blob": "cf90cb1298c4139e36dcf37f19750659f971bc06"
+      },
+      {
+        "order": 27,
+        "variable": "G7_INITIAL",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2.cjs",
+        "blob": "ba269ea07a5b71aea0ce5efb9bbd0135a35cd9d4"
+      },
+      {
+        "order": 28,
+        "variable": "G7_EXTRA",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7g2-complemento.cjs",
+        "blob": "1a7f01c9a6d30447d5eb6fa629c8bf299054fdd3"
+      },
+      {
+        "order": 29,
+        "variable": "H7_PROBE",
+        "path": "Incrementales/Investigacion/Auditorias/P1.1-Interfaz-Motor/probe-navegador-corte-7h3.cjs",
+        "blob": "20be50f09d68a6b4a47d34fa425e98e8a6e0bfd6"
+      }
+    ],
+    "historicalScenarios": [
+      {
+        "id": "I01",
+        "title": "Compra, tick real, serialización y recarga",
+        "reference": "PASS"
+      },
+      {
+        "id": "I02",
+        "title": "Separación de slots y recuperación de respaldo",
+        "reference": "PASS"
+      },
+      {
+        "id": "I03",
+        "title": "Carga de formato raíz antiguo y migración sintética 24→25",
+        "reference": "PASS"
+      },
+      {
+        "id": "I04",
+        "title": "Progreso offline por fecha sintética de última actualización",
+        "reference": "PASS"
+      },
+      {
+        "id": "I05",
+        "title": "Prestigio: transición real con umbral sintético",
+        "reference": "PASS"
+      },
+      {
+        "id": "I06",
+        "title": "P1.1: cardinalidad real de estado, accesores y automatizadores",
+        "reference": "PASS"
+      },
+      {
+        "id": "I07",
+        "title": "P1.1: autoridad real de pausa y política automática",
+        "reference": "PASS"
+      },
+      {
+        "id": "I08",
+        "title": "P1.1: comandos reales de economía y progresión",
+        "reference": "PASS"
+      },
+      {
+        "id": "I09",
+        "title": "P1.1e: propietario real de presets, filtros y pesos",
+        "reference": "PASS"
+      },
+      {
+        "id": "I10",
+        "title": "P1.1e: autoridad real de Automator y selección de estudios",
+        "reference": "PASS"
+      },
+      {
+        "id": "I11",
+        "title": "P1.1f: composición celestial, propietarios y proyección real",
+        "reference": "PASS"
+      },
+      {
+        "id": "I12",
+        "title": "P1.1i: animación de prestigio y reset diferido real",
+        "reference": "PASS"
+      },
+      {
+        "id": "I13",
+        "title": "P1.1j: identidad real de Decimal y extensiones compartidas",
+        "reference": "PASS"
+      },
+      {
+        "id": "I14",
+        "title": "P1.1k: catálogo real de eventos, orden lógico y entrega UI diferida",
+        "reference": "PASS"
+      },
+      {
+        "id": "I15",
+        "title": "P1.1l: desglose real de galaxias y producción con propietarios compartidos",
+        "reference": "PASS"
+      },
+      {
+        "id": "I16",
+        "title": "P1.1l: proyecciones de datos registradas, descripciones y requisitos",
+        "reference": "PASS"
+      },
+      {
+        "id": "I17",
+        "title": "P1.1l: formatters compartidos, alias y cierres manuales",
+        "reference": "PASS"
+      },
+      {
+        "id": "I18",
+        "title": "P1.1m: autoridad de rift, logro y registro de noticias",
+        "reference": "PASS"
+      },
+      {
+        "id": "I19",
+        "title": "AF-T02: progreso de noticias y logro con umbral y recarga",
+        "reference": "PASS"
+      },
+      {
+        "id": "I20",
+        "title": "AF-T01: elegibilidad cosmética y temas tras recarga",
+        "reference": "PASS"
+      },
+      {
+        "id": "I21",
+        "title": "P1.1m: Replicanti, identidad de moneda, compra, reset y recarga",
+        "reference": "PASS"
+      },
+      {
+        "id": "I22",
+        "title": "P1.1m: rutas reales de compra de dilatación",
+        "reference": "PASS"
+      },
+      {
+        "id": "I23",
+        "title": "AF-T03/04: observación efectiva, reloj real e interrupciones",
+        "reference": "PASS"
+      },
+      {
+        "id": "I24",
+        "title": "AF-T05: compra de Effarig, guardas de cita/navegación y evento",
+        "reference": "PASS"
+      },
+      {
+        "id": "I25",
+        "title": "PW-002/003: compra y selección persistente de panel sin navegación",
+        "reference": "PASS"
+      },
+      {
+        "id": "I26",
+        "title": "PW-147/150: consumo explícito y compatibilidad de mensajes, límites y recarga",
+        "reference": "PASS"
+      },
+      {
+        "id": "I27",
+        "title": "P1.1n: cola real, compras base y actualización agrupada",
+        "reference": "PASS"
+      },
+      {
+        "id": "I28",
+        "title": "EC03: Decimal real, umbral, orden y máscaras",
+        "reference": "PASS"
+      },
+      {
+        "id": "I29",
+        "title": "EC03: navegación real, entrar y salir",
+        "reference": "PASS"
+      },
+      {
+        "id": "I30",
+        "title": "EC03: caché real sin automatizadores elegibles",
+        "reference": "PASS"
+      },
+      {
+        "id": "I31",
+        "title": "EC03: exclusión real de Pelle y récord",
+        "reference": "PASS"
+      },
+      {
+        "id": "I32",
+        "title": "EC03: serialización y recarga de notificación real",
+        "reference": "PASS"
+      },
+      {
+        "id": "I33",
+        "title": "EC03: cruce real de umbral durante progreso offline",
+        "reference": "PASS"
+      },
+      {
+        "id": "I34",
+        "title": "Tickspeed: guards, exact debit, tutorial and actual multipliers",
+        "reference": "PASS"
+      },
+      {
+        "id": "I35",
+        "title": "Tickspeed: challenges 2/9 and grouped updates",
+        "reference": "PASS"
+      },
+      {
+        "id": "I36",
+        "title": "Replicanti: manual chance, interval, galaxies, caps and EC8",
+        "reference": "PASS"
+      },
+      {
+        "id": "I37",
+        "title": "Replicanti: repeated interval autobuyer, distinct bulk chance route",
+        "reference": "PASS"
+      },
+      {
+        "id": "I38",
+        "title": "Replicanti: galaxy cost scaling at distant/remote and EC6",
+        "reference": "PASS"
+      },
+      {
+        "id": "I39",
+        "title": "Presentation exception: state remains committed on both purchase routes",
+        "reference": "PASS"
+      },
+      {
+        "id": "I40",
+        "title": "IP mult: four guards, exact funds and no presentation effects",
+        "reference": "PASS"
+      },
+      {
+        "id": "I41",
+        "title": "IP mult: default, valid bulk, Time Study 181 and autobuyer settings",
+        "reference": "PASS"
+      },
+      {
+        "id": "I42",
+        "title": "IP mult: manual authority and automatic tick across the cost threshold",
+        "reference": "PASS"
+      },
+      {
+        "id": "I43",
+        "title": "IP mult: cost cap, effect cap and last affordable purchase",
+        "reference": "PASS"
+      },
+      {
+        "id": "I44",
+        "title": "IP mult: presentation exception preserves committed state",
+        "reference": "PASS"
+      },
+      {
+        "id": "I45",
+        "title": "IP mult: buyMax wholly within both cost regimes",
+        "reference": "PASS"
+      },
+      {
+        "id": "I46",
+        "title": "Visual notification categories, text safety, default duration and presentation-only state",
+        "reference": "PASS"
+      },
+      {
+        "id": "I47",
+        "title": "Visual notification explicit durations, click and idempotence",
+        "reference": "PASS"
+      },
+      {
+        "id": "I48",
+        "title": "Visual notification initialization retries, duplicate order and duration origin",
+        "reference": "PASS"
+      },
+      {
+        "id": "I49",
+        "title": "Visual notification synchronous and delayed exception propagation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I50",
+        "title": "Visual notification lifecycle with actual browser timers",
+        "reference": "PASS"
+      },
+      {
+        "id": "I51",
+        "title": "N19 exhaustive actual five-rift toggle matrix and notification DOM",
+        "reference": "PASS"
+      },
+      {
+        "id": "I52",
+        "title": "N19 normal toggle sequence, direct authority vs display guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "I53",
+        "title": "N19 repeated rejection, deferred provider and unchanged rejection decision",
+        "reference": "PASS"
+      },
+      {
+        "id": "I54",
+        "title": "N19 exception propagation and missing container with committed state unchanged",
+        "reference": "PASS"
+      },
+      {
+        "id": "I55",
+        "title": "N01 N02 real glyph inventory, protected slots, count and exact creation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I56",
+        "title": "N01 N02 notification DOM and timers, repeated calls",
+        "reference": "PASS"
+      },
+      {
+        "id": "I57",
+        "title": "N01 N02 synchronous failures and already-committed inventory",
+        "reference": "PASS"
+      },
+      {
+        "id": "I58",
+        "title": "N01 N02 no-space modal precedence and unchanged RNG",
+        "reference": "PASS"
+      },
+      {
+        "id": "I59",
+        "title": "N10 N11 early partial plans and actual purchase facade",
+        "reference": "PASS"
+      },
+      {
+        "id": "I60",
+        "title": "N09 early second-path warning and deduplication",
+        "reference": "PASS"
+      },
+      {
+        "id": "I61",
+        "title": "N09 late warning after real study 201 commits",
+        "reference": "PASS"
+      },
+      {
+        "id": "I62",
+        "title": "N09 N10 N11 synchronous exception and partial commitment",
+        "reference": "PASS"
+      },
+      {
+        "id": "I63",
+        "title": "Time study path choices, affordability and EC11/12 guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "I64",
+        "title": "N03/N04 automatic and manual achievements",
+        "reference": "PASS"
+      },
+      {
+        "id": "I65",
+        "title": "N04 special achievement side effects",
+        "reference": "PASS"
+      },
+      {
+        "id": "I66",
+        "title": "N05 secret achievement and synchronous failure",
+        "reference": "PASS"
+      },
+      {
+        "id": "I67",
+        "title": "N06 imaginary upgrades: eligibility, lock, currency",
+        "reference": "PASS"
+      },
+      {
+        "id": "I68",
+        "title": "N08 reality upgrades: eligibility, lock, currency",
+        "reference": "PASS"
+      },
+      {
+        "id": "I69",
+        "title": "N21 refund and purchase guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "I70",
+        "title": "N22 real single music glyph, protected inventory and achievement",
+        "reference": "PASS"
+      },
+      {
+        "id": "I71",
+        "title": "N23 real fill, cost, count and doomed guard",
+        "reference": "PASS"
+      },
+      {
+        "id": "I72",
+        "title": "N21 N22 N23 synchronous notification and partial creation failures",
+        "reference": "PASS"
+      },
+      {
+        "id": "I73",
+        "title": "Celestial notification baseline N12",
+        "reference": "PASS"
+      },
+      {
+        "id": "I74",
+        "title": "Celestial notification baseline N13",
+        "reference": "PASS"
+      },
+      {
+        "id": "I75",
+        "title": "Celestial notification baseline N14",
+        "reference": "PASS"
+      },
+      {
+        "id": "I76",
+        "title": "Celestial notification baseline N15",
+        "reference": "PASS"
+      },
+      {
+        "id": "I77",
+        "title": "Celestial notification baseline N16",
+        "reference": "PASS"
+      },
+      {
+        "id": "I78",
+        "title": "N07 thresholds",
+        "reference": "PASS"
+      },
+      {
+        "id": "I79",
+        "title": "N07 guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "I80",
+        "title": "N07 orderFaults",
+        "reference": "PASS"
+      },
+      {
+        "id": "I81",
+        "title": "N07 directAndAdd",
+        "reference": "PASS"
+      },
+      {
+        "id": "I82",
+        "title": "F1 Singularity counts",
+        "reference": "PASS"
+      },
+      {
+        "id": "I83",
+        "title": "F1 Singularity loadAndFailure",
+        "reference": "PASS"
+      },
+      {
+        "id": "I84",
+        "title": "F1 Singularity perform",
+        "reference": "PASS"
+      },
+      {
+        "id": "I85",
+        "title": "F1 Singularity offlineGate",
+        "reference": "PASS"
+      },
+      {
+        "id": "I86",
+        "title": "F1 Singularity save and reload",
+        "reference": "PASS"
+      },
+      {
+        "id": "I87",
+        "title": "G1 Pelle strikes guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "I88",
+        "title": "G1 Pelle strikes faults",
+        "reference": "PASS"
+      },
+      {
+        "id": "I89",
+        "title": "G1 Pelle strikes dilationResources",
+        "reference": "PASS"
+      },
+      {
+        "id": "I90",
+        "title": "G1 Pelle strike save and reload",
+        "reference": "PASS"
+      },
+      {
+        "id": "I91",
+        "title": "H Speedrun milestones: gates, rounding, duplicate and errors",
+        "reference": "PASS"
+      },
+      {
+        "id": "I92",
+        "title": "J autobuyer bulk guards and economic order",
+        "reference": "PASS"
+      },
+      {
+        "id": "I93",
+        "title": "J autobuyer interval guards and economic order",
+        "reference": "PASS"
+      },
+      {
+        "id": "I94",
+        "title": "H/J persist actual record and autobuyer upgrade state",
+        "reference": "PASS"
+      },
+      {
+        "id": "I95",
+        "title": "K1 script import, selection, event and notification order",
+        "reference": "PASS"
+      },
+      {
+        "id": "I96",
+        "title": "K1 real compiled no-op threshold, halt and failure propagation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I97",
+        "title": "K1 NOTIFY quotes, log capacity and execution continuation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I98",
+        "title": "K1 script and paused command position survive save/reload",
+        "reference": "PASS"
+      },
+      {
+        "id": "I99",
+        "title": "I1 R02 Infinity transition and presentation ordering",
+        "reference": "PASS"
+      },
+      {
+        "id": "I100",
+        "title": "I1 R03 real time storage and R04 pause paths",
+        "reference": "PASS"
+      },
+      {
+        "id": "I101",
+        "title": "I1 R05 regular tick economy and exact synchronous tail",
+        "reference": "PASS"
+      },
+      {
+        "id": "I102",
+        "title": "I1 fast offline simulation with actual game ticks and notification guard",
+        "reference": "PASS"
+      },
+      {
+        "id": "I103",
+        "title": "I1 non-fast offline simulation and protected guard",
+        "reference": "PASS"
+      },
+      {
+        "id": "I104",
+        "title": "7B tab notification persisted state and unhide",
+        "reference": "PASS"
+      },
+      {
+        "id": "I105",
+        "title": "7B Automator real compiler diagnostics and generated scripts",
+        "reference": "PASS"
+      },
+      {
+        "id": "I106",
+        "title": "7C glyph delete cancellation and confirmation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I107",
+        "title": "7C Normal Challenge actual cancel and accept",
+        "reference": "PASS"
+      },
+      {
+        "id": "I108",
+        "title": "7C report: Speedrun unlock and actual modal queue priority",
+        "reference": "PASS"
+      },
+      {
+        "id": "I109",
+        "title": "7D challenge authority and automatic navigation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I110",
+        "title": "7D real provider manual, automatic and notifications",
+        "reference": "PASS"
+      },
+      {
+        "id": "I111",
+        "title": "7D actual TAB_CHANGED quote callback routing",
+        "reference": "PASS"
+      },
+      {
+        "id": "I112",
+        "title": "Infinity dimension unlock, navigation and rejection",
+        "reference": "PASS"
+      },
+      {
+        "id": "I113",
+        "title": "Crunch and Infinity Challenge real transitions",
+        "reference": "PASS"
+      },
+      {
+        "id": "I114",
+        "title": "EC study, manual/automatic purchase and respec",
+        "reference": "PASS"
+      },
+      {
+        "id": "I115",
+        "title": "Dilation and reality studies actual purchase ordering",
+        "reference": "PASS"
+      },
+      {
+        "id": "I116",
+        "title": "First Eternity and Reality reset navigation",
+        "reference": "PASS"
+      },
+      {
+        "id": "I117",
+        "title": "Game loop contingency using real visibility provider",
+        "reference": "PASS"
+      },
+      {
+        "id": "I118",
+        "title": "Enslaved exit hidden tab/subtab and Effarig initialization",
+        "reference": "PASS"
+      },
+      {
+        "id": "I119",
+        "title": "EC request gate and Enslaved combination",
+        "reference": "PASS"
+      },
+      {
+        "id": "I120",
+        "title": "Pelle strike navigation and actual event",
+        "reference": "PASS"
+      },
+      {
+        "id": "I121",
+        "title": "Quote through actual unlocked subtab: teresa",
+        "reference": "PASS"
+      },
+      {
+        "id": "I122",
+        "title": "Quote through actual unlocked subtab: effarig",
+        "reference": "PASS"
+      },
+      {
+        "id": "I123",
+        "title": "Quote through actual unlocked subtab: enslaved",
+        "reference": "PASS"
+      },
+      {
+        "id": "I124",
+        "title": "Quote through actual unlocked subtab: v",
+        "reference": "PASS"
+      },
+      {
+        "id": "I125",
+        "title": "Quote through actual unlocked subtab: ra",
+        "reference": "PASS"
+      },
+      {
+        "id": "I126",
+        "title": "Quote through actual unlocked subtab: laitela",
+        "reference": "PASS"
+      },
+      {
+        "id": "I127",
+        "title": "G101 canonical first Crunch 30000",
+        "reference": "PASS"
+      },
+      {
+        "id": "I128",
+        "title": "G101 canonical first Crunch 120000",
+        "reference": "PASS"
+      },
+      {
+        "id": "I129",
+        "title": "G101 persisted current-format save with legacy field string",
+        "reference": "PASS"
+      },
+      {
+        "id": "I130",
+        "title": "G101 persisted current-format save with legacy field number",
+        "reference": "PASS"
+      },
+      {
+        "id": "E701",
+        "title": "Galaxy resets, emoji, initialization and bulk limit",
+        "reference": "PASS"
+      },
+      {
+        "id": "E702",
+        "title": "New Game actual carryover and reset, cosmetic chosen",
+        "reference": "PASS"
+      },
+      {
+        "id": "E703",
+        "title": "Carryover without completion and classic theme",
+        "reference": "PASS"
+      },
+      {
+        "id": "E704",
+        "title": "Reality animation with real DOM and controlled media/time",
+        "reference": "PASS"
+      },
+      {
+        "id": "E706",
+        "title": "Actual galaxy autobuyer and uninitialized notation fallback",
+        "reference": "PASS"
+      },
+      {
+        "id": "E707",
+        "title": "Invalid saved notation normalizes on actual load, direct invalid runtime exception",
+        "reference": "PASS"
+      },
+      {
+        "id": "E708",
+        "title": "Cosmetic fallback, invalid selection, completion speedrun carryover",
+        "reference": "PASS"
+      },
+      {
+        "id": "F701",
+        "title": "Tutorial: real game tick, two dimension purchases and single tickspeed same tick",
+        "reference": "PASS"
+      },
+      {
+        "id": "F702",
+        "title": "Tutorial: real dimension boost and single/bulk galaxy reset order",
+        "reference": "PASS"
+      },
+      {
+        "id": "F703",
+        "title": "Automator mode change with actual backend and preserved text",
+        "reference": "PASS"
+      },
+      {
+        "id": "F704",
+        "title": "EC purchase and double-click at 749/750ms, auto guard and confirmation",
+        "reference": "PASS"
+      },
+      {
+        "id": "F705",
+        "title": "Manual Reality selection: availability, shift, confirmation, cancellation, inventory guard",
+        "reference": "PASS"
+      },
+      {
+        "id": "F706",
+        "title": "Teresa actual completion report and record update",
+        "reference": "PASS"
+      },
+      {
+        "id": "F707",
+        "title": "Manual EC unlock and manual double click without confirmation",
+        "reference": "PASS"
+      },
+      {
+        "id": "F708",
+        "title": "Direct manual Reality with no confirmation; Teresa unchanged reward report",
+        "reference": "PASS"
+      },
+      {
+        "id": "G701",
+        "title": "Block catalogue: actual parser, distinct blockify routes and shared UI identity",
+        "reference": "PASS"
+      },
+      {
+        "id": "G703",
+        "title": "Conversion and presentation lifecycle, live mapping and line highlight",
+        "reference": "PASS"
+      },
+      {
+        "id": "G704",
+        "title": "Scroller lifecycle: live text height, block gutter and initialization guards",
+        "reference": "PASS"
+      },
+      {
+        "id": "G702",
+        "title": "Draft over limit, real CodeMirror, undo/redo and tab guard",
+        "reference": "PASS"
+      },
+      {
+        "id": "G705",
+        "title": "BLOB syntax exact lexer and catalogue path",
+        "reference": "PASS"
+      },
+      {
+        "id": "H201",
+        "title": "Formato y catálogos reales",
+        "reference": "PASS"
+      },
+      {
+        "id": "H202",
+        "title": "Temas y desbloqueos de color",
+        "reference": "PASS"
+      },
+      {
+        "id": "H203",
+        "title": "Pelle potencial y aplicado",
+        "reference": "PASS"
+      },
+      {
+        "id": "H204",
+        "title": "Sacrifice: guardas y matriz matemática",
+        "reference": "PASS"
+      },
+      {
+        "id": "H205",
+        "title": "Historial Eternity y recarga real",
+        "reference": "PASS"
+      },
+      {
+        "id": "H206",
+        "title": "Amplified Reality: muestreo Quick real y final",
+        "reference": "PASS"
+      },
+      {
+        "id": "H207",
+        "title": "Amplified Reality: Skip real y final",
+        "reference": "PASS"
+      },
+      {
+        "id": "H208",
+        "title": "Amplified Reality: finalización normal real",
+        "reference": "PASS"
+      },
+      {
+        "id": "E705",
+        "title": "Manual Reality actual progression and perk refresh",
+        "reference": "FAIL",
+        "retryReference": "PASS in 53077489274"
+      }
+    ],
+    "historicalPass": 158,
+    "historicalFirstFail": "E705",
+    "historicalRetry": "53077489274",
+    "dedup": "E708 emitted by preceding probe, skip duplicate as in historical full harness; E705 must run in fresh full suite, not merge earlier output",
+    "directI01I27": [
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27"
+    ]
+  },
+  "R3": {
+    "A": [
+      {
+        "path": "Incrementales/Investigacion/Auditorias/verificar-paquete-a.cjs",
+        "blob": "7132a2e2c65f2e0ece40b638c1801c8d3d7f381b",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.2-Evidencia-Paquete-A.json",
+          "blob": "43884556f5c4aaa5f9b738b85cc48459239e471f"
+        },
+        "cases": [
+          {
+            "id": "A03-anchors",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A05-cost-decimal",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A07-production-decimal",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A07-shared-factor-decimal",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A07-tick-order",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A05-ID-actual-assignment",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A07-dark-tick",
+            "title": null,
+            "reference": "PASS"
+          }
+        ]
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/verificar-complemento-a.cjs",
+        "blob": "8d553e0e2530febae501ddee992d631857c7aa10",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.2-Evidencia-Complementaria-A.json",
+          "blob": "108869a2fd55516000244883af269a09dec49aa1"
+        },
+        "cases": [
+          {
+            "id": "A05-G01",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A05-G02",
+            "title": null,
+            "reference": "PASS"
+          },
+          {
+            "id": "A07-G01",
+            "title": null,
+            "reference": "PASS"
+          }
+        ]
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/probe-complemento-a.cjs",
+        "blob": "0810d78e32decd2a818e989329514b3d94357fe2",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.2-Evidencia-Complementaria-A.json",
+          "blob": "108869a2fd55516000244883af269a09dec49aa1"
+        },
+        "cases": [
+          {
+            "id": "P12A-C01",
+            "title": "Real runtime: ID/TD total, dilation, EC7/EC11 and units",
+            "reference": "PASS"
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-Paquete-B.cjs",
+        "blob": "08d3b606472938b07b663b83a0c147544b823187",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Primera-Ejecucion-B.json",
+          "blob": "7f572b463678be161c0c41f7861130d272135d72"
+        },
+        "cases": [
+          {
+            "id": "B101",
+            "title": "AD maximum, bounded purchase and actual auto tick",
+            "reference": "PASS"
+          },
+          {
+            "id": "B102",
+            "title": "ID maximum, exact sequential debit, cap and auto",
+            "reference": "PASS"
+          },
+          {
+            "id": "B103",
+            "title": "TD maximum with EP and matched automatic purchase policy",
+            "reference": "PASS"
+          },
+          {
+            "id": "B104",
+            "title": "Dark matter: bulk, insufficient funds and interval cap",
+            "reference": "PASS"
+          },
+          {
+            "id": "B105",
+            "title": "Replicanti three subtypes: manual repeated vs auto purchase",
+            "reference": "PASS"
+          },
+          {
+            "id": "B106",
+            "title": "Dilation actual bulk, bounded dtGain auto tick and controlled rejection",
+            "reference": "PASS"
+          },
+          {
+            "id": "B107",
+            "title": "Tickspeed button, real keyboard, direct API and auto tick",
+            "reference": "PASS"
+          },
+          {
+            "id": "B108",
+            "title": "Crunch DOM, keyboard and public request with matched confirmation policy",
+            "reference": "PASS"
+          },
+          {
+            "id": "B109",
+            "title": "Controlled insertion refusal after validation; no economic commit",
+            "reference": "PASS"
+          }
+        ]
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B102R.cjs",
+        "blob": "aa080763787d3d8379a02c54f74aaf5db0a09117",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Consolidado-B.json",
+          "blob": "79305df950f1fac1415d64221a6191d4123816f1"
+        },
+        "cases": [
+          {
+            "id": "B102R",
+            "title": "ID real insufficient funds, representably below cost",
+            "reference": "PASS"
+          }
+        ],
+        "role": "representably below cost fixture; retain distinction from legacy fixture"
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-Complemento-B.cjs",
+        "blob": "668d3fa86ee6253b0b20bc949fa2db17af6743f1",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Complemento-B.json",
+          "blob": "9ad99ca82d13a0eb4a00cdb1a6daa32cbd2c5186"
+        },
+        "cases": [
+          {
+            "id": "B201",
+            "title": "AD full initial group: DOM, digit hotkey and public operation",
+            "reference": "PASS"
+          },
+          {
+            "id": "B202",
+            "title": "Dimension Boost route equality plus cancel and stale confirmation",
+            "reference": "PASS"
+          },
+          {
+            "id": "B203",
+            "title": "Galaxy route equality plus cancel and stale confirmation",
+            "reference": "PASS"
+          },
+          {
+            "id": "B204",
+            "title": "Sacrifice matched button, key and API",
+            "reference": "PASS"
+          },
+          {
+            "id": "B205",
+            "title": "Eternity actual DOM, hotkey, API and matched auto execution",
+            "reference": "PASS"
+          },
+          {
+            "id": "B206",
+            "title": "Dilation entry request, actual DOM and key, cancellation without mutation",
+            "reference": "PASS"
+          },
+          {
+            "id": "B207",
+            "title": "Reality selection confirmation DOM/hotkey/API, no unwanted prestige",
+            "reference": "PASS"
+          },
+          {
+            "id": "B208",
+            "title": "Replicanti Galaxy button/key/API and matched autobuyer",
+            "reference": "PASS"
+          },
+          {
+            "id": "B209",
+            "title": "Black Hole header button, real hotkey and manual API",
+            "reference": "PASS"
+          },
+          {
+            "id": "B210",
+            "title": "Real DMD scheduler: eligible tick and denied tick",
+            "reference": "PASS"
+          },
+          {
+            "id": "B211",
+            "title": "Scheduler AD single: eligibility, global switch and insufficiency",
+            "reference": "PASS"
+          }
+        ]
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-Residual-B.cjs",
+        "blob": "6bea9c7c090ad8514c4ba4445ac33b73aa0ebb34",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Residual-B.json",
+          "blob": "e15fd4792cf641227a95b602b826a803cd5c5e43"
+        },
+        "cases": [
+          {
+            "id": "B212",
+            "title": "Max All: DOM, key and API equivalence only, inherited pricing untouched",
+            "reference": "PASS"
+          },
+          {
+            "id": "B213",
+            "title": "Automator pause/resume real DOM and keyboard; cold-start policy separate",
+            "reference": "PASS"
+          },
+          {
+            "id": "B214",
+            "title": "Dilation actual entry with confirmation disabled: DOM/key/request",
+            "reference": "PASS"
+          },
+          {
+            "id": "B215",
+            "title": "Big Crunch actual scheduler against existing manual public request",
+            "reference": "PASS"
+          },
+          {
+            "id": "B216",
+            "title": "Sacrifice stale real modal: reject when eighth dimension disappears",
+            "reference": "PASS"
+          }
+        ]
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B213R.cjs",
+        "blob": "8b04cfbc1cf1a3dffe0b3f8746776f817080b5d7",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Consolidado-Complemento-B.json",
+          "blob": "ecff0c08c0aee2ca78503bdfd57499b18e3b4ce2"
+        },
+        "cases": [
+          {
+            "id": "B213R",
+            "title": "Automator pause/resume real DOM and keyboard; cold-start policy separate",
+            "reference": "PASS"
+          }
+        ],
+        "role": "cold-start vs paused fixture separate; retained only in distinct condition"
+      },
+      {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Probe-B02F01.cjs",
+        "blob": "c3b478cc5227cefc11f9f217c3f6099ea8806cf4",
+        "evidence": {
+          "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Resultado-Correccion-B02-F01.json",
+          "blob": "3c3edf9d04f15fd90fe9c76247caf18cfa9d2ec8"
+        },
+        "cases": [
+          {
+            "id": "B02F01-AD",
+            "title": "Bounded AD, exact/short funds, partial, bumps and automatic owner",
+            "reference": "PASS"
+          },
+          {
+            "id": "B02F01-SCALE",
+            "title": "Actual Decimal prices before/at/after scaling threshold and extreme funds",
+            "reference": "PASS"
+          },
+          {
+            "id": "B02F01-NC6",
+            "title": "NC6 alternate currency and non-power-of-ten scale",
+            "reference": "PASS"
+          },
+          {
+            "id": "B02F01-SPECIAL",
+            "title": "Preserve NC9/IC5 iterative paths and Enslaved single AD8",
+            "reference": "PASS"
+          },
+          {
+            "id": "B02F02-TS",
+            "title": "Preserve only the relevant historical Tickspeed max price",
+            "reference": "PASS"
+          }
+        ]
+      }
+    ],
+    "BMath": {
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.3-Evidencia-Matematica-B02-F01-F02.json",
+        "blob": "5ae5b947654d04b544ccbda119316dd2fbd012fa"
+      },
+      "role": "reference only; existing historical mathematical oracles, not extra execution",
+      "ids": [
+        "B02-D01",
+        "B02-D02",
+        "B02-D03",
+        "B02-D04",
+        "B02-D05",
+        "B02-D06",
+        "B02-D07",
+        "B02-D08",
+        "B02-D09",
+        "B02-D10",
+        "B02-D11",
+        "B02-D12"
+      ]
+    }
+  },
+  "R4": [
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Probe-C024.cjs",
+      "blob": "dce1216e4d27964ecf264f0b71a0c0d150b87983",
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Resultado-Focal-Paquete-C.json",
+        "blob": "56b46620d4bd7d355ed4acb1684bbda167f0c081"
+      },
+      "cases": [
+        {
+          "id": "C201",
+          "title": "C02 replay and online/offline identical partition, exact Decimal trajectory",
+          "reference": "PASS"
+        },
+        {
+          "id": "C202",
+          "title": "C02/C05 stochastic Replicanti: identical serialized state, seed and wall clock, actual binomial path",
+          "reference": "PASS"
+        },
+        {
+          "id": "C203",
+          "title": "C05 real glyph RNG checkpoint, pending Gaussian, actual save/load and fake/music isolation",
+          "reference": "PASS"
+        },
+        {
+          "id": "C204",
+          "title": "C08 persistent, transient and derived load invariants plus real Eternity reset",
+          "reference": "PASS"
+        },
+        {
+          "id": "C205",
+          "title": "C08 legacy 21→25 synthetic migration, RNG persisted vs documented sentinel reseed",
+          "reference": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Probe-C03.cjs",
+      "blob": "8a97ca5538667dc2ae33f63a692f23f4a1f4e4b8",
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Resultado-C03.json",
+        "blob": "6e664a54b3f11fa52dc4995ff69276eaffe25acb"
+      },
+      "cases": [
+        {
+          "id": "D1A",
+          "title": "Deterministic partition audit",
+          "reference": "PASS"
+        },
+        {
+          "id": "D1B",
+          "title": "Deterministic partition audit",
+          "reference": "PASS"
+        },
+        {
+          "id": "D2",
+          "title": "Deterministic partition audit",
+          "reference": "PASS"
+        },
+        {
+          "id": "T1",
+          "title": "Black Hole phase, time and offline tick residual",
+          "reference": "PASS"
+        },
+        {
+          "id": "R1",
+          "title": "Replication regime trace (not empirical equivalence)",
+          "reference": "PASS"
+        },
+        {
+          "id": "R2",
+          "title": "Replication regime trace (not empirical equivalence)",
+          "reference": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Probe-C03-R2.cjs",
+      "blob": "c52e01ebe4ff74bf5562cecfb050d212fb97263e",
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Resultado-C03-R2.json",
+        "blob": "c16d3763ffc4387402061579115f8cfa2b7a49a4"
+      },
+      "cases": [
+        {
+          "id": "R2P",
+          "title": "C03 R2 residual: R2P",
+          "reference": "PASS"
+        },
+        {
+          "id": "R2C",
+          "title": "C03 R2 residual: R2C",
+          "reference": "PASS"
+        },
+        {
+          "id": "R2K",
+          "title": "C03 R2 residual: R2K",
+          "reference": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Probe-G1-RNG.cjs",
+      "blob": "3f26af32d51e1c73b2c65d0d8029a392fd95c3d5",
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Resultado-G1-RNG.json",
+        "blob": "5ab1eededb596af17dcb65733b35f768dcd8da30"
+      },
+      "cases": [
+        {
+          "id": "G1P",
+          "title": "G1 bounded actual consumer G1P",
+          "reference": "PASS"
+        },
+        {
+          "id": "G1A",
+          "title": "G1 bounded actual consumer G1A",
+          "reference": "PASS"
+        },
+        {
+          "id": "G1R",
+          "title": "G1 bounded actual consumer G1R",
+          "reference": "PASS"
+        },
+        {
+          "id": "G1N",
+          "title": "Statistical Normal: pending pair and same-session vs fresh document",
+          "reference": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Probe-G1-R-Residual.cjs",
+      "blob": "f8e9ee6617fabb881a7f26503761635884fa045d",
+      "evidence": {
+        "path": "Incrementales/Investigacion/Auditorias/P1.2.4-Resultado-G1-R-Residual.json",
+        "blob": "3eb26a9895e41f76885742c9de93eff1fae1dbaf"
+      },
+      "cases": [
+        {
+          "id": "B00",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B01",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B02",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B03",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B04",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B05",
+          "title": null,
+          "reference": "route-discrepancia"
+        },
+        {
+          "id": "B06",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B07",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B08",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B09",
+          "title": null,
+          "reference": "route-discrepancia"
+        },
+        {
+          "id": "B10",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B11",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B12",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B13",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B14",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B15",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "B16",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P00",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P01",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P02",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P03",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P04",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P05",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P06",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P07",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P08",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P09",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "P10",
+          "title": null,
+          "reference": "route-discrepancia"
+        },
+        {
+          "id": "P11",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "D01",
+          "title": null,
+          "reference": "route-discrepancia"
+        },
+        {
+          "id": "D02",
+          "title": null,
+          "reference": "route-discrepancia"
+        },
+        {
+          "id": "D03",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T01",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T02",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T03",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T04",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T05",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T06",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T07",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T08",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T09",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T10",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T11",
+          "title": null,
+          "reference": "route-conforme"
+        },
+        {
+          "id": "T12",
+          "title": null,
+          "reference": "route-conforme"
+        }
+      ]
+    }
+  ],
+  "R5": {
+    "canonicalRF": "P1-Revision-Historica-y-Delimitacion-P2.md",
+    "criteria": "P2-Preparacion-Regresion-Integral.md",
+    "identity": "block / script blob / case id / fixture / candidate SHA",
+    "status": "not started"
+  }
+}
