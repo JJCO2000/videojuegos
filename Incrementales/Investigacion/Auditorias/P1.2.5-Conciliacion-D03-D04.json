@@ -1,0 +1,3277 @@
+{
+  "base": "e148b4d5a276e950a5953f78ca86ec6c6871edd5",
+  "historicalArchiveBlob": "d8a8ee84cbfcc9842d27989aa5174873dd170739",
+  "method": "Conciliación documental por identidad y proveedor; sin nuevo escaneo ni ejecución del juego.",
+  "D03": {
+    "status": "PARCIAL",
+    "historicalPairs": [
+      {
+        "pair": "adaptadores/persistencia -> adaptadores/plataforma",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> adaptadores/servicios",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> datos/generales",
+        "static": 2,
+        "implicitPairs": 5,
+        "implicitSites": 28,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> interfaz/acciones",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 14,
+        "implicitSites": 46,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> motor/estado",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 58,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 80,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 13,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> sistemas/progresion/desbloqueos",
+        "static": 1,
+        "implicitPairs": 6,
+        "implicitSites": 11,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 24,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/persistencia -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 12,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> adaptadores/servicios",
+        "static": 1,
+        "implicitPairs": 3,
+        "implicitSites": 7,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> datos/generales",
+        "static": 2,
+        "implicitPairs": 3,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> interfaz/acciones",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> interfaz/proyecciones",
+        "static": 1,
+        "implicitPairs": 10,
+        "implicitSites": 21,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> motor/estado",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 101,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 24,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 5,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/plataforma -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> adaptadores/persistencia",
+        "static": 2,
+        "implicitPairs": 4,
+        "implicitSites": 24,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> adaptadores/plataforma",
+        "static": 3,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> datos/generales",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 12,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> interfaz/proyecciones",
+        "static": 1,
+        "implicitPairs": 8,
+        "implicitSites": 41,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> motor/estado",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 25,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> sistemas/progresion/desbloqueos",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "adaptadores/servicios -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> adaptadores/plataforma",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> datos/generales",
+        "static": 19,
+        "implicitPairs": 10,
+        "implicitSites": 190,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> formulas/generales",
+        "static": 1,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 41,
+        "implicitSites": 862,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> motor/comandos",
+        "static": 2,
+        "implicitPairs": 5,
+        "implicitSites": 230,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> motor/estado",
+        "static": 0,
+        "implicitPairs": 39,
+        "implicitSites": 221,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 33,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 16,
+        "implicitSites": 80,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 5,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 20,
+        "implicitSites": 128,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 29,
+        "implicitSites": 113,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 23,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 56,
+        "implicitSites": 171,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 69,
+        "implicitSites": 281,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/dominios -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 10,
+        "implicitSites": 30,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> adaptadores/plataforma",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> datos/dominios",
+        "static": 14,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> formulas/dominios",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> formulas/generales",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> interfaz/proyecciones",
+        "static": 12,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> motor/comandos",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> motor/tiempo",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "datos/generales -> sistemas/progresion/desbloqueos",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 16,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> datos/dominios",
+        "static": 5,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> datos/generales",
+        "static": 12,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 12,
+        "implicitSites": 55,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> motor/estado",
+        "static": 7,
+        "implicitPairs": 13,
+        "implicitSites": 56,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 17,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 11,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 6,
+        "implicitSites": 13,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 28,
+        "implicitSites": 83,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 10,
+        "implicitSites": 82,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 62,
+        "implicitSites": 275,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 69,
+        "implicitSites": 155,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/dominios -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 13,
+        "implicitSites": 54,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/generales -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "formulas/generales -> datos/generales",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> adaptadores/plataforma",
+        "static": 3,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> datos/generales",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> interfaz/proyecciones",
+        "static": 1,
+        "implicitPairs": 7,
+        "implicitSites": 53,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 20,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> motor/estado",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 43,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 8,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 36,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 8,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 5,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 11,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/acciones -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> adaptadores/persistencia",
+        "static": 4,
+        "implicitPairs": 10,
+        "implicitSites": 39,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> adaptadores/plataforma",
+        "static": 8,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> adaptadores/servicios",
+        "static": 2,
+        "implicitPairs": 6,
+        "implicitSites": 18,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> datos/dominios",
+        "static": 12,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> datos/generales",
+        "static": 14,
+        "implicitPairs": 83,
+        "implicitSites": 248,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> formulas/generales",
+        "static": 1,
+        "implicitPairs": 7,
+        "implicitSites": 25,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> interfaz/acciones",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 14,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> interfaz/proyecciones",
+        "static": 10,
+        "implicitPairs": 281,
+        "implicitSites": 724,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 50,
+        "implicitSites": 119,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> motor/estado",
+        "static": 0,
+        "implicitPairs": 240,
+        "implicitSites": 705,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 110,
+        "implicitSites": 337,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 64,
+        "implicitSites": 164,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/automatizacion/ejecucion",
+        "static": 7,
+        "implicitPairs": 62,
+        "implicitSites": 230,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/automatizacion/politicas",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 7,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 47,
+        "implicitSites": 91,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 117,
+        "implicitSites": 356,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 26,
+        "implicitSites": 90,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 128,
+        "implicitSites": 254,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/progresion/niveles",
+        "static": 1,
+        "implicitPairs": 278,
+        "implicitSites": 632,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/componentes -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 47,
+        "implicitSites": 115,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> adaptadores/persistencia",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> adaptadores/plataforma",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 5,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> datos/dominios",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> datos/generales",
+        "static": 5,
+        "implicitPairs": 9,
+        "implicitSites": 84,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 90,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> interfaz/acciones",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> interfaz/componentes",
+        "static": 76,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> motor/comandos",
+        "static": 2,
+        "implicitPairs": 6,
+        "implicitSites": 57,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> motor/estado",
+        "static": 0,
+        "implicitPairs": 28,
+        "implicitSites": 410,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 51,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 17,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 12,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/automatizacion/politicas",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 62,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 20,
+        "implicitSites": 46,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 10,
+        "implicitSites": 37,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 21,
+        "implicitSites": 44,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 59,
+        "implicitSites": 305,
+        "cut7": {}
+      },
+      {
+        "pair": "interfaz/proyecciones -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/comandos -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> datos/dominios",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> datos/generales",
+        "static": 3,
+        "implicitPairs": 2,
+        "implicitSites": 16,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {
+          "DESACOPLADA": 1
+        }
+      },
+      {
+        "pair": "motor/estado -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 11,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/automatizacion/ejecucion",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/automatizacion/politicas",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/produccion/multiplicadores",
+        "static": 1,
+        "implicitPairs": 5,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/progresion/desbloqueos",
+        "static": 1,
+        "implicitPairs": 15,
+        "implicitSites": 40,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/estado -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> adaptadores/persistencia",
+        "static": 2,
+        "implicitPairs": 1,
+        "implicitSites": 7,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> adaptadores/plataforma",
+        "static": 7,
+        "implicitPairs": 3,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> adaptadores/servicios",
+        "static": 2,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> datos/generales",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> interfaz/acciones",
+        "static": 4,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> interfaz/componentes",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> interfaz/proyecciones",
+        "static": 12,
+        "implicitPairs": 6,
+        "implicitSites": 43,
+        "cut7": {
+          "DESACOPLADA": 25
+        }
+      },
+      {
+        "pair": "motor/simulacion -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> motor/estado",
+        "static": 5,
+        "implicitPairs": 4,
+        "implicitSites": 132,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> motor/tiempo",
+        "static": 4,
+        "implicitPairs": 4,
+        "implicitSites": 39,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/automatizacion/ejecucion",
+        "static": 2,
+        "implicitPairs": 2,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/automatizacion/politicas",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/economia/recursos",
+        "static": 1,
+        "implicitPairs": 1,
+        "implicitSites": 22,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/produccion/multiplicadores",
+        "static": 11,
+        "implicitPairs": 6,
+        "implicitSites": 21,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/produccion/unidades",
+        "static": 4,
+        "implicitPairs": 4,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/progresion/desbloqueos",
+        "static": 13,
+        "implicitPairs": 10,
+        "implicitSites": 59,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/progresion/niveles",
+        "static": 15,
+        "implicitPairs": 12,
+        "implicitSites": 112,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/simulacion -> sistemas/progresion/prestigio",
+        "static": 6,
+        "implicitPairs": 4,
+        "implicitSites": 24,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> datos/generales",
+        "static": 2,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 22,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> motor/estado",
+        "static": 1,
+        "implicitPairs": 6,
+        "implicitSites": 69,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "motor/tiempo -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 13,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 8,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> datos/dominios",
+        "static": 3,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> datos/generales",
+        "static": 3,
+        "implicitPairs": 13,
+        "implicitSites": 69,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> interfaz/componentes",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 48,
+        "cut7": {
+          "DESACOPLADA": 25,
+          "LEGITIMA_REUBICADA": 23
+        }
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 12,
+        "implicitSites": 31,
+        "cut7": {
+          "DESACOPLADA": 25,
+          "LEGITIMA_REUBICADA": 1
+        }
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 36,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> motor/estado",
+        "static": 0,
+        "implicitPairs": 31,
+        "implicitSites": 166,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 33,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 10,
+        "implicitSites": 19,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/automatizacion/politicas",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 19,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 11,
+        "implicitSites": 27,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 11,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 39,
+        "implicitSites": 74,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 34,
+        "implicitSites": 59,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/ejecucion -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 21,
+        "implicitSites": 45,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> datos/generales",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 4,
+        "cut7": {
+          "DESACOPLADA": 4
+        }
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> motor/estado",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/automatizacion/politicas -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/compras -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/compras -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/compras -> sistemas/progresion/desbloqueos",
+        "static": 2,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/compras -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 15,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> datos/generales",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> motor/estado",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 97,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 20,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 6,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 25,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/economia/recursos -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 12,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> datos/generales",
+        "static": 7,
+        "implicitPairs": 8,
+        "implicitSites": 55,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 13,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 15,
+        "implicitSites": 37,
+        "cut7": {
+          "DESACOPLADA": 33
+        }
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 49,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> motor/estado",
+        "static": 0,
+        "implicitPairs": 16,
+        "implicitSites": 255,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 11,
+        "implicitSites": 52,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 6,
+        "implicitSites": 41,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 7,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/progresion/desbloqueos",
+        "static": 1,
+        "implicitPairs": 49,
+        "implicitSites": 180,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/progresion/niveles",
+        "static": 1,
+        "implicitPairs": 45,
+        "implicitSites": 109,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/multiplicadores -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 15,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> datos/dominios",
+        "static": 8,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> datos/generales",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> formulas/dominios",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 3,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 5,
+        "cut7": {
+          "DESACOPLADA": 5
+        }
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> motor/estado",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 48,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 43,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 34,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 11,
+        "implicitSites": 32,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/progresion/desbloqueos",
+        "static": 0,
+        "implicitPairs": 21,
+        "implicitSites": 165,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 30,
+        "implicitSites": 98,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/produccion/unidades -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 16,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> adaptadores/plataforma",
+        "static": 1,
+        "implicitPairs": 3,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> datos/generales",
+        "static": 6,
+        "implicitPairs": 20,
+        "implicitSites": 59,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 31,
+        "implicitSites": 55,
+        "cut7": {
+          "DESACOPLADA": 45
+        }
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> motor/comandos",
+        "static": 0,
+        "implicitPairs": 12,
+        "implicitSites": 30,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> motor/estado",
+        "static": 1,
+        "implicitPairs": 32,
+        "implicitSites": 207,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 32,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/economia/compras",
+        "static": 4,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 13,
+        "implicitSites": 36,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 6,
+        "implicitSites": 10,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 34,
+        "implicitSites": 66,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/desbloqueos -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 12,
+        "implicitSites": 18,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> datos/generales",
+        "static": 11,
+        "implicitPairs": 16,
+        "implicitSites": 50,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 3,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 25,
+        "implicitSites": 65,
+        "cut7": {
+          "DESACOPLADA": 52,
+          "PROTECCION_PROVISIONAL": 1
+        }
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> motor/comandos",
+        "static": 2,
+        "implicitPairs": 10,
+        "implicitSites": 42,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> motor/estado",
+        "static": 1,
+        "implicitPairs": 15,
+        "implicitSites": 176,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 22,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 16,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 8,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/economia/compras",
+        "static": 2,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/economia/recursos",
+        "static": 1,
+        "implicitPairs": 7,
+        "implicitSites": 38,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 15,
+        "implicitSites": 33,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/produccion/unidades",
+        "static": 1,
+        "implicitPairs": 0,
+        "implicitSites": 0,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/progresion/desbloqueos",
+        "static": 8,
+        "implicitPairs": 12,
+        "implicitSites": 20,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/niveles -> sistemas/progresion/prestigio",
+        "static": 0,
+        "implicitPairs": 7,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> adaptadores/persistencia",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> adaptadores/plataforma",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> adaptadores/servicios",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 2,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> datos/generales",
+        "static": 5,
+        "implicitPairs": 3,
+        "implicitSites": 7,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> formulas/generales",
+        "static": 0,
+        "implicitPairs": 2,
+        "implicitSites": 4,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> interfaz/componentes",
+        "static": 0,
+        "implicitPairs": 1,
+        "implicitSites": 1,
+        "cut7": {
+          "DESACOPLADA": 1
+        }
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> interfaz/proyecciones",
+        "static": 0,
+        "implicitPairs": 19,
+        "implicitSites": 40,
+        "cut7": {
+          "DESACOPLADA": 36,
+          "PROTECCION_PROVISIONAL": 4
+        }
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> motor/comandos",
+        "static": 3,
+        "implicitPairs": 4,
+        "implicitSites": 17,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> motor/estado",
+        "static": 1,
+        "implicitPairs": 11,
+        "implicitSites": 355,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> motor/simulacion",
+        "static": 0,
+        "implicitPairs": 9,
+        "implicitSites": 51,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> motor/tiempo",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 8,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/automatizacion/ejecucion",
+        "static": 0,
+        "implicitPairs": 4,
+        "implicitSites": 9,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/economia/recursos",
+        "static": 0,
+        "implicitPairs": 5,
+        "implicitSites": 63,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/produccion/multiplicadores",
+        "static": 0,
+        "implicitPairs": 17,
+        "implicitSites": 77,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/produccion/unidades",
+        "static": 0,
+        "implicitPairs": 8,
+        "implicitSites": 16,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/progresion/desbloqueos",
+        "static": 2,
+        "implicitPairs": 38,
+        "implicitSites": 102,
+        "cut7": {}
+      },
+      {
+        "pair": "sistemas/progresion/prestigio -> sistemas/progresion/niveles",
+        "static": 0,
+        "implicitPairs": 30,
+        "implicitSites": 112,
+        "cut7": {}
+      }
+    ],
+    "cut7": {
+      "occurrences": 281,
+      "statuses": {
+        "DESACOPLADA": 252,
+        "LEGITIMA_REUBICADA": 24,
+        "PROTECCION_PROVISIONAL": 5
+      },
+      "pairsMatched": 11,
+      "unmatchedOccurrences": 0,
+      "otherPairs": 285,
+      "historicalTripleMatchedRows": 125,
+      "warning": "Coincidencia de ruta de consumidor, proveedor y símbolo; no identidad de ocurrencia entre revisiones."
+    },
+    "directStatic": {
+      "current": [
+        {
+          "source": "src/adaptadores/plataforma/core/devtools.js",
+          "target": "src/interfaz/proyecciones/core/full-screen-animation-handler.js",
+          "line": 4,
+          "original": "PROTEGIDA",
+          "disposition": "PROTEGIDA"
+        },
+        {
+          "source": "src/adaptadores/servicios/core/discord-parser.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js",
+          "line": 1,
+          "original": "PROTEGIDA",
+          "disposition": "PROTEGIDA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/multiplier-tab/index.js",
+          "line": 1,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/away-progress-types.js",
+          "line": 4,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/catchup-resources.js",
+          "line": 5,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/celestials/presentation-data.js",
+          "line": 7,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/changelog.js",
+          "line": 9,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/confirmation-types.js",
+          "line": 10,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/credits.js",
+          "line": 11,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/discord-rich-presence.js",
+          "line": 12,
+          "original": "PROTEGIDA",
+          "disposition": "PROTEGIDA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/h2p.js",
+          "line": 14,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/news.js",
+          "line": 16,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/sidebar-resources.js",
+          "line": 20,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/tab-notifications.js",
+          "line": 22,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/datos/generales/core/secret-formula/game-database.js",
+          "target": "src/interfaz/proyecciones/core/secret-formula/tabs.js",
+          "line": 23,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/acciones/core/keyboard.js",
+          "line": 8,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/acciones/core/hotkeys.js",
+          "line": 9,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/acciones/core/confirmations.js",
+          "line": 12,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/notations.js",
+          "line": 17,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/celestials/quotes.js",
+          "line": 22,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/automator-editor-presentation.js",
+          "line": 41,
+          "original": null,
+          "disposition": "COMPOSICION_7G2"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/modal.js",
+          "line": 44,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/themes.js",
+          "line": 45,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/acciones/core/options.js",
+          "line": 46,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/ui.js",
+          "line": 47,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/glyphs/glyph-cosmetics.js",
+          "line": 54,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/tabs.js",
+          "line": 90,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/tab-notifications.js",
+          "line": 91,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/proyecciones/core/format.js",
+          "line": 21,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/proyecciones/core/presentation-adapters.js",
+          "line": 22,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/proyecciones/core/functional-presentation-adapter.js",
+          "line": 23,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/proyecciones/core/catalogo-dominio/index.js",
+          "line": 24,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/componentes/tabs/automator/AutomatorBlockEditor.vue",
+          "line": 32,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/componentes/tabs/automator/AutomatorBlocks.vue",
+          "line": 35,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/componentes/tabs/automator/AutomatorTextEditor.vue",
+          "line": 38,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        },
+        {
+          "source": "src/motor/simulacion/merge-globals.js",
+          "target": "src/interfaz/componentes/tabs/perks/PerksTab.vue",
+          "line": 41,
+          "original": "LEGITIMA",
+          "disposition": "LEGITIMA"
+        }
+      ],
+      "removed": [
+        {
+          "source": "src/motor/simulacion/core/globals.js",
+          "target": "src/interfaz/proyecciones/core/tutorial.js",
+          "status": "LEGITIMA"
+        }
+      ]
+    },
+    "limit": "No constituye grafo semántico actualizado completo; los 285 pares restantes no son defectos ni quedan certificados."
+  },
+  "D04": {
+    "status": "PARCIAL",
+    "historicalSites": [
+      {
+        "archivo": "src/adaptadores/persistencia/core/storage/storage.js",
+        "linea": "186",
+        "columna": "36",
+        "simbolo": "file",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 186
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "48",
+        "columna": "42",
+        "simbolo": "gHeaderKey",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 48
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1309",
+        "columna": "17",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1309
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1309",
+        "columna": "50",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1309
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1312",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1312
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1313",
+        "columna": "9",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1313
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1315",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1315
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1315",
+        "columna": "53",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1315
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1316",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1316
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1316",
+        "columna": "51",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1316
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1317",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1317
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1318",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1318
+      },
+      {
+        "archivo": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "linea": "1319",
+        "columna": "5",
+        "simbolo": "Phaser",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "PROTEGIDO",
+        "currentLine": 1319
+      },
+      {
+        "archivo": "src/interfaz/componentes/modals/options/HotkeysModal.vue",
+        "linea": "64",
+        "columna": "27",
+        "simbolo": "ElectronRuntime",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "EXPORT_NOT_REGISTERED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "EXPORT_NOT_REGISTERED_CANDIDATE",
+        "otros_candidatos": "src/adaptadores/plataforma/src/steam/electron-runtime.js;src/adaptadores/plataforma/src/steam/index.js",
+        "disposition": "PLATAFORMA_CONDICIONAL",
+        "currentLine": 64
+      },
+      {
+        "archivo": "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "linea": "75",
+        "columna": "45",
+        "simbolo": "NormalTimeStudy",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_PREVIEW",
+        "currentLine": 75
+      },
+      {
+        "archivo": "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "linea": "76",
+        "columna": "57",
+        "simbolo": "ECTimeStudy",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_PREVIEW",
+        "currentLine": 76
+      },
+      {
+        "archivo": "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "linea": "77",
+        "columna": "47",
+        "simbolo": "DilationTimeStudy",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_PREVIEW",
+        "currentLine": 77
+      },
+      {
+        "archivo": "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "linea": "78",
+        "columna": "44",
+        "simbolo": "TriadTimeStudy",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_PREVIEW",
+        "currentLine": 78
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "5",
+        "columna": "22",
+        "simbolo": "ADNotations",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 5
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "16",
+        "columna": "17",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 16
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "17",
+        "columna": "19",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 17
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "18",
+        "columna": "19",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 18
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "19",
+        "columna": "18",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 19
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "60",
+        "columna": "22",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 60
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "61",
+        "columna": "26",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 61
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "74",
+        "columna": "30",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 74
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "75",
+        "columna": "33",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 75
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "76",
+        "columna": "32",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 76
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "88",
+        "columna": "34",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 88
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "96",
+        "columna": "12",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 96
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "102",
+        "columna": "21",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 102
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "103",
+        "columna": "23",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 103
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "104",
+        "columna": "23",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 104
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "153",
+        "columna": "29",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 153
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "155",
+        "columna": "31",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 155
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "158",
+        "columna": "32",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 158
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "162",
+        "columna": "35",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 162
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "168",
+        "columna": "24",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 168
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "169",
+        "columna": "24",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 169
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "171",
+        "columna": "31",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 171
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "171",
+        "columna": "45",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 171
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "203",
+        "columna": "1",
+        "simbolo": "Vue",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 203
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "224",
+        "columna": "17",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 224
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "225",
+        "columna": "15",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 225
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "226",
+        "columna": "19",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 226
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "252",
+        "columna": "23",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 252
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "273",
+        "columna": "21",
+        "simbolo": "Decimal",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 273
+      },
+      {
+        "archivo": "src/interfaz/componentes/public/fungame/depression.js",
+        "linea": "306",
+        "columna": "13",
+        "simbolo": "Vue",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "CONTEXTO_PUBLICO_AISLADO",
+        "otros_candidatos": "",
+        "disposition": "PUBLICO_AISLADO",
+        "currentLine": 306
+      },
+      {
+        "archivo": "src/interfaz/proyecciones/core/ui.js",
+        "linea": "119",
+        "columna": "6",
+        "simbolo": "DocumentTouch",
+        "forma": "window",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "GUARD_WEB",
+        "currentLine": 119
+      },
+      {
+        "archivo": "src/interfaz/proyecciones/core/ui.js",
+        "linea": "119",
+        "columna": "50",
+        "simbolo": "DocumentTouch",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "eager-candidate",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "GUARD_WEB",
+        "currentLine": 119
+      },
+      {
+        "archivo": "src/motor/tiempo/core/time.js",
+        "linea": "23",
+        "columna": "5",
+        "simbolo": "Guard",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_GUARD",
+        "currentLine": 23
+      },
+      {
+        "archivo": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "linea": "200",
+        "columna": "56",
+        "simbolo": "level",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "MULTIPLE_PUBLICATION_SITES",
+        "propietario_candidato": "",
+        "clasificacion": "MULTIPLE_PUBLICATION_SITES",
+        "otros_candidatos": "src/motor/simulacion/game.js;src/sistemas/produccion/multiplicadores/core/glyphs/glyph-effects.js",
+        "disposition": "CANDIDATO_FUZZY_DEFAULT",
+        "currentLine": 203
+      },
+      {
+        "archivo": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "linea": "200",
+        "columna": "63",
+        "simbolo": "strength",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_FUZZY_DEFAULT",
+        "currentLine": 203
+      },
+      {
+        "archivo": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "linea": "200",
+        "columna": "73",
+        "simbolo": "effects",
+        "forma": "bare",
+        "acceso": "read",
+        "fase_aproximada": "deferred",
+        "estado": "UNRESOLVED_CANDIDATE",
+        "propietario_candidato": "",
+        "clasificacion": "UNRESOLVED_CANDIDATE",
+        "otros_candidatos": "",
+        "disposition": "CANDIDATO_FUZZY_DEFAULT",
+        "currentLine": 203
+      }
+    ],
+    "dynamic": [
+      {
+        "file": "src/motor/simulacion/merge-globals.js",
+        "line": 9,
+        "kind": "computed-global-member",
+        "disposition": "BOOTSTRAP_MERGE_GLOBALS"
+      },
+      {
+        "file": "src/motor/simulacion/merge-globals.js",
+        "line": 14,
+        "kind": "computed-global-member",
+        "disposition": "BOOTSTRAP_MERGE_GLOBALS"
+      }
+    ],
+    "fileBlobs": [
+      {
+        "file": "src/adaptadores/persistencia/core/storage/storage.js",
+        "old": "791ce1099b630ac315eab5c19626ccabb6525b42",
+        "new": "791ce1099b630ac315eab5c19626ccabb6525b42"
+      },
+      {
+        "file": "src/adaptadores/plataforma/src/steam/bindings/PlayFabClientApi.js",
+        "old": "c18fbb9951e2a60ac5997959736aa2579f4abfb4",
+        "new": "c18fbb9951e2a60ac5997959736aa2579f4abfb4"
+      },
+      {
+        "file": "src/interfaz/componentes/modals/options/HotkeysModal.vue",
+        "old": "05c544ed368b495dbd5599852923df7f7c95a43f",
+        "new": "05c544ed368b495dbd5599852923df7f7c95a43f"
+      },
+      {
+        "file": "src/interfaz/componentes/modals/time-study-modal-preview/StudyStringPreview.vue",
+        "old": "c89e463772ec4da96fc2b5cc2464fc993f3b5b9e",
+        "new": "c89e463772ec4da96fc2b5cc2464fc993f3b5b9e"
+      },
+      {
+        "file": "src/interfaz/componentes/public/fungame/depression.js",
+        "old": "84d4ae1ce9a26fd102ce552347f3435ce0ec8d21",
+        "new": "84d4ae1ce9a26fd102ce552347f3435ce0ec8d21"
+      },
+      {
+        "file": "src/interfaz/proyecciones/core/ui.js",
+        "old": "79b7b19a75e9a715d0498d2e0318a9ca2d8d1217",
+        "new": "da8bbe46d91f69c7fca1ff2db6198a77ca78fdb7"
+      },
+      {
+        "file": "src/motor/tiempo/core/time.js",
+        "old": "b4aba2f54b0498ebfb1a0603c6b9c3b78bf7d936",
+        "new": "b4aba2f54b0498ebfb1a0603c6b9c3b78bf7d936"
+      },
+      {
+        "file": "src/sistemas/produccion/multiplicadores/core/glyphs/glyph-core.js",
+        "old": "4725ce7432c1071add38505f6d343632d3e7bed9",
+        "new": "a2cd453be316c2434d69064f08a7b341e28541d2"
+      },
+      {
+        "file": "src/motor/simulacion/merge-globals.js",
+        "old": "c89ee8407c592a50fc9330aead634e614e79f432",
+        "new": "66a7b16d8cc7178ca3015866ef908e536af63446"
+      }
+    ],
+    "aliasMatrixRows": 268,
+    "exactHistoricalAliasOverlap": 0,
+    "sourceSymbolCut7Overlap": 0,
+    "remainingFunctionalSites": 8,
+    "remainingGroups": 3,
+    "limit": "Sin prueba de alcanzabilidad ni resolución de autoridad de los tres grupos; no son defectos confirmados."
+  },
+  "scope": {
+    "A": "ACREDITADO_ACOTADO",
+    "B": "ACREDITADO_ACOTADO",
+    "C": "ABIERTO",
+    "D": "ABIERTO",
+    "G2_G6": "SUSPENDIDOS",
+    "D05_D08": "PENDIENTE_CONCILIACION",
+    "P2": "NO_INICIADO",
+    "main": "a0f1f093125cc8b84cef273c68cc7eba9cf7a3ff"
+  }
+}
