@@ -1,0 +1,123 @@
+name: Incrementales - P2 R1 contratos existentes
+on:
+  push:
+    branches: [p12/certificacion-paquete-d]
+    paths:
+      - '.github/workflows/incrementales-p2-r1.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FROZEN_SHA: '47743447fc7407fb4bcd8972aee97b488e01761f'
+      LAB: Incrementales/Laboratorio/Arquitectura-Objetivo
+      AUDIT: Incrementales/Investigacion/Auditorias
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '47743447fc7407fb4bcd8972aee97b488e01761f'
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Incrementales/Laboratorio/Arquitectura-Objetivo/
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.js
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.vue
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.json
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.yml
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.css
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.html
+            /Incrementales/Benchmarking/Antimatter-Dimensions/**/*.ts
+            /Incrementales/Benchmarking/Antimatter-Dimensions/LICENSE
+            /Incrementales/Investigacion/Auditorias/**/*.json
+            /Incrementales/Investigacion/Auditorias/**/*.cjs
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22.23.5'
+      - name: Identidad y disponibilidad de las pruebas
+        id: prepare
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          test "$(git rev-parse HEAD^{tree})" = 0ff2ea758ab33f6f8a2b92dd83be2c544418d330
+          test "$(git rev-parse HEAD:Incrementales/Benchmarking/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:Incrementales/Laboratorio/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git cat-file -e 31e1aa2090c32259fc739d094cd61ec8b3b47eb1^{commit}
+          test "$(git hash-object "$AUDIT/verificar-a07-autoridad.cjs")" = 9466cf30419b8e2338368e8e6d7a1169bf9facf8
+          test "$(git hash-object "$AUDIT/P1.2.2-A07-cambios.json")" = fbcde7bbaa7a9fbbfe8b29c6ff6ee86c9ba31a0b
+          files=("$LAB"/src/pruebas/contratos/*.test.cjs)
+          test "${#files[@]}" -eq 39
+          for file in "${files[@]}"; do
+            blob=$(git hash-object "$file")
+            test "$blob" = "$(git rev-parse HEAD:"$file")"
+            echo "R1_TEST_FILE $blob $file"
+          done
+          node --version
+          npm --version
+          echo "R1_FROZEN_IDENTITY_OK $(git rev-parse HEAD)"
+      - name: Ejecutar los 39 archivos de contratos sin modificar oráculos
+        id: contracts
+        continue-on-error: true
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          rc=0
+          node --test --test-reporter=tap ../../../pruebas/contratos/*.test.cjs > "$RUNNER_TEMP/p2-r1-contracts.tap" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/p2-r1-contracts.tap"
+          echo "R1_CONTRACTS_EXIT=$rc"
+          exit "$rc"
+      - name: Instalar dependencias para el verificador A07
+        if: steps.prepare.outcome == 'success'
+        id: install
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          test ! -e node_modules
+          test ! -e dist
+          npm ci --ignore-scripts --no-audit --no-fund
+          echo R1_LOCK_INSTALL_OK
+      - name: Ejecutar verificador A07 existente
+        if: steps.install.outcome == 'success'
+        id: a07
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          rc=0
+          node "$AUDIT/verificar-a07-autoridad.cjs" > "$RUNNER_TEMP/p2-r1-a07.txt" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/p2-r1-a07.txt"
+          echo "R1_A07_EXIT=$rc"
+          exit "$rc"
+      - name: Integridad final incluso ante divergencias
+        if: always()
+        id: integrity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          git diff --exit-code HEAD --
+          echo R1_STATUS_BEFORE_INSTALL_CLEANUP
+          git status --porcelain --untracked-files=normal
+          deps="$LAB/src/adaptadores/plataforma/configuracion/node_modules"
+          test -z "$(git ls-tree -r HEAD -- "$deps")"
+          rm -rf -- "$deps"
+          echo R1_STATUS_AFTER_INSTALL_CLEANUP
+          git status --porcelain --untracked-files=all
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test ! -e "$LAB/src/adaptadores/plataforma/configuracion/dist"
+          echo "R1_SOURCE_INTEGRITY_OK $(git rev-parse HEAD)"
+      - name: Resultado bruto del runner (la conciliacion historica es posterior)
+        if: always()
+        env:
+          PREPARE: ${{ steps.prepare.outcome }}
+          CONTRACTS: ${{ steps.contracts.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          A07: ${{ steps.a07.outcome }}
+          INTEGRITY: ${{ steps.integrity.outcome }}
+        run: |
+          set -euo pipefail
+          echo "R1_RAW_GATE prepare=$PREPARE contracts=$CONTRACTS install=$INSTALL a07=$A07 integrity=$INTEGRITY"
+          test "$PREPARE:$CONTRACTS:$INSTALL:$A07:$INTEGRITY" = success:success:success:success:success
