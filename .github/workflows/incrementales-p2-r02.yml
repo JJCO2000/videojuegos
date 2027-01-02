@@ -1,0 +1,117 @@
+name: Incrementales - P2 R0.2 entorno aislado
+on:
+  push:
+    branches: [p12/certificacion-paquete-d]
+    paths:
+      - '.github/workflows/incrementales-p2-r02.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FROZEN_SHA: '47743447fc7407fb4bcd8972aee97b488e01761f'
+      LAB: Incrementales/Laboratorio/Arquitectura-Objetivo
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/p2-chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '47743447fc7407fb4bcd8972aee97b488e01761f'
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            Incrementales/Laboratorio/Arquitectura-Objetivo
+      - name: Identidad y limpieza inicial
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          test "$(git rev-parse HEAD^{tree})" = 0ff2ea758ab33f6f8a2b92dd83be2c544418d330
+          test "$(git rev-parse HEAD:Incrementales/Benchmarking/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:Incrementales/Laboratorio/Antimatter-Dimensions)" = 3c30b3831f21437c92040cf66fd239a9de68fa73
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          echo "R02_FROZEN_IDENTITY_OK $(git rev-parse HEAD)"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '22.23.5'
+      - name: Instalar lockfile sin hooks
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          echo R02_LOCK_INSTALL_OK
+      - name: Preflight original y conciliación con catálogo
+        working-directory: Incrementales/Laboratorio/Arquitectura-Objetivo/src/adaptadores/plataforma/configuracion
+        run: |
+          set -euo pipefail
+          rc=0
+          node build/preflight.cjs > "$RUNNER_TEMP/p2-preflight.json" || rc=$?
+          cat "$RUNNER_TEMP/p2-preflight.json"
+          echo "R02_PREFLIGHT_RAW_EXIT=$rc"
+          PREFLIGHT_RC="$rc" node <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const paths = require('./build/rutas-build.cjs');
+          const p = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/p2-preflight.json'));
+          const catalog = JSON.parse(fs.readFileSync(paths.resourceCatalog));
+          const key = (file,spec) => file+'|'+spec.split(/[?#]/)[0].trim();
+          const allowed = catalog.recursos.filter(r=>r.estado==='ausente-en-laboratorio')
+            .flatMap(r=>r.referencias.filter(x=>['omitir-html','omitir-css'].includes(x.tratamientoDiagnostico))
+              .map(x=>key(x.archivo,x.literal))).sort();
+          const missing = p.missingResources.map(x=>key(x.file,x.spec)).sort();
+          assert.equal(p.layout.length,7);
+          assert(p.layout.every(x=>x.exists));
+          assert.equal(p.configMatches,true);
+          assert.equal(p.dependencies.length,41);
+          assert.equal(p.missingOrDifferent,0);
+          assert(p.dependencies.every(x=>x.ok));
+          assert.equal(allowed.length,13);
+          assert.deepEqual(missing,allowed);
+          assert.equal(Number(process.env.PREFLIGHT_RC),1);
+          assert.equal(p.status,'BLOCKED');
+          console.log('R02_PREFLIGHT_SCOPE '+JSON.stringify({rawStatus:p.status,rawExit:1,layout:p.layout.length,dependencies:p.dependencies.length,missingOrDifferent:p.missingOrDifferent,resourceRefs:p.resourceRefs.length,missingResources:p.missingResources,normalBuild:'BLOCKED_P05',environment:'READY_WITH_CATALOG_LIMITATION'}));
+          NODE
+      - name: Instalar Playwright aislado y Chromium
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/p2-browser" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/p2-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Lanzamiento de navegador sin juego ni red
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const base = process.env.RUNNER_TEMP+'/p2-browser/node_modules/playwright';
+          const version = require(base+'/package.json').version;
+          assert.equal(version,'1.51.1');
+          const {chromium} = require(base);
+          (async()=>{
+            const browser = await chromium.launch({headless:true});
+            try{
+              const context = await browser.newContext({offline:true,serviceWorkers:'block'});
+              try{
+                let requests=0;
+                await context.route('**/*',route=>{requests++;return route.abort();});
+                const page=await context.newPage();
+                await page.setContent('<title>R0.2</title><p id="check">isolated</p>');
+                assert.equal(await page.title(),'R0.2');
+                assert.equal(await page.locator('#check').textContent(),'isolated');
+                assert.equal(requests,0);
+                console.log('R02_BROWSER_OK '+JSON.stringify({node:process.version,playwright:version,chromium:browser.version(),requests,gameLoaded:false}));
+              }finally{await context.close();}
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+      - name: Integridad final incluso ante error
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FROZEN_SHA"
+          git diff --exit-code HEAD --
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git rev-parse HEAD:$LAB)" = 2c6ee0c4be1cf61be8b53d49f9aaab3db9615de2
+          test ! -e "$LAB/src/adaptadores/plataforma/configuracion/dist"
+          echo "R02_SOURCE_INTEGRITY_OK $(git rev-parse HEAD)"
